@@ -19,7 +19,8 @@ This is the working copy of the Taurra Shopify store's Shrine Pro theme (store: 
 
 ## Working rules
 - Liquid + JSON template changes; keep Shopify OS 2.0 structure intact
-- Validate Liquid syntax before committing; JSON must stay valid (settings_data.json especially)
+- THEME CHECK IS MANDATORY before committing: run `shopify theme check` in the repo root. The theme (Shrine Pro vendored code) has a pre-existing baseline of ~222 offenses (73 errors, 149 warnings). Your job: do NOT fix Shrine's pre-existing baseline issues, but ZERO NEW offenses are allowed in files you touch. Run the check after your edits and confirm your changed files add no new errors/warnings vs. baseline.
+- JSON must stay valid (settings_data.json especially — see license rule above)
 - After code changes, changes get pushed/synced by @taurra-shop (Admin API or GitHub integration) — commit with clear messages describing WHAT changed and WHY
 - Do not create new git branches; work on the current branch as instructed by the task spec
 - If a requested change conflicts with a Shrine quirk above, flag it in your response instead of forcing it

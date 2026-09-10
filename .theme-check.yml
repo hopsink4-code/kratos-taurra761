@@ -1,0 +1,6 @@
+# Theme Check config for Taurra Shrine Pro theme
+# Extends default rules; ignores vendored theme assets we don't own
+include_categories: []
+ignore:
+  - assets/*.min.js
+  - assets/*.min.css
