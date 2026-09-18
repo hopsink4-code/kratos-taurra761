@@ -1,0 +1,585 @@
+{%- comment -%}
+  Taurra Testimonials Pro — photo testimonial carousel
+  Horizontally scrollable row of photo testimonial cards built on CSS
+  scroll-snap (no carousel library). A tiny inline script drives the
+  prev/next arrow buttons and toggles their disabled state at the scroll
+  ends. All styles are scoped to .ttp--{{ section.id }} so instances
+  cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign ttp_card = section.settings.card_bg
+  if ttp_card == blank
+    assign ttp_card = '#FFFFFF'
+  endif
+
+  assign ttp_stars = section.settings.stars_color
+  if ttp_stars == blank
+    assign ttp_stars = '#E5A84B'
+  endif
+-%}
+
+{%- capture ttp_scope -%}.ttp--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  {{ ttp_scope }} {
+    --ttp-clay: #b98b6f;
+    --ttp-onyx: #26241f;
+    --ttp-bone: #faf7f2;
+    --ttp-card: {{ ttp_card }};
+    --ttp-stars: {{ ttp_stars }};
+    --ttp-gap: {{ section.settings.gap }}px;
+    display: block;
+  }
+
+  {%- if section.settings.section_bg != blank -%}
+    {{ ttp_scope }} {
+      background-color: {{ section.settings.section_bg }};
+    }
+  {%- endif -%}
+
+  {{ ttp_scope }} .ttp__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ ttp_scope }} .ttp__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {{ ttp_scope }} .ttp__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 0 0 27px;
+  }
+  {{ ttp_scope }} .ttp__head-text {
+    min-width: 0;
+  }
+  {{ ttp_scope }} .ttp__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.09);
+    color: var(--ttp-clay);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  {{ ttp_scope }} .ttp__heading {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--ttp-onyx);
+  }
+  {{ ttp_scope }} .ttp__heading-accent {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ttp-clay);
+  }
+
+  {{ ttp_scope }} .ttp__nav {
+    display: flex;
+    gap: 9px;
+    margin-left: auto;
+  }
+  {{ ttp_scope }} .ttp__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid rgba(185, 139, 111, 0.55);
+    border-radius: 50%;
+    background-color: #ffffff;
+    color: var(--ttp-onyx);
+    cursor: pointer;
+    transition:
+      opacity 0.18s ease,
+      background-color 0.18s ease;
+  }
+  {{ ttp_scope }} .ttp__arrow svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  {{ ttp_scope }} .ttp__arrow:hover:not(:disabled) {
+    background-color: rgba(185, 139, 111, 0.12);
+  }
+  {{ ttp_scope }} .ttp__arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+  {{ ttp_scope }} .ttp__arrow:focus-visible {
+    outline: 2px solid var(--ttp-clay);
+    outline-offset: 3px;
+  }
+
+  {{ ttp_scope }} .ttp__track {
+    --ttp-per-view: 1;
+    display: flex;
+    gap: var(--ttp-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+  }
+  {{ ttp_scope }} .ttp__track::-webkit-scrollbar {
+    display: none;
+  }
+  {{ ttp_scope }} .ttp__track:focus-visible {
+    outline: 2px solid var(--ttp-clay);
+    outline-offset: 3px;
+  }
+
+  {{ ttp_scope }} .ttp__card {
+    flex: 0 0 calc((100% - (var(--ttp-per-view) - 1) * var(--ttp-gap)) / var(--ttp-per-view));
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 15px;
+    background-color: var(--ttp-card);
+    border: 1px solid rgba(185, 139, 111, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px -14px rgba(38, 36, 31, 0.15);
+  }
+
+  {{ ttp_scope }} .ttp__photo {
+    margin: 0;
+  }
+  {{ ttp_scope }} .ttp__photo img,
+  {{ ttp_scope }} .ttp__photo svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+
+  {{ ttp_scope }} .ttp__verified {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: rgba(38, 36, 31, 0.62);
+  }
+  {{ ttp_scope }} .ttp__verified svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: var(--ttp-clay);
+  }
+
+  {{ ttp_scope }} .ttp__quote {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(38, 36, 31, 0.85);
+  }
+
+  {{ ttp_scope }} .ttp__stars {
+    display: flex;
+    gap: 3px;
+  }
+  {{ ttp_scope }} .ttp__star svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+  {{ ttp_scope }} .ttp__star--on svg path {
+    fill: var(--ttp-stars);
+  }
+  {{ ttp_scope }} .ttp__star--off svg path {
+    fill: #e5e5e5;
+  }
+
+  {{ ttp_scope }} .ttp__author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: auto 0 0;
+  }
+  {{ ttp_scope }} .ttp__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    flex: none;
+    border-radius: 50%;
+    background-color: var(--ttp-clay);
+    color: var(--ttp-bone);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  {{ ttp_scope }} .ttp__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(38, 36, 31, 0.9);
+  }
+
+  {{ ttp_scope }} .ttp__vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ ttp_scope }} .ttp__track {
+      --ttp-per-view: 2;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    {{ ttp_scope }} .ttp__track {
+      --ttp-per-view: {{ section.settings.desktop_slides }};
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ ttp_scope }} .ttp__head {
+      margin-bottom: 21px;
+    }
+    {{ ttp_scope }} .ttp__heading {
+      font-size: clamp(26px, 7vw, 34px);
+    }
+    {{ ttp_scope }} .ttp__quote {
+      font-size: 14px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ ttp_scope }} .ttp__track {
+      scroll-behavior: auto;
+    }
+    {{ ttp_scope }} .ttp__arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="ttp ttp--{{ section.id }}">
+  <div class="page-width ttp__inner">
+    {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank or section.blocks.size > 1 -%}
+      <div class="ttp__head">
+        <div class="ttp__head-text">
+          {%- if section.settings.badge_text != blank -%}
+            <span class="ttp__badge">{{ section.settings.badge_text | escape }}</span>
+          {%- endif -%}
+          <h2 class="ttp__heading">{% if section.settings.heading_main != blank %}<span class="ttp__heading-main">{{ section.settings.heading_main | escape }}</span> {% endif %}{% if section.settings.heading_accent != blank %}<span class="ttp__heading-accent">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h2>
+        </div>
+        {%- if section.blocks.size > 1 -%}
+          <div class="ttp__nav">
+            <button type="button" class="ttp__arrow ttp__arrow--prev" aria-label="Previous testimonials">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button type="button" class="ttp__arrow ttp__arrow--next" aria-label="Next testimonials">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="ttp__track" role="region" aria-label="{{ section.settings.heading_main | default: 'Testimonials' | escape }}" tabindex="0">
+      {%- for block in section.blocks -%}
+        <figure class="ttp__card" {{ block.shopify_attributes }}>
+          <div class="ttp__photo">
+            {%- if block.settings.photo != blank -%}
+              {%- assign ttp_photo_height = block.settings.photo.width | divided_by: block.settings.photo.aspect_ratio -%}
+              {{
+                block.settings.photo
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'lazy',
+                  width: block.settings.photo.width,
+                  height: ttp_photo_height,
+                  class: 'ttp__img',
+                  widths: '400, 600, 900',
+                  sizes: '(min-width: 990px) 380px, (min-width: 750px) 42vw, calc(100vw - 40px)'
+              }}
+            {%- else -%}
+              {{ 'lifestyle-2' | placeholder_svg_tag: 'ttp__img' }}
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.verified_badge -%}
+            <p class="ttp__verified">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+              <span>Verified customer</span>
+            </p>
+          {%- endif -%}
+
+          {%- if block.settings.review_text != blank -%}
+            <blockquote class="ttp__quote">{{ block.settings.review_text | escape }}</blockquote>
+          {%- endif -%}
+
+          <div class="ttp__stars" aria-hidden="true">
+            {%- for ttp_s in (1..5) -%}
+              {%- if ttp_s <= block.settings.stars -%}
+                <span class="ttp__star ttp__star--on">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+              {%- else -%}
+                <span class="ttp__star ttp__star--off">
+                  <svg viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+          <span class="ttp__vh">Rated {{ block.settings.stars }} out of 5</span>
+
+          {%- if block.settings.author_name != blank -%}
+            <figcaption class="ttp__author">
+              <span class="ttp__avatar" aria-hidden="true">{{ block.settings.author_name | slice: 0, 1 | upcase }}</span>
+              <span class="ttp__name">{{ block.settings.author_name | escape }}</span>
+            </figcaption>
+          {%- endif -%}
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.ttp--{{ section.id }}');
+    var track = root && root.querySelector('.ttp__track');
+    var prev = root && root.querySelector('.ttp__arrow--prev');
+    var next = root && root.querySelector('.ttp__arrow--next');
+    if (!track || !prev || !next) return;
+
+    function update() {
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+    }
+
+    function go(direction) {
+      var card = track.querySelector('.ttp__card');
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: direction * ((card ? card.offsetWidth : track.clientWidth * 0.8) + gap), behavior: smooth ? 'smooth' : 'auto' });
+    }
+
+    prev.addEventListener('click', function () {
+      go(-1);
+    });
+    next.addEventListener('click', function () {
+      go(1);
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Testimonials Pro",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "VERIFIED REVIEWS"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "What Our Customers Say"
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "About Their Experience",
+      "info": "Shown after the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "header",
+      "content": "Carousel"
+    },
+    {
+      "type": "range",
+      "id": "desktop_slides",
+      "min": 1,
+      "max": 4,
+      "step": 1,
+      "label": "Desktop cards per view",
+      "default": 3,
+      "info": "Tablet always shows 2, mobile shows 1."
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "min": 8,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Card gap",
+      "default": 20
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "stars_color",
+      "label": "Star color",
+      "default": "#E5A84B",
+      "info": "Empty stars use a fixed light gray."
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "info": "Leave empty for a transparent background."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review",
+          "default": "Installed in minutes and it holds everything without a wobble. The finish still looks new after months of steam."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Customer name"
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified_badge",
+          "label": "Show verified line",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Testimonials Pro",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_text": "Installed in minutes and it holds everything without a wobble. The finish still looks new after months of steam.",
+            "author_name": "Maya R.",
+            "stars": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_text": "No suction cups, no rust, no re-sticking. Just a quiet corner that keeps its shape.",
+            "author_name": "Daniel K.",
+            "stars": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_text": "It looks like it belongs in the room. Bottles, razor and soap finally have a place of their own, within easy reach.",
+            "author_name": "Priya S.",
+            "stars": 4
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
