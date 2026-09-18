@@ -1,0 +1,822 @@
+{%- comment -%}
+  Taurra Hero Pro — premium hero section
+  Media (image / video / solid color / gradient) with overlay, three height
+  modes, full positioning control and a rich content stack: badge, serif
+  heading, subheading, star rating, feature icon chips, dual CTA, guarantee.
+  All styles are scoped to .thp--{{ section.id }} so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign thp_id = section.id
+
+  assign thp_palette = section.settings.text_color
+  if section.settings.media_type == 'image' or section.settings.media_type == 'video'
+    assign thp_palette = 'bone'
+  endif
+
+  assign thp_poster = section.settings.video_poster
+  if thp_poster == blank and section.settings.video != blank
+    assign thp_poster = section.settings.video.preview_image
+  endif
+
+  assign thp_rating = section.settings.rating_value | times: 1.0
+  assign thp_rating_floor = thp_rating | floor
+  assign thp_rating_rem = thp_rating | minus: thp_rating_floor
+  assign thp_rating_full = thp_rating_floor
+  assign thp_rating_half = false
+  if thp_rating_rem >= 0.75
+    assign thp_rating_full = thp_rating_floor | plus: 1
+  elsif thp_rating_rem >= 0.25
+    assign thp_rating_half = true
+  endif
+  assign thp_half_star_index = thp_rating_full | plus: 1
+-%}
+
+{%- capture thp_scope -%}.thp--{{ thp_id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+
+  {{ thp_scope }} {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  {%- if section.settings.media_type == 'color' -%}
+    {{ thp_scope }} {
+      background-color: {{ section.settings.bg_color }};
+    }
+  {%- elsif section.settings.media_type == 'gradient' -%}
+    {{ thp_scope }} {
+      background-image: linear-gradient(
+        {{ section.settings.gradient_angle }}deg,
+        {{ section.settings.gradient_color_1 }},
+        {{ section.settings.gradient_color_2 }}
+      );
+    }
+  {%- endif -%}
+
+  {{ thp_scope }}.thp--height-full {
+    min-height: 100vh;
+    min-height: 100svh;
+  }
+  {{ thp_scope }}.thp--height-fixed {
+    min-height: {{ section.settings.desktop_height }}px;
+  }
+  {{ thp_scope }}.thp--height-auto {
+    min-height: 240px;
+  }
+
+  {{ thp_scope }} .thp__media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+  {{ thp_scope }} .thp__img,
+  {{ thp_scope }} .thp__video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  {{ thp_scope }} .thp__img--mobile {
+    display: none;
+  }
+  {{ thp_scope }} .thp__overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background-color: {{ section.settings.overlay_color }};
+    opacity: {{ section.settings.overlay_opacity | divided_by: 100.0 }};
+  }
+
+  {{ thp_scope }} .thp__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    padding: 96px 48px;
+    --thp-justify: center;
+  }
+  {{ thp_scope }} .thp__content--h-left {
+    justify-content: flex-start;
+    text-align: left;
+    --thp-justify: flex-start;
+  }
+  {{ thp_scope }} .thp__content--h-center {
+    justify-content: center;
+    text-align: center;
+  }
+  {{ thp_scope }} .thp__content--h-right {
+    justify-content: flex-end;
+    text-align: right;
+    --thp-justify: flex-end;
+  }
+  {{ thp_scope }} .thp__content--v-top {
+    align-items: flex-start;
+  }
+  {{ thp_scope }} .thp__content--v-middle {
+    align-items: center;
+  }
+  {{ thp_scope }} .thp__content--v-bottom {
+    align-items: flex-end;
+  }
+
+  {{ thp_scope }} .thp__stack {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    max-width: {{ section.settings.content_max_width }}px;
+  }
+  {{ thp_scope }} .thp__stack--bone {
+    --thp-fg: 250 247 242;
+    --thp-btn2-bg: rgba(38, 36, 31, 0.55);
+    --thp-btn2-bg-hover: rgba(38, 36, 31, 0.32);
+    --thp-btn2-fg: #faf7f2;
+  }
+  {{ thp_scope }} .thp__stack--onyx {
+    --thp-fg: 38 36 31;
+    --thp-btn2-bg: rgba(250, 247, 242, 0.6);
+    --thp-btn2-bg-hover: rgba(250, 247, 242, 0.85);
+    --thp-btn2-fg: #26241f;
+  }
+
+  {{ thp_scope }} .thp__badge {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid rgb(var(--thp-fg) / 0.3);
+    border-radius: 999px;
+    background-color: rgb(var(--thp-fg) / 0.12);
+    color: rgb(var(--thp-fg));
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  {{ thp_scope }} .thp__heading {
+    margin: 0;
+    font-family: 'DM Serif Display', serif;
+    font-weight: 400;
+    font-size: clamp(44px, 5vw, 72px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    color: rgb(var(--thp-fg));
+  }
+
+  {{ thp_scope }} .thp__subheading {
+    margin: 0;
+    max-width: 56ch;
+    font-size: clamp(16px, 1.3vw, 19px);
+    line-height: 1.6;
+    color: rgb(var(--thp-fg) / 0.85);
+  }
+
+  {{ thp_scope }} .thp__rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  {{ thp_scope }} .thp__stars {
+    display: inline-flex;
+    gap: 3px;
+  }
+  {{ thp_scope }} .thp-star {
+    position: relative;
+    display: inline-block;
+    width: 17px;
+    height: 17px;
+    flex: none;
+  }
+  {{ thp_scope }} .thp-star svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  {{ thp_scope }} .thp-star__base path {
+    fill: rgb(185 139 111 / 0.32);
+  }
+  {{ thp_scope }} .thp-star__fill path {
+    fill: #b98b6f;
+  }
+  {{ thp_scope }} .thp-star--half .thp-star__fill {
+    clip-path: inset(0 50% 0 0);
+  }
+  {{ thp_scope }} .thp__rating-text {
+    font-size: 14px;
+    letter-spacing: 0.01em;
+    color: rgb(var(--thp-fg) / 0.85);
+  }
+
+  {{ thp_scope }} .thp__features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: var(--thp-justify, center);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  {{ thp_scope }} .thp__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 15px;
+    border: 1px solid rgb(var(--thp-fg) / 0.2);
+    border-radius: 999px;
+    background-color: rgb(var(--thp-fg) / 0.1);
+    color: rgb(var(--thp-fg));
+    font-size: 13px;
+    line-height: 1;
+  }
+  {{ thp_scope }} .thp__chip .material-symbols-outlined {
+    font-size: 17px;
+    line-height: 1;
+    color: #b98b6f;
+  }
+
+  {{ thp_scope }} .thp__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: var(--thp-justify, center);
+  }
+  {{ thp_scope }} .thp__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 34px;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      transform 0.18s ease,
+      background-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  {{ thp_scope }} .thp__btn--primary {
+    background-color: #b98b6f;
+    color: #faf7f2;
+  }
+  {{ thp_scope }} .thp__btn--primary:hover {
+    background-color: #a67856;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  }
+  {{ thp_scope }} .thp__btn--primary:active {
+    transform: scale(0.98);
+    box-shadow: none;
+  }
+  {{ thp_scope }} .thp__btn--secondary {
+    background-color: var(--thp-btn2-bg);
+    color: var(--thp-btn2-fg);
+    border: 1px solid rgb(var(--thp-fg) / 0.25);
+  }
+  {{ thp_scope }} .thp__btn--secondary:hover {
+    background-color: var(--thp-btn2-bg-hover);
+    transform: translateY(-2px);
+  }
+  {{ thp_scope }} .thp__btn--secondary:active {
+    transform: scale(0.98);
+  }
+  {{ thp_scope }} .thp__btn:focus-visible {
+    outline: 2px solid rgb(var(--thp-fg));
+    outline-offset: 3px;
+  }
+
+  {{ thp_scope }} .thp__guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    color: rgb(var(--thp-fg) / 0.8);
+  }
+  {{ thp_scope }} .thp__guarantee svg {
+    width: 15px;
+    height: 15px;
+    flex: none;
+  }
+  {{ thp_scope }} .thp__guarantee path {
+    fill: #b98b6f;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ thp_scope }} .thp__btn {
+      transition: none;
+    }
+    {{ thp_scope }} .thp__btn:hover,
+    {{ thp_scope }} .thp__btn:active {
+      transform: none;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ thp_scope }}.thp--height-fixed {
+      min-height: {{ section.settings.mobile_height }}px;
+    }
+    {{ thp_scope }} .thp__img--desktop {
+      display: none;
+    }
+    {{ thp_scope }} .thp__img--mobile {
+      display: block;
+    }
+    {{ thp_scope }} .thp__content {
+      justify-content: center;
+      text-align: center;
+      --thp-justify: center;
+      padding: 56px 22px;
+    }
+    {{ thp_scope }} .thp__stack {
+      gap: 15px;
+    }
+    {{ thp_scope }} .thp__heading {
+      font-size: clamp(30px, 8vw, 44px);
+    }
+  }
+</style>
+
+<div class="thp thp--{{ thp_id }} thp--height-{{ section.settings.height_mode }}">
+  {%- if section.settings.media_type == 'image' -%}
+    <div class="thp__media" aria-hidden="true">
+      {%- if section.settings.image != blank -%}
+        {%- liquid
+          assign thp_img_height = section.settings.image.width | divided_by: section.settings.image.aspect_ratio
+          assign thp_img_classes = 'thp__img'
+          if section.settings.image_mobile != blank
+            assign thp_img_classes = 'thp__img thp__img--desktop'
+          endif
+        -%}
+        {{
+          section.settings.image
+          | image_url: width: 2000
+          | image_tag:
+            loading: 'eager',
+            width: section.settings.image.width,
+            height: thp_img_height,
+            class: thp_img_classes,
+            sizes: '100vw',
+            widths: '800, 1200, 2000'
+        }}
+        {%- if section.settings.image_mobile != blank -%}
+          {%- assign thp_img_mobile_height = section.settings.image_mobile.width | divided_by: section.settings.image_mobile.aspect_ratio -%}
+          {{
+            section.settings.image_mobile
+            | image_url: width: 2000
+            | image_tag:
+              loading: 'eager',
+              width: section.settings.image_mobile.width,
+              height: thp_img_mobile_height,
+              class: 'thp__img thp__img--mobile',
+              sizes: '100vw',
+              widths: '800, 1200, 2000'
+          }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'thp__img' }}
+      {%- endif -%}
+    </div>
+  {%- elsif section.settings.media_type == 'video' -%}
+    <div class="thp__media" aria-hidden="true">
+      {%- if section.settings.video != blank -%}
+        <video
+          class="thp__video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          disablepictureinpicture
+          aria-hidden="true"
+          {% if thp_poster != blank %}poster="{{ thp_poster | image_url: width: 2000 }}"{% endif %}
+        >
+          {%- for source in section.settings.video.sources -%}
+            <source src="{{ source.url }}" type="{{ source.mime_type }}">
+          {%- endfor -%}
+        </video>
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag: 'thp__img' }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.media_type == 'image' or section.settings.media_type == 'video' -%}
+    <div class="thp__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="thp__content thp__content--h-{{ section.settings.content_align_h }} thp__content--v-{{ section.settings.content_align_v }}">
+    <div class="thp__stack thp__stack--{{ thp_palette }}">
+      {%- if section.settings.badge_text != blank -%}
+        <span class="thp__badge">{{ section.settings.badge_text | escape }}</span>
+      {%- endif -%}
+
+      {%- if section.settings.heading != blank -%}
+        <h2 class="thp__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if section.settings.subheading != blank -%}
+        <p class="thp__subheading">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+
+      {%- if section.settings.rating_value != blank -%}
+        <div class="thp__rating">
+          <span class="thp__stars" aria-hidden="true">
+            {%- for thp_star_index in (1..5) -%}
+              {%- if thp_star_index <= thp_rating_full -%}
+                <span class="thp-star thp-star--full">
+                  <svg class="thp-star__base" viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="thp-star__fill" viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+              {%- elsif thp_rating_half and thp_star_index == thp_half_star_index -%}
+                <span class="thp-star thp-star--half">
+                  <svg class="thp-star__base" viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  <svg class="thp-star__fill" viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+              {%- else -%}
+                <span class="thp-star">
+                  <svg class="thp-star__base" viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          </span>
+          {%- if section.settings.reviews_text != blank -%}
+            <span class="thp__rating-text">{{ section.settings.reviews_text | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="thp__features" role="list">
+          {%- for block in section.blocks -%}
+            <li class="thp__chip" {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != blank -%}
+                {% render 'material-icon', icon: block.settings.icon %}
+              {%- endif -%}
+              {%- if block.settings.label != blank -%}
+                <span>{{ block.settings.label | escape }}</span>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- if section.settings.cta_primary_label != blank or section.settings.cta_secondary_label != blank -%}
+        <div class="thp__ctas">
+          {%- if section.settings.cta_primary_label != blank -%}
+            <a class="thp__btn thp__btn--primary" href="{{ section.settings.cta_primary_link | default: '#' }}">{{ section.settings.cta_primary_label | escape }}</a>
+          {%- endif -%}
+          {%- if section.settings.cta_secondary_label != blank -%}
+            <a class="thp__btn thp__btn--secondary" href="{{ section.settings.cta_secondary_link | default: '#' }}">{{ section.settings.cta_secondary_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.guarantee_text != blank -%}
+        <p class="thp__guarantee">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+          {{ section.settings.guarantee_text | escape }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Taurra Hero Pro",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Background media"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Background type",
+      "options": [
+        {
+          "value": "image",
+          "label": "Image"
+        },
+        {
+          "value": "video",
+          "label": "Video"
+        },
+        {
+          "value": "color",
+          "label": "Solid color"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        }
+      ],
+      "default": "image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Background image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile background image",
+      "info": "Optional. Falls back to the main image on mobile."
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Background video",
+      "info": "Autoplays muted and looping. Shopify-hosted or external MP4."
+    },
+    {
+      "type": "image_picker",
+      "id": "video_poster",
+      "label": "Video poster image",
+      "info": "Optional. Falls back to the video preview frame."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Solid background color",
+      "default": "#26241F"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_1",
+      "label": "Gradient color 1",
+      "default": "#26241F"
+    },
+    {
+      "type": "color",
+      "id": "gradient_color_2",
+      "label": "Gradient color 2",
+      "default": "#B98B6F"
+    },
+    {
+      "type": "range",
+      "id": "gradient_angle",
+      "min": 0,
+      "max": 360,
+      "step": 5,
+      "unit": "°",
+      "label": "Gradient angle",
+      "default": 135
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Overlay color",
+      "default": "#26241F"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "label": "Overlay darkness",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "Banner size"
+    },
+    {
+      "type": "select",
+      "id": "height_mode",
+      "label": "Banner height",
+      "options": [
+        {
+          "value": "full",
+          "label": "Full screen"
+        },
+        {
+          "value": "fixed",
+          "label": "Fixed pixels"
+        },
+        {
+          "value": "auto",
+          "label": "Auto (fit content)"
+        }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 300,
+      "max": 1000,
+      "step": 10,
+      "unit": "px",
+      "label": "Desktop height",
+      "default": 600
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 250,
+      "max": 700,
+      "step": 10,
+      "unit": "px",
+      "label": "Mobile height",
+      "default": 480
+    },
+    {
+      "type": "header",
+      "content": "Content positioning"
+    },
+    {
+      "type": "select",
+      "id": "content_align_h",
+      "label": "Horizontal alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "content_align_v",
+      "label": "Vertical alignment",
+      "options": [
+        {
+          "value": "top",
+          "label": "Top"
+        },
+        {
+          "value": "middle",
+          "label": "Middle"
+        },
+        {
+          "value": "bottom",
+          "label": "Bottom"
+        }
+      ],
+      "default": "middle"
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "min": 400,
+      "max": 800,
+      "step": 20,
+      "unit": "px",
+      "label": "Content max width",
+      "default": 640
+    },
+    {
+      "type": "select",
+      "id": "text_color",
+      "label": "Text color",
+      "options": [
+        {
+          "value": "bone",
+          "label": "Bone"
+        },
+        {
+          "value": "onyx",
+          "label": "Onyx"
+        }
+      ],
+      "default": "bone",
+      "info": "Bone is forced over image and video. Choose Onyx for light solid or gradient backgrounds."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "placeholder": "NOW ON SALE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything in its place"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Considered bathroom essentials in powder-coated steel."
+    },
+    {
+      "type": "text",
+      "id": "rating_value",
+      "label": "Rating value",
+      "default": "4.8",
+      "info": "Drives the star icons, rounded to the nearest half. Leave blank to hide the rating row."
+    },
+    {
+      "type": "text",
+      "id": "reviews_text",
+      "label": "Reviews text",
+      "default": "4.8/5 based on 115,130 reviews"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary button label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Secondary button link"
+    },
+    {
+      "type": "text",
+      "id": "guarantee_text",
+      "label": "Guarantee text",
+      "default": "30-Day Money-Back Guarantee"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature icon",
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Material icon name",
+          "default": "check_circle",
+          "info": "Example: local_shipping, verified, water_drop."
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Feature"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Hero Pro",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "verified",
+            "label": "5-year warranty"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "local_shipping",
+            "label": "Free shipping over $60"
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "icon": "water_drop",
+            "label": "Rust-proof steel"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
