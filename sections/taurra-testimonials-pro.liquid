@@ -32,6 +32,8 @@
     --ttp-stars: {{ ttp_stars }};
     --ttp-gap: {{ section.settings.gap }}px;
     display: block;
+    overflow: hidden;
+    overflow: clip;
   }
 
   {%- if section.settings.section_bg != blank -%}
@@ -133,9 +135,11 @@
 
   {{ ttp_scope }} .ttp__track {
     --ttp-per-view: 1;
+    position: relative;
     display: flex;
     gap: var(--ttp-gap);
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
