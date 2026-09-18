@@ -2,7 +2,9 @@
   Taurra Comparison Pro — product comparison table
   Card-style "us vs them" table with a highlighted Taurra column, one base
   competitor column plus up to two extra header columns, and per-cell values
-  (check, cross, partial or custom text). All styles are scoped to the
+  (check, cross, partial or custom text). Each column header can show a
+  circular product image stacked above its label; the Taurra image sits above
+  the clay pill, which stays untouched. All styles are scoped to the
   section id class so multiple instances cannot clash. On small screens the
   table scrolls inside the card with the label and Taurra columns pinned,
   so the page never scrolls sideways.
@@ -185,6 +187,39 @@
     border-radius: 14px 14px 0 0;
   }
 
+  {{ tcp_scope }} .tcp__himg {
+    display: flex;
+    justify-content: center;
+    margin: 0 0 8px;
+  }
+  {{ tcp_scope }} .tcp__himg img {
+    display: block;
+    width: 60px;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+  }
+
+  {{ tcp_scope }} .tcp__h--split {
+    padding: 0;
+    background-color: rgb(var(--tcp-card));
+    border-left: 0;
+    border-right: 0;
+  }
+  {{ tcp_scope }} .tcp__h--split .tcp__himg {
+    margin: 14px 0 10px;
+  }
+  {{ tcp_scope }} .tcp__pill {
+    display: block;
+    padding: 18px 15px;
+    background-color: rgb(var(--tcp-clay));
+    color: var(--tcp-hl-text);
+    border-left: 1px solid var(--tcp-border);
+    border-right: 1px solid var(--tcp-border);
+    border-radius: 14px 14px 0 0;
+  }
+
   {{ tcp_scope }} .tcp__c {
     padding: 15px;
     text-align: center;
@@ -260,6 +295,15 @@
       font-size: 10.5px;
       letter-spacing: 0.12em;
     }
+    {{ tcp_scope }} .tcp__himg img {
+      width: 48px;
+    }
+    {{ tcp_scope }} .tcp__h--split .tcp__himg {
+      margin: 10px 0 8px;
+    }
+    {{ tcp_scope }} .tcp__pill {
+      padding: 15px 9px;
+    }
     {{ tcp_scope }} .tcp__c {
       padding: 12px 9px;
       font-size: 13px;
@@ -323,11 +367,52 @@
           <thead>
             <tr>
               <th scope="col" class="tcp__h tcp__h--label"><span class="tcp__vh">Feature</span></th>
-              <th scope="col" class="tcp__h tcp__h--us">{{ section.settings.us_column_label | default: 'Taurra' | escape }}</th>
-              <th scope="col" class="tcp__h">{{ section.settings.others_label | default: 'Others' | escape }}</th>
+              <th scope="col" class="tcp__h tcp__h--us{% if section.settings.us_image %} tcp__h--split{% endif %}">
+                {%- if section.settings.us_image -%}
+                  <span class="tcp__himg">
+                    <img
+                      src="{{ section.settings.us_image | image_url: width: 144 }}"
+                      alt="{{ section.settings.us_column_label | default: 'Taurra' | escape }}"
+                      width="144"
+                      height="144"
+                      loading="lazy"
+                    >
+                  </span>
+                  <span class="tcp__pill">{{ section.settings.us_column_label | default: 'Taurra' | escape }}</span>
+                {%- else -%}
+                  {{ section.settings.us_column_label | default: 'Taurra' | escape }}
+                {%- endif -%}
+              </th>
+              <th scope="col" class="tcp__h">
+                {%- if section.settings.others_image -%}
+                  <span class="tcp__himg">
+                    <img
+                      src="{{ section.settings.others_image | image_url: width: 144 }}"
+                      alt="{{ section.settings.others_label | default: 'Others' | escape }}"
+                      width="144"
+                      height="144"
+                      loading="lazy"
+                    >
+                  </span>
+                {%- endif -%}
+                {{ section.settings.others_label | default: 'Others' | escape }}
+              </th>
               {%- for tcp_block in section.blocks -%}
                 {%- if tcp_block.type == 'header_col' -%}
-                  <th scope="col" class="tcp__h" {{ tcp_block.shopify_attributes }}>{{ tcp_block.settings.label | default: '—' | escape }}</th>
+                  <th scope="col" class="tcp__h" {{ tcp_block.shopify_attributes }}>
+                    {%- if tcp_block.settings.image -%}
+                      <span class="tcp__himg">
+                        <img
+                          src="{{ tcp_block.settings.image | image_url: width: 144 }}"
+                          alt="{{ tcp_block.settings.label | default: '—' | escape }}"
+                          width="144"
+                          height="144"
+                          loading="lazy"
+                        >
+                      </span>
+                    {%- endif -%}
+                    {{ tcp_block.settings.label | default: '—' | escape }}
+                  </th>
                 {%- endif -%}
               {%- endfor -%}
             </tr>
@@ -428,11 +513,23 @@
       "info": "Shown in the highlighted column header."
     },
     {
+      "type": "image_picker",
+      "id": "us_image",
+      "label": "Taurra column image",
+      "info": "Circular image shown above the highlighted column header. Leave empty for a text-only header."
+    },
+    {
       "type": "text",
       "id": "others_label",
       "label": "Others column label",
       "default": "Others",
       "info": "The base comparison column. Add Extra column blocks for up to two more."
+    },
+    {
+      "type": "image_picker",
+      "id": "others_image",
+      "label": "Others column image",
+      "info": "Circular image shown above the others column label."
     },
     {
       "type": "header",
@@ -513,6 +610,12 @@
           "id": "label",
           "label": "Column label",
           "default": "Competitor"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Column image",
+          "info": "Circular image shown above the column label."
         }
       ]
     },
