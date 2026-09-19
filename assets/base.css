@@ -58,3 +58,101 @@
   outline: 2px solid #A67856 !important;
   outline-offset: 3px !important;
 }
+
+/* ===== TAURRA HERO PRO CONTENT (badge, stars, checks, guarantee) =====
+   Typography + spacing + contrast pass for the Hero Pro stack rendered by
+   sections/slideshow-hero.liquid (.hero-pro-* elements). This block replaces
+   the earlier pseudo-element version that targeted .hero-slide__text /
+   .hero-slide__buttons — those classes do not exist in the rendered DOM, so
+   it never rendered. All rules are scoped under [id*="taurra_hero_v2"].
+   The <p> rules are boosted with the .hero-slide__content-container ancestor
+   plus !important so they out-specify TAURRA HERO MOBILE FIT
+   (.hero[class*="taurra_hero_v2"] .hero-slide__content p), which otherwise
+   forces the badge and guarantee paragraphs to 14px #26241F on mobile. */
+
+/* Badge — theme body font, solid onyx pill that reads over any tile */
+[id*="taurra_hero_v2"] .hero-slide__content-container .hero-slide__content p.hero-pro-badge {
+  margin: 0 0 12px;
+  padding: 5px 14px;
+  border: none;
+  border-radius: 6px;
+  background: rgba(38, 36, 31, 0.85);
+  font-family: var(--font-body-family);
+  font-size: 11px !important;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  color: #FAF7F2 !important;
+  text-shadow: none !important;
+}
+
+/* Star rating row — stars stay brand gold, text in bone */
+[id*="taurra_hero_v2"] .hero-pro-rating {
+  margin: 12px 0 0;
+  font-family: var(--font-body-family);
+}
+[id*="taurra_hero_v2"] .hero-pro-rating__stars {
+  gap: 0.2rem;
+  margin-right: 0.6rem;
+}
+[id*="taurra_hero_v2"] .hero-pro-rating__stars svg {
+  width: 14px;
+  height: 14px;
+}
+[id*="taurra_hero_v2"] .hero-pro-rating__text {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: rgba(250, 247, 242, 0.95);
+  text-shadow: 0 1px 12px rgba(38, 36, 31, 0.35);
+}
+
+/* Checkmark feature row */
+[id*="taurra_hero_v2"] .hero-pro-checks {
+  margin: 12px 0 0;
+  font-family: var(--font-body-family);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(250, 247, 242, 0.95);
+  text-shadow: 0 1px 12px rgba(38, 36, 31, 0.35);
+}
+[id*="taurra_hero_v2"] .hero-pro-check {
+  gap: 0.4rem;
+  margin-right: 14px;
+}
+[id*="taurra_hero_v2"] .hero-pro-check:last-child {
+  margin-right: 0;
+}
+[id*="taurra_hero_v2"] .hero-pro-check svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* Guarantee line under the CTAs */
+[id*="taurra_hero_v2"] .hero-slide__content-container .hero-slide__content p.hero-pro-guarantee {
+  margin: 12px 0 0;
+  font-family: var(--font-body-family);
+  font-size: 12px !important;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  color: rgba(250, 247, 242, 0.95) !important;
+  text-shadow: 0 1px 12px rgba(38, 36, 31, 0.35) !important;
+}
+[id*="taurra_hero_v2"] .hero-pro-guarantee svg {
+  width: 12px;
+  height: 12px;
+  margin-right: 0.4rem;
+}
+
+/* Mobile: keep the stack off the screen edges (the full-bleed content
+   container has no gutters) and hold the row rhythm inside the hero */
+@media (max-width: 749px) {
+  [id*="taurra_hero_v2"] .hero-slide__content {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  [id*="taurra_hero_v2"] .hero-pro-check {
+    margin-right: 10px;
+  }
+}
