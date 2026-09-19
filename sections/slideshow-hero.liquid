@@ -87,6 +87,72 @@
       {% endif %}
     }
   }
+
+  {%- comment -%} Taurra Hero Pro content stack: badge, rating, checks, guarantee. Inline-level children so rows follow the slide's text alignment. {%- endcomment -%}
+  .hero-pro-badge {
+    display: inline-block;
+    margin: 0 0 1.6rem;
+    padding: 0.7rem 1.6rem;
+    border: 0.1rem solid rgba(var(--color-foreground), 0.3);
+    border-radius: 6rem;
+    background: rgba(var(--color-foreground), 0.12);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.18rem;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+  .hero-pro-rating {
+    margin-top: 1.4rem;
+  }
+  .hero-pro-rating__stars {
+    display: inline-flex;
+    vertical-align: middle;
+    gap: 0.25rem;
+    margin-right: 1rem;
+    color: #e5a84b;
+  }
+  .hero-pro-rating__stars svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+    flex: none;
+  }
+  .hero-pro-rating__text {
+    font-size: 1.4rem;
+    vertical-align: middle;
+    color: rgba(var(--color-foreground), 0.85);
+  }
+  .hero-pro-checks {
+    margin-top: 1.2rem;
+    font-size: 1.4rem;
+  }
+  .hero-pro-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-right: 1.8rem;
+    white-space: nowrap;
+  }
+  .hero-pro-check svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: #e5a84b;
+    flex: none;
+  }
+  .hero-pro-guarantee {
+    margin: 1.3rem 0 0;
+    font-size: 1.3rem;
+    color: rgba(var(--color-foreground), 0.8);
+  }
+  .hero-pro-guarantee svg {
+    display: inline-block;
+    vertical-align: -0.15rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    margin-right: 0.5rem;
+    fill: #e5a84b;
+  }
 {%- endstyle -%}
 
 <div
@@ -272,6 +338,9 @@
                 </div>
                 <div class="hero-slide__content-container page-width{% if block.settings.full_page_width %} page-width--full{% endif %} section-{{ section.id }}-padding">
                   <div class="hero-slide__content{% if block.settings.content_max_width != 'unlimited' %} hero-slide__content--limited{% endif %} color-scheme-{{ section.id }}-{{ block.id }} color-{{ block.settings.color_scheme }} animate-item">
+                    {% if block.settings.pro_badge != blank %}
+                      <p class="hero-pro-badge">{{ block.settings.pro_badge | escape }}</p>
+                    {% endif %}
                     {% if block.settings.heading_prefix != blank %}
                       <p class="hero__heading-prefix {{ block.settings.heading_prefix_size }}">
                         {{ block.settings.heading_prefix }}
@@ -293,6 +362,29 @@
                     {% if block.settings.text != blank %}
                       <div class="hero__text rte">
                         {{ block.settings.text }}
+                      </div>
+                    {% endif %}
+                    {% if block.settings.pro_rating != blank %}
+                      <div class="hero-pro-rating">
+                        <span class="hero-pro-rating__stars" aria-hidden="true">
+                          {%- for star_index in (1..5) -%}
+                            <svg viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                          {%- endfor -%}
+                        </span>
+                        <span class="hero-pro-rating__text">{{ block.settings.pro_rating | escape }}</span>
+                      </div>
+                    {% endif %}
+                    {% if block.settings.pro_checks != blank %}
+                      {% assign pro_check_items = block.settings.pro_checks | split: '|' %}
+                      <div class="hero-pro-checks">
+                        {%- for pro_check in pro_check_items -%}
+                          {%- if pro_check != blank -%}
+                            <span class="hero-pro-check">
+                              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                              {{ pro_check | strip | escape }}
+                            </span>
+                          {%- endif -%}
+                        {%- endfor -%}
                       </div>
                     {% endif %}
                     {% unless block.settings.button_label_1 == blank and block.settings.button_label_2 == blank %}
@@ -323,6 +415,12 @@
                         {%- endif -%}
                       </div>
                     {% endunless %}
+                    {% if block.settings.pro_guarantee != blank %}
+                      <p class="hero-pro-guarantee">
+                        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                        {{ block.settings.pro_guarantee | escape }}
+                      </p>
+                    {% endif %}
                   </div>
                 </div>
               </div>
@@ -844,6 +942,34 @@
           "id": "text",
           "label": "Text",
           "default": "<p>Tell your brand's story with a slideshow hero.</p>"
+        },
+        {
+          "type": "header",
+          "content": "Hero Pro content"
+        },
+        {
+          "type": "text",
+          "id": "pro_badge",
+          "label": "Badge text",
+          "info": "Pill badge above the heading. Leave blank to hide."
+        },
+        {
+          "type": "text",
+          "id": "pro_rating",
+          "label": "Rating text",
+          "info": "Shows five stars followed by this text under the description. Leave blank to hide."
+        },
+        {
+          "type": "text",
+          "id": "pro_checks",
+          "label": "Feature checks",
+          "info": "Pipe-separated list, e.g. \"Anti-mold by design|Gentle exfoliation\". Rendered as a checkmark row under the rating. Leave blank to hide."
+        },
+        {
+          "type": "text",
+          "id": "pro_guarantee",
+          "label": "Guarantee text",
+          "info": "Small line with a checkmark under the buttons. Leave blank to hide."
         },
         {
           "type": "text",
