@@ -1,0 +1,371 @@
+{%- comment -%}
+  Taurra Ritual Teaser — compact 3-step homepage strip
+  Lightweight horizontal version of the Taurra Ritual section: number, title
+  and one line of text per step, no images, with a small clay arrow between
+  steps on desktop and a text CTA below. All styles are scoped to
+  .trt--{{ section.id }} so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign trt_bg = section.settings.section_bg
+  if trt_bg == blank
+    assign trt_bg = '#F5EEE3'
+  endif
+
+  assign trt_link = section.settings.cta_link
+  if trt_link == blank
+    assign trt_link = '#'
+  endif
+-%}
+
+{%- capture trt_scope -%}.trt--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  {{ trt_scope }} {
+    --trt-clay: #b98b6f;
+    --trt-onyx: #26241f;
+    background-color: {{ trt_bg }};
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  {{ trt_scope }} .trt__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ trt_scope }} .trt__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {{ trt_scope }} .trt__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.09);
+    color: var(--trt-clay);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  {{ trt_scope }} .trt__heading {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--trt-onyx);
+  }
+  {{ trt_scope }} .trt__heading-accent {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--trt-clay);
+  }
+
+  {{ trt_scope }} .trt__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 900px;
+    margin: 27px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  {{ trt_scope }} .trt__step {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    min-width: 0;
+  }
+  {{ trt_scope }} .trt__step-top {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+  }
+  {{ trt_scope }} .trt__num {
+    margin: 0;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--trt-clay);
+  }
+  {{ trt_scope }} .trt__title {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--trt-onyx);
+  }
+  {{ trt_scope }} .trt__text {
+    margin: 3px 0 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: rgba(38, 36, 31, 0.8);
+  }
+
+  {{ trt_scope }} .trt__arrow {
+    display: none;
+    align-self: center;
+    flex: none;
+    margin: 0 3px;
+    color: rgba(185, 139, 111, 0.65);
+  }
+  {{ trt_scope }} .trt__arrow svg {
+    display: block;
+    width: 22px;
+    height: 22px;
+  }
+
+  {{ trt_scope }} .trt__cta {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--trt-clay);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(185, 139, 111, 0.35);
+    padding-bottom: 2px;
+    transition: border-color 0.18s ease;
+  }
+  {{ trt_scope }} .trt__cta:hover {
+    color: var(--trt-clay);
+    border-color: var(--trt-clay);
+  }
+  {{ trt_scope }} .trt__cta:focus-visible {
+    outline: 2px solid var(--trt-clay);
+    outline-offset: 3px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ trt_scope }} .trt__steps {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    {{ trt_scope }} .trt__step {
+      flex: 1 1 0;
+    }
+    {{ trt_scope }} .trt__arrow {
+      display: block;
+      align-self: center;
+      margin-top: 15px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ trt_scope }} .trt__heading {
+      font-size: clamp(26px, 7vw, 34px);
+    }
+    {{ trt_scope }} .trt__steps {
+      margin-top: 21px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ trt_scope }} .trt__cta {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="trt trt--{{ section.id }}">
+  <div class="page-width trt__inner">
+    {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+      <div class="trt__head">
+        {%- if section.settings.badge_text != blank -%}
+          <span class="trt__badge">{{ section.settings.badge_text | escape }}</span>
+        {%- endif -%}
+        <h2 class="trt__heading">{% if section.settings.heading_main != blank %}<span class="trt__heading-main">{{ section.settings.heading_main | escape }}</span> {% endif %}{% if section.settings.heading_accent != blank %}<span class="trt__heading-accent">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="trt__steps">
+        {%- for block in section.blocks -%}
+          {%- unless forloop.first -%}
+            <li class="trt__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </li>
+          {%- endunless -%}
+          <li class="trt__step" {{ block.shopify_attributes }}>
+            <div class="trt__step-top">
+              {%- if block.settings.step_number != blank -%}
+                <span class="trt__num">{{ block.settings.step_number | escape }}</span>
+              {%- endif -%}
+              {%- if block.settings.title != blank -%}
+                <h3 class="trt__title">{{ block.settings.title | escape }}</h3>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.text != blank -%}
+              <p class="trt__text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      <a class="trt__cta" href="{{ trt_link }}">{{ section.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Taurra Ritual Teaser",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "THE RITUAL"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "Three steps."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "Every shower.",
+      "info": "Shown after the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "header",
+      "content": "CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label",
+      "default": "See how it works →",
+      "info": "Leave empty to hide the link."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#F5EEE3",
+      "info": "Light sand, to sit apart from the bone sections around it."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "step_number",
+          "label": "Step number",
+          "default": "01"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Wet"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Text",
+          "default": "Get it wet, add your wash."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Ritual Teaser",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Wet",
+            "text": "Get it wet, add your wash."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Glide",
+            "text": "Gentle circular motions."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Rinse",
+            "text": "Rinses clean in seconds."
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

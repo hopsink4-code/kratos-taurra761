@@ -54,6 +54,133 @@
         "padding_bottom": 20
       }
     },
+    "taurra_shades": {
+      "type": "taurra-shades",
+      "blocks": {
+        "sh_1": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
+            "name": "Pink"
+          }
+        },
+        "sh_2": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/polish-variant-grey.png",
+            "name": "Gray"
+          }
+        },
+        "sh_3": {
+          "type": "shade",
+          "settings": {
+            "image": "shopify://shop_images/polish-variant-black.png",
+            "name": "Black"
+          }
+        }
+      },
+      "block_order": [
+        "sh_1",
+        "sh_2",
+        "sh_3"
+      ],
+      "settings": {
+        "badge_text": "PICK YOUR SHADE",
+        "heading_main": "The Polish.",
+        "heading_accent": "In three colors.",
+        "price": "$24.99",
+        "price_note": "Free shipping over $40",
+        "cta_label": "Shop The Polish — $24.99",
+        "cta_link": "/products/silicone-body-scrubber-taurra",
+        "section_bg": "#FAF7F2",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "taurra_testi_teaser": {
+      "type": "taurra-testi-teaser",
+      "blocks": {
+        "tt_1": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/polish-review-photo-1.jpg",
+            "review_text": "Honestly I highly recommend this product. Works well and the texture feels great in the shower.",
+            "author_name": "Alina K.",
+            "stars": 5,
+            "verified_badge": true
+          }
+        },
+        "tt_2": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/polish-review-photo-3.jpg",
+            "review_text": "Very good scrubber. Comfortable to hold, easy to use, and it rinses clean in seconds.",
+            "author_name": "Marcus T.",
+            "stars": 5,
+            "verified_badge": true
+          }
+        }
+      },
+      "block_order": [
+        "tt_1",
+        "tt_2"
+      ],
+      "settings": {
+        "badge_text": "VERIFIED REVIEWS",
+        "heading_main": "What customers say.",
+        "heading_accent": "Real showers. Real reviews.",
+        "reviews_label": "See all reviews →",
+        "reviews_link": "/products/silicone-body-scrubber-taurra",
+        "stars_color": "#E5A84B",
+        "section_bg": "#FFFFFF",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "taurra_ritual_teaser": {
+      "type": "taurra-ritual-teaser",
+      "blocks": {
+        "rt_1": {
+          "type": "step",
+          "settings": {
+            "step_number": "01",
+            "title": "Wet",
+            "text": "Get it wet, add your wash."
+          }
+        },
+        "rt_2": {
+          "type": "step",
+          "settings": {
+            "step_number": "02",
+            "title": "Glide",
+            "text": "Gentle circular motions."
+          }
+        },
+        "rt_3": {
+          "type": "step",
+          "settings": {
+            "step_number": "03",
+            "title": "Rinse",
+            "text": "Rinses clean in seconds."
+          }
+        }
+      },
+      "block_order": [
+        "rt_1",
+        "rt_2",
+        "rt_3"
+      ],
+      "settings": {
+        "badge_text": "THE RITUAL",
+        "heading_main": "Three steps.",
+        "heading_accent": "Every shower.",
+        "cta_label": "See how it works →",
+        "cta_link": "/products/silicone-body-scrubber-taurra",
+        "section_bg": "#F5EEE3",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "taurra_meet": {
       "type": "rich-text",
       "blocks": {
@@ -619,6 +746,9 @@
   "order": [
     "taurra_hero_v2",
     "taurra_ticker",
+    "taurra_shades",
+    "taurra_testi_teaser",
+    "taurra_ritual_teaser",
     "taurra_trustbar",
     "taurra_meet",
     "taurra_homereasons",
