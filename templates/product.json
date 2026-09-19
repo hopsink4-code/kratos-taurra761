@@ -1,11 +1,156 @@
 {
   "sections": {
+    "taurra_5reasons": {
+      "type": "icons-with-content",
+      "blocks": {
+        "reason_heading": {
+          "type": "heading",
+          "settings": {
+            "title": "5 Reasons Everyone's Switching to The Polish",
+            "title_highlight_color": "#B98B6F",
+            "heading_size": "h1"
+          }
+        },
+        "reason_1": {
+          "type": "icon",
+          "settings": {
+            "icon": "fitness_center",
+            "filled_icon": false,
+            "image": "",
+            "title": "ANTI-MOLD BY DESIGN",
+            "text": "<p>Silicone doesn't trap moisture or bacteria the way loofah fibers do. Rinses clean, hangs to dry, stays fresh for years.</p>"
+          }
+        },
+        "reason_2": {
+          "type": "icon",
+          "settings": {
+            "icon": "do_not_disturb_on",
+            "filled_icon": false,
+            "image": "",
+            "title": "GENTLE EXFOLIATION",
+            "text": "<p>Soft-touch bristles lift away dry skin without scratching. Gentle enough for daily use, effective enough to feel it work.</p>"
+          }
+        },
+        "reason_3": {
+          "type": "icon",
+          "settings": {
+            "icon": "timer",
+            "filled_icon": false,
+            "image": "",
+            "title": "RINSES CLEAN IN SECONDS",
+            "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean — hang it on the built-in hook and it dries itself.</p>"
+          }
+        },
+        "reason_4": {
+          "type": "icon",
+          "settings": {
+            "icon": "water_drop",
+            "filled_icon": false,
+            "image": "",
+            "title": "WORKS WITH ANY WASH",
+            "text": "<p>Body wash, bar soap, exfoliating scrubs — The Polish lathers with whatever's already in your shower.</p>"
+          }
+        },
+        "reason_5": {
+          "type": "icon",
+          "settings": {
+            "icon": "home",
+            "filled_icon": false,
+            "image": "",
+            "title": "OUTLASTS EVERY LOOFAH",
+            "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years — one Polish replaces dozens of loofahs.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "reason_heading",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "reason_4",
+        "reason_5"
+      ],
+      "settings": {
+        "display_id": false,
+        "visibility": "always-display",
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "icon_size": "xl",
+        "icon_position": "above",
+        "icon_color": "accent-1",
+        "icon_heading_size": "h3",
+        "icon_text_alignment": "center",
+        "icons_desktop_layout": "1-column",
+        "icons_mobile_layout": "1-column",
+        "desktop_content_alignment": "center",
+        "layout": "image_first",
+        "mobile_layout": "text_first",
+        "hide_content_on_mobile": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "taurra_statsbar": {
+      "type": "icon-bar",
+      "blocks": {
+        "stat_1": {
+          "type": "column",
+          "settings": {
+            "icon": "water_drop",
+            "title": "Anti-Mold",
+            "text": "<p>Non-porous silicone</p>"
+          }
+        },
+        "stat_2": {
+          "type": "column",
+          "settings": {
+            "icon": "timer",
+            "title": "30 Sec",
+            "text": "<p>To rinse clean</p>"
+          }
+        },
+        "stat_3": {
+          "type": "column",
+          "settings": {
+            "icon": "all_inclusive",
+            "title": "Years",
+            "text": "<p>Of use, one scrubber</p>"
+          }
+        },
+        "stat_4": {
+          "type": "column",
+          "settings": {
+            "icon": "local_shipping",
+            "title": "1-3 Days",
+            "text": "<p>Processing, free over $40</p>"
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ],
+      "settings": {
+        "display_id": false,
+        "visibility": "always-display",
+        "title": "",
+        "title_highlight_1": "none",
+        "heading_size": "h1",
+        "color_scheme": "background-1",
+        "pattern_bg": "none",
+        "padding_top": 24,
+        "padding_bottom": 24
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
         "Gallery": {
           "type": "main-product_gallery",
           "static": true,
+          "settings": {},
           "blocks": {
             "media-gallery": {
               "type": "main-product_media-gallery",
@@ -19,6 +164,7 @@
         "Details": {
           "type": "main-product_details",
           "static": true,
+          "settings": {},
           "blocks": {
             "title": {
               "type": "product_title",
@@ -43,8 +189,8 @@
                 "bg_star_color": "#ececec",
                 "label": "New brand, built on engineering",
                 "size": 16,
-                "alignment": "flex-start",
                 "scroll_id": "",
+                "alignment": "flex-start",
                 "margin_top": 0,
                 "margin_bottom": 9
               },
@@ -76,8 +222,8 @@
               "type": "product_product-variant-picker-block",
               "settings": {
                 "picker_types": "pills, dropdown, dropdown",
-                "custom_labels": "[name] - [selected]",
                 "skip_unavailable": false,
+                "custom_labels": "[name] - [selected]",
                 "append": "option_1_label_container",
                 "swatches_size": "medium",
                 "swatches_custom_colors": "disabled",
@@ -296,7 +442,7 @@
                 "atc_custom_label": "",
                 "display_price": false,
                 "price_position": "left",
-                "price_separator": "\u2022",
+                "price_separator": "•",
                 "enable_custom_color": false,
                 "custom_color": "#53af01",
                 "custom_text_color": "#ffffff",
@@ -349,12 +495,12 @@
             "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5": {
               "type": "product_sticky-atc",
               "settings": {
-                "function": "add_to_cart",
                 "display_when": "after_scroll",
+                "color_scheme": "background-1",
+                "function": "add_to_cart",
                 "button_label": "Add to cart",
                 "enable_custom_btn_color": false,
                 "custom_btn_color": "#dd1d1d",
-                "color_scheme": "background-1",
                 "star_color": "#ffcc00",
                 "stars_label": "(xxxx Reviews)",
                 "picker_type": "combined",
@@ -387,125 +533,73 @@
               },
               "blocks": {}
             },
-            "reviews_8UgFbe": {
-              "type": "reviews",
-              "settings": {
-                "visibility": "always-display",
-                "color_scheme": "background-1",
-                "show_custom_bg": false,
-                "custom_bg_color": "#f2f2f2",
-                "corner_radius": 12,
-                "border_width": 0,
-                "border_color": "#b7b7b7",
-                "avatar_alignment": "top",
-                "avatar_corner_radius": 40,
-                "star_color": "#ffcc00",
-                "stars_translate": 0,
-                "checkmark_color": "#6d388b",
-                "checkmark_icon_color": "#ffffff",
-                "slider_type": "slide",
-                "autoplay": false,
-                "autoplay_speed": 5,
-                "display_arrows": false,
-                "display_dots": true,
-                "text_1": "<p>Share positive thoughts and feedback from your customer.</p>",
-                "author_1": "<em>Author</em> [stars]",
-                "text_2": "<p>Share positive thoughts and feedback from your customer.</p>",
-                "author_2": "<em>Author</em> [stars]",
-                "text_3": "<p>Share positive thoughts and feedback from your customer.</p>",
-                "author_3": "<em>Author</em> [stars]",
-                "margin_top": 24,
-                "margin_bottom": 24
-              },
-              "blocks": {}
-            },
-            "bundle_offer": {
-              "type": "product_bundle-offer",
-              "settings": {
-                "title_text": "Complete your shower setup",
-                "type": "main",
-                "product_1": "the-ledge",
-                "product_2": "the-grip",
-                "product_2_desc": "Silicone hook set (3-pack)",
-                "percentage_discount": "0",
-                "product_2_percentage_discount": "0",
-                "show_images": true,
-                "show_footer": true,
-                "total_price_text": "Total price:",
-                "button_label": "Add bundle to cart",
-                "skip_cart": false,
-                "color_scheme": "",
-                "total_price_benefit": "<strong>FREE GRIP INCLUDED</strong>"
-              },
-              "blocks": {}
-            },
             "benefit_row_1": {
               "type": "text-with-icon-new",
               "settings": {
-                "direction": "horizontal",
+                "mobile_text_size": 13,
+                "desktop_text_size": 15,
+                "text_color_type": "solid",
+                "text_color": "#26241F",
                 "icon_scale": 120,
                 "icon_color_type": "solid",
                 "icon_color": "#B98B6F",
-                "text_color_type": "solid",
-                "text_color": "#26241F",
-                "desktop_text_size": 15,
-                "mobile_text_size": 13,
+                "direction": "horizontal",
                 "column_gap": 3,
-                "margin_top": 9,
-                "margin_bottom": 3,
-                "icon_1": "scale",
-                "text_1": "Holds 40 lbs",
-                "icon_2": "cleaning_services",
-                "text_2": "No Residue",
+                "text_1": "Anti-Mold",
+                "icon_1": "water_drop",
+                "text_2": "No Bacteria",
+                "icon_2": "do_not_disturb_on",
+                "text_3": "Rinses Clean",
                 "icon_3": "timer",
-                "text_3": "30-Sec Install"
+                "margin_top": 9,
+                "margin_bottom": 3
               },
               "blocks": {}
             },
             "benefit_row_2": {
               "type": "text-with-icon-new",
               "settings": {
-                "direction": "horizontal",
+                "mobile_text_size": 13,
+                "desktop_text_size": 15,
+                "text_color_type": "solid",
+                "text_color": "#26241F",
                 "icon_scale": 120,
                 "icon_color_type": "solid",
                 "icon_color": "#B98B6F",
-                "text_color_type": "solid",
-                "text_color": "#26241F",
-                "desktop_text_size": 15,
-                "mobile_text_size": 13,
+                "direction": "horizontal",
                 "column_gap": 3,
+                "text_1": "Gentle Exfoliation",
+                "icon_1": "brush",
+                "text_2": "Hangs to Dry",
+                "icon_2": "anchor",
+                "text_3": "Lasts Years",
+                "icon_3": "all_inclusive",
                 "margin_top": 3,
-                "margin_bottom": 9,
-                "icon_1": "water_drop",
-                "text_1": "Mold Free",
-                "icon_2": "water",
-                "text_2": "Drain Holes",
-                "icon_3": "home",
-                "text_3": "Renter-Safe"
+                "margin_bottom": 9
               },
               "blocks": {}
             },
             "trust_badges": {
               "type": "text-with-icon-new",
               "settings": {
-                "direction": "horizontal",
+                "mobile_text_size": 12,
+                "desktop_text_size": 13,
+                "alignment": "left",
+                "text_color_type": "solid",
+                "text_color": "#26241F",
                 "icon_scale": 120,
                 "icon_color_type": "solid",
                 "icon_color": "#26241F",
-                "text_color_type": "solid",
-                "text_color": "#26241F",
-                "desktop_text_size": 13,
-                "mobile_text_size": 12,
+                "direction": "horizontal",
                 "column_gap": 3,
-                "alignment": "center",
-                "margin_top": 12,
-                "margin_bottom": 12,
-                "icon_1": "verified_user",
                 "text_1": "30-Day Guarantee",
-                "icon_2": "eco",
-                "text_2": "Renter-Approved",
+                "icon_1": "verified_user",
+                "text_2": "Quality-Inspected",
+                "icon_2": "fact_check",
+                "text_3": "Ships in 1-3 Days",
                 "icon_3": "local_shipping",
-                "text_3": "Same-Day Dispatch"
+                "margin_top": 12,
+                "margin_bottom": 12
               },
               "blocks": {}
             },
@@ -526,14 +620,14 @@
                 "border_thickness": 1,
                 "border_style": "solid",
                 "corner_radius": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
                 "heading_padding_vertical": 16,
                 "heading_padding_horizontal": 0,
                 "content_padding_vertical": 12,
                 "content_padding_horizontal": 0,
-                "content": "<p><strong>Suitable for:</strong> Any smooth, shiny surface - tile, glass, mirror, sealed marble. Not for matte, textured, or painted surfaces, or over grout lines.</p><p><strong>Install time:</strong> 30 seconds. Peel, stick, load.</p><p><strong>Weight capacity:</strong> Holds up to 40 lbs.</p>"
+                "closed_state_border": "#EDE6DA",
+                "closed_state_header_bg": "#FAF7F2",
+                "closed_state_header_text": "#26241F",
+                "content": "<p><strong>Material:</strong> soft-touch silicone</p><p><strong>Dimensions:</strong> oval, palm-sized with built-in hanging hook</p><p><strong>Care:</strong> rinse and hang after use. Dishwasher safe for deep cleans.</p><p><strong>Colors:</strong> Black, Gray, Pink</p>"
               },
               "blocks": {}
             },
@@ -554,14 +648,14 @@
                 "border_thickness": 1,
                 "border_style": "solid",
                 "corner_radius": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
                 "heading_padding_vertical": 16,
                 "heading_padding_horizontal": 0,
                 "content_padding_vertical": 12,
                 "content_padding_horizontal": 0,
-                "content": "<p>1. Clean the surface and let it dry fully.</p><p>2. Peel the adhesive liner from the back of the Ledge.</p><p>3. Press firmly on a smooth surface for 10 seconds.</p><p>4. Wait 1 hour before loading. Then load up to 40 lbs.</p>"
+                "closed_state_border": "#EDE6DA",
+                "closed_state_header_bg": "#FAF7F2",
+                "closed_state_header_text": "#26241F",
+                "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions — the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
               },
               "blocks": {}
             },
@@ -582,14 +676,14 @@
                 "border_thickness": 1,
                 "border_style": "solid",
                 "corner_radius": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
                 "heading_padding_vertical": 16,
                 "heading_padding_horizontal": 0,
                 "content_padding_vertical": 12,
                 "content_padding_horizontal": 0,
-                "content": "<p>BPA-free, food-grade soft-molded silicone. Waterproof and mold-resistant.</p><p><strong>Care:</strong> Rinse with water. No harsh chemicals needed.</p><p>Removable and reusable - peels off clean, no residue left behind.</p>"
+                "closed_state_border": "#EDE6DA",
+                "closed_state_header_bg": "#FAF7F2",
+                "closed_state_header_text": "#26241F",
+                "content": "<p>100% premium silicone — non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
               },
               "blocks": {}
             },
@@ -610,14 +704,14 @@
                 "border_thickness": 1,
                 "border_style": "solid",
                 "corner_radius": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
                 "heading_padding_vertical": 16,
                 "heading_padding_horizontal": 0,
                 "content_padding_vertical": 12,
                 "content_padding_horizontal": 0,
-                "content": "<p>Orders placed before 2pm ship same day.</p><p>Free shipping on orders over $50.</p><p>30-day returns - full refund, no restocking fee.</p>"
+                "closed_state_border": "#EDE6DA",
+                "closed_state_header_bg": "#FAF7F2",
+                "closed_state_header_text": "#26241F",
+                "content": "<p>Every piece is quality-inspected before it ships.</p><p>Processing takes 1-3 business days, and transit is 8-15 business days to the US (10-20 to Canada). A tracking number lands in your email the moment your order leaves the warehouse.</p><p>Free shipping on orders over $40.</p>"
               },
               "blocks": {}
             }
@@ -629,14 +723,12 @@
             "benefit_row_2",
             "price",
             "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
-            "bundle_offer",
             "quantity_selector_4KXChJ",
             "buy_buttons",
             "trust_badges",
             "e0a0b690-50df-4ca4-acfd-ce2980696cce",
             "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
             "description",
-            "reviews_8UgFbe",
             "acc_details",
             "acc_howto",
             "acc_material",
@@ -644,10 +736,6 @@
           ]
         }
       },
-      "block_order": [
-        "Gallery",
-        "Details"
-      ],
       "custom_css": [],
       "settings": {
         "display_id": false,
@@ -665,7 +753,6 @@
         "disable_prepend": true,
         "hide_variants": false,
         "variant_image_filtering": "none",
-        "image_zoom": "none",
         "thumbnails_ratio": "square",
         "arrows_color_scheme": "inverse",
         "transparent_arrows": false,
@@ -678,7 +765,7 @@
         "play_btn_color_scheme": "accent-1",
         "sound_btn_color_scheme": "inverse",
         "timeline_color": "accent-1",
-        "media_size": "medium",
+        "media_size": "large",
         "media_position": "left",
         "gallery_layout": "thumbnail_slider",
         "desktop_thumbnails_position": "bottom",
@@ -702,7 +789,6 @@
         "mobile_slides_container_width": 100,
         "mobile_slides_inner_width": 100,
         "trust_badge_position": "top-right",
-        "trust_badge_size": "medium",
         "mobile_padding_top": 0,
         "mobile_padding_bottom": 16,
         "desktop_padding_top": 36,
@@ -768,810 +854,249 @@
         "padding_bottom": 24
       }
     },
-    "custom_columns_new_dBCjfR": {
-      "type": "custom-columns-new",
+    "taurra_cmp_pro": {
+      "type": "taurra-comparison-pro",
       "blocks": {
-        "column_aM7De4": {
-          "type": "column",
+        "hc_1": {
+          "type": "header_col",
           "settings": {
-            "desktop_width": 12,
-            "mobile_width": 4,
-            "visibility": "always-display",
-            "bg_type": "none",
-            "bg_color": "#6d388b",
-            "bg_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "bg_opacity": 100,
-            "border_width": 0,
-            "border": "solid",
-            "border_color_type": "solid",
-            "border_color": "#6d388b",
-            "border_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "border_opacity": 100,
-            "enable_shadow": false,
-            "shadow_color": "#000000",
-            "shadow_opacity": 15,
-            "shadow_horizontal_offset": 2,
-            "shadow_vertical_offset": 6,
-            "shadow_spread": 0,
-            "shadow_blur": 16,
-            "border_radius": 12,
-            "vertical_desktop_padding": 15,
-            "horizontal_desktop_padding": 15,
-            "vertical_mobile_padding": 14,
-            "horizontal_mobile_padding": 14
-          },
-          "blocks": {
-            "heading_kTGCNL": {
-              "type": "heading",
-              "settings": {
-                "visibility": "always-display",
-                "title": "Custom columns",
-                "heading_size": "h1",
-                "custom_desktop_size": 39,
-                "custom_mobile_size": 28,
-                "alignment": "center",
-                "mobile_alignment": "mobile-left",
-                "enable_custom_color": false,
-                "custom_color": "#ff0000",
-                "title_highlight_1": "solid-color",
-                "title_highlight_1_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-                "title_highlight_1_bg-color": "#f9efff",
-                "title_highlight_1_color": "#6d388b",
-                "highlighted-1_border_radius": 8,
-                "highlighted-1_border_width": 0,
-                "highlighted-1_border": "solid",
-                "highlighted-1_border_color": "#6d388b",
-                "highlighted-1_padding-block": 0.3,
-                "highlighted-1_padding-inline": 0.3,
-                "title_highlight_1_underline-thickness": 2,
-                "title_highlight_1_underline-color": "#6d388b",
-                "title_highlight_1_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-                "title_highlight_1_underline-color-position": 25,
-                "title_highlight_1_handwritten-color": "#6d388b",
-                "title_highlight_1_handwritten-stroke-width": 3,
-                "title_highlight_1_handwritten-position": 60,
-                "title_highlight_2": "none",
-                "highlight_2_keep_italic": false,
-                "title_highlight_2_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-                "title_highlight_2_bg-color": "#f9efff",
-                "title_highlight_2_color": "#6d388b",
-                "highlighted-2_border_radius": 8,
-                "highlighted-2_border_width": 0,
-                "highlighted-2_border": "solid",
-                "highlighted-2_border_color": "#6d388b",
-                "highlighted-2_padding-block": 0.3,
-                "highlighted-2_padding-inline": 0.3,
-                "title_highlight_2_underline-thickness": 2,
-                "title_highlight_2_underline-color": "#6d388b",
-                "title_highlight_2_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-                "title_highlight_2_underline-color-position": 25,
-                "title_highlight_2_handwritten-color": "#6d388b",
-                "title_highlight_2_handwritten-stroke-width": 3,
-                "title_highlight_2_handwritten-position": 60,
-                "text_animation": "none",
-                "split_type": "chars",
-                "split_delay": 30,
-                "split_duration": 600,
-                "split_y_offset": 40,
-                "split_animate_on_scroll": true,
-                "shiny_speed": 5,
-                "shiny_on_scroll": false,
-                "blur_type": "words",
-                "blur_direction": "top",
-                "blur_delay": 200,
-                "blur_duration": 350,
-                "blur_animate_on_scroll": true,
-                "highlight_bold_only": false,
-                "remove_bold_styling": false,
-                "highlight_color": "#ffd1dc",
-                "highlight_height": 40,
-                "highlight_position": 10,
-                "highlighter_underline_color": "#000000",
-                "highlighter_underline_thickness": 2,
-                "highlighter_underline_offset": 0,
-                "highlighter_strike_color": "#ff0000",
-                "highlighter_strike_thickness": 2,
-                "highlighter_strike_offset": 0,
-                "highlighter_animation_duration": 800,
-                "highlighter_animation_delay": 200,
-                "highlighter_animate_on_scroll": false,
-                "typing_speed": 50,
-                "typing_initial_delay": 0,
-                "typing_pause_duration": 2000,
-                "typing_deleting_speed": 30,
-                "typing_loop": true,
-                "typing_show_cursor": true,
-                "typing_cursor_character": "|",
-                "typing_cursor_blink_duration": 500,
-                "typing_hide_cursor_while_typing": false,
-                "typing_start_on_visible": false,
-                "typing_reverse_mode": false,
-                "margin_top": 15,
-                "margin_bottom": 15
-              },
-              "blocks": {}
-            },
-            "text_thpTrt": {
-              "type": "text",
-              "settings": {
-                "visibility": "always-display",
-                "text": "<p>Use the flexible grid system to create any layout. Each block can be placed in any of the columns.</p>",
-                "alignment": "center",
-                "mobile_alignment": "mobile-center",
-                "text_size": 14,
-                "enable_custom_color": false,
-                "custom_text_color": "#ff0000",
-                "bold_text_style": "none",
-                "bold_solid_color": "#6d388b",
-                "bold_gradient_color": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-                "bold_bg_color": "#ffd700",
-                "bold_bg_text_color": "#000000",
-                "bold_bg_padding_inline": 0.7,
-                "bold_bg_padding_block": 0.2,
-                "bold_bg_border_radius": 8,
-                "bold_bg_border_width": 0,
-                "bold_bg_border_style": "solid",
-                "bold_bg_border_color": "#121212",
-                "bold_remove_weight": false,
-                "italic_text_style": "none",
-                "italic_solid_color": "#6d388b",
-                "italic_gradient_color": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-                "italic_bg_color": "#ffd700",
-                "italic_bg_text_color": "#121212",
-                "italic_bg_padding_inline": 0.7,
-                "italic_bg_padding_block": 0.2,
-                "italic_bg_border_radius": 8,
-                "italic_bg_border_width": 0,
-                "italic_bg_border_style": "solid",
-                "italic_bg_border_color": "#121212",
-                "italic_remove_style": false,
-                "text_animation": "none",
-                "split_type": "chars",
-                "split_delay": 30,
-                "split_duration": 600,
-                "split_y_offset": 40,
-                "split_animate_on_scroll": true,
-                "shiny_speed": 5,
-                "shiny_on_scroll": false,
-                "blur_type": "words",
-                "blur_direction": "top",
-                "blur_delay": 200,
-                "blur_duration": 350,
-                "blur_animate_on_scroll": true,
-                "highlight_bold_only": false,
-                "remove_bold_weight": false,
-                "highlight_color": "#ffd1dc",
-                "highlight_height": 40,
-                "highlight_position": 10,
-                "highlighter_underline_color": "#000000",
-                "highlighter_underline_thickness": 2,
-                "highlighter_underline_offset": 0,
-                "highlighter_strike_color": "#ff0000",
-                "highlighter_strike_thickness": 2,
-                "highlighter_strike_offset": 0,
-                "highlighter_animation_duration": 800,
-                "highlighter_animation_delay": 200,
-                "highlighter_animate_on_scroll": false,
-                "typing_speed": 50,
-                "typing_initial_delay": 0,
-                "typing_pause_duration": 2000,
-                "typing_deleting_speed": 30,
-                "typing_loop": true,
-                "typing_show_cursor": true,
-                "typing_cursor_character": "|",
-                "typing_cursor_blink_duration": 500,
-                "typing_hide_cursor_while_typing": false,
-                "typing_start_on_visible": false,
-                "typing_reverse_mode": false,
-                "margin_top": 15,
-                "margin_bottom": 15
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "heading_kTGCNL",
-            "text_thpTrt"
-          ]
+            "label": "Plastic Pouf",
+            "image": "shopify://shop_images/polish-cmp-pouf.png"
+          }
         },
-        "column_qkPxWG": {
-          "type": "column",
+        "hc_2": {
+          "type": "header_col",
           "settings": {
-            "desktop_width": 4,
-            "mobile_width": 4,
-            "visibility": "always-display",
-            "bg_type": "none",
-            "bg_color": "#6d388b",
-            "bg_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "bg_opacity": 100,
-            "border_width": 0,
-            "border": "solid",
-            "border_color_type": "solid",
-            "border_color": "#6d388b",
-            "border_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "border_opacity": 100,
-            "enable_shadow": false,
-            "shadow_color": "#000000",
-            "shadow_opacity": 15,
-            "shadow_horizontal_offset": 2,
-            "shadow_vertical_offset": 6,
-            "shadow_spread": 0,
-            "shadow_blur": 16,
-            "border_radius": 12,
-            "vertical_desktop_padding": 15,
-            "horizontal_desktop_padding": 15,
-            "vertical_mobile_padding": 14,
-            "horizontal_mobile_padding": 14
-          },
-          "blocks": {
-            "icon_with_content_eW3hcn": {
-              "type": "icon-with-content",
-              "settings": {
-                "visibility": "always-display",
-                "icon": "check_circle",
-                "filled_icon": false,
-                "icon_size": "m",
-                "icon_position": "next-to-title",
-                "icon_color": "accent-1",
-                "custom_icon_color": "#ff0000",
-                "icon_text_alignment": "left",
-                "text_color": "text",
-                "custom_text_color": "#ff0000",
-                "title": "Icon with text",
-                "icon_heading_size": "h3",
-                "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>",
-                "text_size": 14,
-                "margin_top": 0,
-                "margin_bottom": 30
-              },
-              "blocks": {}
-            },
-            "icon_with_content_MLMTMC": {
-              "type": "icon-with-content",
-              "settings": {
-                "visibility": "always-display",
-                "icon": "check_circle",
-                "filled_icon": false,
-                "icon_size": "m",
-                "icon_position": "next-to-title",
-                "icon_color": "accent-1",
-                "custom_icon_color": "#ff0000",
-                "icon_text_alignment": "left",
-                "text_color": "text",
-                "custom_text_color": "#ff0000",
-                "title": "Icon with text",
-                "icon_heading_size": "h3",
-                "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>",
-                "text_size": 14,
-                "margin_top": 15,
-                "margin_bottom": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "icon_with_content_eW3hcn",
-            "icon_with_content_MLMTMC"
-          ]
+            "label": "Washcloth",
+            "image": "shopify://shop_images/polish-cmp-washcloth.png"
+          }
         },
-        "column_dUhDPe": {
-          "type": "column",
+        "r_1": {
+          "type": "row",
           "settings": {
-            "desktop_width": 4,
-            "mobile_width": 4,
-            "visibility": "always-display",
-            "bg_type": "none",
-            "bg_color": "#6d388b",
-            "bg_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "bg_opacity": 100,
-            "border_width": 0,
-            "border": "solid",
-            "border_color_type": "solid",
-            "border_color": "#6d388b",
-            "border_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "border_opacity": 100,
-            "enable_shadow": false,
-            "shadow_color": "#000000",
-            "shadow_opacity": 15,
-            "shadow_horizontal_offset": 2,
-            "shadow_vertical_offset": 6,
-            "shadow_spread": 0,
-            "shadow_blur": 16,
-            "border_radius": 12,
-            "vertical_desktop_padding": 15,
-            "horizontal_desktop_padding": 15,
-            "vertical_mobile_padding": 14,
-            "horizontal_mobile_padding": 14
-          },
-          "blocks": {
-            "image_YeLAUm": {
-              "type": "image",
-              "settings": {
-                "visibility": "always-display",
-                "width": 100,
-                "alignment": "center",
-                "mobile_alignment": "center",
-                "border_radius": 0,
-                "margin_top": 15,
-                "margin_bottom": 15
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "image_YeLAUm"
-          ]
+            "label": "Anti-mold by design",
+            "us_type": "check",
+            "o1_type": "cross",
+            "o2_type": "cross",
+            "o3_type": "cross"
+          }
         },
-        "column_wd6fqB": {
-          "type": "column",
+        "r_2": {
+          "type": "row",
           "settings": {
-            "desktop_width": 4,
-            "mobile_width": 4,
-            "visibility": "always-display",
-            "bg_type": "none",
-            "bg_color": "#6d388b",
-            "bg_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "bg_opacity": 100,
-            "border_width": 0,
-            "border": "solid",
-            "border_color_type": "solid",
-            "border_color": "#6d388b",
-            "border_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-            "border_opacity": 100,
-            "enable_shadow": false,
-            "shadow_color": "#000000",
-            "shadow_opacity": 15,
-            "shadow_horizontal_offset": 2,
-            "shadow_vertical_offset": 6,
-            "shadow_spread": 0,
-            "shadow_blur": 16,
-            "border_radius": 12,
-            "vertical_desktop_padding": 15,
-            "horizontal_desktop_padding": 15,
-            "vertical_mobile_padding": 14,
-            "horizontal_mobile_padding": 14
-          },
-          "blocks": {
-            "icon_with_content_U3aFtB": {
-              "type": "icon-with-content",
-              "settings": {
-                "visibility": "always-display",
-                "icon": "check_circle",
-                "filled_icon": false,
-                "icon_size": "m",
-                "icon_position": "next-to-title",
-                "icon_color": "accent-1",
-                "custom_icon_color": "#ff0000",
-                "icon_text_alignment": "left",
-                "text_color": "text",
-                "custom_text_color": "#ff0000",
-                "title": "Icon with text",
-                "icon_heading_size": "h3",
-                "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>",
-                "text_size": 14,
-                "margin_top": 0,
-                "margin_bottom": 30
-              },
-              "blocks": {}
-            },
-            "icon_with_content_rhXfKX": {
-              "type": "icon-with-content",
-              "settings": {
-                "visibility": "always-display",
-                "icon": "check_circle",
-                "filled_icon": false,
-                "icon_size": "m",
-                "icon_position": "next-to-title",
-                "icon_color": "accent-1",
-                "custom_icon_color": "#ff0000",
-                "icon_text_alignment": "left",
-                "text_color": "text",
-                "custom_text_color": "#ff0000",
-                "title": "Icon with text",
-                "icon_heading_size": "h3",
-                "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>",
-                "text_size": 14,
-                "margin_top": 15,
-                "margin_bottom": 0
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": [
-            "icon_with_content_U3aFtB",
-            "icon_with_content_rhXfKX"
-          ]
+            "label": "Rinses clean in seconds",
+            "us_type": "check",
+            "o1_type": "cross",
+            "o2_type": "cross",
+            "o3_type": "cross"
+          }
+        },
+        "r_3": {
+          "type": "row",
+          "settings": {
+            "label": "Hangs to dry with built-in hook",
+            "us_type": "check",
+            "o1_type": "partial",
+            "o2_type": "cross",
+            "o3_type": "cross"
+          }
+        },
+        "r_4": {
+          "type": "row",
+          "settings": {
+            "label": "Gentle on sensitive skin",
+            "us_type": "check",
+            "o1_type": "partial",
+            "o2_type": "check",
+            "o3_type": "cross"
+          }
+        },
+        "r_5": {
+          "type": "row",
+          "settings": {
+            "label": "Lasts for years",
+            "us_type": "check",
+            "o1_type": "partial",
+            "o2_type": "cross",
+            "o3_type": "cross"
+          }
+        },
+        "r_6": {
+          "type": "row",
+          "settings": {
+            "label": "Works with any wash",
+            "us_type": "check",
+            "o1_type": "check",
+            "o2_type": "check",
+            "o3_type": "check"
+          }
+        },
+        "r_7": {
+          "type": "row",
+          "settings": {
+            "label": "No microplastic shedding",
+            "us_type": "check",
+            "o1_type": "cross",
+            "o2_type": "cross",
+            "o3_type": "cross"
+          }
         }
       },
       "block_order": [
-        "column_aM7De4",
-        "column_qkPxWG",
-        "column_dUhDPe",
-        "column_wd6fqB"
+        "hc_1",
+        "hc_2",
+        "r_1",
+        "r_2",
+        "r_3",
+        "r_4",
+        "r_5",
+        "r_6",
+        "r_7"
       ],
-      "name": "Custom Columns V2",
       "settings": {
-        "display_id": false,
-        "visibility": "always-display",
-        "color_scheme": "background-1",
-        "custom_colors_background": "#ffffff",
-        "custom_gradient_background": "",
-        "custom_colors_text": "#2e2a39",
-        "custom_colors_solid_button_background": "#dd1d1d",
-        "custom_colors_solid_button_text": "#ffffff",
-        "custom_colors_outline_button": "#dd1d1d",
-        "pattern_bg": "none",
-        "pattern_color": "#6d388b",
-        "pattern_size": 20,
-        "pattern_thickness": 2,
-        "pattern_angle": 45,
-        "pattern_opacity_mode": "low",
-        "pattern_opacity_low": 7,
-        "pattern_opacity_normal": 80,
-        "display_grid_lines": false,
-        "desktop_page_width": "normal",
-        "custom_page_width": 900,
-        "column_gap_desktop": 40,
-        "row_gap_desktop": 40,
-        "desktop_vertical_alignment": "center",
-        "mobile_full_page": false,
-        "column_gap_mobile": 20,
-        "row_gap_mobile": 30,
-        "mobile_vertical_alignment": "flex-start",
+        "heading": "How The Polish Compares",
+        "subheading": "Loofahs trap bacteria. Plastic poufs shed microplastics. Washcloths stay damp. The Polish solves all of it.",
+        "us_column_label": "The Polish",
+        "others_label": "Loofah",
+        "highlight_color": "#B98B6F",
+        "card_background": "#FAF7F2",
+        "text_color": "onyx",
+        "padding_top": 36,
+        "padding_bottom": 36,
+        "us_image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
+        "others_image": "shopify://shop_images/polish-cmp-loofah.png"
+      }
+    },
+    "taurra_testi_pro": {
+      "type": "taurra-testimonials-pro",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/polish-review-photo-1.jpg",
+            "review_text": "Honestly I highly recommend this product. Works well and the texture feels great in the shower.",
+            "author_name": "Alina K.",
+            "stars": 5,
+            "verified_badge": true
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/polish-review-photo-3.jpg",
+            "review_text": "Very good scrubber. Comfortable to hold, easy to use, and it rinses clean in seconds.",
+            "author_name": "Marcus T.",
+            "stars": 5,
+            "verified_badge": true
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/polish-review-photo-4.jpg",
+            "review_text": "Good product. Solid quality for the price and it doesn't get slimy like my old loofah.",
+            "author_name": "Derek H.",
+            "stars": 5,
+            "verified_badge": true
+          }
+        },
+        "t_4": {
+          "type": "testimonial",
+          "settings": {
+            "photo": "shopify://shop_images/polish-review-photo-2.jpg",
+            "review_text": "Looks even better than the pictures. Cleans well and hangs to dry right on the tile.",
+            "author_name": "Priya S.",
+            "stars": 4,
+            "verified_badge": true
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4"
+      ],
+      "settings": {
+        "badge_text": "VERIFIED REVIEWS",
+        "heading_main": "What Our Customers Say",
+        "heading_accent": "About Their Experience",
+        "desktop_slides": 3,
+        "gap": 20,
         "padding_top": 36,
         "padding_bottom": 36
       }
     },
-    "eba88da5-80ac-47fc-aa75-997cfe7b2e59": {
-      "type": "image-slider",
+    "taurra_ritual": {
+      "type": "taurra-ritual",
       "blocks": {
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-1": {
-          "type": "image_slide",
+        "step_1": {
+          "type": "step",
           "settings": {
-            "link": "",
-            "description": "",
-            "desc_alignment": "center",
-            "desc_color_scheme": "background-2"
+            "image": "shopify://shop_images/final-08-lifestyle.png",
+            "step_number": "01",
+            "title": "Wet",
+            "text": "Get the Polish wet and add your favorite body wash."
           }
         },
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-2": {
-          "type": "image_slide",
+        "step_2": {
+          "type": "step",
           "settings": {
-            "link": "",
-            "description": "",
-            "desc_alignment": "center",
-            "desc_color_scheme": "background-2"
+            "image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
+            "step_number": "02",
+            "title": "Glide",
+            "text": "Scrub in gentle circular motions. The bristles do the work."
           }
         },
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-3": {
-          "type": "image_slide",
+        "step_3": {
+          "type": "step",
           "settings": {
-            "link": "",
-            "description": "",
-            "desc_alignment": "center",
-            "desc_color_scheme": "background-2"
-          }
-        },
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-4": {
-          "type": "image_slide",
-          "settings": {
-            "link": "",
-            "description": "",
-            "desc_alignment": "center",
-            "desc_color_scheme": "background-2"
+            "image": "shopify://shop_images/final-05-gunkfree.png",
+            "step_number": "03",
+            "title": "Rinse",
+            "text": "Rinse clean in seconds and hang it by the hook."
           }
         }
       },
       "block_order": [
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-1",
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-2",
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-3",
-        "template--21507361800487__eba88da5-80ac-47fc-aa75-997cfe7b2e59-image_slide-4"
+        "step_1",
+        "step_2",
+        "step_3"
       ],
       "settings": {
-        "display_id": false,
-        "visibility": "always-display",
-        "title": "Image/Video Slider",
-        "title_highlight_1": "solid-color",
-        "title_highlight_1_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_1_bg-color": "#f9efff",
-        "title_highlight_1_color": "#6d388b",
-        "highlighted-1_border_radius": 8,
-        "highlighted-1_border_width": 0,
-        "highlighted-1_border": "solid",
-        "highlighted-1_border_color": "#6d388b",
-        "highlighted-1_padding-block": 0.3,
-        "highlighted-1_padding-inline": 0.3,
-        "title_highlight_1_underline-thickness": 2,
-        "title_highlight_1_underline-color": "#6d388b",
-        "title_highlight_1_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_1_underline-color-position": 25,
-        "title_highlight_1_handwritten-color": "#6d388b",
-        "title_highlight_1_handwritten-stroke-width": 3,
-        "title_highlight_1_handwritten-position": 60,
-        "title_highlight_2": "none",
-        "title_highlight_2_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_2_bg-color": "#f9efff",
-        "title_highlight_2_color": "#6d388b",
-        "highlighted-2_border_radius": 8,
-        "highlighted-2_border_width": 0,
-        "highlighted-2_border": "solid",
-        "highlighted-2_border_color": "#6d388b",
-        "highlighted-2_padding-block": 0.3,
-        "highlighted-2_padding-inline": 0.3,
-        "title_highlight_2_underline-thickness": 2,
-        "title_highlight_2_underline-color": "#6d388b",
-        "title_highlight_2_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_2_underline-color-position": 25,
-        "title_highlight_2_handwritten-color": "#6d388b",
-        "title_highlight_2_handwritten-stroke-width": 3,
-        "title_highlight_2_handwritten-position": 60,
-        "heading_size": "h1",
-        "custom_desktop_size": 39,
-        "custom_mobile_size": 28,
-        "color_scheme": "background-1",
-        "custom_colors_background": "#ffffff",
-        "custom_gradient_background": "",
-        "custom_colors_text": "#121212",
-        "pattern_bg": "none",
-        "pattern_color": "#6d388b",
-        "pattern_size": 20,
-        "pattern_thickness": 2,
-        "pattern_angle": 45,
-        "pattern_opacity_mode": "low",
-        "pattern_opacity_low": 7,
-        "pattern_opacity_normal": 80,
-        "type": "slide",
-        "drag": "enabled",
-        "autoplay": false,
-        "autoplay_speed": 5,
-        "center_mode": false,
-        "arrows_color_scheme": "inverse",
-        "transparent_arrows": false,
-        "dots_color_scheme": "inverse",
-        "desktop_page_width": "normal",
-        "desktop_border_radius": 0,
-        "slides_desktop": 3,
-        "per_move_desktop": 1,
-        "desktop_spacing": 28,
-        "desktop_side_padding": 0,
-        "desktop_padding_calc": true,
-        "desktop_adaptive_height": false,
-        "desktop_dots_position": "under",
-        "desktop_arrows_position": "sides",
-        "mobile_full_page": false,
-        "mobile_border_radius": 0,
-        "slides_mobile": 2,
-        "per_move_mobile": 1,
-        "mobile_spacing": 12,
-        "mobile_side_padding": 0,
-        "mobile_padding_calc": true,
-        "mobile_adaptive_height": false,
-        "mobile_dots_position": "under",
-        "mobile_arrows_position": "sides",
+        "badge_text": "THE RITUAL",
+        "heading_main": "Three steps.",
+        "heading_accent": "Every shower.",
+        "section_bg": "#FAF7F2",
         "padding_top": 36,
         "padding_bottom": 36
       }
     },
-    "4fc05ee5-1c30-4863-b88f-81cb6fa7c41a": {
-      "type": "icons-with-content",
-      "blocks": {
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-icon-1": {
-          "type": "icon",
-          "settings": {
-            "icon": "check_circle",
-            "filled_icon": false,
-            "title": "Icon with text",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>"
-          }
-        },
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-icon-2": {
-          "type": "icon",
-          "settings": {
-            "icon": "check_circle",
-            "filled_icon": false,
-            "title": "Icon with text",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>"
-          }
-        },
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-icon-3": {
-          "type": "icon",
-          "settings": {
-            "icon": "check_circle",
-            "filled_icon": false,
-            "title": "Icon with text",
-            "text": "<p>Pair text with an icon to focus on your chosen product, collection, or blog post</p>"
-          }
-        },
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-heading-1": {
-          "type": "heading",
-          "settings": {
-            "title": "Content heading",
-            "title_highlight_color": "#6d388b",
-            "heading_size": "h1"
-          }
-        },
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-text-1": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Pair icons with content to focus on your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>",
-            "text_style": "body"
-          }
-        },
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-button-1": {
-          "type": "button",
-          "settings": {
-            "button_label": "Button label",
-            "button_link": "",
-            "button_style_secondary": false
-          }
-        }
-      },
-      "block_order": [
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-icon-1",
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-icon-2",
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-icon-3",
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-heading-1",
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-text-1",
-        "template--21507361800487__4fc05ee5-1c30-4863-b88f-81cb6fa7c41a-button-1"
-      ],
+    "taurra_problem": {
+      "type": "taurra-problem",
       "settings": {
-        "display_id": false,
-        "visibility": "always-display",
-        "color_scheme": "background-1",
-        "custom_colors_background": "#ffffff",
-        "custom_gradient_background": "",
-        "custom_colors_text": "#2e2a39",
-        "custom_colors_solid_button_background": "#dd1d1d",
-        "custom_colors_solid_button_text": "#ffffff",
-        "custom_colors_outline_button": "#dd1d1d",
-        "pattern_bg": "none",
-        "pattern_color": "#6d388b",
-        "pattern_size": 20,
-        "pattern_thickness": 2,
-        "pattern_angle": 45,
-        "pattern_opacity_mode": "low",
-        "pattern_opacity_low": 7,
-        "pattern_opacity_normal": 80,
-        "icon_size": "m",
-        "icon_position": "next-to-title",
-        "icon_color": "accent-1",
-        "icon_heading_size": "h3",
-        "icon_text_alignment": "left",
-        "icons_desktop_layout": "1-column",
-        "icons_mobile_layout": "1-column",
-        "desktop_content_alignment": "left",
-        "layout": "image_first",
-        "mobile_layout": "text_first",
-        "hide_content_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "label": "THE PROBLEM",
+        "heading": "Your loofah is alive.",
+        "text": "Loofahs trap moisture, dead skin, and bacteria in their fibers. In 24 hours a damp loofah can start growing mold. The Polish is non-porous silicone — nothing gets in, nothing grows. Rinse it, hang it, done.",
+        "stat_1_value": "72H",
+        "stat_1_text": "first mold growth on a damp loofah",
+        "stat_2_value": "30X",
+        "stat_2_text": "bacteria vs fresh silicone",
+        "stat_3_value": "60S",
+        "stat_3_text": "to rinse The Polish clean",
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
-    "55bd100e-3bbd-426c-a5cf-eed7b2a3706f": {
-      "type": "testimonials",
-      "blocks": {
-        "template--21507361800487__55bd100e-3bbd-426c-a5cf-eed7b2a3706f-column-1": {
-          "type": "column",
-          "settings": {
-            "star_rating": 5,
-            "title": "Heading",
-            "text": "<p>Share positive thoughts and feedback from your customer..</p>",
-            "author": "<em><strong>Author</strong></em>"
-          }
-        },
-        "template--21507361800487__55bd100e-3bbd-426c-a5cf-eed7b2a3706f-column-2": {
-          "type": "column",
-          "settings": {
-            "star_rating": 5,
-            "title": "Heading",
-            "text": "<p>Share positive thoughts and feedback from your customer..</p>",
-            "author": "<em><strong>Author</strong></em>"
-          }
-        },
-        "template--21507361800487__55bd100e-3bbd-426c-a5cf-eed7b2a3706f-column-3": {
-          "type": "column",
-          "settings": {
-            "star_rating": 5,
-            "title": "Heading",
-            "text": "<p>Share positive thoughts and feedback from your customer..</p>",
-            "author": "<em><strong>Author</strong></em>"
-          }
-        }
-      },
-      "block_order": [
-        "template--21507361800487__55bd100e-3bbd-426c-a5cf-eed7b2a3706f-column-1",
-        "template--21507361800487__55bd100e-3bbd-426c-a5cf-eed7b2a3706f-column-2",
-        "template--21507361800487__55bd100e-3bbd-426c-a5cf-eed7b2a3706f-column-3"
-      ],
+    "taurra_guarantee_new": {
+      "type": "taurra-guarantee-banner",
       "settings": {
-        "display_id": false,
-        "visibility": "always-display",
-        "title": "Testimonials",
-        "title_highlight_1": "solid-color",
-        "title_highlight_1_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_1_bg-color": "#f9efff",
-        "title_highlight_1_color": "#6d388b",
-        "highlighted-1_border_radius": 8,
-        "highlighted-1_border_width": 0,
-        "highlighted-1_border": "solid",
-        "highlighted-1_border_color": "#6d388b",
-        "highlighted-1_padding-block": 0.3,
-        "highlighted-1_padding-inline": 0.3,
-        "title_highlight_1_underline-thickness": 2,
-        "title_highlight_1_underline-color": "#6d388b",
-        "title_highlight_1_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_1_underline-color-position": 25,
-        "title_highlight_1_handwritten-color": "#6d388b",
-        "title_highlight_1_handwritten-stroke-width": 3,
-        "title_highlight_1_handwritten-position": 60,
-        "title_highlight_2": "none",
-        "title_highlight_2_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_2_bg-color": "#f9efff",
-        "title_highlight_2_color": "#6d388b",
-        "highlighted-2_border_radius": 8,
-        "highlighted-2_border_width": 0,
-        "highlighted-2_border": "solid",
-        "highlighted-2_border_color": "#6d388b",
-        "highlighted-2_padding-block": 0.3,
-        "highlighted-2_padding-inline": 0.3,
-        "title_highlight_2_underline-thickness": 2,
-        "title_highlight_2_underline-color": "#6d388b",
-        "title_highlight_2_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_2_underline-color-position": 25,
-        "title_highlight_2_handwritten-color": "#6d388b",
-        "title_highlight_2_handwritten-stroke-width": 3,
-        "title_highlight_2_handwritten-position": 60,
-        "heading_size": "h1",
-        "custom_desktop_size": 39,
-        "custom_mobile_size": 28,
-        "text": "",
-        "color_scheme": "background-1",
-        "custom_colors_background": "#ffffff",
-        "custom_gradient_background": "",
-        "custom_colors_text": "#2e2a39",
-        "pattern_bg": "none",
-        "pattern_color": "#6d388b",
-        "pattern_size": 20,
-        "pattern_thickness": 2,
-        "pattern_angle": 45,
-        "pattern_opacity_mode": "low",
-        "pattern_opacity_low": 7,
-        "pattern_opacity_normal": 80,
-        "image_width": "full",
-        "image_ratio": "square",
-        "column_alignment": "center",
-        "show_stars": true,
-        "inactive_stars_style": "solid",
-        "star_color": "#ffcc00",
-        "bg_star_color": "#ececec",
-        "show_quotes": true,
-        "quotes_color_scheme": "accent-2",
-        "cards_color_scheme": "bg-overlay",
-        "custom_cards_colors_background": "#f3f3f3",
-        "custom_cards_gradient_background": "",
-        "custom_cards_colors_text": "#2e2a39",
-        "type": "slide",
-        "autoplay": false,
-        "autoplay_speed": 5,
-        "arrows_color_scheme": "inverse",
-        "transparent_arrows": true,
-        "dots_color_scheme": "inverse",
-        "desktop_full_page": false,
-        "columns_desktop": 3,
-        "slider_desktop": false,
-        "per_move_desktop": 1,
-        "desktop_spacing": 40,
-        "desktop_side_padding": 0,
-        "desktop_padding_calc": true,
-        "desktop_adaptive_height": false,
-        "desktop_dots_position": "under",
-        "desktop_arrows_position": "sides",
-        "slider_mobile": true,
-        "enable_mobile_preview": false,
-        "mobile_adaptive_height": false,
-        "mobile_dots_position": "under",
-        "mobile_arrows_position": "under",
+        "heading": "30-Day Money-Back Guarantee",
+        "text": "If you don't love how The Polish feels or how clean it stays, email us — we'll refund every penny. No restocking fee, no questions.",
+        "button_label": "",
+        "button_link": "",
+        "card_bg": "#FAF7F2",
+        "section_bg": "#FFFFFF",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -1579,10 +1104,13 @@
   },
   "order": [
     "main",
-    "related-products",
-    "custom_columns_new_dBCjfR",
-    "eba88da5-80ac-47fc-aa75-997cfe7b2e59",
-    "4fc05ee5-1c30-4863-b88f-81cb6fa7c41a",
-    "55bd100e-3bbd-426c-a5cf-eed7b2a3706f"
+    "taurra_cmp_pro",
+    "taurra_testi_pro",
+    "taurra_ritual",
+    "taurra_problem",
+    "taurra_guarantee_new",
+    "taurra_5reasons",
+    "taurra_statsbar",
+    "related-products"
   ]
 }

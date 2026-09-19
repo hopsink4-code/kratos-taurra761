@@ -1,0 +1,288 @@
+{%- comment -%}
+  Taurra Problem — emotional contrast band
+  Full-width onyx band with bone copy and clay stat chips: the moody
+  counterpoint between the Ritual and the Guarantee banner. All styles are
+  scoped to .tpr--{{ section.id }} so instances cannot clash.
+{%- endcomment -%}
+
+{%- capture tpr_scope -%}.tpr--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  {{ tpr_scope }} {
+    --tpr-clay: #b98b6f;
+    --tpr-onyx: #26241f;
+    --tpr-chip: #33302a;
+    --tpr-bone: #faf7f2;
+    background-color: var(--tpr-onyx);
+    color: var(--tpr-bone);
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  {{ tpr_scope }} .tpr__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tpr_scope }} .tpr__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {{ tpr_scope }} .tpr__head {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  {{ tpr_scope }} .tpr__label {
+    display: inline-block;
+    margin: 0 0 15px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.4);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.12);
+    color: var(--tpr-clay);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  {{ tpr_scope }} .tpr__heading {
+    margin: 0;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(32px, 4.2vw, 50px);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--tpr-bone);
+  }
+  {{ tpr_scope }} .tpr__text {
+    max-width: 640px;
+    margin: 15px auto 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: rgba(250, 247, 242, 0.75);
+  }
+
+  {{ tpr_scope }} .tpr__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 940px;
+    margin: 30px auto 0;
+    padding: 0;
+    list-style: none;
+  }
+  {{ tpr_scope }} .tpr__chip {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 13px 21px;
+    background-color: var(--tpr-chip);
+    border-radius: 16px;
+  }
+  {{ tpr_scope }} .tpr__chip-value {
+    flex: none;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1;
+    color: var(--tpr-clay);
+  }
+  {{ tpr_scope }} .tpr__chip-text {
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    line-height: 1.45;
+    color: rgba(250, 247, 242, 0.72);
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ tpr_scope }} .tpr__heading {
+      font-size: clamp(27px, 7.4vw, 36px);
+    }
+    {{ tpr_scope }} .tpr__text {
+      font-size: 14.5px;
+    }
+    {{ tpr_scope }} .tpr__chips {
+      gap: 9px;
+      margin-top: 24px;
+    }
+    {{ tpr_scope }} .tpr__chip {
+      padding: 12px 15px;
+      border-radius: 14px;
+    }
+    {{ tpr_scope }} .tpr__chip-value {
+      font-size: 21px;
+    }
+    {{ tpr_scope }} .tpr__chip-text {
+      font-size: 12.5px;
+    }
+  }
+</style>
+
+<div class="tpr tpr--{{ section.id }}">
+  <div class="page-width tpr__inner">
+    <div class="tpr__head">
+      {%- if section.settings.label != blank -%}
+        <span class="tpr__label">{{ section.settings.label | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="tpr__heading">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="tpr__text">{{ section.settings.text | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.stat_1_value != blank or section.settings.stat_2_value != blank or section.settings.stat_3_value != blank -%}
+      <ul class="tpr__chips">
+        {%- if section.settings.stat_1_value != blank or section.settings.stat_1_text != blank -%}
+          <li class="tpr__chip">
+            {%- if section.settings.stat_1_value != blank -%}
+              <span class="tpr__chip-value">{{ section.settings.stat_1_value | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.stat_1_text != blank -%}
+              <span class="tpr__chip-text">{{ section.settings.stat_1_text | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+        {%- if section.settings.stat_2_value != blank or section.settings.stat_2_text != blank -%}
+          <li class="tpr__chip">
+            {%- if section.settings.stat_2_value != blank -%}
+              <span class="tpr__chip-value">{{ section.settings.stat_2_value | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.stat_2_text != blank -%}
+              <span class="tpr__chip-text">{{ section.settings.stat_2_text | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+        {%- if section.settings.stat_3_value != blank or section.settings.stat_3_text != blank -%}
+          <li class="tpr__chip">
+            {%- if section.settings.stat_3_value != blank -%}
+              <span class="tpr__chip-value">{{ section.settings.stat_3_value | escape }}</span>
+            {%- endif -%}
+            {%- if section.settings.stat_3_text != blank -%}
+              <span class="tpr__chip-text">{{ section.settings.stat_3_text | escape }}</span>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Taurra Problem",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Label",
+      "default": "THE PROBLEM"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your loofah is alive."
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "Loofahs trap moisture, dead skin, and bacteria in their fibers. In 24 hours a damp loofah can start growing mold. The Polish is non-porous silicone — nothing gets in, nothing grows. Rinse it, hang it, done."
+    },
+    {
+      "type": "header",
+      "content": "Stat chips"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 value",
+      "default": "72H"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_text",
+      "label": "Stat 1 text",
+      "default": "first mold growth on a damp loofah"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Stat 2 value",
+      "default": "30X"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_text",
+      "label": "Stat 2 text",
+      "default": "bacteria vs fresh silicone"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Stat 3 value",
+      "default": "60S"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_text",
+      "label": "Stat 3 text",
+      "default": "to rinse The Polish clean"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Problem"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
