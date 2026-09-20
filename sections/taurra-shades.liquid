@@ -264,7 +264,7 @@
       <ul class="tsd__grid">
         {%- for block in section.blocks -%}
           <li class="tsd__grid-item">
-            <a class="tsd__card" href="{{ tsd_link }}" {{ block.shopify_attributes }}>
+            <a class="tsd__card" href="{{ block.settings.link | default: tsd_link }}" {{ block.shopify_attributes }}>
               <span class="tsd__swatch-wrap">
                 {%- if block.settings.image != blank -%}
                   {%- assign tsd_image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio -%}
@@ -408,6 +408,12 @@
       "name": "Shade",
       "limit": 3,
       "settings": [
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Shade link",
+          "info": "Per-shade URL, e.g. product page with ?variant=ID to land on that color."
+        },
         {
           "type": "image_picker",
           "id": "image",
