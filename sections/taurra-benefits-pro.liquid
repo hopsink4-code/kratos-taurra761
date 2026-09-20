@@ -6,6 +6,9 @@
   and a short description, joined to the product by a thin clay line
   ending in a small dot. Below 990px the render stacks on top and the
   callouts become a centered 2x2 grid with no connecting lines.
+  The desktop canvas is a 3x3 CSS grid (stage spans all rows in the
+  middle column, callouts in the side columns) so the section auto-sizes
+  to its content — no absolute offsets, nothing can clip.
   Purely static: no JavaScript. All styles are scoped to
   .tbp--{{ section.id }} so instances cannot clash.
 {%- endcomment -%}
@@ -75,10 +78,6 @@
     color: var(--tbp-clay);
   }
 
-  {{ tbp_scope }} .tbp__canvas {
-    position: relative;
-  }
-
   {{ tbp_scope }} .tbp__stage {
     position: relative;
     z-index: 1;
@@ -142,7 +141,7 @@
     line-height: 1.55;
     color: rgba(38, 36, 31, 0.9);
     display: -webkit-box;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
@@ -170,45 +169,63 @@
 
   @media screen and (min-width: 990px) {
     {{ tbp_scope }} .tbp__canvas {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr);
+      grid-template-rows: repeat(3, auto);
+      column-gap: 40px;
       max-width: 920px;
       margin: 0 auto;
     }
     {{ tbp_scope }} .tbp__stage {
+      grid-column: 2;
+      grid-row: 1 / 4;
+      align-self: center;
       width: 420px;
       max-width: none;
+      margin: 0;
     }
     {{ tbp_scope }} .tbp__callouts {
-      display: block;
+      display: contents;
       max-width: none;
       margin: 0;
     }
 
     {{ tbp_scope }} .tbp__callout {
-      position: absolute;
-      width: 200px;
+      position: relative;
+      width: min(210px, 100%);
       z-index: 2;
     }
     {{ tbp_scope }} .tbp__callout--1,
     {{ tbp_scope }} .tbp__callout--3 {
-      right: calc(50% + 220px);
+      justify-self: end;
       align-items: flex-end;
       text-align: right;
     }
     {{ tbp_scope }} .tbp__callout--2,
     {{ tbp_scope }} .tbp__callout--4 {
-      left: calc(50% + 220px);
+      justify-self: start;
+      align-items: flex-start;
+      text-align: left;
     }
     {{ tbp_scope }} .tbp__callout--1 {
-      top: 9px;
+      grid-row: 1;
+      grid-column: 1;
+      align-self: start;
     }
     {{ tbp_scope }} .tbp__callout--2 {
-      top: 9px;
+      grid-row: 1;
+      grid-column: 3;
+      align-self: start;
     }
     {{ tbp_scope }} .tbp__callout--3 {
-      bottom: 9px;
+      grid-row: 3;
+      grid-column: 1;
+      align-self: end;
     }
     {{ tbp_scope }} .tbp__callout--4 {
-      bottom: 9px;
+      grid-row: 3;
+      grid-column: 3;
+      align-self: end;
     }
 
     {{ tbp_scope }} .tbp__callout-media img,
@@ -223,14 +240,14 @@
       content: '';
       position: absolute;
       top: 56px;
-      right: -88px;
-      width: 88px;
+      right: -72px;
+      width: 72px;
       height: 8px;
       background-image:
-        radial-gradient(circle at 84px 50%, var(--tbp-clay) 0, var(--tbp-clay) 4px, rgba(0, 0, 0, 0) 4.5px),
+        radial-gradient(circle at 68px 50%, var(--tbp-clay) 0, var(--tbp-clay) 4px, rgba(0, 0, 0, 0) 4.5px),
         linear-gradient(var(--tbp-clay), var(--tbp-clay));
       background-repeat: no-repeat;
-      background-size: 88px 8px, 78px 1px;
+      background-size: 72px 8px, 64px 1px;
       background-position: 0 0, 0 50%;
       transform-origin: left center;
     }
@@ -239,28 +256,28 @@
       content: '';
       position: absolute;
       top: 56px;
-      left: -88px;
-      width: 88px;
+      left: -72px;
+      width: 72px;
       height: 8px;
       background-image:
         radial-gradient(circle at 4px 50%, var(--tbp-clay) 0, var(--tbp-clay) 4px, rgba(0, 0, 0, 0) 4.5px),
         linear-gradient(var(--tbp-clay), var(--tbp-clay));
       background-repeat: no-repeat;
-      background-size: 88px 8px, 78px 1px;
-      background-position: 0 0, 10px 50%;
+      background-size: 72px 8px, 64px 1px;
+      background-position: 0 0, 8px 50%;
       transform-origin: right center;
     }
     {{ tbp_scope }} .tbp__callout--1::after {
-      transform: rotate(16deg);
+      transform: rotate(12deg);
     }
     {{ tbp_scope }} .tbp__callout--2::after {
-      transform: rotate(20deg);
+      transform: rotate(-12deg);
     }
     {{ tbp_scope }} .tbp__callout--3::after {
-      transform: rotate(-18deg);
+      transform: rotate(-12deg);
     }
     {{ tbp_scope }} .tbp__callout--4::after {
-      transform: rotate(10deg);
+      transform: rotate(12deg);
     }
   }
 
