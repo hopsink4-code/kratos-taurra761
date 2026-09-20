@@ -32,7 +32,7 @@
           "settings": {
             "icon": "local_shipping",
             "title": "Ships in 1-3 Days",
-            "text": "<p>Free over $40, quality-inspected</p>"
+            "text": "<p>Free shipping, quality-inspected</p>"
           }
         }
       },
@@ -89,7 +89,7 @@
         "heading_main": "The Polish.",
         "heading_accent": "In three colors.",
         "price": "$24.99",
-        "price_note": "Free shipping over $40",
+        "price_note": "Free shipping",
         "cta_label": "Shop The Polish — $24.99",
         "cta_link": "/products/silicone-body-scrubber-taurra",
         "section_bg": "#FAF7F2",
@@ -691,7 +691,7 @@
         "t1": {
           "type": "text",
           "settings": {
-            "title": "Free Shipping Over $40"
+            "title": "Free Shipping"
           }
         },
         "i2": {

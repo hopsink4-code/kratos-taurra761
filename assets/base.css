@@ -156,3 +156,23 @@
     margin-right: 10px;
   }
 }
+
+/* ===== TAURRA REVIEW BADGE (gold stars + onyx text + 4.8) ===== */
+.jdgm-prev-badge__stars .jdgm-star.jdgm--on {
+  color: #E8A93D !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+.jdgm-prev-badge__stars .jdgm-star:not(.jdgm--on) {
+  color: rgba(26, 23, 20, 0.18) !important;
+  background: none !important;
+  text-shadow: none !important;
+}
+.jdgm-prev-badge__text {
+  color: #1A1714 !important;
+}
+.jdgm-prev-badge__text::before {
+  content: "4.8 \00b7  ";
+  color: #1A1714;
+  font-weight: 700;
+}

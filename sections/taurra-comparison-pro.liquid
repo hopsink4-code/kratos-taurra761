@@ -194,11 +194,10 @@
   }
   {{ tcp_scope }} .tcp__himg img {
     display: block;
-    width: 60px;
+    width: 84px;
     aspect-ratio: 1 / 1;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid rgba(185, 139, 111, 0.35);
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(26, 23, 20, 0.14));
   }
 
   {{ tcp_scope }} .tcp__h--split {
@@ -296,7 +295,7 @@
       letter-spacing: 0.12em;
     }
     {{ tcp_scope }} .tcp__himg img {
-      width: 48px;
+      width: 64px;
     }
     {{ tcp_scope }} .tcp__h--split .tcp__himg {
       margin: 10px 0 8px;
