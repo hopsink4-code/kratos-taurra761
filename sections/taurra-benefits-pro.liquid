@@ -1,0 +1,550 @@
+{%- comment -%}
+  Taurra Benefits Pro — interactive hotspot benefits section
+  Large product render with clickable pulsing hotspot dots; the right-hand
+  detail panel shows the active feature's circular close-up, title and copy
+  and swaps with a soft fade-up. Mobile stacks the panel under the image.
+  All styles are scoped to .tbp--{{ section.id }} and the JS runs in an IIFE
+  keyed to the same class, so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign tbp_main = section.settings.main_image
+-%}
+
+{%- capture tbp_scope -%}.tbp--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  {{ tbp_scope }} {
+    --tbp-clay: #b98b6f;
+    --tbp-clay-dark: #a67856;
+    --tbp-onyx: #26241f;
+    --tbp-bone: #faf7f2;
+    background-color: {{ section.settings.section_bg }};
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  {{ tbp_scope }} .tbp__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tbp_scope }} .tbp__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {{ tbp_scope }} .tbp__head {
+    max-width: 660px;
+    margin: 0 auto 33px;
+    text-align: center;
+  }
+  {{ tbp_scope }} .tbp__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    background-color: var(--tbp-clay);
+    color: var(--tbp-bone);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  {{ tbp_scope }} .tbp__heading {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--tbp-onyx);
+  }
+  {{ tbp_scope }} .tbp__heading-accent {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tbp-clay);
+  }
+
+  {{ tbp_scope }} .tbp__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 30px;
+  }
+
+  {{ tbp_scope }} .tbp__stage {
+    position: relative;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  {{ tbp_scope }} .tbp__stage-media {
+    margin: 0;
+  }
+  {{ tbp_scope }} .tbp__stage-media img,
+  {{ tbp_scope }} .tbp__stage-media svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  {{ tbp_scope }} .tbp__dot {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transform: translate(-50%, -50%);
+  }
+  {{ tbp_scope }} .tbp__dot:focus-visible {
+    outline: 2px solid var(--tbp-clay);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  {{ tbp_scope }} .tbp__dot-core {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--tbp-bone);
+    border-radius: 999px;
+    background-color: var(--tbp-clay);
+    box-shadow: 0 3px 9px -3px rgba(38, 36, 31, 0.4);
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+  {{ tbp_scope }} .tbp__dot:hover .tbp__dot-core,
+  {{ tbp_scope }} .tbp__dot:focus-visible .tbp__dot-core {
+    background-color: var(--tbp-clay-dark);
+    transform: scale(1.12);
+  }
+  {{ tbp_scope }} .tbp__dot.is-active .tbp__dot-core {
+    background-color: var(--tbp-clay-dark);
+    animation: tbp-pulse-{{ section.id }} 2s ease-in-out infinite;
+  }
+  {{ tbp_scope }} .tbp__dot.is-active::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: calc(50% + 17px);
+    width: 33px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(185, 139, 111, 0.7), rgba(185, 139, 111, 0));
+  }
+
+  @keyframes tbp-pulse-{{ section.id }} {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  {{ tbp_scope }} .tbp__panel {
+    position: relative;
+  }
+  {{ tbp_scope }} .tbp__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  {{ tbp_scope }} .tbp__item.is-active {
+    animation: tbp-in-{{ section.id }} 0.36s ease both;
+  }
+
+  @keyframes tbp-in-{{ section.id }} {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  {{ tbp_scope }} .tbp__item-media {
+    margin: 0 0 18px;
+  }
+  {{ tbp_scope }} .tbp__item-media img,
+  {{ tbp_scope }} .tbp__item-media svg {
+    display: block;
+    width: 140px;
+    height: 140px;
+    border: 2px solid var(--tbp-clay);
+    border-radius: 999px;
+    object-fit: cover;
+    background-color: #ffffff;
+  }
+  {{ tbp_scope }} .tbp__item-title {
+    margin: 0 0 9px;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    color: var(--tbp-onyx);
+  }
+  {{ tbp_scope }} .tbp__item-desc {
+    max-width: 390px;
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.65;
+    color: rgba(38, 36, 31, 0.9);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tbp_scope }} .tbp__grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 36px;
+    }
+    {{ tbp_scope }} .tbp__item-media img,
+    {{ tbp_scope }} .tbp__item-media svg {
+      width: 150px;
+      height: 150px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    {{ tbp_scope }} .tbp__item-media img,
+    {{ tbp_scope }} .tbp__item-media svg {
+      width: 180px;
+      height: 180px;
+    }
+    {{ tbp_scope }} .tbp__item-title {
+      font-size: 17px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ tbp_scope }} .tbp__head {
+      margin-bottom: 27px;
+    }
+    {{ tbp_scope }} .tbp__heading {
+      font-size: clamp(26px, 7vw, 34px);
+    }
+    {{ tbp_scope }} .tbp__item.is-active {
+      animation-name: tbp-in-mobile-{{ section.id }};
+    }
+  }
+
+  @keyframes tbp-in-mobile-{{ section.id }} {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ tbp_scope }} .tbp__dot-core {
+      transition: none;
+    }
+    {{ tbp_scope }} .tbp__dot.is-active .tbp__dot-core,
+    {{ tbp_scope }} .tbp__item.is-active {
+      animation: none;
+    }
+  }
+</style>
+
+<div class="tbp tbp--{{ section.id }}">
+  <div class="page-width tbp__inner">
+    {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+      <div class="tbp__head">
+        {%- if section.settings.badge_text != blank -%}
+          <span class="tbp__badge">{{ section.settings.badge_text | escape }}</span>
+        {%- endif -%}
+        <h2 class="tbp__heading">{% if section.settings.heading_main != blank %}<span class="tbp__heading-main">{{ section.settings.heading_main | escape }}</span> {% endif %}{% if section.settings.heading_accent != blank %}<span class="tbp__heading-accent">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h2>
+      </div>
+    {%- endif -%}
+
+    <div class="tbp__grid">
+      <div class="tbp__stage">
+        {%- if tbp_main != blank -%}
+          {%- assign tbp_main_height = tbp_main.width | divided_by: tbp_main.aspect_ratio -%}
+          <figure class="tbp__stage-media">
+            {{
+              tbp_main
+              | image_url: width: 1100
+              | image_tag:
+                loading: 'lazy',
+                width: tbp_main.width,
+                height: tbp_main_height,
+                widths: '400, 600, 800, 1100',
+                sizes: '(min-width: 990px) 46vw, (min-width: 750px) 48vw, calc(100vw - 40px)'
+            }}
+          </figure>
+        {%- else -%}
+          <figure class="tbp__stage-media">
+            {{ 'product-1' | placeholder_svg_tag: 'tbp__stage-placeholder' }}
+          </figure>
+        {%- endif -%}
+
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="tbp__dot{% if forloop.first %} is-active{% endif %}"
+            style="left: {{ block.settings.hotspot_x }}%; top: {{ block.settings.hotspot_y }}%;"
+            aria-label="Show feature: {{ block.settings.title | default: forloop.index | escape }}"
+            aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            aria-controls="tbp-item-{{ section.id }}-{{ forloop.index0 }}"
+            data-tbp-index="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <span class="tbp__dot-core"></span>
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="tbp__panel" role="region" aria-live="polite" aria-label="Feature details" id="tbp-panel-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          <div
+            class="tbp__item{% if forloop.first %} is-active{% endif %}"
+            id="tbp-item-{{ section.id }}-{{ forloop.index0 }}"
+            data-tbp-index="{{ forloop.index0 }}"
+            {% unless forloop.first %}hidden{% endunless %}
+          >
+            <figure class="tbp__item-media">
+              {%- if block.settings.image != blank -%}
+                {%- assign tbp_item_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio -%}
+                {{
+                  block.settings.image
+                  | image_url: width: 400
+                  | image_tag:
+                    loading: 'lazy',
+                    width: block.settings.image.width,
+                    height: tbp_item_height,
+                    widths: '180, 280, 400',
+                    sizes: '180px'
+                }}
+              {%- else -%}
+                {{ 'product-2' | placeholder_svg_tag: 'tbp__item-placeholder' }}
+              {%- endif -%}
+            </figure>
+            {%- if block.settings.title != blank -%}
+              <h3 class="tbp__item-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <p class="tbp__item-desc">{{ block.settings.description | escape }}</p>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.tbp--{{ section.id }}');
+    if (!root) return;
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.tbp__dot'));
+    var items = Array.prototype.slice.call(root.querySelectorAll('.tbp__item'));
+    if (!dots.length || dots.length !== items.length) return;
+
+    function activate(index) {
+      dots.forEach(function (dot, i) {
+        var on = i === index;
+        dot.classList.toggle('is-active', on);
+        dot.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      items.forEach(function (item, i) {
+        var on = i === index;
+        item.hidden = !on;
+        item.classList.toggle('is-active', on);
+      });
+    }
+
+    dots.forEach(function (dot, i) {
+      dot.addEventListener('click', function () {
+        activate(i);
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Benefits Pro",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "WHY IT'S BETTER"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "Explore The Polish."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "Feature by feature.",
+      "info": "Shown after the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Main product image",
+      "info": "Square render works best. Wire the Shopify Files hero render here after push."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "One or two sentences describing this feature."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Close-up image",
+          "info": "Square crop works best — shown as a circle."
+        },
+        {
+          "type": "range",
+          "id": "hotspot_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot horizontal position",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "hotspot_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot vertical position",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Benefits Pro",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Chevron Texture",
+            "description": "Raised V-pattern bristles deliver enhanced lather and gentle exfoliation.",
+            "hotspot_x": 55,
+            "hotspot_y": 40
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Hanging Hook",
+            "description": "Built-in hook lets it dry itself after every shower. Never sits in a wet puddle.",
+            "hotspot_x": 50,
+            "hotspot_y": 5
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Grip Pad",
+            "description": "Soft-touch center grip stays secure even with soapy hands.",
+            "hotspot_x": 50,
+            "hotspot_y": 60
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Bristle Edges",
+            "description": "Soft silicone nubs on the edges reach every contour.",
+            "hotspot_x": 30,
+            "hotspot_y": 45
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Hanging Hole",
+            "description": "Hang it anywhere — shower hook, towel ring, or drawer knob.",
+            "hotspot_x": 50,
+            "hotspot_y": 12
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
