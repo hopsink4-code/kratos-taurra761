@@ -1,362 +1,597 @@
 {%- comment -%}
-  Taurra Benefits Pro — MANSCAPED-style feature callout layout
-  One centered square product render with up to four feature callouts
-  always visible around it (upper-left, upper-right, lower-left,
-  lower-right on desktop). Each callout is a circular close-up, a title
-  and a short description, joined to the product by a thin clay line
-  ending in a small dot. Below 990px the render stacks on top and the
-  callouts become a centered 2x2 grid with no connecting lines.
-  The desktop canvas is a 3x3 CSS grid (stage spans all rows in the
-  middle column, callouts in the side columns) so the section auto-sizes
-  to its content — no absolute offsets, nothing can clip.
-  Purely static: no JavaScript. All styles are scoped to
-  .tbp--{{ section.id }} so instances cannot clash.
+  Taurra Benefits Pro — "Why It's Better" feature explorer.
+  Approved design: mockups/benefits-manscaped-v1.html (bone stage, v3).
+  One centered product cutout with a soft warm glow behind it and a diffuse
+  floor shadow, plus up to four numbered feature callouts (circular
+  close-ups) tied to the product by thin clay connector lines that end in
+  glowing dots at per-block hotspot coordinates (percent of the main image).
+  Desktop (>=990px) is a 3x3 CSS grid — callouts in rows 1 and 3 of the
+  side columns (minmax(0,1fr), so nothing can blow out), product spanning
+  all rows in the middle column. Below 990px the product stacks on top and
+  the callouts become a centered 2x2 grid with no connector lines.
+  Connector lines are drawn by a scoped IIFE as rotated segments from each
+  callout circle to its dot, recomputed on resize. Entrance motion is
+  opacity/transform only, staggered via IntersectionObserver, gated behind
+  a JS-added class so no-JS visitors see a fully rendered section, and
+  neutralized under prefers-reduced-motion.
+  Every class name is prefixed tbp--{{ section.id }} so instances cannot clash.
 {%- endcomment -%}
 
 {%- liquid
   assign tbp_main = section.settings.main_image
+  assign tbp_padding_top = section.settings.padding_top | times: 0.66 | round: 0
+  assign tbp_padding_bottom = section.settings.padding_bottom | times: 0.66 | round: 0
 -%}
-
-{%- capture tbp_scope -%}.tbp--{{ section.id }}{%- endcapture -%}
+{%- capture tbp_p -%}tbp--{{ section.id }}{%- endcapture -%}
+{%- capture tbp_ph -%}{{ tbp_p }}-placeholder{%- endcapture -%}
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
 
-  {{ tbp_scope }} {
-    --tbp-clay: #b98b6f;
-    --tbp-onyx: #26241f;
-    --tbp-bone: #faf7f2;
+  .{{ tbp_p }} {
+    --tbp-clay: #C46A4A;
+    --tbp-onyx: #1A1714;
+    --tbp-muted: rgba(26, 23, 20, 0.62);
+    --tbp-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tbp-serif: 'DM Serif Display', 'Playfair Display', Georgia, 'Times New Roman', serif;
     background-color: {{ section.settings.section_bg }};
+    color: var(--tbp-onyx);
+    font-family: var(--tbp-sans);
     display: block;
+    padding-top: {{ tbp_padding_top }}px;
+    padding-bottom: {{ tbp_padding_bottom }}px;
+    border-top: 1px solid rgba(26, 23, 20, 0.06);
     overflow: hidden;
     overflow: clip;
   }
 
-  {{ tbp_scope }} .tbp__inner {
-    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
-  }
-
-  @media screen and (min-width: 750px) {
-    {{ tbp_scope }} .tbp__inner {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
-    }
-  }
-
-  {{ tbp_scope }} .tbp__head {
-    max-width: 660px;
-    margin: 0 auto 33px;
+  /* ============ header ============ */
+  .{{ tbp_p }}-head {
+    max-width: 1440px;
+    margin: 0 auto 9px;
+    padding: 0 21px;
     text-align: center;
   }
-  {{ tbp_scope }} .tbp__badge {
+  .{{ tbp_p }}-badge {
     display: inline-block;
-    margin: 0 0 12px;
-    padding: 6px 15px;
-    border-radius: 999px;
-    background-color: var(--tbp-clay);
-    color: var(--tbp-bone);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    line-height: 1;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
+    color: #FAF7F2;
+    border: 1px solid rgba(196, 106, 74, 0.9);
+    border-radius: 999px;
+    padding: 8px 15px 7px;
+    background-color: var(--tbp-clay);
   }
-  {{ tbp_scope }} .tbp__heading {
-    margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 700;
-    font-size: clamp(30px, 3.4vw, 42px);
-    line-height: 1.14;
-    letter-spacing: -0.01em;
+  .{{ tbp_p }}-heading {
+    margin: 21px 0 0;
+    font-size: clamp(34px, 3.4vw, 50px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
     color: var(--tbp-onyx);
+    text-wrap: balance;
   }
-  {{ tbp_scope }} .tbp__heading-accent {
-    font-family: 'DM Serif Display', Georgia, serif;
+  .{{ tbp_p }}-heading em {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--tbp-serif);
     font-style: italic;
     font-weight: 400;
     color: var(--tbp-clay);
   }
 
-  {{ tbp_scope }} .tbp__stage {
+  /* ============ stage ============ */
+  .{{ tbp_p }}-canvas {
     position: relative;
-    z-index: 1;
-    max-width: 300px;
+    max-width: 1440px;
     margin: 0 auto;
-  }
-  {{ tbp_scope }} .tbp__stage-media {
-    margin: 0;
-  }
-  {{ tbp_scope }} .tbp__stage-media img,
-  {{ tbp_scope }} .tbp__stage-media svg {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-  }
-
-  {{ tbp_scope }} .tbp__callouts {
+    padding: 6px 21px 0;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 18px;
-    row-gap: 30px;
-    max-width: 600px;
-    margin: 30px auto 0;
+    gap: 30px 15px;
   }
 
-  {{ tbp_scope }} .tbp__callout {
+  .{{ tbp_p }}-wires {
+    display: none;
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .{{ tbp_p }}-wire {
+    position: absolute;
+    height: 1.5px;
+    border-radius: 999px;
+    background-color: rgba(196, 106, 74, 0.5);
+    transform-origin: 0 50%;
+  }
+
+  .{{ tbp_p }}-productwrap {
     position: relative;
+    grid-column: 1 / -1;
+    width: fit-content;
+    margin: 0 auto;
+  }
+  /* soft warm glow behind the product */
+  .{{ tbp_p }}-productwrap::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 49%;
+    width: 205%;
+    height: 150%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+      closest-side,
+      rgba(224, 186, 158, 0.34),
+      rgba(214, 166, 134, 0.14) 52%,
+      transparent 74%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* soft diffuse floor shadow */
+  .{{ tbp_p }}-productwrap::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 106%;
+    width: 112%;
+    height: 24%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(26, 23, 20, 0.16), transparent 72%),
+      radial-gradient(closest-side, rgba(196, 106, 74, 0.07), transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .{{ tbp_p }}-product {
+    position: relative;
+    z-index: 1;
+    width: min(64vw, 300px);
+    margin: 0 auto;
+  }
+  .{{ tbp_p }}-product img,
+  .{{ tbp_p }}-product svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 28px rgba(26, 23, 20, 0.16));
+  }
+
+  .{{ tbp_p }}-dot {
+    display: none;
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--tbp-clay);
+    border: 2px solid #FAF7F2;
+    box-shadow: 0 0 0 4px rgba(196, 106, 74, 0.16), 0 0 18px rgba(196, 106, 74, 0.55);
+    transform: translate(-50%, -50%);
+    z-index: 4;
+  }
+
+  /* ============ callouts ============ */
+  .{{ tbp_p }}-callout {
+    position: relative;
+    z-index: 5;
     display: flex;
     flex-direction: column;
     align-items: center;
+    gap: 12px;
+    margin: 0;
     text-align: center;
   }
-  {{ tbp_scope }} .tbp__callout-media {
-    margin: 0 0 9px;
-  }
-  {{ tbp_scope }} .tbp__callout-media img,
-  {{ tbp_scope }} .tbp__callout-media svg {
+  .{{ tbp_p }}-callout-img {
     display: block;
-    width: 80px;
-    height: 80px;
-    border: 2px solid var(--tbp-clay);
-    border-radius: 999px;
-    object-fit: cover;
-    background-color: #ffffff;
-  }
-  {{ tbp_scope }} .tbp__callout-title {
-    margin: 0 0 6px;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    line-height: 1.3;
-    letter-spacing: 0.01em;
-    color: var(--tbp-onyx);
-  }
-  {{ tbp_scope }} .tbp__callout-desc {
-    margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 400;
-    font-size: 12px;
-    line-height: 1.55;
-    color: rgba(38, 36, 31, 0.9);
-    display: -webkit-box;
-    -webkit-line-clamp: 3;
-    -webkit-box-orient: vertical;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
     overflow: hidden;
+    background-color: #ffffff;
+    border: 1px solid rgba(26, 23, 20, 0.08);
+    box-shadow: 0 16px 34px rgba(26, 23, 20, 0.16), 0 1px 2px rgba(26, 23, 20, 0.05);
+    transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+  }
+  .{{ tbp_p }}-callout-img img,
+  .{{ tbp_p }}-callout-img svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .{{ tbp_p }}-callout-body {
+    min-width: 0;
+  }
+  .{{ tbp_p }}-num {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--tbp-clay);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 6px;
+  }
+  .{{ tbp_p }}-title {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tbp-onyx);
+    text-wrap: balance;
+  }
+  .{{ tbp_p }}-desc {
+    margin: 6px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--tbp-muted);
+    text-wrap: pretty;
   }
 
-  @media screen and (min-width: 750px) {
-    {{ tbp_scope }} .tbp__stage {
-      max-width: 360px;
+  @media (hover: hover) {
+    .{{ tbp_p }}-callout:hover .{{ tbp_p }}-callout-img {
+      border-color: rgba(196, 106, 74, 0.5);
+      box-shadow: 0 20px 40px rgba(26, 23, 20, 0.18), 0 0 0 1px rgba(196, 106, 74, 0.3);
+      transform: translateY(-3px);
     }
-    {{ tbp_scope }} .tbp__callouts {
-      max-width: 640px;
-      row-gap: 33px;
+  }
+
+  /* ============ desktop stage (>=990px) ============ */
+  @media screen and (min-width: 990px) {
+    .{{ tbp_p }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-    {{ tbp_scope }} .tbp__callout-media img,
-    {{ tbp_scope }} .tbp__callout-media svg {
+
+    .{{ tbp_p }}-head {
+      margin-bottom: 9px;
+      padding: 0 24px;
+    }
+    .{{ tbp_p }}-badge {
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      padding: 9px 18px 8px;
+    }
+    .{{ tbp_p }}-heading {
+      margin-top: 27px;
+    }
+    .{{ tbp_p }}-heading em {
+      margin-top: 3px;
+    }
+
+    .{{ tbp_p }}-canvas {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-rows: auto minmax(294px, auto) auto;
+      column-gap: 48px;
+      padding: 0 65px 144px;
+      gap: 0;
+    }
+
+    .{{ tbp_p }}-wires {
+      display: block;
+    }
+    .{{ tbp_p }}-dot {
+      display: block;
+    }
+
+    .{{ tbp_p }}-productwrap {
+      grid-column: 2;
+      grid-row: 1 / -1;
+      align-self: start;
+      margin: 120px 0 0;
+      width: auto;
+    }
+    .{{ tbp_p }}-productwrap::before {
+      width: 253%;
+      height: 140%;
+    }
+    .{{ tbp_p }}-productwrap::after {
+      top: 111%;
+      width: 137%;
+      height: 22%;
+    }
+    .{{ tbp_p }}-product {
+      width: 364px;
+    }
+    .{{ tbp_p }}-product img,
+    .{{ tbp_p }}-product svg {
+      filter: drop-shadow(0 30px 42px rgba(26, 23, 20, 0.18));
+    }
+
+    .{{ tbp_p }}-callout {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      column-gap: 18px;
+      align-items: center;
+      width: min(100%, 330px);
+    }
+    .{{ tbp_p }}-callout-img {
       width: 96px;
       height: 96px;
     }
-    {{ tbp_scope }} .tbp__callout-title {
-      font-size: 16px;
-    }
-    {{ tbp_scope }} .tbp__callout-desc {
-      font-size: 13px;
-    }
-  }
-
-  @media screen and (min-width: 990px) {
-    {{ tbp_scope }} .tbp__canvas {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 420px minmax(0, 1fr);
-      grid-template-rows: repeat(3, auto);
-      column-gap: 40px;
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    {{ tbp_scope }} .tbp__stage {
-      grid-column: 2;
-      grid-row: 1 / 4;
-      align-self: center;
-      width: 420px;
-      max-width: none;
-      margin: 0;
-    }
-    {{ tbp_scope }} .tbp__callouts {
-      display: contents;
-      max-width: none;
-      margin: 0;
-    }
-
-    {{ tbp_scope }} .tbp__callout {
-      position: relative;
-      width: min(210px, 100%);
-      z-index: 2;
-    }
-    {{ tbp_scope }} .tbp__callout--1,
-    {{ tbp_scope }} .tbp__callout--3 {
-      justify-self: end;
-      align-items: flex-end;
+    .{{ tbp_p }}-callout--1,
+    .{{ tbp_p }}-callout--3 {
+      grid-template-columns: minmax(0, 1fr) 96px;
       text-align: right;
-    }
-    {{ tbp_scope }} .tbp__callout--2,
-    {{ tbp_scope }} .tbp__callout--4 {
       justify-self: start;
-      align-items: flex-start;
-      text-align: left;
     }
-    {{ tbp_scope }} .tbp__callout--1 {
+    .{{ tbp_p }}-callout--2,
+    .{{ tbp_p }}-callout--4 {
+      justify-self: end;
+    }
+    .{{ tbp_p }}-callout--1 .{{ tbp_p }}-callout-img,
+    .{{ tbp_p }}-callout--3 .{{ tbp_p }}-callout-img {
+      grid-column: 2;
       grid-row: 1;
-      grid-column: 1;
-      align-self: start;
     }
-    {{ tbp_scope }} .tbp__callout--2 {
+    .{{ tbp_p }}-callout--1 .{{ tbp_p }}-callout-body,
+    .{{ tbp_p }}-callout--3 .{{ tbp_p }}-callout-body {
+      grid-column: 1;
       grid-row: 1;
-      grid-column: 3;
-      align-self: start;
     }
-    {{ tbp_scope }} .tbp__callout--3 {
-      grid-row: 3;
+    .{{ tbp_p }}-callout--2 .{{ tbp_p }}-callout-img,
+    .{{ tbp_p }}-callout--4 .{{ tbp_p }}-callout-img {
       grid-column: 1;
-      align-self: end;
+      grid-row: 1;
     }
-    {{ tbp_scope }} .tbp__callout--4 {
-      grid-row: 3;
-      grid-column: 3;
-      align-self: end;
+    .{{ tbp_p }}-callout--2 .{{ tbp_p }}-callout-body,
+    .{{ tbp_p }}-callout--4 .{{ tbp_p }}-callout-body {
+      grid-column: 2;
+      grid-row: 1;
     }
 
-    {{ tbp_scope }} .tbp__callout-media img,
-    {{ tbp_scope }} .tbp__callout-media svg {
-      width: 120px;
-      height: 120px;
+    .{{ tbp_p }}-callout--1 {
+      grid-area: 1 / 1;
+      align-self: start;
+      margin-top: 150px;
+    }
+    .{{ tbp_p }}-callout--2 {
+      grid-area: 1 / 3;
+      align-self: start;
+      margin-top: 129px;
+    }
+    .{{ tbp_p }}-callout--3 {
+      grid-area: 3 / 1;
+      align-self: start;
+    }
+    .{{ tbp_p }}-callout--4 {
+      grid-area: 3 / 3;
+      align-self: start;
     }
 
-    {%- comment -%} Connecting line + 8px dot baked into one ::after per callout {%- endcomment -%}
-    {{ tbp_scope }} .tbp__callout--1::after,
-    {{ tbp_scope }} .tbp__callout--3::after {
-      content: '';
-      position: absolute;
-      top: 56px;
-      right: -72px;
-      width: 72px;
-      height: 8px;
-      background-image:
-        radial-gradient(circle at 68px 50%, var(--tbp-clay) 0, var(--tbp-clay) 4px, rgba(0, 0, 0, 0) 4.5px),
-        linear-gradient(var(--tbp-clay), var(--tbp-clay));
-      background-repeat: no-repeat;
-      background-size: 72px 8px, 64px 1px;
-      background-position: 0 0, 0 50%;
-      transform-origin: left center;
+    .{{ tbp_p }}-title {
+      font-size: 14px;
+      letter-spacing: 0.09em;
     }
-    {{ tbp_scope }} .tbp__callout--2::after,
-    {{ tbp_scope }} .tbp__callout--4::after {
-      content: '';
-      position: absolute;
-      top: 56px;
-      left: -72px;
-      width: 72px;
-      height: 8px;
-      background-image:
-        radial-gradient(circle at 4px 50%, var(--tbp-clay) 0, var(--tbp-clay) 4px, rgba(0, 0, 0, 0) 4.5px),
-        linear-gradient(var(--tbp-clay), var(--tbp-clay));
-      background-repeat: no-repeat;
-      background-size: 72px 8px, 64px 1px;
-      background-position: 0 0, 8px 50%;
-      transform-origin: right center;
-    }
-    {{ tbp_scope }} .tbp__callout--1::after {
-      transform: rotate(12deg);
-    }
-    {{ tbp_scope }} .tbp__callout--2::after {
-      transform: rotate(-12deg);
-    }
-    {{ tbp_scope }} .tbp__callout--3::after {
-      transform: rotate(-12deg);
-    }
-    {{ tbp_scope }} .tbp__callout--4::after {
-      transform: rotate(12deg);
+    .{{ tbp_p }}-desc {
+      margin-top: 6px;
+      font-size: 14.5px;
+      line-height: 1.55;
     }
   }
 
-  @media screen and (max-width: 749px) {
-    {{ tbp_scope }} .tbp__head {
-      margin-bottom: 27px;
+  /* ============ entrance motion (opacity/transform only) ============
+     Hidden states live under a JS-added modifier class so the section is
+     fully rendered when JavaScript is unavailable. */
+  @media (prefers-reduced-motion: no-preference) {
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease var(--d, 0s), transform 0.8s cubic-bezier(0.22, 0.61, 0.21, 1) var(--d, 0s);
     }
-    {{ tbp_scope }} .tbp__heading {
-      font-size: clamp(26px, 7vw, 34px);
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal--product {
+      opacity: 0;
+      transform: scale(0.955) translateY(10px);
+      transition: opacity 1s ease var(--d, 0s), transform 1s cubic-bezier(0.22, 0.61, 0.21, 1) var(--d, 0s);
+    }
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal--wire {
+      opacity: 0;
+      transform: none;
+      transition: opacity 1.1s ease var(--d, 0s);
+    }
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal--dot {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.35);
+      transition: opacity 0.5s ease var(--d, 0s), transform 0.5s cubic-bezier(0.34, 1.55, 0.5, 1) var(--d, 0s);
+    }
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal--product.in {
+      transform: none;
+    }
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal--wire.in {
+      opacity: 1;
+    }
+    .{{ tbp_p }}-anim .{{ tbp_p }}-reveal--dot.in {
+      transform: translate(-50%, -50%) scale(1);
     }
   }
 </style>
 
-<div class="tbp tbp--{{ section.id }}">
-  <div class="page-width tbp__inner">
-    {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
-      <div class="tbp__head">
-        {%- if section.settings.badge_text != blank -%}
-          <span class="tbp__badge">{{ section.settings.badge_text | escape }}</span>
-        {%- endif -%}
-        <h2 class="tbp__heading">{% if section.settings.heading_main != blank %}<span class="tbp__heading-main">{{ section.settings.heading_main | escape }}</span> {% endif %}{% if section.settings.heading_accent != blank %}<span class="tbp__heading-accent">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h2>
-      </div>
-    {%- endif -%}
+<section class="{{ tbp_p }}">
+  {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+    <header class="{{ tbp_p }}-head {{ tbp_p }}-reveal">
+      {%- if section.settings.badge_text != blank -%}
+        <span class="{{ tbp_p }}-badge">{{ section.settings.badge_text | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+        <h2 class="{{ tbp_p }}-heading">
+          {%- if section.settings.heading_main != blank -%}
+            <span>{{ section.settings.heading_main | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_accent != blank -%}
+            <em>{{ section.settings.heading_accent | escape }}</em>
+          {%- endif -%}
+        </h2>
+      {%- endif -%}
+    </header>
+  {%- endif -%}
 
-    <div class="tbp__canvas">
-      <div class="tbp__stage">
+  <div class="{{ tbp_p }}-canvas">
+    <div class="{{ tbp_p }}-wires {{ tbp_p }}-reveal {{ tbp_p }}-reveal--wire" style="--d: 550ms" aria-hidden="true"></div>
+
+    <div class="{{ tbp_p }}-productwrap">
+      <div class="{{ tbp_p }}-product {{ tbp_p }}-reveal {{ tbp_p }}-reveal--product" style="--d: 150ms">
         {%- if tbp_main != blank -%}
           {%- assign tbp_main_height = tbp_main.width | divided_by: tbp_main.aspect_ratio -%}
-          <figure class="tbp__stage-media">
-            {{
-              tbp_main
-              | image_url: width: 960
-              | image_tag:
-                loading: 'lazy',
-                width: tbp_main.width,
-                height: tbp_main_height,
-                widths: '300, 420, 640, 960',
-                sizes: '(min-width: 990px) 420px, (min-width: 750px) 360px, calc(100vw - 40px)'
-            }}
-          </figure>
+          {{
+            tbp_main
+            | image_url: width: 728
+            | image_tag:
+              loading: 'lazy',
+              width: tbp_main.width,
+              height: tbp_main_height,
+              widths: '364, 546, 728',
+              sizes: '(min-width: 990px) 364px, min(64vw, 300px)'
+          }}
         {%- else -%}
-          <figure class="tbp__stage-media">
-            {{ 'product-1' | placeholder_svg_tag: 'tbp__stage-placeholder' }}
-          </figure>
+          {{ 'product-1' | placeholder_svg_tag: tbp_ph }}
         {%- endif -%}
       </div>
-
-      <div class="tbp__callouts">
-        {%- for block in section.blocks -%}
-          <div class="tbp__callout tbp__callout--{{ forloop.index }}" {{ block.shopify_attributes }}>
-            <figure class="tbp__callout-media">
-              {%- if block.settings.image != blank -%}
-                {%- assign tbp_item_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio -%}
-                {{
-                  block.settings.image
-                  | image_url: width: 240
-                  | image_tag:
-                    loading: 'lazy',
-                    width: block.settings.image.width,
-                    height: tbp_item_height,
-                    widths: '160, 240',
-                    sizes: '120px'
-                }}
-              {%- else -%}
-                {{ 'product-2' | placeholder_svg_tag: 'tbp__item-placeholder' }}
-              {%- endif -%}
-            </figure>
-            {%- if block.settings.title != blank -%}
-              <h3 class="tbp__callout-title">{{ block.settings.title | escape }}</h3>
-            {%- endif -%}
-            {%- if block.settings.description != blank -%}
-              <p class="tbp__callout-desc">{{ block.settings.description | escape }}</p>
-            {%- endif -%}
-          </div>
-        {%- endfor -%}
-      </div>
+      {%- for block in section.blocks -%}
+        <span
+          class="{{ tbp_p }}-dot {{ tbp_p }}-reveal {{ tbp_p }}-reveal--dot"
+          style="left: {{ block.settings.hotspot_x }}%; top: {{ block.settings.hotspot_y }}%; --d: {{ forloop.index0 | times: 80 | plus: 700 }}ms"
+          aria-hidden="true"
+        ></span>
+      {%- endfor -%}
     </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign tbp_delay = forloop.index0 | times: 120 | plus: 300 -%}
+      <figure class="{{ tbp_p }}-callout {{ tbp_p }}-callout--{{ forloop.index }} {{ tbp_p }}-reveal" style="--d: {{ tbp_delay }}ms" {{ block.shopify_attributes }}>
+        <span class="{{ tbp_p }}-callout-img">
+          {%- if block.settings.image != blank -%}
+            {%- assign tbp_item_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio -%}
+            {{
+              block.settings.image
+              | image_url: width: 192
+              | image_tag:
+                loading: 'lazy',
+                width: block.settings.image.width,
+                height: tbp_item_height,
+                widths: '96, 192',
+                sizes: '(min-width: 990px) 96px, 84px'
+            }}
+          {%- else -%}
+            {{ 'product-2' | placeholder_svg_tag: tbp_ph }}
+          {%- endif -%}
+        </span>
+        <div class="{{ tbp_p }}-callout-body">
+          <span class="{{ tbp_p }}-num" aria-hidden="true">{{ forloop.index | prepend: '0' }}</span>
+          {%- if block.settings.title != blank -%}
+            <h3 class="{{ tbp_p }}-title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <p class="{{ tbp_p }}-desc">{{ block.settings.description | escape }}</p>
+          {%- endif -%}
+        </div>
+      </figure>
+    {%- endfor -%}
   </div>
-</div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.{{ tbp_p }}');
+    if (!root) return;
+
+    var P = '{{ tbp_p }}';
+    var canvas = root.querySelector('.' + P + '-canvas');
+    var wires = root.querySelector('.' + P + '-wires');
+    var tiles = root.querySelectorAll('.' + P + '-callout');
+    var dots = root.querySelectorAll('.' + P + '-dot');
+    var mq = window.matchMedia('(min-width: 990px)');
+
+    /* Cumulative offset relative to the canvas, ignoring transforms so the
+       geometry stays correct while entrance animations are still running. */
+    function offsetToCanvas(el) {
+      var x = 0;
+      var y = 0;
+      while (el && el !== canvas) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+        el = el.offsetParent;
+      }
+      return { x: x, y: y };
+    }
+
+    /* Connector lines: one rotated segment per callout, from the inner-edge
+       circle center to the hotspot dot, tucked under the circle and dot. */
+    function drawWires() {
+      if (!wires || !canvas) return;
+      while (wires.firstChild) {
+        wires.removeChild(wires.firstChild);
+      }
+      if (!mq.matches) return;
+      for (var i = 0; i < tiles.length; i++) {
+        var dot = dots[i];
+        var circle = tiles[i].querySelector('.' + P + '-callout-img');
+        if (!dot || !circle) continue;
+        var start = offsetToCanvas(circle);
+        start.x += circle.offsetWidth / 2;
+        start.y += circle.offsetHeight / 2;
+        var end = offsetToCanvas(dot);
+        end.x += dot.offsetWidth / 2;
+        end.y += dot.offsetHeight / 2;
+        var dx = end.x - start.x;
+        var dy = end.y - start.y;
+        var seg = document.createElement('div');
+        seg.className = P + '-wire';
+        seg.style.left = start.x + 'px';
+        seg.style.top = start.y + 'px';
+        seg.style.width = Math.sqrt(dx * dx + dy * dy) + 'px';
+        seg.style.transform = 'rotate(' + (Math.atan2(dy, dx) * 180) / Math.PI + 'deg)';
+        wires.appendChild(seg);
+      }
+    }
+
+    /* Staggered entrance reveals (opacity/transform only). The anim class is
+       only added when JS runs, so the section never renders empty without it. */
+    root.classList.add(P + '-anim');
+    var targets = root.querySelectorAll('.' + P + '-reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < targets.length; j++) {
+        targets[j].classList.add('in');
+      }
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) {
+              io.unobserve(entries[k].target);
+              entries[k].target.classList.add('in');
+            }
+          }
+        },
+        { threshold: 0.18, rootMargin: '0px 0px -6% 0px' }
+      );
+      for (var m = 0; m < targets.length; m++) {
+        io.observe(targets[m]);
+      }
+    }
+
+    drawWires();
+    window.addEventListener('resize', drawWires);
+    if (mq.addEventListener) {
+      mq.addEventListener('change', drawWires);
+    } else if (mq.addListener) {
+      mq.addListener(drawWires);
+    }
+    if (window.ResizeObserver && canvas) {
+      new ResizeObserver(drawWires).observe(canvas);
+    }
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(drawWires);
+    }
+  })();
+</script>
 
 {% schema %}
 {
@@ -371,7 +606,7 @@
       "type": "text",
       "id": "badge_text",
       "label": "Badge",
-      "default": "WHY IT'S BETTER"
+      "default": "Why It's Better"
     },
     {
       "type": "text",
@@ -384,7 +619,7 @@
       "id": "heading_accent",
       "label": "Heading accent",
       "default": "Feature by feature.",
-      "info": "Shown after the heading in italic serif with the clay accent color."
+      "info": "Shown below the heading in italic serif with the clay accent color."
     },
     {
       "type": "header",
@@ -394,7 +629,7 @@
       "type": "image_picker",
       "id": "main_image",
       "label": "Main product image",
-      "info": "Square render works best. Wire the Shopify Files Polish render here after push."
+      "info": "Transparent-background cutout render (PNG, portrait). Wired to the Polish cutout by @taurra-shop."
     },
     {
       "type": "header",
@@ -414,21 +649,21 @@
       "type": "range",
       "id": "padding_top",
       "min": 0,
-      "max": 100,
-      "step": 4,
+      "max": 120,
+      "step": 3,
       "unit": "px",
       "label": "Top padding",
-      "default": 48
+      "default": 96
     },
     {
       "type": "range",
       "id": "padding_bottom",
       "min": 0,
-      "max": 100,
-      "step": 4,
+      "max": 120,
+      "step": 3,
       "unit": "px",
       "label": "Bottom padding",
-      "default": 48
+      "default": 87
     }
   ],
   "blocks": [
@@ -454,6 +689,28 @@
           "id": "image",
           "label": "Close-up image",
           "info": "Square crop works best — shown as a circle. Wired by @taurra-shop."
+        },
+        {
+          "type": "range",
+          "id": "hotspot_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot horizontal position",
+          "default": 50,
+          "info": "Connector dot position across the main image, left to right."
+        },
+        {
+          "type": "range",
+          "id": "hotspot_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot vertical position",
+          "default": 50,
+          "info": "Connector dot position down the main image, top to bottom."
         }
       ]
     }
@@ -465,29 +722,37 @@
         {
           "type": "feature",
           "settings": {
-            "title": "Chevron Texture",
-            "description": "Raised V-pattern bristles deliver enhanced lather and gentle exfoliation."
+            "title": "Medical-Grade Silicone",
+            "description": "Body-safe, hygienic, and gentle on skin.",
+            "hotspot_x": 9,
+            "hotspot_y": 33
           }
         },
         {
           "type": "feature",
           "settings": {
             "title": "Hanging Hook",
-            "description": "Built-in hook lets it dry itself after every shower. Never sits in a wet puddle."
+            "description": "Rinse clean, hang to dry.",
+            "hotspot_x": 50,
+            "hotspot_y": 8
           }
         },
         {
           "type": "feature",
           "settings": {
-            "title": "Grip Pad",
-            "description": "Soft-touch center grip stays secure even with soapy hands."
+            "title": "Center Grip Pad",
+            "description": "Effortless control, no slipping.",
+            "hotspot_x": 37,
+            "hotspot_y": 50
           }
         },
         {
           "type": "feature",
           "settings": {
-            "title": "Bristle Edges",
-            "description": "Soft silicone nubs on the edges reach every contour."
+            "title": "Textured Chevron Pattern",
+            "description": "Exfoliates without irritation.",
+            "hotspot_x": 68,
+            "hotspot_y": 74
           }
         }
       ]
