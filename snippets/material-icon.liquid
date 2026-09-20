@@ -1,7 +1,7 @@
 {% liquid
   # Taurra override: route known icons to the gold 3D icon images; everything else keeps the font glyph
   assign mi_icon = icon | strip | downcase | replace: ' ', '_'
-  assign svg_aliases = 'cleaning_services=scrubber,brush=scrubber,dry=hook,anchor=hook,security=shield_check,shield=shield_check,gpp_good=shield_check,fact_check=magnifier_check,checklist=magnifier_check,search=magnifier_check,check_circle=magnifier_check,do_not_disturb_on=no_bacteria,do_not_disturb=no_bacteria,water_drop=water_drop,timer=timer,schedule=timer,all_inclusive=infinity,local_shipping=truck'
+  assign svg_aliases = 'cleaning_services=scrubber,brush=scrubber,dry=hook,anchor=hook,security=shield_check,shield=shield_check,gpp_good=shield_check,fact_check=magnifier_check,checklist=magnifier_check,search=magnifier_check,check_circle=magnifier_check,do_not_disturb_on=no_bacteria,do_not_disturb=no_bacteria,water_drop=water_drop,timer=timer,schedule=timer,all_inclusive=infinity,local_shipping=truck,verified_user=shield_check,add_shopping_cart=add_shopping_cart,redeem=redeem_tag,sell=redeem_tag,inventory_2=package_box,inventory=package_box,help_outline=help_circle,question_mark=help_circle,eco=eco_leaf,fitness_center=fitness_dumbbell,home=home'
   assign alias_pairs = svg_aliases | split: ','
   assign mi_mapped = blank
   for pair in alias_pairs
