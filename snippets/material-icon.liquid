@@ -1,3 +1,43 @@
+{% liquid
+  # Taurra override: route known icons to the gold 3D icon images; everything else keeps the font glyph
+  assign mi_icon = icon | strip | downcase | replace: ' ', '_'
+  assign svg_aliases = 'cleaning_services=scrubber,brush=scrubber,dry=hook,anchor=hook,security=shield_check,shield=shield_check,gpp_good=shield_check,fact_check=magnifier_check,checklist=magnifier_check,search=magnifier_check,check_circle=magnifier_check,do_not_disturb_on=no_bacteria,do_not_disturb=no_bacteria,water_drop=water_drop,timer=timer,schedule=timer,all_inclusive=infinity,local_shipping=truck'
+  assign alias_pairs = svg_aliases | split: ','
+  assign mi_mapped = blank
+  for pair in alias_pairs
+    assign mi_parts = pair | split: '='
+    if mi_parts[0] == mi_icon
+      assign mi_mapped = mi_parts[1]
+      break
+    endif
+  endfor
+
+  assign mi_urls = 'water_drop=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-water_drop.png?v=1789936812|no_bacteria=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-no_bacteria.png?v=1789936815|timer=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-timer.png?v=1789936818|scrubber=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-scrubber.png?v=1789936821|hook=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-hook.png?v=1789936824|infinity=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-infinity.png?v=1789936826|shield_check=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-shield_check.png?v=1789936829|magnifier_check=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-magnifier_check.png?v=1789936832|truck=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticon2-truck.png?v=1789936835'
+  assign mi_url = blank
+  if mi_mapped != blank
+    assign mi_url_pairs = mi_urls | split: '|'
+    for upair in mi_url_pairs
+      assign mi_uparts = upair | split: '='
+      if mi_uparts[0] == mi_mapped
+        assign mi_url = mi_uparts[1]
+        break
+      endif
+    endfor
+  endif
+%}
+{%- if mi_url != blank -%}
+<span class="taurra-icon-img material-icon material-symbols-outlined{% if filled %} filled{% endif %}{% if custom_color != blank %} material-icon--custom-color color-icon-{{ custom_color }}{% endif %}{{ class }}">
+  <img
+    src="{{ mi_url }}"
+    alt=""
+    width="256"
+    height="256"
+    style="width: 1.5em; height: 1.5em; object-fit: contain; display: block; border-radius: 0.55rem; vertical-align: middle;"
+    loading="lazy"
+  >
+</span>
+{%- else -%}
 <span class="material-icon material-symbols-outlined{% if filled %} filled{% endif %}{% if custom_color != blank %} material-icon--custom-color color-icon-{{ custom_color }}{% endif %}{{ class }}">
   {{ icon | strip | downcase | replace: ' ', '_' }}
 </span>
+{%- endif -%}
