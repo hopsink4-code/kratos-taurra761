@@ -276,3 +276,33 @@
   border-radius: 0.7rem !important;
   filter: drop-shadow(0 2px 3px rgba(140, 100, 20, 0.28));
 }
+
+/* ===== TAURRA: split hero — text panel left (bone), photo right ===== */
+.hero-template--28608252379506__taurra_hero_v2 .hero-slide,
+[id*="taurra_hero_v2"] .hero-slide {
+  background-position: right center !important;
+  background-size: cover;
+}
+[id*="taurra_hero_v2"] .hero-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #FAF7F2 0%, #FAF7F2 34%, rgba(250, 247, 242, 0.94) 44%, rgba(250, 247, 242, 0.75) 52%, rgba(250, 247, 242, 0) 66%);
+  z-index: 1;
+  pointer-events: none;
+}
+[id*="taurra_hero_v2"] .hero-slide__content-container {
+  position: relative;
+  z-index: 2;
+}
+[id*="taurra_hero_v2"] .hero-slide__content .rating-stars-and-text,
+[id*="taurra_hero_v2"] .hero-slide__content .hero__heading,
+[id*="taurra_hero_v2"] .hero-slide__content .hero__description,
+[id*="taurra_hero_v2"] .hero-slide__content .banner__buttons,
+[id*="taurra_hero_v2"] .hero-slide__content .hero-pro-guarantee {
+  color: #1A1714 !important;
+}
+[id*="taurra_hero_v2"] .hero-slide__content .hero__heading,
+[id*="taurra_hero_v2"] .hero-slide__content p {
+  text-shadow: none !important;
+}
