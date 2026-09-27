@@ -142,6 +142,11 @@
     margin: 0 auto;
     filter: drop-shadow(0 24px 33px rgba(38, 36, 31, 0.18));
   }
+  /* full-bleed images (own background) sit adjacent, softly framed */
+  .{{ tmb_p }}-media--plain img,
+  .{{ tmb_p }}-media--plain svg {
+    border-radius: 18px;
+  }
 
   /* ============ desktop: card left ~45%, image right ~55%, tucked overlap ============ */
   @media screen and (min-width: 990px) {
@@ -174,7 +179,7 @@
       font-size: 15.5px;
     }
 
-    .{{ tmb_p }}-media {
+    .{{ tmb_p }}-media--tuck {
       margin-left: -7%;
     }
     .{{ tmb_p }}-media img,
@@ -268,7 +273,7 @@
         {%- endif -%}
       </div>
 
-      <div class="{{ tmb_p }}-media {{ tmb_p }}-reveal {{ tmb_p }}-reveal--media" style="--d: 210ms">
+      <div class="{{ tmb_p }}-media {% if section.settings.image_overlap %}{{ tmb_p }}-media--tuck{% else %}{{ tmb_p }}-media--plain{% endif %} {{ tmb_p }}-reveal {{ tmb_p }}-reveal--media" style="--d: 210ms">
         {%- if tmb_image != blank -%}
           {%- assign tmb_image_height = tmb_image.width | divided_by: tmb_image.aspect_ratio -%}
           {{
@@ -374,6 +379,13 @@
       "id": "image",
       "label": "Product image",
       "info": "Transparent-background cutout (PNG, portrait) — tucks behind the card edge on desktop."
+    },
+    {
+      "type": "checkbox",
+      "id": "image_overlap",
+      "label": "Tuck image behind the card",
+      "default": true,
+      "info": "On for transparent cutouts. Turn off for full-bleed images with their own background — they sit adjacent with rounded corners."
     },
     {
       "type": "header",

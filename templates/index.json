@@ -751,6 +751,7 @@
         "button_label": "SHOP NOW",
         "button_link": "/products/silicone-body-scrubber-taurra",
         "image": "shopify://shop_images/final-07-colorstory.png",
+        "image_overlap": false,
         "card_bg": "#FBF1EA",
         "section_bg": "#FAF7F2",
         "padding_top": 72,
