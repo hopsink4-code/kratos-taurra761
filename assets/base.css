@@ -333,3 +333,15 @@
 [id*="taurra_hero_v2"] .hero-slide__content-container > * {
   margin-block-start: 0;
 }
+
+
+/* ===== TAURRA: logo flush to TRUE screen edge (break page-width gutters) ===== */
+@media screen and (min-width: 990px) {
+  .header .header__heading {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+  }
+  .header-wrapper .header {
+    padding-inline: 14px !important;
+  }
+}
