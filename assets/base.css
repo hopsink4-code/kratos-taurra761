@@ -323,3 +323,13 @@
   margin-left: 0 !important;
   margin-right: auto !important;
 }
+
+
+/* ===== TAURRA: hero text raised — prevent guarantee line clipping on short screens ===== */
+[id*="taurra_hero_v2"] .hero-slide__content-container {
+  padding-top: clamp(28px, 5vh, 60px) !important;
+  padding-bottom: 12px !important;
+}
+[id*="taurra_hero_v2"] .hero-slide__content-container > * {
+  margin-block-start: 0;
+}
