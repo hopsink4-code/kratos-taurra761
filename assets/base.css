@@ -335,13 +335,28 @@
 }
 
 
+
 /* ===== TAURRA: logo flush to TRUE screen edge (break page-width gutters) ===== */
 @media screen and (min-width: 990px) {
+  .header-wrapper .header {
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+    max-width: none !important;
+  }
   .header .header__heading {
     margin-left: 0 !important;
     padding-left: 0 !important;
   }
-  .header-wrapper .header {
-    padding-inline: 14px !important;
+  .header .header__heading-link {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+  }
+}
+
+
+
+@media screen and (min-width: 990px) {
+  .header [class*="header__icons"] {
+    padding-right: 14px !important;
   }
 }
