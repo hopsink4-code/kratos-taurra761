@@ -336,27 +336,20 @@
 
 
 
-/* ===== TAURRA: logo flush to TRUE screen edge (break page-width gutters) ===== */
+
+
+
+
+/* ===== TAURRA: header full-bleed, logo near true edge with 20px breathing room ===== */
 @media screen and (min-width: 990px) {
   .header-wrapper .header {
     margin-inline: 0 !important;
-    padding-inline: 0 !important;
+    padding-inline: 20px !important;
     max-width: none !important;
   }
-  .header .header__heading {
-    margin-left: 0 !important;
-    padding-left: 0 !important;
-  }
+  .header .header__heading,
   .header .header__heading-link {
-    padding-left: 0 !important;
     margin-left: 0 !important;
-  }
-}
-
-
-
-@media screen and (min-width: 990px) {
-  .header [class*="header__icons"] {
-    padding-right: 14px !important;
+    padding-left: 0 !important;
   }
 }
