@@ -1,13 +1,11 @@
 {%- comment -%}
   Taurra Moneyback — Quasi-style 30-day guarantee closer.
-  Left: soft bone card (#FBF1EA, radius 24) with a self-contained inline
-  SVG seal — dark metallic ring carrying "MONEY BACK" / "GUARANTEE" on
-  circular text paths with small stars at the horizontal breaks, and a
-  rose-gold inner circle holding the stacked "30 / DAYS" center. Right:
-  product image (transparent cutout) that tucks behind the card edge on
-  desktop (negative margin + z-index, no absolute positioning). Mobile
-  stacks card first, image below. The ONLY centered content is inside
-  the card, matching the Quasi reference.
+  One compact centered card (max-width 600px, margin auto) on a soft bone
+  background (#FBF1EA, radius 24): self-contained inline SVG seal — dark
+  metallic ring carrying "MONEY BACK" / "GUARANTEE" on circular text paths
+  with small stars at the horizontal breaks, and a rose-gold inner circle
+  holding the stacked "30 / DAYS" center — then headline, body and clay
+  button, all stacked and centered. No product image.
   Entrance motion is opacity/transform only, staggered via
   IntersectionObserver behind a JS-added class (no-JS visitors see a
   fully rendered section), neutralized under prefers-reduced-motion.
@@ -15,7 +13,6 @@
 {%- endcomment -%}
 
 {%- liquid
-  assign tmb_image = section.settings.image
   assign tmb_link = section.settings.button_link
   if tmb_link == blank
     assign tmb_link = '#'
@@ -29,7 +26,6 @@
   assign tmb_padding_bottom = section.settings.padding_bottom | times: 0.66 | round: 0
 -%}
 {%- capture tmb_p -%}tmb--{{ section.id }}{%- endcapture -%}
-{%- capture tmb_ph -%}{{ tmb_p }}-placeholder{%- endcapture -%}
 
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
@@ -54,29 +50,22 @@
     padding: 0 21px;
   }
 
-  /* minmax(0,1fr) tracks so nothing can blow out the grid */
-  .{{ tmb_p }}-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 30px;
-    align-items: center;
-  }
-
-  /* ============ guarantee card (the only centered content) ============ */
+  /* ============ guarantee card (single compact centered column) ============ */
   .{{ tmb_p }}-card {
     position: relative;
-    z-index: 2;
+    max-width: 600px;
+    margin: 0 auto;
     background-color: {{ section.settings.card_bg }};
     border: 1px solid rgba(185, 139, 111, 0.2);
     border-radius: 24px;
-    padding: 36px 24px 39px;
+    padding: 40px 20px;
     text-align: center;
     box-shadow: 0 30px 60px -36px rgba(38, 36, 31, 0.35), 0 2px 6px rgba(38, 36, 31, 0.04);
   }
 
   .{{ tmb_p }}-badge {
     display: block;
-    width: 114px;
+    width: 140px;
     margin: 0 auto 24px;
     filter: drop-shadow(0 12px 21px rgba(38, 36, 31, 0.24));
   }
@@ -128,27 +117,7 @@
     outline-offset: 3px;
   }
 
-  /* ============ product image ============ */
-  .{{ tmb_p }}-media {
-    position: relative;
-    z-index: 1;
-    min-width: 0;
-  }
-  .{{ tmb_p }}-media img,
-  .{{ tmb_p }}-media svg {
-    display: block;
-    width: min(74vw, 330px);
-    height: auto;
-    margin: 0 auto;
-    filter: drop-shadow(0 24px 33px rgba(38, 36, 31, 0.18));
-  }
-  /* full-bleed images (own background) sit adjacent, softly framed */
-  .{{ tmb_p }}-media--plain img,
-  .{{ tmb_p }}-media--plain svg {
-    border-radius: 18px;
-  }
-
-  /* ============ desktop: card left ~45%, image right ~55%, tucked overlap ============ */
+  /* ============ desktop: same card, roomier padding ============ */
   @media screen and (min-width: 990px) {
     .{{ tmb_p }} {
       padding-top: {{ section.settings.padding_top }}px;
@@ -159,32 +128,15 @@
       padding: 0 39px;
     }
 
-    .{{ tmb_p }}-grid {
-      grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
-      gap: 0;
-    }
-
     .{{ tmb_p }}-card {
-      padding: 60px 48px 63px;
+      padding: 48px 40px;
     }
 
-    .{{ tmb_p }}-badge {
-      width: 144px;
-      margin-bottom: 27px;
-    }
     .{{ tmb_p }}-headline {
       font-size: clamp(33px, 2.9vw, 39px);
     }
     .{{ tmb_p }}-body {
       font-size: 15.5px;
-    }
-
-    .{{ tmb_p }}-media--tuck {
-      margin-left: -7%;
-    }
-    .{{ tmb_p }}-media img,
-    .{{ tmb_p }}-media svg {
-      width: min(100%, 430px);
     }
   }
 
@@ -201,10 +153,6 @@
       transform: translateY(15px) scale(0.94);
       transition: opacity 0.9s ease var(--d, 0s), transform 0.9s cubic-bezier(0.22, 0.61, 0.21, 1) var(--d, 0s);
     }
-    .{{ tmb_p }}-anim .{{ tmb_p }}-reveal--media {
-      transform: translateX(30px);
-      transition: opacity 1s ease var(--d, 0s), transform 1s cubic-bezier(0.22, 0.61, 0.21, 1) var(--d, 0s);
-    }
     .{{ tmb_p }}-anim .{{ tmb_p }}-reveal.in {
       opacity: 1;
       transform: none;
@@ -220,76 +168,56 @@
 
 <section class="{{ tmb_p }}">
   <div class="{{ tmb_p }}-inner">
-    <div class="{{ tmb_p }}-grid">
-      <div class="{{ tmb_p }}-card">
-        <span class="{{ tmb_p }}-badge {{ tmb_p }}-reveal {{ tmb_p }}-reveal--badge" style="--d: 0ms" aria-hidden="true">
-          <svg viewBox="0 0 200 200" focusable="false" role="img" aria-label="{{ tmb_days | escape }} money back guarantee">
-            <defs>
-              <linearGradient id="tmb-ring-{{ section.id }}" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#3F3830"/>
-                <stop offset="0.5" stop-color="#2B2622"/>
-                <stop offset="1" stop-color="#1F1B17"/>
-              </linearGradient>
-              <radialGradient id="tmb-inner-{{ section.id }}" cx="0.38" cy="0.32" r="0.85">
-                <stop offset="0" stop-color="#E3BC97"/>
-                <stop offset="0.55" stop-color="#C89F7C"/>
-                <stop offset="1" stop-color="#B4855D"/>
-              </radialGradient>
-              <path id="tmb-star-{{ section.id }}" d="M0,-5.5 L1.29,-1.78 L5.23,-1.7 L2.09,0.68 L3.23,4.45 L0,2.2 L-3.23,4.45 L-2.09,0.68 L-5.23,-1.7 L-1.29,-1.78 Z"/>
-              <path id="tmb-arc-top-{{ section.id }}" d="M 18,100 A 82,82 0 0 1 182,100" fill="none"/>
-              <path id="tmb-arc-bottom-{{ section.id }}" d="M 18,100 A 82,82 0 0 0 182,100" fill="none"/>
-            </defs>
+    <div class="{{ tmb_p }}-card">
+      <span class="{{ tmb_p }}-badge {{ tmb_p }}-reveal {{ tmb_p }}-reveal--badge" style="--d: 0ms" aria-hidden="true">
+        <svg viewBox="0 0 200 200" focusable="false" role="img" aria-label="{{ tmb_days | escape }} money back guarantee">
+          <defs>
+            <linearGradient id="tmb-ring-{{ section.id }}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3F3830"/>
+              <stop offset="0.5" stop-color="#2B2622"/>
+              <stop offset="1" stop-color="#1F1B17"/>
+            </linearGradient>
+            <radialGradient id="tmb-inner-{{ section.id }}" cx="0.38" cy="0.32" r="0.85">
+              <stop offset="0" stop-color="#E3BC97"/>
+              <stop offset="0.55" stop-color="#C89F7C"/>
+              <stop offset="1" stop-color="#B4855D"/>
+            </radialGradient>
+            <path id="tmb-star-{{ section.id }}" d="M0,-5.5 L1.29,-1.78 L5.23,-1.7 L2.09,0.68 L3.23,4.45 L0,2.2 L-3.23,4.45 L-2.09,0.68 L-5.23,-1.7 L-1.29,-1.78 Z"/>
+            <path id="tmb-arc-top-{{ section.id }}" d="M 18,100 A 82,82 0 0 1 182,100" fill="none"/>
+            <path id="tmb-arc-bottom-{{ section.id }}" d="M 18,100 A 82,82 0 0 0 182,100" fill="none"/>
+          </defs>
 
-            <circle cx="100" cy="100" r="99" fill="url(#tmb-ring-{{ section.id }})"/>
-            <circle cx="100" cy="100" r="94.5" fill="none" stroke="rgba(235,211,180,0.16)" stroke-width="1"/>
-            <circle cx="100" cy="100" r="63" fill="url(#tmb-inner-{{ section.id }})"/>
-            <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(235,211,180,0.28)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="99" fill="url(#tmb-ring-{{ section.id }})"/>
+          <circle cx="100" cy="100" r="94.5" fill="none" stroke="rgba(235,211,180,0.16)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="63" fill="url(#tmb-inner-{{ section.id }})"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(235,211,180,0.28)" stroke-width="1"/>
 
-            <text font-size="15" font-weight="700" letter-spacing="2.8" fill="#FFFFFF">
-              <textPath href="#tmb-arc-top-{{ section.id }}" startOffset="50%" text-anchor="middle">MONEY BACK</textPath>
-            </text>
-            <text font-size="15" font-weight="700" letter-spacing="3.2" fill="#FFFFFF">
-              <textPath href="#tmb-arc-bottom-{{ section.id }}" startOffset="50%" text-anchor="middle">GUARANTEE</textPath>
-            </text>
+          <text font-size="15" font-weight="700" letter-spacing="2.8" fill="#FFFFFF">
+            <textPath href="#tmb-arc-top-{{ section.id }}" startOffset="50%" text-anchor="middle">MONEY BACK</textPath>
+          </text>
+          <text font-size="15" font-weight="700" letter-spacing="3.2" fill="#FFFFFF">
+            <textPath href="#tmb-arc-bottom-{{ section.id }}" startOffset="50%" text-anchor="middle">GUARANTEE</textPath>
+          </text>
 
-            <use href="#tmb-star-{{ section.id }}" x="14.5" y="94.5" fill="#EBD3B4"/>
-            <use href="#tmb-star-{{ section.id }}" x="178.5" y="94.5" fill="#EBD3B4"/>
+          <use href="#tmb-star-{{ section.id }}" x="14.5" y="94.5" fill="#EBD3B4"/>
+          <use href="#tmb-star-{{ section.id }}" x="178.5" y="94.5" fill="#EBD3B4"/>
 
-            <text x="100" y="104" font-size="46" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_top | escape }}</text>
-            {%- if tmb_days_bottom != blank -%}
-              <text x="100" y="130" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_bottom | escape }}</text>
-            {%- endif -%}
-          </svg>
-        </span>
+          <text x="100" y="104" font-size="46" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_top | escape }}</text>
+          {%- if tmb_days_bottom != blank -%}
+            <text x="100" y="130" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_bottom | escape }}</text>
+          {%- endif -%}
+        </svg>
+      </span>
 
-        {%- if section.settings.headline != blank -%}
-          <h2 class="{{ tmb_p }}-headline {{ tmb_p }}-reveal" style="--d: 90ms">{{ section.settings.headline | escape }}</h2>
-        {%- endif -%}
-        {%- if section.settings.body != blank -%}
-          <p class="{{ tmb_p }}-body {{ tmb_p }}-reveal" style="--d: 180ms">{{ section.settings.body | escape }}</p>
-        {%- endif -%}
-        {%- if section.settings.button_label != blank -%}
-          <a class="{{ tmb_p }}-cta {{ tmb_p }}-reveal" style="--d: 270ms" href="{{ tmb_link }}">{{ section.settings.button_label | escape }}</a>
-        {%- endif -%}
-      </div>
-
-      <div class="{{ tmb_p }}-media {% if section.settings.image_overlap %}{{ tmb_p }}-media--tuck{% else %}{{ tmb_p }}-media--plain{% endif %} {{ tmb_p }}-reveal {{ tmb_p }}-reveal--media" style="--d: 210ms">
-        {%- if tmb_image != blank -%}
-          {%- assign tmb_image_height = tmb_image.width | divided_by: tmb_image.aspect_ratio -%}
-          {{
-            tmb_image
-            | image_url: width: 840
-            | image_tag:
-              loading: 'lazy',
-              width: tmb_image.width,
-              height: tmb_image_height,
-              widths: '330, 430, 645, 840',
-              sizes: '(min-width: 990px) min(48vw, 430px), min(74vw, 330px)'
-          }}
-        {%- else -%}
-          {{ 'product-1' | placeholder_svg_tag: tmb_ph }}
-        {%- endif -%}
-      </div>
+      {%- if section.settings.headline != blank -%}
+        <h2 class="{{ tmb_p }}-headline {{ tmb_p }}-reveal" style="--d: 90ms">{{ section.settings.headline | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="{{ tmb_p }}-body {{ tmb_p }}-reveal" style="--d: 180ms">{{ section.settings.body | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="{{ tmb_p }}-cta {{ tmb_p }}-reveal" style="--d: 270ms" href="{{ tmb_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
     </div>
   </div>
 </section>
@@ -369,23 +297,6 @@
       "type": "url",
       "id": "button_link",
       "label": "Button link"
-    },
-    {
-      "type": "header",
-      "content": "Images"
-    },
-    {
-      "type": "image_picker",
-      "id": "image",
-      "label": "Product image",
-      "info": "Transparent-background cutout (PNG, portrait) — tucks behind the card edge on desktop."
-    },
-    {
-      "type": "checkbox",
-      "id": "image_overlap",
-      "label": "Tuck image behind the card",
-      "default": true,
-      "info": "On for transparent cutouts. Turn off for full-bleed images with their own background — they sit adjacent with rounded corners."
     },
     {
       "type": "header",
