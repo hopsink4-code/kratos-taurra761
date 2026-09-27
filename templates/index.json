@@ -741,6 +741,21 @@
         "i4",
         "t4"
       ]
+    },
+    "taurra_moneyback": {
+      "type": "taurra-moneyback",
+      "settings": {
+        "badge_days": "30 DAYS",
+        "headline": "Cleaner Skin In 30 Days Or Your Money Back",
+        "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right — no questions asked.",
+        "button_label": "SHOP NOW",
+        "button_link": "/products/silicone-body-scrubber-taurra",
+        "image": "shopify://shop_images/final-07-colorstory.png",
+        "card_bg": "#FBF1EA",
+        "section_bg": "#FAF7F2",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
     }
   },
   "order": [
@@ -754,6 +769,7 @@
     "taurra_homereasons",
     "taurra_homecompare",
     "taurra_homeguarantee",
-    "taurra_homefaq"
+    "taurra_homefaq",
+    "taurra_moneyback"
   ]
 }
