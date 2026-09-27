@@ -306,3 +306,20 @@
 [id*="taurra_hero_v2"] .hero-slide__content p {
   text-shadow: none !important;
 }
+
+
+/* ===== TAURRA: hero text left-aligned (all sentences from same left edge) ===== */
+[id*="taurra_hero_v2"] .hero-slide__content,
+[id*="taurra_hero_v2"] .hero-slide__content .hero-slide__text-container {
+  text-align: left !important;
+  align-items: flex-start !important;
+}
+[id*="taurra_hero_v2"] .hero-slide__content .banner__buttons,
+[id*="taurra_hero_v2"] .hero-slide__content .rating-stars-and-text,
+[id*="taurra_hero_v2"] .hero-slide__content ul,
+[id*="taurra_hero_v2"] .hero-slide__content .hero-pro-guarantee {
+  justify-content: flex-start !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
