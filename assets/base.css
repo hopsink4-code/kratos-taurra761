@@ -136,8 +136,8 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.4;
-  color: rgba(250, 247, 242, 0.95) !important;
-  text-shadow: 0 1px 12px rgba(38, 36, 31, 0.35) !important;
+  color: #26241F !important;
+  text-shadow: none !important;
 }
 [id*="taurra_hero_v2"] .hero-pro-guarantee svg {
   width: 12px;
@@ -352,4 +352,49 @@
     margin-left: 0 !important;
     padding-left: 0 !important;
   }
+}
+
+
+/* ===== TAURRA: hero check items + guarantee line dark (was cream, invisible on light hero) ===== */
+[id*="taurra_hero_v2"] .hero-pro-check,
+[id*="taurra_hero_v2"] .hero-pro-check svg,
+[id*="taurra_hero_v2"] .hero-pro-check svg path,
+[id*="taurra_hero_v2"] [class*="guarantee"] {
+  color: #26241F !important;
+  stroke: #26241F;
+}
+[id*="taurra_hero_v2"] [class*="rating"] [class*="suffix"], 
+[id*="taurra_hero_v2"] [class*="rating-text"] {
+  color: #26241F !important;
+}
+
+
+/* ===== TAURRA: hero rating/checks/guarantee text onyx (cream was invisible on light hero) ===== */
+[id*="taurra_hero_v2"] .hero-pro-rating__text,
+[id*="taurra_hero_v2"] .hero-pro-checks,
+[id*="taurra_hero_v2"] .hero-pro-checks *:not(svg):not(path),
+[id*="taurra_hero_v2"] .hero-pro-guarantee {
+  color: #26241F !important;
+}
+[id*="taurra_hero_v2"] .hero-pro-checks svg,
+[id*="taurra_hero_v2"] .hero-pro-checks svg path {
+  color: #26241F !important;
+  stroke: #26241F !important;
+  fill: #B98B6F !important;
+}
+[id*="taurra_hero_v2"] .hero-pro-guarantee svg,
+[id*="taurra_hero_v2"] .hero-pro-guarantee svg path {
+  color: #26241F !important;
+  stroke: #26241F !important;
+}
+
+
+/* ===== TAURRA: hero guarantee line — force onyx (overrides section-scoped cream) ===== */
+p.hero-pro-guarantee, .hero-pro-guarantee.hero-pro-guarantee {
+  color: #26241F !important;
+}
+p.hero-pro-guarantee svg, p.hero-pro-guarantee svg path,
+.hero-pro-guarantee.hero-pro-guarantee svg, .hero-pro-guarantee.hero-pro-guarantee svg path {
+  color: #26241F !important;
+  stroke: #26241F !important;
 }
