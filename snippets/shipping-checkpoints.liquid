@@ -1,3 +1,4 @@
+{%- assign mi_plain = true -%}
 {% liquid
   assign item_count = 0
   if block.settings.top_text_1 != blank or block.settings.bottom_text_1 != blank
@@ -42,7 +43,7 @@
         </div>
       {% elsif block.settings.icon_1 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
-          {% render 'material-icon', icon: block.settings.icon_1, filled: block.settings.filled_icon_1 %}
+          {% render 'material-icon', mi_plain: true, icon: block.settings.icon_1, filled: block.settings.filled_icon_1 %}
         </div>
       {% endif %}
       <p 
@@ -73,7 +74,7 @@
         </div>
       {% elsif block.settings.icon_2 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
-          {% render 'material-icon', icon: block.settings.icon_2, filled: block.settings.filled_icon_2 %}
+          {% render 'material-icon', mi_plain: true, icon: block.settings.icon_2, filled: block.settings.filled_icon_2 %}
         </div>
       {% endif %}
       <p 
@@ -104,7 +105,7 @@
         </div>
       {% elsif block.settings.icon_3 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
-          {% render 'material-icon', icon: block.settings.icon_3, filled: block.settings.filled_icon_3 %}
+          {% render 'material-icon', mi_plain: true, icon: block.settings.icon_3, filled: block.settings.filled_icon_3 %}
         </div>
       {% endif %}
       <p 
@@ -135,7 +136,7 @@
         </div>
       {% elsif block.settings.icon_4 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
-          {% render 'material-icon', icon: block.settings.icon_4, filled: block.settings.filled_icon_4 %}
+          {% render 'material-icon', mi_plain: true, icon: block.settings.icon_4, filled: block.settings.filled_icon_4 %}
         </div>
       {% endif %}
       <p 

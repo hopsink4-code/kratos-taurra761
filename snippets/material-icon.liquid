@@ -25,7 +25,7 @@
     endfor
   endif
 %}
-{%- if mi_url != blank -%}
+{%- if mi_url != blank and mi_plain != true -%}
 <span class="taurra-icon-img material-icon material-symbols-outlined{% if filled %} filled{% endif %}{% if custom_color != blank %} material-icon--custom-color color-icon-{{ custom_color }}{% endif %}{{ class }}">
   <img
     src="{{ mi_url }}"
