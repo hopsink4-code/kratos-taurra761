@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Polish — What’s Included · Taurra (mockup v1)</title>
+<style>
+  :root{
+    --ink:#26241F;
+    --paper:#FFFFFF;
+    --panel:#F8F7F5;
+    --ghost:#F1EFEA;
+    --muted:rgba(38,36,31,.58);
+    --faint:rgba(38,36,31,.42);
+    --hairline:rgba(38,36,31,.14);
+    --gold-1:#E5A84B;
+    --gold-2:#B98B6F;
+    --gold-deep:#8A6340;
+    --sans:"DM Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    overflow-x:clip;
+  }
+
+  /* ============ context: slim site header ============ */
+  .site-head{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;padding:0 40px;
+    border-bottom:1px solid rgba(38,36,31,.08);
+    background:var(--paper);
+  }
+  .wordmark{font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+  .nav{display:flex;gap:30px}
+  .nav a{font-size:12px;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+  .head-icons{display:flex;align-items:center;gap:18px}
+  .head-icons svg{display:block;width:18px;height:18px;stroke:var(--ink);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ============ context: PDP two-column shell ============ */
+  .wrap{max-width:1280px;margin:0 auto;padding:48px 40px 110px}
+  .pdp__grid{
+    display:grid;
+    grid-template-columns:55fr 45fr;
+    column-gap:64px;
+    align-items:start;
+  }
+
+  /* ---- gallery placeholder (context only) ---- */
+  .gallery__main{
+    aspect-ratio:4/4.7;
+    background:var(--ghost);
+    border-radius:18px;
+    display:grid;place-items:center;
+  }
+  .gallery__main svg{width:200px;height:auto;stroke:rgba(38,36,31,.26);fill:none;stroke-width:1.4}
+  .gallery__thumbs{display:flex;gap:10px;margin-top:12px}
+  .thumb{
+    width:60px;height:60px;border-radius:10px;background:var(--ghost);
+    display:grid;place-items:center;
+  }
+  .thumb svg{width:22px;height:auto;stroke:rgba(38,36,31,.3);fill:none;stroke-width:1.4}
+  .thumb.is-active{box-shadow:0 0 0 1.5px var(--ink)}
+
+  /* ============ THE BLOCK — What’s Included / See It In Action ============ */
+  .wi{
+    position:relative;
+    margin-top:44px;
+    background:var(--panel);
+    border-radius:22px;
+    padding:34px 36px 46px;
+  }
+  .wi__tag{
+    position:absolute;top:-11px;right:22px;
+    background:var(--paper);
+    border:1px dashed rgba(185,139,111,.85);
+    color:var(--gold-deep);
+    font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:5px 11px 4px;border-radius:999px;
+  }
+
+  /* tabs */
+  .wi__tabs{
+    display:flex;gap:40px;
+    border-bottom:1px solid var(--hairline);
+  }
+  .wi__tab{
+    appearance:none;background:none;border:0;margin:0;
+    padding:2px 0 15px;
+    font-family:inherit;font-size:12px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;
+    color:rgba(38,36,31,.45);
+    cursor:pointer;position:relative;
+    transition:color .25s ease;
+  }
+  .wi__tab:hover{color:rgba(38,36,31,.72)}
+  .wi__tab:focus-visible{outline:2px solid var(--gold-2);outline-offset:4px;border-radius:2px}
+  .wi__tab::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;
+    height:2px;background:var(--ink);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform .3s cubic-bezier(.22,.61,.36,1);
+  }
+  .wi__tab.is-active{color:var(--ink)}
+  .wi__tab.is-active::after{transform:scaleX(1)}
+
+  .wi__panel{padding-top:42px}
+
+  /* ---- tab 1: 4 items, icon over label ---- */
+  .wi__items{
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    column-gap:26px;row-gap:34px;
+  }
+  .wi__item{
+    display:flex;flex-direction:column;align-items:center;
+    text-align:center;
+  }
+  .wi__icon{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(155deg,var(--gold-1),var(--gold-2));
+    display:grid;place-items:center;
+    position:relative;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.45),
+      inset 0 -7px 12px rgba(122,74,42,.28),
+      0 14px 24px -12px rgba(185,139,111,.65);
+    margin-bottom:19px;
+  }
+  .wi__icon::before{
+    content:"";position:absolute;inset:2px;border-radius:50%;
+    background:radial-gradient(120% 92% at 30% 16%, rgba(255,255,255,.42), transparent 55%);
+    pointer-events:none;
+  }
+  .wi__icon svg{
+    position:relative;width:64px;height:64px;
+    stroke:#FFFDF8;stroke-width:1.8;fill:none;
+    stroke-linecap:round;stroke-linejoin:round;
+  }
+  .wi__title{margin:0 0 7px;font-size:14px;font-weight:600;letter-spacing:.01em}
+  .wi__desc{margin:0;font-size:12.5px;line-height:1.55;color:var(--muted);max-width:21ch}
+
+  /* ---- tab 2: video placeholders ---- */
+  .wi__videos{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:22px;
+  }
+  .wi__video{display:flex;flex-direction:column}
+  .wi__vidbox{
+    aspect-ratio:16/10;
+    background:#EFEDE7;
+    border:1px solid rgba(38,36,31,.05);
+    border-radius:14px;
+    display:grid;place-items:center;
+  }
+  .wi__play{
+    width:46px;height:46px;border-radius:50%;
+    background:#FFFFFF;
+    box-shadow:0 6px 16px rgba(38,36,31,.14);
+    display:grid;place-items:center;
+  }
+  .wi__play svg{display:block;width:12px;height:14px;margin-left:2px}
+  .wi__vidcap{
+    margin-top:12px;text-align:center;
+    font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--faint);
+  }
+
+  /* ---- context: buy column (ghosted — not under review) ---- */
+  .col-buy{opacity:.6}
+
+  /* ============ fade-up (JS-gated, reduced-motion safe) ============ */
+  .js [data-fx]{
+    opacity:0;transform:translateY(14px);
+    transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1);
+  }
+  .js [data-fx].in{opacity:1;transform:none}
+  .js .wi__item:nth-child(2)[data-fx]{transition-delay:.08s}
+  .js .wi__item:nth-child(3)[data-fx]{transition-delay:.16s}
+  .js .wi__item:nth-child(4)[data-fx]{transition-delay:.24s}
+  @media (prefers-reduced-motion:reduce){
+    .js [data-fx]{opacity:1;transform:none;transition:none}
+    .wi__tab::after{transition:none}
+  }
+
+  /* ============ mobile ============ */
+  @media (max-width:900px){
+    .site-head{padding:0 18px}
+    .nav{display:none}
+    .wrap{padding:26px 16px 72px}
+    .pdp__grid{grid-template-columns:1fr;row-gap:34px;column-gap:0}
+    .gallery__main{aspect-ratio:4/4.4}
+    .wi{margin-top:6px;padding:24px 20px 34px;border-radius:18px}
+    .wi__tabs{gap:28px}
+    .wi__tab{font-size:11px;letter-spacing:.14em;padding-bottom:12px}
+    .wi__panel{padding-top:30px}
+    .wi__items{grid-template-columns:1fr 1fr;column-gap:14px;row-gap:30px}
+    .wi__icon{width:58px;height:58px;margin-bottom:16px}
+    .wi__icon svg{width:58px;height:58px}
+    .wi__title{font-size:13.5px}
+    .wi__desc{font-size:12px;max-width:18ch}
+    .wi__videos{gap:12px}
+    .wi__vidbox{border-radius:11px}
+    .wi__play{width:38px;height:38px}
+    .wi__vidcap{font-size:9.5px;letter-spacing:.13em;margin-top:9px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- context: slim header -->
+  <header class="site-head">
+    <div class="wordmark">Taurra</div>
+    <nav class="nav">
+      <a href="#">Shop</a>
+      <a href="#">Reviews</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="head-icons">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="pdp__grid">
+
+      <!-- ============ left column: gallery + NEW BLOCK ============ -->
+      <div class="col-gallery">
+
+        <div class="gallery" aria-hidden="true">
+          <div class="gallery__main">
+            <!-- faint scrubber sketch placeholder -->
+            <svg viewBox="0 0 64 96">
+              <rect x="20" y="18" width="24" height="60" rx="12"/>
+              <path d="M32 18v-6"/>
+              <circle cx="32" cy="9" r="3.4"/>
+              <circle cx="26.5" cy="38" r="1.1"/>
+              <circle cx="37.5" cy="44" r="1.1"/>
+              <circle cx="27.5" cy="52" r="1.1"/>
+              <circle cx="36.5" cy="58" r="1.1"/>
+            </svg>
+          </div>
+          <div class="gallery__thumbs">
+            <span class="thumb is-active">
+              <svg viewBox="0 0 64 96"><rect x="20" y="18" width="24" height="60" rx="12"/><circle cx="32" cy="9" r="3.4"/></svg>
+            </span>
+            <span class="thumb"><svg viewBox="0 0 64 96"><rect x="20" y="18" width="24" height="60" rx="12"/></svg></span>
+            <span class="thumb"><svg viewBox="0 0 64 96"><rect x="20" y="18" width="24" height="60" rx="12"/></svg></span>
+            <span class="thumb"><svg viewBox="0 0 64 96"><rect x="20" y="18" width="24" height="60" rx="12"/></svg></span>
+          </div>
+        </div>
+
+        <!-- ======= THE PROPOSED BLOCK ======= -->
+        <section class="wi" id="whats-included">
+          <span class="wi__tag">Proposed block</span>
+
+          <div class="wi__tabs" role="tablist" aria-label="Product details">
+            <button class="wi__tab is-active" id="tab-included" role="tab"
+                    aria-selected="true" aria-controls="panel-included"
+                    data-panel="panel-included">What’s included</button>
+            <button class="wi__tab" id="tab-action" role="tab"
+                    aria-selected="false" aria-controls="panel-action"
+                    data-panel="panel-action">See it in action</button>
+          </div>
+
+          <!-- tab 1 -->
+          <div class="wi__panel" id="panel-included" role="tabpanel" aria-labelledby="tab-included">
+            <ul class="wi__items">
+              <li class="wi__item" data-fx>
+                <span class="wi__icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <rect x="12.4" y="9" width="7.2" height="15" rx="3.6"/>
+                    <path d="M16 9V7.2"/>
+                    <circle cx="16" cy="5.6" r="1.5"/>
+                    <circle cx="14.4" cy="14.5" r=".5"/>
+                    <circle cx="17.6" cy="17" r=".5"/>
+                    <circle cx="14.6" cy="19.5" r=".5"/>
+                    <circle cx="17.4" cy="21.8" r=".5"/>
+                  </svg>
+                </span>
+                <h3 class="wi__title">The Polish scrubber</h3>
+                <p class="wi__desc">Soft-touch silicone body scrubber</p>
+              </li>
+              <li class="wi__item" data-fx>
+                <span class="wi__icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <circle cx="16" cy="6.4" r="1.4"/>
+                    <path d="M16 8.6v10.8a5 5 0 0 0 10 0v-1.8"/>
+                  </svg>
+                </span>
+                <h3 class="wi__title">Hanging hook</h3>
+                <p class="wi__desc">Hangs to dry, never sits in water</p>
+              </li>
+              <li class="wi__item" data-fx>
+                <span class="wi__icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M16 10.2c-2-1.5-4.7-2-7.8-2v13.6c3.1 0 5.8.5 7.8 2 2-1.5 4.7-2 7.8-2V8.2c-3.1 0-5.8.5-7.8 2z"/>
+                    <path d="M16 10.2v13.6"/>
+                  </svg>
+                </span>
+                <h3 class="wi__title">User guide</h3>
+                <p class="wi__desc">Care + how-to in every box</p>
+              </li>
+              <li class="wi__item" data-fx>
+                <span class="wi__icon" aria-hidden="true">
+                  <svg viewBox="0 0 32 32">
+                    <path d="M16 5.8l8 2.9v6c0 4.9-3.3 8.5-8 9.9-4.7-1.4-8-5-8-9.9v-6l8-2.9z"/>
+                    <path d="M12.4 15.9l2.6 2.6 4.6-5.2"/>
+                  </svg>
+                </span>
+                <h3 class="wi__title">30-day guarantee</h3>
+                <p class="wi__desc">Money-back, no questions asked</p>
+              </li>
+            </ul>
+          </div>
+
+          <!-- tab 2 -->
+          <div class="wi__panel" id="panel-action" role="tabpanel" aria-labelledby="tab-action" hidden>
+            <div class="wi__videos">
+              <div class="wi__video" data-fx>
+                <div class="wi__vidbox">
+                  <span class="wi__play" aria-hidden="true">
+                    <svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#26241F"/></svg>
+                  </span>
+                </div>
+                <span class="wi__vidcap">Clip 01 · TBD</span>
+              </div>
+              <div class="wi__video" data-fx>
+                <div class="wi__vidbox">
+                  <span class="wi__play" aria-hidden="true">
+                    <svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#26241F"/></svg>
+                  </span>
+                </div>
+                <span class="wi__vidcap">Clip 02 · TBD</span>
+              </div>
+              <div class="wi__video" data-fx>
+                <div class="wi__vidbox">
+                  <span class="wi__play" aria-hidden="true">
+                    <svg viewBox="0 0 12 14"><path d="M1 1l10 6-10 6z" fill="#26241F"/></svg>
+                  </span>
+                </div>
+                <span class="wi__vidcap">Clip 03 · TBD</span>
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </div>
+
+      <!-- ============ right column: buy box (context, ghosted) ============ -->
+      <aside class="col-buy" aria-hidden="true">
+        <p style="margin:0 0 14px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2)">Bath · Silicone</p>
+        <h1 style="margin:0;font-size:32px;font-weight:500;letter-spacing:-.01em;line-height:1.1">The Polish</h1>
+        <p style="margin:8px 0 0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Silicone body scrubber</p>
+
+        <div style="display:flex;align-items:center;gap:8px;margin-top:22px">
+          <span style="display:inline-flex;gap:2px">
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="#E5A84B"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="#E5A84B"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="#E5A84B"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="#E5A84B"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+            <svg width="13" height="13" viewBox="0 0 20 20" fill="#E5A84B"><path d="M10 1.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.6 7.7l5.8-.8L10 1.6z"/></svg>
+          </span>
+          <span style="font-size:12px;color:var(--muted)">4.8 · 5,000+ reviews</span>
+        </div>
+
+        <p style="margin:26px 0 0;font-size:19px;font-weight:500">$24.00</p>
+
+        <div style="display:flex;gap:10px;margin-top:26px">
+          <span style="width:44px;height:44px;border-radius:50%;background:var(--ghost);box-shadow:0 0 0 1.5px var(--ink) inset"></span>
+          <span style="width:44px;height:44px;border-radius:50%;background:#E9E2DA"></span>
+          <span style="width:44px;height:44px;border-radius:50%;background:#DED6CC"></span>
+        </div>
+
+        <span style="display:flex;align-items:center;justify-content:center;margin-top:28px;height:52px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase">Add to cart</span>
+      </aside>
+
+    </div>
+  </main>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  /* tab switching */
+  var tabs = document.querySelectorAll('.wi__tab');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) {
+        var active = x === t;
+        x.classList.toggle('is-active', active);
+        x.setAttribute('aria-selected', active ? 'true' : 'false');
+        x.tabIndex = active ? 0 : -1;
+      });
+      document.querySelectorAll('.wi__panel').forEach(function (p) {
+        p.hidden = p.id !== t.dataset.panel;
+      });
+    });
+  });
+
+  /* fade-up on scroll; disabled under prefers-reduced-motion via CSS */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('[data-fx]').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('[data-fx]').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
