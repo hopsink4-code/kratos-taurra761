@@ -571,49 +571,10 @@
        },
        "blocks": {}
       },
-      "benefit_row_1": {
-       "type": "text-with-icon-new",
+      "benefit_grid": {
+       "type": "custom-liquid",
        "settings": {
-        "mobile_text_size": 13,
-        "desktop_text_size": 15,
-        "text_color_type": "solid",
-        "text_color": "#26241F",
-        "icon_scale": 120,
-        "icon_color_type": "solid",
-        "icon_color": "#B98B6F",
-        "direction": "horizontal",
-        "column_gap": 3,
-        "text_1": "Anti-Mold",
-        "icon_1": "water_drop",
-        "text_2": "Non-Porous",
-        "icon_2": "do_not_disturb_on",
-        "text_3": "Rinses Clean",
-        "icon_3": "timer",
-        "margin_top": 9,
-        "margin_bottom": 3
-       },
-       "blocks": {}
-      },
-      "benefit_row_2": {
-       "type": "text-with-icon-new",
-       "settings": {
-        "mobile_text_size": 13,
-        "desktop_text_size": 15,
-        "text_color_type": "solid",
-        "text_color": "#26241F",
-        "icon_scale": 120,
-        "icon_color_type": "solid",
-        "icon_color": "#B98B6F",
-        "direction": "horizontal",
-        "column_gap": 3,
-        "text_1": "Gentle Exfoliation",
-        "icon_1": "brush",
-        "text_2": "Hangs to Dry",
-        "icon_2": "anchor",
-        "text_3": "Lasts Years",
-        "icon_3": "all_inclusive",
-        "margin_top": 3,
-        "margin_bottom": 9
+        "custom_liquid": "<!-- Taurra benefit chip grid: six Lucide line-art icons (#26241F, 1.75 stroke, 28px).\n     Replaces the gold ticonfinal image chips (benefit_row_1/benefit_row_2).\n     Self-contained: scoped CSS + inline SVGs, no external assets.\n     Also hides the Shopify pay-over-time line on the PDP (scoped to .product). -->\n<div class=\"taurra-benefit-grid\">\n  <div class=\"taurra-benefit-grid__item\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#26241F\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <path d=\"M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z\"/>\n      <path d=\"m9.2 15.2 1.9 1.9 3.6-3.7\"/>\n    </svg>\n    <span class=\"taurra-benefit-grid__label\">Anti-Mold</span>\n  </div>\n  <div class=\"taurra-benefit-grid__item\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#26241F\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <circle cx=\"12\" cy=\"12\" r=\"10\"/>\n      <path d=\"m4.9 4.9 14.2 14.2\"/>\n    </svg>\n    <span class=\"taurra-benefit-grid__label\">Non-Porous</span>\n  </div>\n  <div class=\"taurra-benefit-grid__item\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#26241F\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"4\"/>\n      <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/>\n      <circle cx=\"12\" cy=\"14\" r=\"8\"/>\n    </svg>\n    <span class=\"taurra-benefit-grid__label\">Rinses Clean</span>\n  </div>\n  <div class=\"taurra-benefit-grid__item\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#26241F\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <path d=\"M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3l5.8 1.9-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z\"/>\n      <path d=\"M5 3v4\"/>\n      <path d=\"M3 5h4\"/>\n      <path d=\"M19 17v4\"/>\n      <path d=\"M17 19h4\"/>\n    </svg>\n    <span class=\"taurra-benefit-grid__label\">Gentle Exfoliation</span>\n  </div>\n  <div class=\"taurra-benefit-grid__item\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#26241F\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <circle cx=\"12\" cy=\"5\" r=\"3\"/>\n      <line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"8\"/>\n      <path d=\"M5 12H2a10 10 0 0 0 20 0h-3\"/>\n    </svg>\n    <span class=\"taurra-benefit-grid__label\">Hangs to Dry</span>\n  </div>\n  <div class=\"taurra-benefit-grid__item\">\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#26241F\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\">\n      <path d=\"M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4Zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4Z\"/>\n    </svg>\n    <span class=\"taurra-benefit-grid__label\">Lasts Years</span>\n  </div>\n</div>\n<style>\n  .taurra-benefit-grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    column-gap: 12px;\n    row-gap: 15px;\n    margin: 9px 0;\n  }\n  .taurra-benefit-grid__item {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    text-align: center;\n    gap: 6px;\n    min-width: 0;\n  }\n  .taurra-benefit-grid__item svg {\n    width: 28px;\n    height: 28px;\n    display: block;\n    flex-shrink: 0;\n  }\n  .taurra-benefit-grid__label {\n    font-size: 13px;\n    line-height: 1.3;\n    color: #26241F;\n  }\n  @media screen and (max-width: 749px) {\n    .taurra-benefit-grid {\n      grid-template-columns: repeat(2, 1fr);\n      column-gap: 9px;\n      row-gap: 12px;\n    }\n  }\n  /* Hide Shopify pay-over-time line on the PDP, scoped to the product section */\n  .product .shopify-payment-terms,\n  .product shop-pay-installments {\n    display: none;\n  }\n</style>"
        },
        "blocks": {}
       },
@@ -757,8 +718,7 @@
      "block_order": [
       "a6eb81db-40e4-43e0-972f-32db010a4a56",
       "title",
-      "benefit_row_1",
-      "benefit_row_2",
+      "benefit_grid",
       "price",
       "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
       "quantity_selector_4KXChJ",

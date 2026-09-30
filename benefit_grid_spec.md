@@ -51,3 +51,27 @@ product page, make them black, relocate under the picture area").
 ## Deliverables
 - Commit locally (do NOT push to Shopify — parent pushes via API).
 - Report: files changed, theme check delta vs 222 baseline, screenshot paths.
+
+## ADDITION (post-spec): gallery thumbnails
+- desktop_thumbnails_position is now 'left' (vertical column) — DONE by parent.
+- The new benefit_grid block must sit UNDER the whole gallery column (below
+  thumbnails + main image), not inside the buy box. Place the block as a
+  Gallery child so it renders in the left column.
+
+
+## REVISION (Nadil, final): DO NOT relocate.
+- The six benefit chips STAY in the buy box (Details block, current position).
+- Only restyle: replace the gold 3D icon IMAGES with BLACK line-art SVGs
+  (Lucide paths per the mapping above, stroke #26241F, 1.75px, 28px) rendered
+  inline in the two existing text-with-icon-new blocks' markup context.
+  Approach: keep blocks, but replace their icon rendering — simplest is to add
+  a scoped inline-SVG swap via a small custom-liquid block placed right after
+  Details? NO — instead: patch the two text-with-icon-new blocks' icon setting
+  names to unmapped names and inject the SVG via CSS-free inline markup.
+  PREFERRED: build the six chips as a self-contained custom-liquid block
+  ('benefit_grid') placed in Details block_order at the SAME position the two
+  old rows occupy, then REMOVE benefit_row_1/benefit_row_2. Same visual slot.
+- DO NOT touch Gallery. DO NOT add anything under the gallery.
+- Also: hide the Shopify 'Pay over time' installments line on the PDP via
+  scoped CSS in the same block: .shopify-payment-terms / shop-pay-installments
+  banner display:none (scope to the product section).
