@@ -1126,19 +1126,6 @@
     "padding_bottom": 48
    }
   },
-  "taurra_guarantee_new": {
-   "type": "taurra-guarantee-banner",
-   "settings": {
-    "heading": "30-Day Money-Back Guarantee",
-    "text": "If you don't love how The Polish feels or how clean it stays, email us \u2014 we'll refund every penny. No restocking fee, no questions.",
-    "button_label": "",
-    "button_link": "",
-    "card_bg": "#FAF7F2",
-    "section_bg": "#FFFFFF",
-    "padding_top": 36,
-    "padding_bottom": 36
-   }
-  },
   "taurra_moneyback": {
    "type": "taurra-moneyback",
    "settings": {
@@ -1232,7 +1219,6 @@
   "taurra_benefits_pro",
   "taurra_ritual",
   "taurra_problem",
-  "taurra_guarantee_new",
   "taurra_5reasons",
   "taurra_statsbar",
   "taurra_reviews_header",
