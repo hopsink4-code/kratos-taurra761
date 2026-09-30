@@ -806,7 +806,7 @@
     "media_size": "large",
     "media_position": "left",
     "gallery_layout": "thumbnail_slider",
-    "desktop_thumbnails_position": "bottom",
+    "desktop_thumbnails_position": "left",
     "desktop_thumbnails_count": 5,
     "desktop_vertical_thumbnails_width": 16,
     "desktop_vertical_thumbnails_hide_arrows": false,
