@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Polish — Everything In One Scrubber · Taurra (mockup v1)</title>
+<!--
+  MOCKUP v1 — Sud-Scrub-style feature diagram for The Polish.
+  Gray paddles are PROPORTION PLACEHOLDERS. Build wiring (real assets, already
+  uploaded to Shopify Files):
+    side view   : shopify://shop_images/polish-side-view.png     (thickness + hook)
+    front view  : shopify://shop_images/polish-cutout-clean.png  (existing)
+    callout 1   : shopify://shop_images/polish-callout-hang.png      HANGING HOOK
+    callout 2   : shopify://shop_images/polish-callout-grip.png      CENTER GRIP PAD
+    callout 3   : shopify://shop_images/polish-callout-texture.png   SCRUBBING CHEVRONS
+    callout 4   : shopify://shop_images/polish-callout-material.png  NON-POROUS SILICONE
+  Line anchors (desktop, 936x560 coordinate space of .diagram):
+    hook      (527,  94)  front view top ~8%
+    grip      (508, 276)  front view center 37,50
+    chevrons  (326, 260)  side view bristle edge
+    material  (336, 442)  side view body surface
+-->
+<style>
+  :root{
+    --bone:#F8F7F5;
+    --onyx:#26241F;
+    --clay:#C46A4A;
+    --pink:#ECA3B5;
+    --muted:rgba(38,36,31,.6);
+    --faint:rgba(38,36,31,.42);
+    --hairline:rgba(38,36,31,.14);
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{
+    margin:0;
+    background:var(--bone);
+    color:var(--onyx);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    overflow-x:clip;
+  }
+
+  /* ============ context: slim site header ============ */
+  .site-head{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;padding:0 40px;
+    border-bottom:1px solid rgba(38,36,31,.08);
+    background:var(--bone);
+  }
+  .wordmark{font-size:13px;font-weight:600;letter-spacing:.34em;text-transform:uppercase}
+  .nav{display:flex;gap:30px}
+  .nav a{font-size:12px;letter-spacing:.08em;color:var(--muted);text-decoration:none}
+  .head-icons{display:flex;align-items:center;gap:18px}
+  .head-icons svg{display:block;width:18px;height:18px;stroke:var(--onyx);stroke-width:1.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ============ section shell ============ */
+  .wrap{max-width:1120px;margin:0 auto;padding:64px 24px 110px}
+
+  /* header — v3 treatment: centered, clamp, w500, tight ls; pink sweep on "scrubber" */
+  .head{
+    max-width:1440px;margin:0 auto 10px;
+    padding:0 24px;
+    text-align:center;
+  }
+  .head__title{
+    margin:0;
+    font-size:clamp(34px,3.4vw,50px);
+    font-weight:500;
+    letter-spacing:-.015em;
+    line-height:1.12;
+    color:var(--onyx);
+    text-wrap:balance;
+  }
+  .head__title .hl{
+    font-style:normal;
+    padding:0 .04em .02em;
+    border-radius:2px;
+    background-image:linear-gradient(var(--pink),var(--pink));
+    background-repeat:no-repeat;
+    background-position:0 88%;
+    background-size:0% .3em;
+    transition:background-size .7s cubic-bezier(.6,0,.2,1) .45s;
+  }
+  .head.in .hl{background-size:100% .3em}
+
+  /* ============ diagram — fixed 936x560 canvas on desktop ============ */
+  .diagram{
+    position:relative;
+    width:936px;height:560px;
+    margin:46px auto 0;
+  }
+
+  /* connector lines: 2px onyx, 8px dot at the product point.
+     z-index:2 keeps dots/lines above the stage — anchors sit ON the paddles */
+  .lines{
+    position:absolute;inset:0;z-index:2;
+    width:100%;height:100%;
+    pointer-events:none;
+  }
+
+  /* center stage: side view left, front view right */
+  .stage{position:absolute;left:312px;top:60px;width:290px;height:430px}
+  .stage .paddle{position:absolute;display:block}
+  .paddle--side{left:0;top:30px;width:88px;height:400px}
+  .paddle--front{left:140px;top:0;width:150px;height:430px}
+  .shadow{
+    position:absolute;border-radius:50%;
+    background:radial-gradient(50% 50% at 50% 50%,rgba(38,36,31,.16),rgba(38,36,31,0) 72%);
+  }
+  .shadow--side{left:-8px;bottom:-12px;width:104px;height:24px}
+  .shadow--front{left:144px;bottom:-14px;width:116px;height:26px}
+
+  /* callouts — 2 left / 2 right (display:contents so children pin to .diagram) */
+  .callouts{display:contents}
+  .callout{
+    position:absolute;
+    width:264px;
+    text-align:center;
+  }
+  #co-hook{left:672px;top:24px}     /* right column, top  — from FRONT hook   */
+  #co-grip{left:672px;top:296px}    /* right column, bottom — from FRONT grip  */
+  #co-chev{left:0;top:24px}         /* left column, top    — from SIDE edge    */
+  #co-mat{left:0;top:296px}         /* left column, bottom — from SIDE body    */
+  .callout__img{
+    width:120px;height:120px;
+    margin:0 auto;
+    border-radius:50%;
+    background:#FFFFFF;
+    border:1px solid var(--hairline);
+    display:grid;place-items:center;
+  }
+  .callout__img svg{width:44px;height:44px;stroke:var(--clay);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .callout__title{
+    margin:16px 0 0;
+    font-size:14px;font-weight:600;
+    letter-spacing:.09em;text-transform:uppercase;
+    color:var(--onyx);
+    text-wrap:balance;
+  }
+  .callout__desc{
+    margin:7px 0 0;
+    font-size:14.5px;line-height:1.55;
+    color:var(--muted);
+    text-wrap:pretty;
+  }
+
+  /* ============ reveal (fade-up on scroll) ============ */
+  .rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease var(--d,0s),transform .55s ease var(--d,0s)}
+  .rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    .head__title .hl{background-size:100% .3em;transition:none}
+  }
+  .no-anim .rv{opacity:1 !important;transform:none !important;transition:none !important}
+  .no-anim .head__title .hl{background-size:100% .3em !important;transition:none !important}
+
+  /* ============ mobile — stage on top, callouts 2x2 below, lines hidden ============ */
+  @media (max-width:999px){
+    .site-head{padding:0 20px}
+    .wrap{padding:48px 20px 72px}
+    .head{padding:0 4px}
+    .diagram{
+      width:auto;height:auto;
+      margin:36px auto 0;
+      display:flex;flex-direction:column;align-items:center;gap:46px;
+    }
+    .lines{display:none}
+    .stage{
+      position:static;width:auto;height:auto;
+      display:flex;align-items:flex-end;gap:32px;
+      padding:0 0 4px;
+    }
+    .stage .paddle{position:static}
+    .paddle--side{width:62px;height:282px}
+    .paddle--front{width:108px;height:310px}
+    .shadow{display:none}
+    .callouts{display:grid;grid-template-columns:1fr 1fr;gap:30px 14px;width:100%}
+    .callout{position:static;width:auto;padding:0 4px}
+    .callout__img{width:100px;height:100px}
+    .callout__img svg{width:38px;height:38px}
+    .callout__title{font-size:13px;letter-spacing:.08em}
+    .callout__desc{font-size:13.5px;line-height:1.5}
+  }
+</style>
+</head>
+<body>
+
+  <!-- context: slim site header -->
+  <header class="site-head">
+    <div class="wordmark">Taurra</div>
+    <nav class="nav">
+      <a href="#">Shop</a>
+      <a href="#">Reviews</a>
+      <a href="#">About</a>
+    </nav>
+    <div class="head-icons">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></svg>
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 0 1 7 0V8"/></svg>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <!-- header: v3 style, pink sweep on "scrubber" -->
+    <div class="head rv">
+      <h2 class="head__title">Everything in one <em class="hl">scrubber</em>.</h2>
+    </div>
+
+    <!-- ============ diagram ============ -->
+    <section class="diagram" aria-label="The Polish — four features in one scrubber">
+
+      <!-- connector lines + dot terminators (desktop only) -->
+      <svg class="lines" viewBox="0 0 936 560" aria-hidden="true" focusable="false">
+        <!-- dot terminators at the product points -->
+        <g fill="#26241F">
+          <circle cx="527" cy="94"  r="4"/>
+          <circle cx="508" cy="276" r="4"/>
+          <circle cx="326" cy="260" r="4"/>
+          <circle cx="336" cy="442" r="4"/>
+        </g>
+        <g stroke="#26241F" stroke-width="2" stroke-linecap="round" fill="none">
+          <line x1="527" y1="94"  x2="744" y2="86"/>
+          <line x1="508" y1="276" x2="746" y2="340"/>
+          <line x1="326" y1="260" x2="177" y2="124"/>
+          <line x1="336" y1="442" x2="187" y2="379"/>
+        </g>
+      </svg>
+
+      <!-- center stage: gray proportion placeholders (wire real cutouts at build) -->
+      <div class="stage rv" style="--d:.08s">
+
+        <!-- SIDE view — thin profile: hook tab, chevron bristle edge, smooth body -->
+        <svg class="paddle paddle--side" viewBox="0 0 88 400" aria-label="Side view placeholder">
+          <defs>
+            <linearGradient id="gSide" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#969696"/>
+              <stop offset=".55" stop-color="#8A8A8A"/>
+              <stop offset="1" stop-color="#7C7C7C"/>
+            </linearGradient>
+          </defs>
+          <!-- hanging hook -->
+          <rect x="37" y="12" width="14" height="24" rx="7" fill="#7C7C7C" stroke="#666666" stroke-width="1"/>
+          <circle cx="44" cy="24" r="4" fill="#F8F7F5"/>
+          <!-- body -->
+          <path d="M44 34 C62 34 74 52 74 84 L74 300 C74 344 62 384 44 384 C26 384 14 344 14 300 L14 84 C14 52 26 34 44 34 Z"
+                fill="url(#gSide)" stroke="#6B6B6B" stroke-width="1.5"/>
+          <!-- bristle chevrons along the edge -->
+          <g stroke="#5E5E5E" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 150 l-8 8 l8 8"/>
+            <path d="M24 178 l-8 8 l8 8"/>
+            <path d="M24 206 l-8 8 l8 8"/>
+            <path d="M24 234 l-8 8 l8 8"/>
+            <path d="M24 262 l-8 8 l8 8"/>
+            <path d="M24 290 l-8 8 l8 8"/>
+            <path d="M24 318 l-8 8 l8 8"/>
+          </g>
+          <!-- smooth body surface highlight -->
+          <path d="M64 92 L64 296" stroke="rgba(255,255,255,.35)" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <!-- FRONT view — vertical paddle: hook tab, center grip pad -->
+        <svg class="paddle paddle--front" viewBox="0 0 150 430" aria-label="Front view placeholder">
+          <defs>
+            <linearGradient id="gFront" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9C9C9C"/>
+              <stop offset=".55" stop-color="#8C8C8C"/>
+              <stop offset="1" stop-color="#7B7B7B"/>
+            </linearGradient>
+          </defs>
+          <!-- hanging hook (top ~8%) -->
+          <rect x="62" y="18" width="26" height="32" rx="12" fill="#7C7C7C" stroke="#666666" stroke-width="1"/>
+          <circle cx="75" cy="34" r="5.5" fill="#F8F7F5"/>
+          <!-- body -->
+          <path d="M75 50 C114 50 140 78 140 122 L140 320 C140 374 114 414 75 414 C36 414 10 374 10 320 L10 122 C10 78 36 50 75 50 Z"
+                fill="url(#gFront)" stroke="#6B6B6B" stroke-width="1.5"/>
+          <!-- center grip pad (center ≈ 37,50) -->
+          <rect x="23" y="170" width="66" height="92" rx="24" fill="#7B7B7B" stroke="#636363" stroke-width="1"/>
+          <g stroke="rgba(248,247,245,.3)" stroke-width="3" stroke-linecap="round">
+            <path d="M37 186 v60"/>
+            <path d="M48 184 v64"/>
+            <path d="M59 184 v64"/>
+            <path d="M70 184 v64"/>
+            <path d="M81 186 v60"/>
+          </g>
+        </svg>
+
+        <span class="shadow shadow--side" aria-hidden="true"></span>
+        <span class="shadow shadow--front" aria-hidden="true"></span>
+      </div>
+
+      <!-- four callouts (icon circles are stubs — wire the png handles at build) -->
+      <div class="callouts">
+
+        <div class="callout rv" id="co-hook" style="--d:.15s" data-asset="polish-callout-hang.png">
+          <div class="callout__img">
+            <svg viewBox="0 0 44 44"><path d="M27 9v13a7 7 0 0 1-14 0v-3"/><circle cx="27" cy="6.5" r="2.5"/></svg>
+          </div>
+          <h3 class="callout__title">Hanging Hook</h3>
+          <p class="callout__desc">Easy to hang for fast drying and convenient storage.</p>
+        </div>
+
+        <div class="callout rv" id="co-grip" style="--d:.22s" data-asset="polish-callout-grip.png">
+          <div class="callout__img">
+            <svg viewBox="0 0 44 44"><rect x="12" y="14" width="20" height="16" rx="6"/><path d="M18 19v6M22 19v6M26 19v6"/></svg>
+          </div>
+          <h3 class="callout__title">Center Grip Pad</h3>
+          <p class="callout__desc">Soft-touch grip stays secure even with soapy hands.</p>
+        </div>
+
+        <div class="callout rv" id="co-chev" style="--d:.15s" data-asset="polish-callout-texture.png">
+          <div class="callout__img">
+            <svg viewBox="0 0 44 44"><path d="M12 12l10 7 10-7"/><path d="M12 20l10 7 10-7"/><path d="M12 28l10 7 10-7"/></svg>
+          </div>
+          <h3 class="callout__title">Scrubbing Chevrons</h3>
+          <p class="callout__desc">Gently exfoliates to unclog pores and remove impurities.</p>
+        </div>
+
+        <div class="callout rv" id="co-mat" style="--d:.22s" data-asset="polish-callout-material.png">
+          <div class="callout__img">
+            <svg viewBox="0 0 44 44"><path d="M21 8c6 8 10 13 10 19a10 10 0 0 1-20 0c0-6 4-11 10-19z"/></svg>
+          </div>
+          <h3 class="callout__title">Non-Porous Silicone</h3>
+          <p class="callout__desc">Water beads off. Nothing gets in, nothing grows.</p>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function(){
+      var root = document.documentElement;
+      var stat = /[?&]static/.test(location.search)
+              || matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.rv, .head');
+      if (stat || !('IntersectionObserver' in window)) {
+        root.classList.add('no-anim');
+        items.forEach(function(el){ el.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, {threshold:.15});
+      items.forEach(function(el){ io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
