@@ -305,56 +305,6 @@
     "padding_bottom": 48
    }
   },
-  "taurra_homeguarantee": {
-   "type": "icons-with-content",
-   "blocks": {
-    "hg_heading": {
-     "type": "heading",
-     "settings": {
-      "title": "30-Day Money-Back Guarantee",
-      "title_highlight_color": "#B98B6F",
-      "heading_size": "h1"
-     }
-    },
-    "hg_text": {
-     "type": "text",
-     "settings": {
-      "text": "<p>Try The Polish for 30 days. If you don't love how it feels or how clean it stays, email us and we'll refund every penny. No restocking fee, no questions.</p>",
-      "text_style": "body"
-     }
-    },
-    "hg_btn": {
-     "type": "atc_button",
-     "settings": {
-      "button_label": "Try The Polish Risk-Free"
-     }
-    }
-   },
-   "block_order": [
-    "hg_heading",
-    "hg_text",
-    "hg_btn"
-   ],
-   "settings": {
-    "display_id": false,
-    "visibility": "always-display",
-    "color_scheme": "accent-2",
-    "pattern_bg": "none",
-    "icon_size": "m",
-    "icon_position": "above",
-    "icon_color": "accent-1",
-    "icon_heading_size": "h2",
-    "icon_text_alignment": "center",
-    "icons_desktop_layout": "1-column",
-    "icons_mobile_layout": "1-column",
-    "desktop_content_alignment": "center",
-    "layout": "image_first",
-    "mobile_layout": "text_first",
-    "hide_content_on_mobile": false,
-    "padding_top": 60,
-    "padding_bottom": 60
-   }
-  },
   "taurra_homefaq": {
    "type": "collapsible-content",
    "blocks": {
@@ -710,7 +660,6 @@
   "taurra_meet",
   "taurra_homereasons",
   "taurra_homecmp_pro",
-  "taurra_homeguarantee",
   "taurra_homefaq",
   "taurra_moneyback"
  ]
