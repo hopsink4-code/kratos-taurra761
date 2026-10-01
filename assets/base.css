@@ -398,3 +398,11 @@ p.hero-pro-guarantee svg, p.hero-pro-guarantee svg path,
   color: #26241F !important;
   stroke: #26241F !important;
 }
+
+
+/* ===== TAURRA: active nav pill text must be bone on the onyx pill (was onyx-on-onyx = invisible) ===== */
+.header__menu-item span.header__active-menu-item-v2,
+span.header__active-menu-item-v2 {
+  color: #FAF7F2 !important;
+  -webkit-text-fill-color: #FAF7F2;
+}
