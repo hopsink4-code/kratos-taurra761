@@ -1075,62 +1075,57 @@
     "padding_bottom": 36
    }
   },
-  "taurra_benefits_pro": {
-   "type": "taurra-benefits-pro",
+  "taurra_hotspot": {
+   "type": "taurra-hotspot",
    "settings": {
-    "badge_text": "Why It's Better",
+    "badge_text": "WHY IT'S BETTER",
     "heading_main": "Explore The Polish.",
     "heading_accent": "Feature by feature.",
-    "main_image": "shopify://shop_images/polish-cutout-clean.png",
-    "section_bg": "#FAF7F2"
+    "main_image": "shopify://shop_images/polish-cutout-clean.png"
    },
    "blocks": {
-    "f_1": {
-     "type": "feature",
-     "settings": {
-      "title": "Medical-Grade Silicone",
-      "description": "Body-safe, hygienic, and gentle on skin.",
-      "image": "shopify://shop_images/benefit-closeup-edge.png",
-      "hotspot_x": 9,
-      "hotspot_y": 33
-     }
-    },
-    "f_2": {
+    "h_1": {
      "type": "feature",
      "settings": {
       "title": "Hanging Hook",
       "description": "Rinse clean, hang to dry. Never sits in a wet puddle.",
-      "image": "shopify://shop_images/benefit-closeup-hook.png",
       "hotspot_x": 50,
       "hotspot_y": 8
      }
     },
-    "f_3": {
+    "h_2": {
      "type": "feature",
      "settings": {
       "title": "Center Grip Pad",
       "description": "Soft-touch grip stays secure even with soapy hands.",
-      "image": "shopify://shop_images/benefit-closeup-grip.png",
       "hotspot_x": 37,
       "hotspot_y": 50
      }
     },
-    "f_4": {
+    "h_3": {
      "type": "feature",
      "settings": {
       "title": "Textured Chevron Pattern",
       "description": "Raised V-pattern bristles exfoliate without irritation.",
-      "image": "shopify://shop_images/benefit-closeup-texture.png",
       "hotspot_x": 68,
       "hotspot_y": 74
+     }
+    },
+    "h_4": {
+     "type": "feature",
+     "settings": {
+      "title": "Medical-Grade Silicone",
+      "description": "Body-safe, hygienic, and gentle on skin.",
+      "hotspot_x": 9,
+      "hotspot_y": 33
      }
     }
    },
    "block_order": [
-    "f_1",
-    "f_2",
-    "f_3",
-    "f_4"
+    "h_1",
+    "h_2",
+    "h_3",
+    "h_4"
    ]
   },
   "judgeme_reviews": {
@@ -1151,7 +1146,7 @@
   "taurra_cmp_pro",
   "taurra_moneyback",
   "taurra_testi_pro",
-  "taurra_benefits_pro",
+  "taurra_hotspot",
   "taurra_ritual",
   "taurra_problem",
   "taurra_5reasons",
