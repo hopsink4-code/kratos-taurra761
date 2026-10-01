@@ -693,7 +693,7 @@
       "derm_badge": {
        "type": "custom-liquid",
        "settings": {
-        "custom_liquid": "<img class=\"taurra-derm-badge-img\" src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo.png?v=1790826148\"\n  alt=\"Dermatologist Choice \u2014 The Polish\" width=\"230\" height=\"67\" loading=\"lazy\"\n  style=\"display:block;margin:8px 0 2px;width:230px;height:auto;object-fit:contain\">\n<style>\n.taurra-derm-badge-img{filter:drop-shadow(0 2px 6px rgba(38,36,31,0.08))}\n@media (max-width:749px){.taurra-derm-badge-img{width:190px;margin:6px 0 2px}}\n</style>"
+        "custom_liquid": "<img class=\"taurra-derm-badge-img\" src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png?v=1790826925\"\n  alt=\"Dermatologist Choice \u2014 The Polish\" width=\"200\" height=\"52\" loading=\"lazy\"\n  style=\"display:block;margin:8px 0 2px;width:200px;height:auto;object-fit:contain;mix-blend-mode:multiply\">\n<style>\n.taurra-derm-badge-img{filter:drop-shadow(0 1px 4px rgba(38,36,31,0.06))}\n@media (max-width:749px){.taurra-derm-badge-img{width:170px;margin:6px 0 2px}}\n</style>"
        }
       }
      },
