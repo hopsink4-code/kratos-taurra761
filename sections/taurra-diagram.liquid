@@ -1,0 +1,390 @@
+{%- comment -%}
+  Taurra Feature Diagram — Sud-Scrub-style feature diagram for The Polish
+  Fixed 936x560 desktop canvas: side + front product views on a center stage,
+  four photo callouts (2 left / 2 right) joined to the product by 2px connector
+  lines with 4px dot terminators (SVG layer at z-index:2 so dots sit on the
+  paddles). Ported 1:1 from the approved mockup diagram-sudscrub-v1. Below
+  1000px the stage stacks on top and the callouts become a 2x2 grid with the
+  connector lines hidden. All styles are scoped to the section id class so
+  multiple instances cannot clash. Reveal is opt-in via JS (root gets .js) so
+  content stays visible without JavaScript.
+{%- endcomment -%}
+
+{%- capture tdia_scope -%}.tdia--{{ section.id }}{%- endcapture -%}
+
+<style>
+  {{ tdia_scope }} {
+    display: block;
+    overflow-x: clip;
+    color: #26241F;
+  }
+
+  {{ tdia_scope }} .tdia__inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px 24px {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  /* header — centered, clamp, w500, tight ls; pink sweep on "scrubber" */
+  {{ tdia_scope }} .tdia__head {
+    max-width: 1440px;
+    margin: 0 auto 10px;
+    padding: 0 24px;
+    text-align: center;
+  }
+  {{ tdia_scope }} .tdia__title {
+    margin: 0;
+    font-size: clamp(34px, 3.4vw, 50px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    color: #26241F;
+    text-wrap: balance;
+  }
+  {{ tdia_scope }} .tdia__hl {
+    font-style: normal;
+    padding: 0 0.04em 0.02em;
+    border-radius: 2px;
+    background-image: linear-gradient(#ECA3B5, #ECA3B5);
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 100% 0.3em;
+  }
+  {{ tdia_scope }}.js .tdia__hl {
+    background-size: 0% 0.3em;
+    transition: background-size 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.45s;
+  }
+  {{ tdia_scope }}.js .tdia__head.is-in .tdia__hl { background-size: 100% 0.3em; }
+
+  /* diagram — fixed 936x560 canvas on desktop */
+  {{ tdia_scope }} .tdia__diagram {
+    position: relative;
+    width: 936px;
+    height: 560px;
+    margin: 46px auto 0;
+  }
+
+  /* connector lines: 2px onyx, 4px dot at the product point.
+     z-index:2 keeps dots/lines above the stage — anchors sit ON the paddles */
+  {{ tdia_scope }} .tdia__lines {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  /* center stage: side view left, front view right */
+  {{ tdia_scope }} .tdia__stage {
+    position: absolute;
+    left: 312px;
+    top: 60px;
+    width: 290px;
+    height: 430px;
+  }
+  {{ tdia_scope }} .tdia__paddle { position: absolute; display: block; }
+  {{ tdia_scope }} .tdia__paddle--side { left: 0; top: 30px; width: 88px; height: 400px; }
+  {{ tdia_scope }} .tdia__paddle--front { left: 140px; top: 0; width: 150px; height: 430px; }
+  {{ tdia_scope }} .tdia__shadow {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(50% 50% at 50% 50%, rgba(38, 36, 31, 0.16), rgba(38, 36, 31, 0) 72%);
+  }
+  {{ tdia_scope }} .tdia__shadow--side { left: -8px; bottom: -12px; width: 104px; height: 24px; }
+  {{ tdia_scope }} .tdia__shadow--front { left: 144px; bottom: -14px; width: 116px; height: 26px; }
+
+  /* callouts — 2 left / 2 right (display:contents so children pin to the canvas) */
+  {{ tdia_scope }} .tdia__callouts { display: contents; }
+  {{ tdia_scope }} .tdia__co {
+    position: absolute;
+    width: 264px;
+    text-align: center;
+  }
+  {{ tdia_scope }} .tdia__co--hook { left: 672px; top: 24px; }
+  {{ tdia_scope }} .tdia__co--grip { left: 672px; top: 296px; }
+  {{ tdia_scope }} .tdia__co--chev { left: 0; top: 24px; }
+  {{ tdia_scope }} .tdia__co--mat { left: 0; top: 296px; }
+  {{ tdia_scope }} .tdia__co-img {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 1px solid rgba(38, 36, 31, 0.14);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  {{ tdia_scope }} .tdia__co-img img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  {{ tdia_scope }} .tdia__co-title {
+    margin: 16px 0 0;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: #26241F;
+    text-wrap: balance;
+  }
+  {{ tdia_scope }} .tdia__co-desc {
+    margin: 7px 0 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(38, 36, 31, 0.6);
+    text-wrap: pretty;
+  }
+
+  /* reveal (fade-up on scroll) — hidden state applies only when JS opts in */
+  {{ tdia_scope }}.js .tdia__rv {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.55s ease var(--d, 0s), transform 0.55s ease var(--d, 0s);
+  }
+  {{ tdia_scope }}.js .tdia__rv.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ tdia_scope }}.js .tdia__rv { opacity: 1; transform: none; transition: none; }
+    {{ tdia_scope }} .tdia__hl { background-size: 100% 0.3em; transition: none; }
+  }
+
+  /* mobile — stage on top, callouts 2x2 below, lines hidden */
+  @media screen and (max-width: 999px) {
+    {{ tdia_scope }} .tdia__head { padding: 0 4px; }
+    {{ tdia_scope }} .tdia__diagram {
+      width: auto;
+      height: auto;
+      margin: 36px auto 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 46px;
+    }
+    {{ tdia_scope }} .tdia__lines { display: none; }
+    {{ tdia_scope }} .tdia__stage {
+      position: static;
+      width: auto;
+      height: auto;
+      display: flex;
+      align-items: flex-end;
+      gap: 32px;
+      padding: 0 0 4px;
+    }
+    {{ tdia_scope }} .tdia__paddle { position: static; }
+    {{ tdia_scope }} .tdia__paddle--side { width: 62px; height: 282px; }
+    {{ tdia_scope }} .tdia__paddle--front { width: 108px; height: 310px; }
+    {{ tdia_scope }} .tdia__shadow { display: none; }
+    {{ tdia_scope }} .tdia__callouts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px 14px;
+      width: 100%;
+    }
+    {{ tdia_scope }} .tdia__co { position: static; width: auto; padding: 0 4px; }
+    {{ tdia_scope }} .tdia__co-img { width: 100px; height: 100px; }
+    {{ tdia_scope }} .tdia__co-title { font-size: 13px; letter-spacing: 0.08em; }
+    {{ tdia_scope }} .tdia__co-desc { font-size: 13.5px; line-height: 1.5; }
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tdia_scope }} .tdia__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+</style>
+
+<div class="tdia tdia--{{ section.id }}">
+  <div class="tdia__inner">
+
+    <div class="tdia__head tdia__rv">
+      <h2 class="tdia__title">{{ section.settings.heading }}</h2>
+    </div>
+
+    <div class="tdia__diagram" aria-label="The Polish — four features in one scrubber">
+
+      <svg class="tdia__lines" viewBox="0 0 936 560" aria-hidden="true" focusable="false">
+        <g fill="#26241F">
+          <circle cx="527" cy="94" r="4"></circle>
+          <circle cx="508" cy="276" r="4"></circle>
+          <circle cx="326" cy="260" r="4"></circle>
+          <circle cx="336" cy="442" r="4"></circle>
+        </g>
+        <g stroke="#26241F" stroke-width="2" stroke-linecap="round" fill="none">
+          <line x1="527" y1="94" x2="744" y2="86"></line>
+          <line x1="508" y1="276" x2="746" y2="340"></line>
+          <line x1="326" y1="260" x2="177" y2="124"></line>
+          <line x1="336" y1="442" x2="187" y2="379"></line>
+        </g>
+      </svg>
+
+      <div class="tdia__stage tdia__rv" style="--d: 0.08s">
+        {%- if section.settings.image_side != blank -%}
+          <img
+            class="tdia__paddle tdia__paddle--side"
+            src="{{ section.settings.image_side | image_url: width: 400 }}"
+            alt="Side view of The Polish"
+            width="88"
+            height="400"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- endif -%}
+        {%- if section.settings.image_front != blank -%}
+          <img
+            class="tdia__paddle tdia__paddle--front"
+            src="{{ section.settings.image_front | image_url: width: 600 }}"
+            alt="Front view of The Polish"
+            width="150"
+            height="430"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- endif -%}
+        <span class="tdia__shadow tdia__shadow--side" aria-hidden="true"></span>
+        <span class="tdia__shadow tdia__shadow--front" aria-hidden="true"></span>
+      </div>
+
+      <div class="tdia__callouts">
+
+        <div class="tdia__co tdia__co--hook tdia__rv" style="--d: 0.15s">
+          <div class="tdia__co-img">
+            {%- if section.settings.image_hook != blank -%}
+              <img src="{{ section.settings.image_hook | image_url: width: 360 }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+            {%- endif -%}
+          </div>
+          <h3 class="tdia__co-title">Hanging Hook</h3>
+          <p class="tdia__co-desc">Easy to hang for fast drying and convenient storage.</p>
+        </div>
+
+        <div class="tdia__co tdia__co--grip tdia__rv" style="--d: 0.22s">
+          <div class="tdia__co-img">
+            {%- if section.settings.image_grip != blank -%}
+              <img src="{{ section.settings.image_grip | image_url: width: 360 }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+            {%- endif -%}
+          </div>
+          <h3 class="tdia__co-title">Center Grip Pad</h3>
+          <p class="tdia__co-desc">Soft-touch grip stays secure even with soapy hands.</p>
+        </div>
+
+        <div class="tdia__co tdia__co--chev tdia__rv" style="--d: 0.15s">
+          <div class="tdia__co-img">
+            {%- if section.settings.image_texture != blank -%}
+              <img src="{{ section.settings.image_texture | image_url: width: 360 }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+            {%- endif -%}
+          </div>
+          <h3 class="tdia__co-title">Scrubbing Chevrons</h3>
+          <p class="tdia__co-desc">Gently exfoliates to unclog pores and remove impurities.</p>
+        </div>
+
+        <div class="tdia__co tdia__co--mat tdia__rv" style="--d: 0.22s">
+          <div class="tdia__co-img">
+            {%- if section.settings.image_silicone != blank -%}
+              <img src="{{ section.settings.image_silicone | image_url: width: 360 }}" alt="" width="120" height="120" loading="lazy" decoding="async">
+            {%- endif -%}
+          </div>
+          <h3 class="tdia__co-title">Non-Porous Silicone</h3>
+          <p class="tdia__co-desc">Water beads off. Nothing gets in, nothing grows.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.tdia--{{ section.id }}');
+    if (!root) return;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced || !('IntersectionObserver' in window)) return;
+    root.classList.add('js');
+    var items = root.querySelectorAll('.tdia__rv');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Feature Diagram",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything in one <em>scrubber</em>.",
+      "info": "Wrap the highlighted word in <em> to get the pink underline."
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_side",
+      "label": "Side view (stage left)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_front",
+      "label": "Front view (stage right)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_hook",
+      "label": "Callout: Hanging Hook"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_grip",
+      "label": "Callout: Center Grip Pad"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_texture",
+      "label": "Callout: Scrubbing Chevrons"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_silicone",
+      "label": "Callout: Non-Porous Silicone"
+    },
+    {
+      "type": "header",
+      "content": "Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 120,
+      "step": 3,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 120,
+      "step": 3,
+      "unit": "px",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}
