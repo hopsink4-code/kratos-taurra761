@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>The Polish — Explore · Hotspot Card · Taurra (mockup v1)</title>
+<style>
+  :root{
+    --ink:#26241F;
+    --paper:#FFFFFF;
+    --panel:#F8F7F5;
+    --ghost:#F1EFEA;
+    --muted:rgba(38,36,31,.58);
+    --faint:rgba(38,36,31,.42);
+    --hairline:rgba(38,36,31,.12);
+    --clay:#B98B6F;
+    --clay-deep:#8A6340;
+    --sans:"DM Sans","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --serif:"DM Serif Display","Playfair Display",Georgia,"Times New Roman",serif;
+  }
+  *{box-sizing:border-box}
+  html{color-scheme:light}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    overflow-x:clip;
+  }
+
+  .wrap{max-width:1280px;margin:0 auto;padding:64px 40px 96px}
+
+  /* ============ THE BLOCK — Explore The Polish (hotspot card) ============ */
+  .hc{
+    position:relative;
+    background:var(--panel);
+    border-radius:24px;
+    padding:58px 64px 64px;
+  }
+  .hc__tag{
+    position:absolute;top:-11px;right:22px;
+    background:var(--paper);
+    border:1px dashed rgba(185,139,111,.85);
+    color:var(--clay-deep);
+    font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+    padding:5px 11px 4px;border-radius:999px;
+  }
+
+  /* ---- header (same recipe as benefits-pro v3) ---- */
+  .hc__head{text-align:center;max-width:640px;margin:0 auto 46px}
+  .hc__badge{
+    display:inline-block;
+    font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+    color:#FAF7F2;
+    background:var(--clay);
+    border:1px solid rgba(185,139,111,.9);
+    border-radius:999px;
+    padding:8px 15px 7px;
+  }
+  .hc__heading{
+    margin:21px 0 0;
+    font-size:clamp(34px,3.4vw,50px);
+    font-weight:500;
+    letter-spacing:-.015em;
+    line-height:1.12;
+    text-wrap:balance;
+  }
+  .hc__heading em{
+    display:block;
+    margin-top:3px;
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:400;
+    color:var(--clay);
+  }
+
+  /* ---- two-column body: image ~50% / list ~40% ---- */
+  .hc__grid{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    column-gap:clamp(32px,5vw,72px);
+    align-items:center;
+  }
+
+  /* ---- left: product stage with hotspots ---- */
+  .hc__stage{
+    position:relative;
+    width:100%;
+    max-width:470px;
+    margin:0 auto;
+    aspect-ratio:3/4;
+    background:#FDFCFA;
+    border:1px solid rgba(38,36,31,.05);
+    border-radius:20px;
+    /* soft warm glow behind the product */
+    background-image:radial-gradient(closest-side at 50% 46%,rgba(224,186,158,.38),rgba(214,166,134,.16) 55%,transparent 76%);
+  }
+  .hc__stage svg{
+    position:absolute;inset:0;width:100%;height:100%;
+    display:block;
+  }
+
+  /* numbered hotspot dots */
+  .hc-dot{
+    position:absolute;
+    width:38px;height:38px;
+    transform:translate(-50%,-50%);
+    display:grid;place-items:center;
+    appearance:none;margin:0;padding:0;
+    background:#FFFFFF;
+    border:2px solid var(--clay);
+    border-radius:50%;
+    color:var(--ink);
+    font-family:inherit;font-size:12.5px;font-weight:600;
+    cursor:pointer;
+    box-shadow:0 3px 10px rgba(38,36,31,.14);
+    transition:transform .3s cubic-bezier(.22,.61,.36,1),background-color .25s ease,color .25s ease,box-shadow .25s ease;
+  }
+  /* subtle pulse ring, staggered (positions live on the buttons' inline style) */
+  .hc-dot::after{
+    content:"";
+    position:absolute;inset:-4px;
+    border-radius:50%;
+    border:1.5px solid var(--clay);
+    opacity:0;
+    animation:hc-ping 2.8s cubic-bezier(.22,.61,.36,1) infinite;
+  }
+  .hc-dot:nth-of-type(1)::after{animation-delay:0s}
+  .hc-dot:nth-of-type(2)::after{animation-delay:.7s}
+  .hc-dot:nth-of-type(3)::after{animation-delay:1.4s}
+  .hc-dot:nth-of-type(4)::after{animation-delay:2.1s}
+  @keyframes hc-ping{
+    0%{transform:scale(.75);opacity:.5}
+    70%{opacity:0}
+    100%{transform:scale(1.9);opacity:0}
+  }
+  .hc-dot:hover{transform:translate(-50%,-50%) scale(1.1)}
+  .hc-dot.is-active{
+    background:var(--clay);
+    color:#FFFFFF;
+    transform:translate(-50%,-50%) scale(1.14);
+    box-shadow:0 6px 16px rgba(185,139,111,.55);
+  }
+  .hc-dot:focus-visible{outline:2px solid var(--clay);outline-offset:4px}
+
+  /* ---- right: numbered feature rows ---- */
+  .hc__rows{
+    list-style:none;margin:0;padding:0;
+  }
+  .hc__rows li + li{border-top:1px solid var(--hairline)}
+  .hc-row{
+    display:flex;align-items:flex-start;gap:18px;
+    width:100%;
+    appearance:none;background:none;border:0;margin:0;
+    padding:19px 4px;
+    text-align:left;
+    font-family:inherit;color:inherit;
+    cursor:pointer;
+    opacity:.66;
+    transition:opacity .3s ease,transform .3s cubic-bezier(.22,.61,.36,1);
+  }
+  .hc-row:hover{opacity:.9}
+  .hc-row.is-active{opacity:1;transform:translateY(-2px)}
+  .hc-row:focus-visible{outline:2px solid var(--clay);outline-offset:-2px;border-radius:6px}
+
+  .hc-row__num{
+    flex:0 0 auto;
+    width:30px;height:30px;margin-top:1px;
+    display:grid;place-items:center;
+    border:1.5px solid rgba(38,36,31,.28);
+    border-radius:50%;
+    font-size:12px;font-weight:600;
+    color:var(--muted);
+    transition:background-color .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .hc-row__body{display:block}
+  .hc-row__title{
+    display:block;
+    font-size:15.5px;font-weight:500;letter-spacing:.005em;
+    transition:color .25s ease;
+  }
+  .hc-row__desc{
+    display:block;margin-top:5px;
+    font-size:13px;line-height:1.55;
+    color:var(--muted);
+    max-width:34ch;
+  }
+  .hc-row.is-active .hc-row__num{
+    background:var(--clay);
+    border-color:var(--clay);
+    color:#FFFFFF;
+  }
+  .hc-row.is-active .hc-row__title{font-weight:600}
+
+  /* ============ reduced motion: no pulse, no auto-cycle ============ */
+  @media (prefers-reduced-motion:reduce){
+    .hc-dot::after{animation:none}
+    .hc-dot,.hc-row{transition:none}
+    .hc-row.is-active{transform:none}
+  }
+
+  /* ============ mobile ============ */
+  @media (max-width:900px){
+    .wrap{padding:36px 16px 72px}
+    .hc{padding:30px 20px 36px;border-radius:18px}
+    .hc__head{margin-bottom:32px}
+    .hc__grid{grid-template-columns:1fr;row-gap:26px;column-gap:0}
+    .hc__stage{max-width:340px}
+    .hc-dot{width:42px;height:42px;font-size:13px}
+    .hc-row{padding:16px 2px;gap:14px}
+    .hc-row__num{width:27px;height:27px;font-size:11px}
+    .hc-row__title{font-size:14.5px}
+    .hc-row__desc{font-size:12.5px;max-width:none}
+  }
+</style>
+</head>
+<body>
+
+  <main class="wrap">
+
+    <!-- ======= THE PROPOSED SECTION ======= -->
+    <section class="hc" id="explore">
+      <span class="hc__tag">Proposed block</span>
+
+      <header class="hc__head">
+        <span class="hc__badge">Why It&rsquo;s Better</span>
+        <h2 class="hc__heading">Explore The Polish.<em>Feature by feature.</em></h2>
+      </header>
+
+      <div class="hc__grid">
+
+        <!-- left: product + numbered hotspots -->
+        <div class="hc__stage">
+          <!-- neutral paddle placeholder (final: polish-cutout-clean.png) -->
+          <svg viewBox="0 0 300 400" role="img" aria-label="The Polish silicone body scrubber">
+            <defs>
+              <linearGradient id="pbody" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#EDE4D8"/>
+                <stop offset="1" stop-color="#E0D5C5"/>
+              </linearGradient>
+            </defs>
+            <!-- soft ground shadow -->
+            <ellipse cx="150" cy="386" rx="118" ry="10" fill="rgba(38,36,31,.10)"/>
+            <!-- paddle body -->
+            <rect x="8" y="12" width="284" height="376" rx="52" fill="url(#pbody)"/>
+            <!-- perforated edge trim -->
+            <path d="M24 92 V308" stroke="rgba(38,36,31,.16)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 11" fill="none"/>
+            <path d="M276 92 V308" stroke="rgba(38,36,31,.16)" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="0.1 11" fill="none"/>
+            <!-- 1 · hanging hook (trapezoid notch, cream panel) -->
+            <path d="M96 44 h108 l-14 44 h-80 z" fill="#F6F1E8" stroke="rgba(38,36,31,.20)" stroke-width="2" stroke-linejoin="round"/>
+            <!-- 4 · smooth body surface, upper left -->
+            <path d="M58 104 q-12 26 0 52" stroke="rgba(38,36,31,.06)" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <!-- upper chevron wings, meeting the grip -->
+            <g stroke="rgba(38,36,31,.13)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M98 98 L150 128 L202 98"/>
+              <path d="M98 120 L150 150 L202 120"/>
+            </g>
+            <!-- 2 · center grip pad -->
+            <rect x="66" y="158" width="168" height="62" rx="31" fill="#F3EDE2" stroke="rgba(38,36,31,.10)" stroke-width="1.5"/>
+            <text x="150" y="196" text-anchor="middle" font-family="inherit" font-size="16" letter-spacing="2.5" fill="rgba(38,36,31,.30)">taurra</text>
+            <!-- 3 · lower nested chevrons -->
+            <g stroke="rgba(38,36,31,.13)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <path d="M120 248 L150 274 L180 248"/>
+              <path d="M106 272 L150 302 L194 272"/>
+              <path d="M92 296 L150 330 L208 296"/>
+              <path d="M78 320 L150 358 L222 320"/>
+            </g>
+          </svg>
+
+          <button class="hc-dot" type="button" style="left:50%;top:18%" aria-label="Feature 1: Hanging Hook" aria-pressed="true">1</button>
+          <button class="hc-dot" type="button" style="left:50%;top:47%" aria-label="Feature 2: Center Grip Pad" aria-pressed="false">2</button>
+          <button class="hc-dot" type="button" style="left:72%;top:75%" aria-label="Feature 3: Textured Chevron Pattern" aria-pressed="false">3</button>
+          <button class="hc-dot" type="button" style="left:23%;top:32%" aria-label="Feature 4: Medical-Grade Silicone" aria-pressed="false">4</button>
+        </div>
+
+        <!-- right: numbered feature rows -->
+        <ul class="hc__rows">
+          <li>
+            <button class="hc-row" type="button" aria-pressed="true">
+              <span class="hc-row__num" aria-hidden="true">1</span>
+              <span class="hc-row__body">
+                <span class="hc-row__title">Hanging Hook</span>
+                <span class="hc-row__desc">Rinse clean, hang to dry. Never sits in a wet puddle.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="hc-row" type="button" aria-pressed="false">
+              <span class="hc-row__num" aria-hidden="true">2</span>
+              <span class="hc-row__body">
+                <span class="hc-row__title">Center Grip Pad</span>
+                <span class="hc-row__desc">Soft-touch grip stays secure even with soapy hands.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="hc-row" type="button" aria-pressed="false">
+              <span class="hc-row__num" aria-hidden="true">3</span>
+              <span class="hc-row__body">
+                <span class="hc-row__title">Textured Chevron Pattern</span>
+                <span class="hc-row__desc">Raised V-pattern bristles exfoliate without irritation.</span>
+              </span>
+            </button>
+          </li>
+          <li>
+            <button class="hc-row" type="button" aria-pressed="false">
+              <span class="hc-row__num" aria-hidden="true">4</span>
+              <span class="hc-row__body">
+                <span class="hc-row__title">Medical-Grade Silicone</span>
+                <span class="hc-row__desc">Body-safe, hygienic, and gentle on skin.</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+
+      </div>
+    </section>
+
+  </main>
+
+<script>
+  (function () {
+    var card = document.getElementById('explore');
+    var dots = Array.prototype.slice.call(card.querySelectorAll('.hc-dot'));
+    var rows = Array.prototype.slice.call(card.querySelectorAll('.hc-row'));
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var idx = 0, paused = false, timer = null;
+
+    function setActive(i) {
+      idx = ((i % dots.length) + dots.length) % dots.length;
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-active', k === idx);
+        d.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+      });
+      rows.forEach(function (r, k) {
+        r.classList.toggle('is-active', k === idx);
+        r.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+      });
+    }
+
+    function stopCycle() { if (timer) { clearInterval(timer); timer = null; } }
+    function startCycle() {
+      if (reduced) return;
+      stopCycle(); // restart so the next advance is a full 4s from now
+      timer = setInterval(function () { if (!paused) setActive(idx + 1); }, 4000);
+    }
+
+    dots.forEach(function (d, i) {
+      d.addEventListener('mouseenter', function () { setActive(i); });
+      d.addEventListener('focus', function () { setActive(i); });
+      d.addEventListener('click', function () { setActive(i); });
+    });
+    rows.forEach(function (r, i) {
+      r.addEventListener('mouseenter', function () { setActive(i); });
+      r.addEventListener('focus', function () { setActive(i); });
+      r.addEventListener('click', function () { setActive(i); });
+    });
+
+    /* auto-cycle pauses while the pointer is anywhere over the card */
+    card.addEventListener('mouseenter', function () { paused = true; });
+    card.addEventListener('mouseleave', function () { paused = false; startCycle(); });
+
+    setActive(0);
+    startCycle();
+
+    /* hooks for screenshot tooling */
+    window.__hcSet = function (i) { setActive(i); };
+    window.__hcStop = stopCycle;
+  })();
+</script>
+</body>
+</html>
