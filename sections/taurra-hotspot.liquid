@@ -1,0 +1,616 @@
+{%- comment -%}
+  Taurra Hotspot — "Explore The Polish" interactive feature card (BYQ-style).
+  Approved design: mockups/hotspot-card-v1.html (commit a3a44bf), ported 1:1.
+  A bone rounded panel with a centered header (clay pill badge, heading, serif
+  italic clay accent) over a two-column grid — left a portrait product stage
+  carrying up to four numbered pulsing hotspot dots at per-block percent
+  coordinates, right the matching numbered feature rows. Hover, focus or click
+  on a dot or row syncs both sides (clay-filled number, bold title, small
+  lift); inactive rows rest at 66% opacity. A 4s auto-cycle advances the
+  active feature while the section is idle and pauses while the pointer is
+  over the card; prefers-reduced-motion disables the pulse and the cycle.
+  Dots and rows are real buttons carrying aria-pressed. The entrance fade-up
+  is gated behind a JS-added class so no-JS visitors see a fully rendered
+  card, and neutralized under reduced motion. Every class name is prefixed
+  tsp--{{ section.id }} so instances cannot clash; grids use minmax(0,1fr)
+  and the root clips overflow so nothing can blow out the layout.
+{%- endcomment -%}
+
+{%- liquid
+  assign tsp_main = section.settings.main_image
+  assign tsp_padding_top = section.settings.padding_top | times: 0.66 | round: 0
+  assign tsp_padding_bottom = section.settings.padding_bottom | times: 0.66 | round: 0
+-%}
+{%- capture tsp_p -%}tsp--{{ section.id }}{%- endcapture -%}
+{%- capture tsp_ph -%}{{ tsp_p }}-placeholder{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  .{{ tsp_p }} {
+    --tsp-ink: #26241F;
+    --tsp-paper: #FFFFFF;
+    --tsp-muted: rgba(38, 36, 31, 0.58);
+    --tsp-hairline: rgba(38, 36, 31, 0.12);
+    --tsp-clay: #B98B6F;
+    --tsp-clay-deep: #8A6340;
+    --tsp-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tsp-serif: 'DM Serif Display', 'Playfair Display', Georgia, 'Times New Roman', serif;
+    color: var(--tsp-ink);
+    font-family: var(--tsp-sans);
+    display: block;
+    padding-top: {{ tsp_padding_top }}px;
+    padding-bottom: {{ tsp_padding_bottom }}px;
+    overflow: hidden;
+    overflow: clip;
+  }
+  .{{ tsp_p }}-wrap {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  /* ============ card panel ============ */
+  .{{ tsp_p }}-card {
+    position: relative;
+    background-color: {{ section.settings.section_bg }};
+    border-radius: 24px;
+    padding: 58px 64px 64px;
+  }
+
+  /* ============ header ============ */
+  .{{ tsp_p }}-head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 46px;
+  }
+  .{{ tsp_p }}-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #FAF7F2;
+    background-color: var(--tsp-clay);
+    border: 1px solid rgba(185, 139, 111, 0.9);
+    border-radius: 999px;
+    padding: 8px 15px 7px;
+  }
+  .{{ tsp_p }}-heading {
+    margin: 21px 0 0;
+    font-size: clamp(34px, 3.4vw, 50px);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+    color: var(--tsp-ink);
+    text-wrap: balance;
+  }
+  .{{ tsp_p }}-heading em {
+    display: block;
+    margin-top: 3px;
+    font-family: var(--tsp-serif);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tsp-clay);
+  }
+
+  /* ============ two-column body: image ~50% / list ~40% ============ */
+  .{{ tsp_p }}-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    column-gap: clamp(32px, 5vw, 72px);
+    align-items: center;
+  }
+
+  /* ============ left: product stage with hotspots ============ */
+  .{{ tsp_p }}-stage {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    aspect-ratio: 3/4;
+    background-color: #FDFCFA;
+    border: 1px solid rgba(38, 36, 31, 0.05);
+    border-radius: 20px;
+    /* soft warm glow behind the product */
+    background-image: radial-gradient(closest-side at 50% 46%, rgba(224, 186, 158, 0.38), rgba(214, 166, 134, 0.16) 55%, transparent 76%);
+  }
+  .{{ tsp_p }}-stage img,
+  .{{ tsp_p }}-stage svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+  }
+  .{{ tsp_p }}-stage img {
+    filter: drop-shadow(0 18px 30px rgba(38, 36, 31, 0.14));
+  }
+
+  /* numbered hotspot dots */
+  .{{ tsp_p }}-dot {
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    appearance: none;
+    margin: 0;
+    padding: 0;
+    background-color: var(--tsp-paper);
+    border: 2px solid var(--tsp-clay);
+    border-radius: 50%;
+    color: var(--tsp-ink);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(38, 36, 31, 0.14);
+    transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1), background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+  }
+  /* subtle pulse ring, staggered (delay rides on each dot's inline style) */
+  .{{ tsp_p }}-dot::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid var(--tsp-clay);
+    opacity: 0;
+    animation: {{ tsp_p }}-ping 2.8s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+    animation-delay: var(--tsp-ping, 0s);
+  }
+  @keyframes {{ tsp_p }}-ping {
+    0% { transform: scale(0.75); opacity: 0.5; }
+    70% { opacity: 0; }
+    100% { transform: scale(1.9); opacity: 0; }
+  }
+  .{{ tsp_p }}-dot:hover { transform: translate(-50%, -50%) scale(1.1); }
+  .{{ tsp_p }}-dot.is-active {
+    background-color: var(--tsp-clay);
+    color: #FFFFFF;
+    transform: translate(-50%, -50%) scale(1.14);
+    box-shadow: 0 6px 16px rgba(185, 139, 111, 0.55);
+  }
+  .{{ tsp_p }}-dot:focus-visible { outline: 2px solid var(--tsp-clay); outline-offset: 4px; }
+
+  /* ============ right: numbered feature rows ============ */
+  .{{ tsp_p }}-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .{{ tsp_p }}-rows li + li { border-top: 1px solid var(--tsp-hairline); }
+  .{{ tsp_p }}-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+    appearance: none;
+    background: none;
+    border: 0;
+    margin: 0;
+    padding: 19px 4px;
+    text-align: left;
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.66;
+    transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .{{ tsp_p }}-row:hover { opacity: 0.9; }
+  .{{ tsp_p }}-row.is-active { opacity: 1; transform: translateY(-2px); }
+  .{{ tsp_p }}-row:focus-visible { outline: 2px solid var(--tsp-clay); outline-offset: -2px; border-radius: 6px; }
+
+  .{{ tsp_p }}-row-num {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    margin-top: 1px;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid rgba(38, 36, 31, 0.28);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--tsp-muted);
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  }
+  .{{ tsp_p }}-row-body { display: block; }
+  .{{ tsp_p }}-row-title {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: 0.005em;
+    transition: color 0.25s ease;
+  }
+  .{{ tsp_p }}-row-desc {
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--tsp-muted);
+    max-width: 34ch;
+  }
+  .{{ tsp_p }}-row.is-active .{{ tsp_p }}-row-num {
+    background-color: var(--tsp-clay);
+    border-color: var(--tsp-clay);
+    color: #FFFFFF;
+  }
+  .{{ tsp_p }}-row.is-active .{{ tsp_p }}-row-title { font-weight: 600; }
+
+  /* ============ desktop padding ============ */
+  @media screen and (min-width: 901px) {
+    .{{ tsp_p }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  /* ============ mobile ============ */
+  @media screen and (max-width: 900px) {
+    .{{ tsp_p }}-wrap { padding: 0 16px; }
+    .{{ tsp_p }}-card { padding: 30px 20px 36px; border-radius: 18px; }
+    .{{ tsp_p }}-head { margin-bottom: 32px; }
+    .{{ tsp_p }}-grid { grid-template-columns: 1fr; row-gap: 26px; column-gap: 0; }
+    .{{ tsp_p }}-stage { max-width: 340px; }
+    .{{ tsp_p }}-dot { width: 42px; height: 42px; font-size: 13px; }
+    .{{ tsp_p }}-row { padding: 16px 2px; gap: 14px; }
+    .{{ tsp_p }}-row-num { width: 27px; height: 27px; font-size: 11px; }
+    .{{ tsp_p }}-row-title { font-size: 14.5px; }
+    .{{ tsp_p }}-row-desc { font-size: 12.5px; max-width: none; }
+  }
+
+  /* ============ reduced motion: no pulse, no auto-cycle ============ */
+  @media (prefers-reduced-motion: reduce) {
+    .{{ tsp_p }}-dot::after { animation: none; }
+    .{{ tsp_p }}-dot,
+    .{{ tsp_p }}-row { transition: none; }
+    .{{ tsp_p }}-row.is-active { transform: none; }
+  }
+
+  /* ============ entrance motion (opacity/transform only) ============
+     Hidden state lives under a JS-added modifier class so the section is
+     fully rendered when JavaScript is unavailable. */
+  @media (prefers-reduced-motion: no-preference) {
+    .{{ tsp_p }}-anim .{{ tsp_p }}-reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 0.61, 0.21, 1);
+    }
+    .{{ tsp_p }}-anim .{{ tsp_p }}-reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>
+
+<section class="{{ tsp_p }}">
+  <div class="{{ tsp_p }}-wrap">
+    <div class="{{ tsp_p }}-card {{ tsp_p }}-reveal">
+      {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+        <header class="{{ tsp_p }}-head">
+          {%- if section.settings.badge_text != blank -%}
+            <span class="{{ tsp_p }}-badge">{{ section.settings.badge_text | escape }}</span>
+          {%- endif -%}
+          {%- if section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+            <h2 class="{{ tsp_p }}-heading">
+              {%- if section.settings.heading_main != blank -%}
+                <span>{{ section.settings.heading_main | escape }}</span>
+              {%- endif -%}
+              {%- if section.settings.heading_accent != blank -%}
+                <em>{{ section.settings.heading_accent | escape }}</em>
+              {%- endif -%}
+            </h2>
+          {%- endif -%}
+        </header>
+      {%- endif -%}
+
+      <div class="{{ tsp_p }}-grid">
+        {%- if tsp_main != blank or section.blocks.size > 0 -%}
+          <div class="{{ tsp_p }}-stage">
+            {%- if tsp_main != blank -%}
+              {%- assign tsp_main_height = tsp_main.width | divided_by: tsp_main.aspect_ratio -%}
+              {{
+                tsp_main
+                | image_url: width: 940
+                | image_tag:
+                  loading: 'lazy',
+                  width: tsp_main.width,
+                  height: tsp_main_height,
+                  widths: '340, 470, 728, 940',
+                  sizes: '(min-width: 901px) 470px, min(100%, 340px)',
+                  alt: 'The Polish silicone body scrubber'
+              }}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: tsp_ph }}
+            {%- endif -%}
+            {%- for block in section.blocks -%}
+              <button
+                class="{{ tsp_p }}-dot{% if forloop.first %} is-active{% endif %}"
+                type="button"
+                style="left: {{ block.settings.hotspot_x }}%; top: {{ block.settings.hotspot_y }}%; --tsp-ping: {{ forloop.index0 | times: 700 }}ms"
+                aria-label="Feature {{ forloop.index }}: {{ block.settings.title | escape }}"
+                aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+              >{{ forloop.index }}</button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <ul class="{{ tsp_p }}-rows">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>
+                <button class="{{ tsp_p }}-row{% if forloop.first %} is-active{% endif %}" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">
+                  <span class="{{ tsp_p }}-row-num" aria-hidden="true">{{ forloop.index }}</span>
+                  <span class="{{ tsp_p }}-row-body">
+                    {%- if block.settings.title != blank -%}
+                      <span class="{{ tsp_p }}-row-title">{{ block.settings.title | escape }}</span>
+                    {%- endif -%}
+                    {%- if block.settings.description != blank -%}
+                      <span class="{{ tsp_p }}-row-desc">{{ block.settings.description | escape }}</span>
+                    {%- endif -%}
+                  </span>
+                </button>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.{{ tsp_p }}');
+    if (!root) return;
+
+    var P = '{{ tsp_p }}';
+    var card = root.querySelector('.' + P + '-card');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.' + P + '-dot'));
+    var rows = Array.prototype.slice.call(root.querySelectorAll('.' + P + '-row'));
+    if (!dots.length || !rows.length) return;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var idx = 0, paused = false, timer = null;
+
+    function setActive(i) {
+      idx = ((i % dots.length) + dots.length) % dots.length;
+      dots.forEach(function (d, k) {
+        d.classList.toggle('is-active', k === idx);
+        d.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+      });
+      rows.forEach(function (r, k) {
+        r.classList.toggle('is-active', k === idx);
+        r.setAttribute('aria-pressed', k === idx ? 'true' : 'false');
+      });
+    }
+
+    function stopCycle() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+    function startCycle() {
+      if (reduced) return;
+      stopCycle(); /* restart so the next advance is a full 4s from now */
+      timer = setInterval(function () {
+        if (!paused) setActive(idx + 1);
+      }, 4000);
+    }
+
+    dots.forEach(function (d, i) {
+      d.addEventListener('mouseenter', function () { setActive(i); });
+      d.addEventListener('focus', function () { setActive(i); });
+      d.addEventListener('click', function () { setActive(i); });
+    });
+    rows.forEach(function (r, i) {
+      r.addEventListener('mouseenter', function () { setActive(i); });
+      r.addEventListener('focus', function () { setActive(i); });
+      r.addEventListener('click', function () { setActive(i); });
+    });
+
+    /* auto-cycle pauses while the pointer is anywhere over the card */
+    if (card) {
+      card.addEventListener('mouseenter', function () { paused = true; });
+      card.addEventListener('mouseleave', function () { paused = false; startCycle(); });
+    }
+
+    setActive(0);
+    startCycle();
+
+    /* entrance fade-up: the anim class is only added when JS runs, so the
+       section never renders hidden without it */
+    root.classList.add(P + '-anim');
+    var targets = root.querySelectorAll('.' + P + '-reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < targets.length; j++) {
+        targets[j].classList.add('in');
+      }
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) {
+              io.unobserve(entries[k].target);
+              entries[k].target.classList.add('in');
+            }
+          }
+        },
+        { threshold: 0.18, rootMargin: '0px 0px -6% 0px' }
+      );
+      for (var m = 0; m < targets.length; m++) {
+        io.observe(targets[m]);
+      }
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Hotspot",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "Why It's Better"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "Explore The Polish."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "Feature by feature.",
+      "info": "Shown below the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "header",
+      "content": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "Product image",
+      "info": "Transparent-background cutout render (PNG, portrait). Hotspot positions are measured over this image. Wired to the Polish cutout by @taurra-shop."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Card background",
+      "default": "#F8F7F5",
+      "info": "Bone rounded panel. The page around the card keeps the theme background, as in the approved mockup."
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Feature"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "One or two sentences describing this feature."
+        },
+        {
+          "type": "range",
+          "id": "hotspot_x",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot horizontal position",
+          "default": 50,
+          "info": "Dot position across the product image, left to right."
+        },
+        {
+          "type": "range",
+          "id": "hotspot_y",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "label": "Hotspot vertical position",
+          "default": 50,
+          "info": "Dot position down the product image, top to bottom."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Hotspot",
+      "blocks": [
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Hanging Hook",
+            "description": "Rinse clean, hang to dry. Never sits in a wet puddle.",
+            "hotspot_x": 50,
+            "hotspot_y": 8
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Center Grip Pad",
+            "description": "Soft-touch grip stays secure even with soapy hands.",
+            "hotspot_x": 37,
+            "hotspot_y": 50
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Textured Chevron Pattern",
+            "description": "Raised V-pattern bristles exfoliate without irritation.",
+            "hotspot_x": 68,
+            "hotspot_y": 74
+          }
+        },
+        {
+          "type": "feature",
+          "settings": {
+            "title": "Medical-Grade Silicone",
+            "description": "Body-safe, hygienic, and gentle on skin.",
+            "hotspot_x": 9,
+            "hotspot_y": 33
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
