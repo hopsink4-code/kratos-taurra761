@@ -400,7 +400,7 @@
       "title_highlight_color": "#B98B6F",
       "heading_size": "h0",
       "heading_suffix": "",
-      "text": "<p style=\"display:inline-flex;align-items:center;gap:12px;margin:18px 0 2px;\"><span style=\"display:flex;\"><img src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-avatar-av1.png?v=1790870266\" alt=\"Customer\" width=\"34\" height=\"34\" loading=\"lazy\" style=\"width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;\"><img src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-avatar-av2.png?v=1790870266\" alt=\"Customer\" width=\"34\" height=\"34\" loading=\"lazy\" style=\"width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;\"><img src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-avatar-av3.png?v=1790870266\" alt=\"Customer\" width=\"34\" height=\"34\" loading=\"lazy\" style=\"width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;\"></span><span style=\"color:#ECA3B5;font-size:14px;letter-spacing:2px;\">\u2605\u2605\u2605\u2605\u2605</span><span style=\"font-size:14px;font-weight:600;color:#26241F;\">Loved by <strong>5,000+</strong> customers</span></p>",
+      "text": "",
       "pro_badge": "NOW ON SALE",
       "pro_rating": "4.9/5 \u2014 rated by early customers",
       "pro_checks": "Anti-mold by design|Gentle exfoliation|Rinses in seconds",
@@ -465,7 +465,7 @@
     "i1": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-icon-home.png"
+      "image": "shopify://shop_images/ticker-home-bold.png"
      }
     },
     "t1": {
@@ -477,7 +477,7 @@
     "i2": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-icon-star.png"
+      "image": "shopify://shop_images/ticker-star-bold.png"
      }
     },
     "t2": {
@@ -489,7 +489,7 @@
     "i3": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-icon-truck.png"
+      "image": "shopify://shop_images/ticker-truck-bold.png"
      }
     },
     "t3": {
@@ -501,7 +501,7 @@
     "i4": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-icon-tiktok.png"
+      "image": "shopify://shop_images/ticker-chat-bold.png"
      }
     },
     "t4": {
