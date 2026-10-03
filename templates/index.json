@@ -412,11 +412,12 @@
       "color_scheme": "transparent",
       "custom_colors_text": "#FAF7F2",
       "full_page_width": true,
-      "content_percentage_max_width": 55,
+      "content_percentage_max_width": 45,
       "content_vertical_position": "center",
       "content_horizontal_position": "left",
       "desktop_bg_video_url": "",
-      "desktop_bg_video_poster_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9/hf_20261003_210729_665cfc80-2f3f-4c9b-9350-22d43e644010.png"
+      "desktop_bg_video_poster_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9/hf_20261003_210729_665cfc80-2f3f-4c9b-9350-22d43e644010.png",
+      "content_max_width": "percentage"
      }
     }
    },
