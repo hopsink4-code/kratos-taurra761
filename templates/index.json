@@ -465,7 +465,7 @@
     "i1": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-home-bold.png"
+      "image": "shopify://shop_images/ticker-home-bold2.png"
      }
     },
     "t1": {
@@ -477,7 +477,7 @@
     "i2": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-star-bold.png"
+      "image": "shopify://shop_images/ticker-star-bold2.png"
      }
     },
     "t2": {
@@ -489,7 +489,7 @@
     "i3": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-truck-bold.png"
+      "image": "shopify://shop_images/ticker-truck-bold2.png"
      }
     },
     "t3": {
@@ -501,7 +501,7 @@
     "i4": {
      "type": "image",
      "settings": {
-      "image": "shopify://shop_images/ticker-chat-bold.png"
+      "image": "shopify://shop_images/ticker-chat-bold2.png"
      }
     },
     "t4": {
