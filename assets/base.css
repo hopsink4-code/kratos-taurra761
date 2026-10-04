@@ -283,14 +283,6 @@
   background-position: right center !important;
   background-size: cover;
 }
-[id*="taurra_hero_v2"] .hero-slide::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #FAF7F2 0%, #FAF7F2 34%, rgba(250, 247, 242, 0.94) 44%, rgba(250, 247, 242, 0.75) 52%, rgba(250, 247, 242, 0) 66%);
-  z-index: 1;
-  pointer-events: none;
-}
 [id*="taurra_hero_v2"] .hero-slide__content-container {
   position: relative;
   z-index: 2;
