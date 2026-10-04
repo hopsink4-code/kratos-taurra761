@@ -391,9 +391,9 @@
     "slide_main": {
      "type": "slide",
      "settings": {
-      "desktop_bg_image": "shopify://shop_images/taurra-hero-trio-still-final.png",
+      "desktop_bg_image": "shopify://shop_images/taurra-hero-trio-still-v5.png",
       "desktop_overlay_opacity": 0,
-      "mobile_bg_image": "shopify://shop_images/taurra-hero-trio-still-final.png",
+      "mobile_bg_image": "shopify://shop_images/taurra-hero-trio-still-v5.png",
       "mobile_overlay_opacity": 0,
       "heading_prefix": "",
       "heading": "Stays clean. Never smells. Exfoliates gently.",
