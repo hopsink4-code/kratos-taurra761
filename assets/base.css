@@ -164,6 +164,22 @@
   }
 }
 
+/* Mobile-only bottom scrim — solid bone behind the small-text stack
+   (rating / checks / social pill / guarantee), fading to transparent
+   ~60% up the slide so the badge + headline zone stays full-bleed photo.
+   Desktop keeps the photo edge to edge (no rules above 749px). The scrim
+   rides on .hero-slide__background (theme z-index:-2), so it sits above
+   the photo but below the content container (z-index:2). */
+@media (max-width: 749px) {
+  [id*="taurra_hero_v2"] .hero-slide__background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, #FAF7F2 0%, #FAF7F2 30%, rgba(250, 247, 242, 0) 60%);
+  }
+}
+
 /* ===== TAURRA REVIEW BADGE (gold stars + onyx text + 4.8) ===== */
 .jdgm-prev-badge__stars .jdgm-star.jdgm--on {
   color: #E8A93D !important;
