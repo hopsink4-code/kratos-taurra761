@@ -421,3 +421,123 @@ span.header__active-menu-item-v2 {
   color: #FAF7F2 !important;
   -webkit-text-fill-color: #FAF7F2;
 }
+
+
+/* ===== TAURRA CTA ANIMATION CONSISTENCY (shine sweep + soft pulse on all primary/clay CTAs) ===== */
+/* Mirrors the homepage hero CTA animation onto every primary/clay CTA store-wide:
+   Shrine .button--primary (hero CTAs, section button blocks, catalog quick-add),
+   the PDP add-to-cart (.atc-button), the email-capture solid submit, the contact
+   form submit, and the moneyback clay pill (tmb--*-cta). The hero's own copy of
+   these rules lives hero-scoped inside the hero section markup, not in base.css;
+   the streak rules below out-specify it (double class + :not chain) so the hero
+   CTA renders from this one implementation with the same visuals.
+
+   Appended last + selective !important on NON-animated streak properties (same
+   convention as the CONTACT HERO BUTTON block at the top of this Taurra section):
+   Shrine's action-btns--center / link-btns--arrow machinery styles .button::after
+   (inert same-color overlay at z-index -1, hover scaleX(0) collapse, hover ring)
+   through :not() chains this block cannot out-specify by source order alone.
+   The animated properties stay !important-free so keyframes can win: the sweep
+   rides the independent `translate` property (nothing in Shrine touches it) and
+   the pulse rides `transform`. Behavior: pulse pauses on :hover so buttons with
+   their own hover transforms keep them and the shine owns hover; the moneyback
+   pill pulses only after its .in reveal so the pulse cannot suppress its entrance
+   rise; disabled buttons never animate; the pulse is off on mobile (matching the
+   hero reference) and both animations are off under prefers-reduced-motion. */
+
+/* Clip context every streak needs */
+.button--primary,
+.atc-button,
+.newsletter__solid-btn:not(.button--secondary),
+.contact__button .button,
+[class*="tmb--"][class*="-cta"] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Shine streak: skewed white band parked off-canvas left, swept across on hover.
+   Guarded by @supports — without the `translate` property the streak cannot be
+   parked, so those browsers simply get no streak (pulse still works). */
+@supports (translate: 1px) {
+  .button.button--primary:not([disabled], .disabled)::after,
+  .button.atc-button:not([disabled], .disabled)::after,
+  .button.newsletter__solid-btn:not(.button--secondary, [disabled], .disabled)::after,
+  .contact__button .button:not([disabled], .disabled)::after,
+  [class*="tmb--"][class*="-cta"]::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    translate: -160% 0; /* left edge at -80% of the button, like the hero reference */
+    transform: skewX(-20deg) !important; /* out-ranks action-btns--center hover scaleX(0) */
+    z-index: 1 !important; /* above the button fill, under the z-index:2 label span */
+    background-color: transparent !important; /* Shrine's overlay color must not underlay the gradient */
+    box-shadow: none !important; /* no Shrine hover ring around the streak */
+    pointer-events: none;
+  }
+
+  .button.button--primary:not([disabled], .disabled, [aria-disabled="true"]):hover::after,
+  .button.atc-button:not([disabled], .disabled, [aria-disabled="true"]):hover::after,
+  .button.newsletter__solid-btn:not(.button--secondary, [disabled], .disabled, [aria-disabled="true"]):hover::after,
+  .contact__button .button:not([disabled], .disabled, [aria-disabled="true"]):hover::after,
+  [class*="tmb--"][class*="-cta"]:not([aria-disabled="true"]):hover::after {
+    animation: taurra-cta-shine 0.8s ease forwards;
+  }
+}
+
+@keyframes taurra-cta-shine {
+  from { translate: -160% 0; } /* streak left edge at -80% of the button */
+  to { translate: 260% 0; } /* streak left edge at +130% of the button */
+}
+
+/* Soft idle pulse: scale 1 -> 1.025 with a clay glow, 5s cycle, 3s in.
+   Off while hovering (hover transforms stay with Shrine / per-section rules). */
+.button--primary:not(:hover, [disabled], .disabled, [aria-disabled="true"]),
+.atc-button:not(:hover, [disabled], .disabled, [aria-disabled="true"]),
+.newsletter__solid-btn:not(.button--secondary, :hover, [disabled], .disabled, [aria-disabled="true"]),
+.contact__button .button:not(:hover, [disabled], .disabled, [aria-disabled="true"]) {
+  animation: taurra-cta-pulse 5s ease-in-out 3s infinite;
+}
+
+/* Moneyback pill joins the pulse only after its .in reveal */
+[class*="tmb--"][class*="-cta"].in:not(:hover, [disabled], .disabled, [aria-disabled="true"]) {
+  animation: taurra-cta-pulse 5s ease-in-out 3s infinite;
+}
+
+@keyframes taurra-cta-pulse {
+  0%, 92%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(185, 139, 111, 0); }
+  95% { transform: scale(1.025); box-shadow: 0 6px 22px rgba(185, 139, 111, 0.35); }
+}
+
+/* Reduced motion: both animations off; !important so the :not() chains above cannot win */
+@media (prefers-reduced-motion: reduce) {
+  .button--primary,
+  .atc-button,
+  .newsletter__solid-btn,
+  .contact__button .button,
+  [class*="tmb--"][class*="-cta"] {
+    animation: none !important;
+  }
+  .button--primary::after,
+  .atc-button::after,
+  .newsletter__solid-btn::after,
+  .contact__button .button::after,
+  [class*="tmb--"][class*="-cta"]::after {
+    animation: none !important;
+  }
+}
+
+/* Mobile: no pulse, exactly like the hero reference (shine is hover-only and moot on touch) */
+@media (max-width: 749px) {
+  .button--primary,
+  .atc-button,
+  .newsletter__solid-btn,
+  .contact__button .button,
+  [class*="tmb--"][class*="-cta"] {
+    animation: none !important;
+  }
+}
