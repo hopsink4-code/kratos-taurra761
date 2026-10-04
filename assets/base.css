@@ -427,7 +427,8 @@ span.header__active-menu-item-v2 {
 /* Mirrors the homepage hero CTA animation onto every primary/clay CTA store-wide:
    Shrine .button--primary (hero CTAs, section button blocks, catalog quick-add),
    the PDP add-to-cart (.atc-button), the email-capture solid submit, the contact
-   form submit, and the moneyback clay pill (tmb--*-cta). The hero's own copy of
+   form submit, the moneyback clay pill (tmb--*-cta), and the homepage shades
+   section (.tsd__card shade cards + .tsd__cta meet-the-product pill). The hero's own copy of
    these rules lives hero-scoped inside the hero section markup, not in base.css;
    the streak rules below out-specify it (double class + :not chain) so the hero
    CTA renders from this one implementation with the same visuals.
@@ -450,7 +451,9 @@ span.header__active-menu-item-v2 {
 .atc-button,
 .newsletter__solid-btn:not(.button--secondary),
 .contact__button .button,
-[class*="tmb--"][class*="-cta"] {
+[class*="tmb--"][class*="-cta"],
+.tsd__card,
+.tsd__cta {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -464,7 +467,9 @@ span.header__active-menu-item-v2 {
   .button.atc-button:not([disabled], .disabled)::after,
   .button.newsletter__solid-btn:not(.button--secondary, [disabled], .disabled)::after,
   .contact__button .button:not([disabled], .disabled)::after,
-  [class*="tmb--"][class*="-cta"]::after {
+  [class*="tmb--"][class*="-cta"]::after,
+  .tsd__card:not([disabled], .disabled)::after,
+  .tsd__cta:not([disabled], .disabled)::after {
     content: "";
     position: absolute;
     top: 0;
@@ -484,7 +489,9 @@ span.header__active-menu-item-v2 {
   .button.atc-button:not([disabled], .disabled, [aria-disabled="true"]):hover::after,
   .button.newsletter__solid-btn:not(.button--secondary, [disabled], .disabled, [aria-disabled="true"]):hover::after,
   .contact__button .button:not([disabled], .disabled, [aria-disabled="true"]):hover::after,
-  [class*="tmb--"][class*="-cta"]:not([aria-disabled="true"]):hover::after {
+  [class*="tmb--"][class*="-cta"]:not([aria-disabled="true"]):hover::after,
+  .tsd__card:not([disabled], .disabled, [aria-disabled="true"]):hover::after,
+  .tsd__cta:not([disabled], .disabled, [aria-disabled="true"]):hover::after {
     animation: taurra-cta-shine 0.8s ease forwards;
   }
 }
@@ -499,7 +506,9 @@ span.header__active-menu-item-v2 {
 .button--primary:not(:hover, [disabled], .disabled, [aria-disabled="true"]),
 .atc-button:not(:hover, [disabled], .disabled, [aria-disabled="true"]),
 .newsletter__solid-btn:not(.button--secondary, :hover, [disabled], .disabled, [aria-disabled="true"]),
-.contact__button .button:not(:hover, [disabled], .disabled, [aria-disabled="true"]) {
+.contact__button .button:not(:hover, [disabled], .disabled, [aria-disabled="true"]),
+.tsd__card:not(:hover, [disabled], .disabled, [aria-disabled="true"]),
+.tsd__cta:not(:hover, [disabled], .disabled, [aria-disabled="true"]) {
   animation: taurra-cta-pulse 5s ease-in-out 3s infinite;
 }
 
@@ -519,14 +528,18 @@ span.header__active-menu-item-v2 {
   .atc-button,
   .newsletter__solid-btn,
   .contact__button .button,
-  [class*="tmb--"][class*="-cta"] {
+  [class*="tmb--"][class*="-cta"],
+  .tsd__card,
+  .tsd__cta {
     animation: none !important;
   }
   .button--primary::after,
   .atc-button::after,
   .newsletter__solid-btn::after,
   .contact__button .button::after,
-  [class*="tmb--"][class*="-cta"]::after {
+  [class*="tmb--"][class*="-cta"]::after,
+  .tsd__card::after,
+  .tsd__cta::after {
     animation: none !important;
   }
 }
@@ -537,7 +550,9 @@ span.header__active-menu-item-v2 {
   .atc-button,
   .newsletter__solid-btn,
   .contact__button .button,
-  [class*="tmb--"][class*="-cta"] {
+  [class*="tmb--"][class*="-cta"],
+  .tsd__card,
+  .tsd__cta {
     animation: none !important;
   }
 }
