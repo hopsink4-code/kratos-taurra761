@@ -506,12 +506,6 @@
               },
               "blocks": {}
             },
-            "taurra_evidence": {
-              "type": "custom-liquid",
-              "settings": {
-                "custom_liquid": "{% render 'taurra-evidence-stack' %}"
-              }
-            },
             "taurra_duo": {
               "type": "custom-liquid",
               "settings": {
@@ -719,7 +713,6 @@
             "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
             "quantity_selector_4KXChJ",
             "buy_buttons",
-            "taurra_evidence",
             "taurra_duo",
             "e0a0b690-50df-4ca4-acfd-ce2980696cce",
             "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
@@ -1176,7 +1169,7 @@
         "tip_2": {
           "type": "tip",
           "settings": {
-            "icon": "scrubber",
+            "icon": "cleaning_services",
             "title": "Pressure is optional",
             "text": "The bristles do the work; light circles beat hard scrubbing."
           }
@@ -1184,7 +1177,7 @@
         "tip_3": {
           "type": "tip",
           "settings": {
-            "icon": "hook",
+            "icon": "dry",
             "title": "Rinse and hang",
             "text": "A 5-second rinse and the hook keep it fresh between showers."
           }
