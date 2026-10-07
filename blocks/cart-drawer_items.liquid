@@ -207,6 +207,18 @@
                         <p class="product-option">{{ item.selling_plan_allocation.selling_plan.name }}</p>
                       {%- endif -%}
 
+                      {%- comment -%}
+                        Taurra: explicit text remove control — uses Shrine's cart-remove-button,
+                        which calls cart-drawer-items.updateQuantity(line, 0) on /cart/change.js
+                      {%- endcomment -%}
+                      <cart-remove-button
+                        class="cart-item__remove-link"
+                        data-index="{{ item.index | plus: 1 }}"
+                        data-handle="{{ item.product.handle }}"
+                      >
+                        <button type="button" class="cart-item__remove-btn">Remove</button>
+                      </cart-remove-button>
+
                       {%- if item.item_components.size > 0 -%}
                         <ul class="cart-item__bundle list-unstyled" role="list" aria-label="Bundle contents">
                           {%- for component in item.item_components -%}

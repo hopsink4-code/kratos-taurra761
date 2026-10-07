@@ -186,6 +186,36 @@
       document.querySelector('#cart').submit();
     });
   });
+
+  // Taurra: minus at quantity 1 removes the line item.
+  // Shrine's quantity-input clamps stepDown() at the input's min (1), so the
+  // vendor handler never fires a change at qty 1. Intercept in capture phase,
+  // stop the vendor handler, and call the drawer's own updateQuantity(line, 0)
+  // which posts to /cart/change.js and re-renders the drawer.
+  document.addEventListener(
+    'click',
+    function (event) {
+      var minusButton = event.target.closest('cart-drawer-items .quantity__button--minus');
+      if (!minusButton) return;
+
+      var quantityWrapper = minusButton.closest('quantity-input');
+      var input = quantityWrapper ? quantityWrapper.querySelector('input.quantity__input') : null;
+      if (!input) return;
+
+      var quantity = parseInt(input.value, 10);
+      if (!isNaN(quantity) && quantity > 1) return; // normal step-down, let Shrine handle it
+
+      var cartItems = minusButton.closest('cart-drawer-items');
+      var itemRow = minusButton.closest('li[data-index]');
+      var line = input.dataset.index || (itemRow ? itemRow.dataset.index : null);
+      if (!line || !cartItems || typeof cartItems.updateQuantity !== 'function') return;
+
+      event.preventDefault();
+      event.stopPropagation();
+      cartItems.updateQuantity(parseInt(line, 10), 0);
+    },
+    true
+  );
 </script>
 
 {% schema %}

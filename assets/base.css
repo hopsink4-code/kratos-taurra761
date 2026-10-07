@@ -653,3 +653,32 @@ button.button, a.button {
     padding: 0 0.9em;
   }
 }
+
+/* Taurra: cart drawer — remove text link under variant line */
+.cart-drawer-item cart-remove-button.cart-item__remove-link {
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  margin: 0.2rem 0 0;
+}
+
+.cart-item__remove-btn {
+  display: inline-block;
+  padding: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: rgb(var(--color-foreground));
+  opacity: 0.6;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  text-decoration-color: rgba(var(--color-foreground), 0.3);
+  transition: opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.cart-item__remove-btn:hover {
+  opacity: 1;
+}
