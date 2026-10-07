@@ -101,11 +101,11 @@
 }
 [id*="taurra_hero_v2"] .hero-pro-rating__text {
   font-size: 13px;
-  font-weight: 700;
   letter-spacing: 0.02em;
   color: rgba(250, 247, 242, 0.95);
   text-shadow: 0 1px 12px rgba(38, 36, 31, 0.35);
-}
+
+  font-weight: 700;}
 
 /* Checkmark feature row */
 [id*="taurra_hero_v2"] .hero-pro-checks {
@@ -127,12 +127,6 @@
 [id*="taurra_hero_v2"] .hero-pro-check svg {
   width: 13px;
   height: 13px;
-}
-
-/* Social proof pill ("Loved by 5,000+ customers") — semibold over the photo */
-[id*="taurra_hero_v2"] .hero__social,
-[id*="taurra_hero_v2"] .hero__social span {
-  font-weight: 700;
 }
 
 /* Guarantee line under the CTAs */
@@ -161,22 +155,6 @@
   }
   [id*="taurra_hero_v2"] .hero-pro-check {
     margin-right: 10px;
-  }
-}
-
-/* Mobile-only bottom scrim — solid bone behind the small-text stack
-   (rating / checks / social pill / guarantee), fading to transparent
-   ~60% up the slide so the badge + headline zone stays full-bleed photo.
-   Desktop keeps the photo edge to edge (no rules above 749px). The scrim
-   rides on .hero-slide__background (theme z-index:-2), so it sits above
-   the photo but below the content container (z-index:2). */
-@media (max-width: 749px) {
-  [id*="taurra_hero_v2"] .hero-slide__background::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(to top, #FAF7F2 0%, #FAF7F2 30%, rgba(250, 247, 242, 0) 60%);
   }
 }
 
@@ -422,6 +400,20 @@ span.header__active-menu-item-v2 {
   -webkit-text-fill-color: #FAF7F2;
 }
 
+  [id*="taurra_hero_v2"] .hero__social,
+[id*="taurra_hero_v2"] .hero__social span {
+  font-weight: 700;
+}
+
+@media (max-width: 749px) {
+  [id*="taurra_hero_v2"] .hero-slide__background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, #FAF7F2 0%, #FAF7F2 30%, rgba(250, 247, 242, 0) 60%);
+  }
+}
 
 /* ===== TAURRA CTA ANIMATION CONSISTENCY (shine sweep + soft pulse on all primary/clay CTAs) ===== */
 /* Mirrors the homepage hero CTA animation onto every primary/clay CTA store-wide:
@@ -562,5 +554,102 @@ span.header__active-menu-item-v2 {
   .tsd__card,
   .tsd__cta {
     animation: none !important;
+  }
+}
+
+/* EMERGENCY FIX: PDP add-to-cart fill missing (pseudo-fill alpha 0) — solid clay restore */
+.button.main-product-atc,
+button.main-product-atc {
+  background-color: #B98B6F !important;
+  border-color: #B98B6F !important;
+}
+.button.main-product-atc:hover,
+button.main-product-atc:hover {
+  background-color: #A67856 !important;
+}
+
+/* ROOT FIX (alpha-0 fill bug store-wide): restore the fill alpha on all Shrine buttons */
+.button, .button.button--primary, .button.button--secondary,
+button.button, a.button {
+  --alpha-button-background: 1;
+}
+
+/* newsletter solid-btn fill (same alpha-0 bug) */
+.button.newsletter__solid-btn {
+  background-color: #B98B6F !important;
+  border-color: #B98B6F !important;
+}
+.button.newsletter__solid-btn:hover {
+  background-color: #A67856 !important;
+}
+
+/* ===== TAURRA: sticky ATC upgrade — quantity selector beside the button ===== */
+/* Mirrors the compact .quantity look without touching the theme's quantity-input
+   element (the sticky widget syncs its value into the main #Quantity-<sid> input,
+   which is what the product form submits). */
+.sticky-atc__quantity {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.28);
+  border-radius: var(--inputs-radius, var(--buttons-radius, 1.2rem));
+  background: rgb(var(--color-background));
+  overflow: hidden;
+}
+
+.sticky-atc__qty-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 4.6rem;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+}
+
+.sticky-atc__qty-btn:hover {
+  background: rgba(var(--color-foreground), 0.06);
+}
+
+.sticky-atc__qty-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.sticky-atc__qty-value {
+  min-width: 2.6rem;
+  text-align: center;
+  font-size: 1.5rem;
+  line-height: 1;
+  color: rgb(var(--color-foreground));
+}
+
+/* Compact mobile bar: thumb + price + qty + button must fit at 412px */
+@media (max-width: 749px) {
+  .sticky-atc .sticky-atc-container {
+    column-gap: 0.8rem;
+  }
+
+  .sticky-atc .sticky-atc__left {
+    padding-right: 0;
+  }
+
+  .sticky-atc__image img {
+    height: 3.6rem;
+  }
+
+  .sticky-atc__qty-btn {
+    width: 2.7rem;
+    height: 3.4rem;
+  }
+
+  .sticky-atc__qty-value {
+    min-width: 1.7rem;
+    font-size: 1.3rem;
+  }
+
+  .sticky-atc .button {
+    font-size: 1.4rem;
+    padding: 0 0.9em;
   }
 }

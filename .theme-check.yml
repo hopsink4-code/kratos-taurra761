@@ -4,3 +4,6 @@ include_categories: []
 ignore:
   - assets/*.min.js
   - assets/*.min.css
+  # Rendered only from templates/product.json custom-liquid blocks, which
+  # theme-check cannot parse — OrphanedSnippet is a false positive here
+  - snippets/taurra-duo-bundle.liquid

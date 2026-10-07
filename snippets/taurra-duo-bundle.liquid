@@ -1,0 +1,272 @@
+{% comment %}theme-check-disable OrphanedSnippet{% endcomment %}
+{%- comment -%}
+  Taurra Duo Bundle — one-click 2-pack offer card under the PDP Add to Cart.
+  Renders nothing if the Duo product is unavailable. Adds via the theme's own
+  product-form pipeline (hidden secondary form, same markup conventions as
+  snippets/buy-buttons.liquid) so AJAX cart + drawer feedback come for free.
+  Four swatch chips swap the hidden variant id (default Black + Pink).
+  Scoped to .taurra-duo (single instance).
+{%- endcomment -%}
+
+{%- liquid
+  assign duo = all_products['the-polish-duo-2-pack']
+-%}
+{%- unless duo == blank -%}
+  {%- liquid
+    assign duo_form_id = 'taurra-duo-form-' | append: section.id
+    assign duo_default = duo.variants | where: 'title', 'Black + Pink' | first
+    if duo_default == blank or duo_default.available == false
+      assign duo_default = duo.selected_or_first_available_variant
+    endif
+    assign duo_save = duo_default.compare_at_price | minus: duo_default.price
+    assign duo_swatches = 'Black=#1f1d1a, Gray=#8e8b84, Pink=#d9a6a0'
+  -%}
+  <product-form
+    id="TaurraDuoProductForm-{{ section.id }}"
+    class="product-form taurra-duo"
+    data-section="{{ section.id }}"
+    data-main="false"
+  >
+    {%- form 'product', duo, id: duo_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+      <input
+        type="hidden"
+        name="id"
+        value="{{ duo_default.id }}"
+        class="product-variant-id"
+        data-duo-variant-id
+      >
+      <input type="hidden" name="quantity" value="1">
+      <div class="taurra-duo__card">
+        <p class="taurra-duo__label">
+          The Polish Duo — <strong>second one 50% OFF</strong>
+        </p>
+        <div class="taurra-duo__pricerow">
+          <span class="taurra-duo__price" data-duo-price>{{ duo_default.price | money }}</span>
+          <s class="taurra-duo__compare" data-duo-compare>{{ duo_default.compare_at_price | money }}</s>
+          <span class="taurra-duo__badge">SAVE {{ duo_save | money }}</span>
+        </div>
+        <div class="taurra-duo__swatches" role="group" aria-label="Duo color pair">
+          {%- for duo_variant in duo.variants -%}
+            <button
+              type="button"
+              class="taurra-duo__swatch{% if duo_variant.id == duo_default.id %} is-selected{% endif %}"
+              data-variant-id="{{ duo_variant.id }}"
+              data-variant-title="{{ duo_variant.title | escape }}"
+              aria-pressed="{% if duo_variant.id == duo_default.id %}true{% else %}false{% endif %}"
+              {% unless duo_variant.available %}disabled{% endunless %}
+            >
+              <span class="taurra-duo__dots" aria-hidden="true">
+                {%- assign duo_names = duo_variant.title | split: ' + ' -%}
+                {%- for duo_name in duo_names -%}
+                  {%- assign duo_dot = '' -%}
+                  {%- assign duo_pair = duo_swatches | split: ', ' -%}
+                  {%- for duo_map in duo_pair -%}
+                    {%- assign duo_parts = duo_map | split: '=' -%}
+                    {%- if duo_parts[0] == duo_name -%}
+                      {%- assign duo_dot = duo_parts[1] -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  <i{% if duo_dot != '' %} style="background: {{ duo_dot }};"{% endif %}></i>
+                {%- endfor -%}
+              </span>
+              <span class="taurra-duo__swatch-label">{{ duo_variant.title }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+        <button type="submit" name="add" class="taurra-duo__button" data-duo-submit>
+          <span class="taurra-duo__button-label">Add Duo — {{ duo_default.price | money }}</span>
+          <div class="loading-overlay__spinner hidden">
+            <svg
+              aria-hidden="true"
+              focusable="false"
+              class="spinner"
+              viewBox="0 0 66 66"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+            </svg>
+          </div>
+        </button>
+      </div>
+    {%- endform -%}
+  </product-form>
+
+  <style>
+    .taurra-duo {
+      --duo-onyx: #26241f;
+      --duo-clay: #b98b6f;
+      --duo-clay-dark: #a67b60;
+      --duo-bone: #faf7f2;
+      --duo-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      display: block;
+      margin: 0 0 12px;
+      font-family: var(--duo-sans);
+    }
+    .taurra-duo__card {
+      padding: 15px 16px;
+      background: var(--duo-bone);
+      border: 1px solid rgba(185, 139, 111, 0.25);
+      border-radius: 16px;
+    }
+    .taurra-duo__label {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.4;
+      color: var(--duo-onyx);
+    }
+    .taurra-duo__label strong {
+      font-weight: 700;
+      color: var(--duo-clay-dark);
+    }
+    .taurra-duo__pricerow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+    .taurra-duo__price {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--duo-onyx);
+    }
+    .taurra-duo__compare {
+      font-size: 14px;
+      color: rgba(38, 36, 31, 0.55);
+    }
+    .taurra-duo__badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--duo-clay);
+      color: #faf7f2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      line-height: 1.4;
+    }
+    .taurra-duo__swatches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 12px;
+    }
+    .taurra-duo__swatch {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 10px 5px 7px;
+      border: 1px solid rgba(38, 36, 31, 0.22);
+      border-radius: 999px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .taurra-duo__swatch:hover {
+      border-color: rgba(185, 139, 111, 0.7);
+    }
+    .taurra-duo__swatch.is-selected {
+      border-color: var(--duo-onyx);
+      box-shadow: 0 0 0 1px var(--duo-onyx);
+    }
+    .taurra-duo__swatch[disabled] {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .taurra-duo__dots {
+      display: inline-flex;
+      gap: 3px;
+    }
+    .taurra-duo__dots i {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(38, 36, 31, 0.18);
+    }
+    .taurra-duo__swatch-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--duo-onyx);
+      line-height: 1.3;
+    }
+    .taurra-duo__button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--duo-clay);
+      color: #faf7f2;
+      font-family: var(--duo-sans);
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .taurra-duo__button:hover {
+      background: var(--duo-clay-dark);
+    }
+    .taurra-duo__button[disabled],
+    .taurra-duo__button[aria-disabled='true'] {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .taurra-duo__button.loading .taurra-duo__button-label {
+      opacity: 0.55;
+    }
+    .taurra-duo__button .loading-overlay__spinner {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .taurra-duo__button.loading .loading-overlay__spinner {
+      display: flex;
+    }
+    .taurra-duo__button .spinner {
+      width: 22px;
+      height: 22px;
+      animation: taurra-duo-spin 0.8s linear infinite;
+    }
+    @keyframes taurra-duo-spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .taurra-duo__button .spinner {
+        animation: none;
+      }
+    }
+  </style>
+
+  <script>
+    (function () {
+      var card = document.getElementById('TaurraDuoProductForm-{{ section.id }}');
+      if (!card || card.dataset.taurraDuoInit) return;
+      card.dataset.taurraDuoInit = '1';
+      var input = card.querySelector('[data-duo-variant-id]');
+      var swatches = card.querySelectorAll('.taurra-duo__swatch');
+      var label = card.querySelector('[data-duo-submit] .taurra-duo__button-label');
+      swatches.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (chip.disabled) return;
+          swatches.forEach(function (c) {
+            c.classList.toggle('is-selected', c === chip);
+            c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
+          });
+          if (input) input.value = chip.getAttribute('data-variant-id');
+          if (label) {
+            var keep = label.textContent.split(' — ')[1] || '';
+            label.textContent = 'Add Duo — ' + keep;
+          }
+        });
+      });
+    })();
+  </script>
+{%- endunless -%}

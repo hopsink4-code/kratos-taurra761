@@ -1,0 +1,118 @@
+{% comment %}theme-check-disable OrphanedSnippet{% endcomment %}
+{%- comment -%}
+  Taurra Evidence Stack — microcopy ladder under the PDP Add to Cart.
+  Ships-by line (server-rendered fallback, recomputed to the visitor's local
+  time by JS), guarantee one-liner with a Lucide checkmark, mini trust row,
+  and free-from badge chips. Dates use the store formula: ship = today +1,
+  delivery = ship +8..15 days. Scoped to .taurra-ev (single instance).
+{%- endcomment -%}
+
+{%- liquid
+  assign ev_ship_s = 'now' | date: '%s' | plus: 86400
+  assign ev_min_s = ev_ship_s | plus: 691200
+  assign ev_max_s = ev_ship_s | plus: 1296000
+  assign ev_min_month = ev_min_s | date: '%b'
+  assign ev_max_month = ev_max_s | date: '%b'
+  if ev_min_month == ev_max_month
+    assign ev_dates = ev_min_s | date: '%b %-d'
+    assign ev_dates = ev_dates | append: '–'
+    assign ev_dates = ev_dates | append: ev_max_s | date: '%-d'
+  else
+    assign ev_dates = ev_min_s | date: '%b %-d'
+    assign ev_dates = ev_dates | append: ' – '
+    assign ev_dates = ev_dates | append: ev_max_s | date: '%b %-d'
+  endif
+-%}
+
+<div class="taurra-ev">
+  <p class="taurra-ev__ship">
+    {% render 'taurra-icon', icon: 'truck' %}
+    <span>Order today — arrives <strong data-ev-shipdates>{{ ev_dates }}</strong></span>
+  </p>
+  <p class="taurra-ev__guarantee">
+    <svg class="taurra-ev__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+      <path d="M20 6 9 17l-5-5"/>
+    </svg>
+    <span>Don't love it? Full refund within 30 days — no questions.</span>
+  </p>
+  <p class="taurra-ev__trust">Free shipping · 30-day returns · Dishwasher-safe</p>
+  <ul class="taurra-ev__freefrom" aria-label="Free from">
+    <li>No latex</li>
+    <li>No BPA</li>
+    <li>No phthalates</li>
+    <li>No microplastics</li>
+    <li>Cruelty-free</li>
+  </ul>
+</div>
+
+<style>
+  .taurra-ev {
+    --ev-onyx: #26241f;
+    --ev-clay: #b98b6f;
+    --ev-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-family: var(--ev-sans);
+    color: var(--ev-onyx);
+    margin: 6px 0 12px;
+  }
+  .taurra-ev p {
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .taurra-ev__ship .taurra-icon-img img {
+    width: 1.45em;
+    height: 1.45em;
+  }
+  .taurra-ev__ship strong {
+    font-weight: 700;
+  }
+  .taurra-ev__guarantee .taurra-ev__check {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    color: var(--ev-clay);
+  }
+  .taurra-ev__trust {
+    color: rgba(38, 36, 31, 0.72);
+  }
+  .taurra-ev__freefrom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .taurra-ev__freefrom li {
+    margin: 0;
+    padding: 4px 11px;
+    border: 1px solid rgba(185, 139, 111, 0.38);
+    border-radius: 999px;
+    background: rgba(185, 139, 111, 0.07);
+    color: var(--ev-onyx);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    line-height: 1.35;
+  }
+</style>
+
+<script>
+  (function () {
+    var el = document.querySelector('[data-ev-shipdates]');
+    if (!el) return;
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    var ship = new Date();
+    ship.setDate(ship.getDate() + 1);
+    var min = new Date(ship);
+    min.setDate(min.getDate() + 8);
+    var max = new Date(ship);
+    max.setDate(max.getDate() + 15);
+    el.textContent = min.getMonth() === max.getMonth()
+      ? months[min.getMonth()] + ' ' + min.getDate() + '–' + max.getDate()
+      : months[min.getMonth()] + ' ' + min.getDate() + ' – ' + months[max.getMonth()] + ' ' + max.getDate();
+  })();
+</script>

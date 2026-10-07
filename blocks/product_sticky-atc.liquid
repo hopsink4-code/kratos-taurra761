@@ -229,6 +229,26 @@
         {% endunless %}
       {%- endif -%}
     </div>
+    {%- if block.settings.show_quantity -%}
+      <div
+        class='sticky-atc__quantity'
+        data-quantity-input='Quantity-{{ section.id }}'
+      >
+        <button type="button" class="sticky-atc__qty-btn" data-step="-1">
+          <span class="visually-hidden">
+            {{- 'products.product.quantity.decrease' | t: product: product.title | escape -}}
+          </span>
+          {% render 'icon-minus' %}
+        </button>
+        <span class="sticky-atc__qty-value" data-qty-value>{{ product.selected_or_first_available_variant.quantity_rule.min }}</span>
+        <button type="button" class="sticky-atc__qty-btn" data-step="1">
+          <span class="visually-hidden">
+            {{- 'products.product.quantity.increase' | t: product: product.title | escape -}}
+          </span>
+          {% render 'icon-plus' %}
+        </button>
+      </div>
+    {%- endif -%}
     <div class='sticky-atc__button'>
       {%- if block.settings.function == 'add_to_cart' -%}
         {%- liquid
@@ -319,6 +339,41 @@
   </div>
 </sticky-atc>
 
+{%- if block.settings.show_quantity -%}
+  <script>
+    (function () {
+      if (window.__taurraStickyQtyInit) return;
+      window.__taurraStickyQtyInit = true;
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('.sticky-atc__qty-btn');
+        if (!btn) return;
+        var wrap = btn.closest('.sticky-atc__quantity');
+        if (!wrap) return;
+        var input = document.getElementById(wrap.getAttribute('data-quantity-input'));
+        if (!input) return;
+        var step = parseInt(btn.getAttribute('data-step'), 10) || 1;
+        var min = parseInt(input.getAttribute('min'), 10) || 1;
+        var max = parseInt(input.getAttribute('max'), 10);
+        var val = (parseInt(input.value, 10) || min) + step;
+        if (val < min) val = min;
+        if (!isNaN(max) && val > max) val = max;
+        input.value = val;
+        input.dispatchEvent(new Event('change', { bubbles: true }));
+        var out = wrap.querySelector('[data-qty-value]');
+        if (out) out.textContent = val;
+      });
+      document.addEventListener('change', function (e) {
+        if (!e.target || e.target.name !== 'quantity') return;
+        document.querySelectorAll('.sticky-atc__quantity').forEach(function (wrap) {
+          if (wrap.getAttribute('data-quantity-input') !== e.target.id) return;
+          var out = wrap.querySelector('[data-qty-value]');
+          if (out && e.target.value) out.textContent = e.target.value;
+        });
+      });
+    })();
+  </script>
+{%- endif -%}
+
 {% schema %}
 {
   "name": "Sticky Add To Cart",
@@ -386,6 +441,13 @@
       "id": "subtitle",
       "label": "Subtitle",
       "info": "Optional second line of text below the title. Leave empty to disable."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "default": false,
+      "label": "Show quantity selector",
+      "info": "Compact - 1 + stepper synced with the main quantity input, shown on mobile and desktop."
     },
     {
       "type": "header",
