@@ -1,0 +1,454 @@
+{%- comment -%}
+  Taurra UGC Gallery — "See it in action" media wall
+  Portrait (9:16) UGC tiles that accept a Shopify-hosted video or an image
+  per block. Tiles without media render an intentional placeholder state
+  (bone card, clay play mark, "Coming soon") so the section can ship now
+  and be filled later from the theme editor. Mobile is a CSS scroll-snap
+  carousel, desktop is a centered 3-up grid. All styles are scoped to
+  .tug--{{ section.id }} so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign tug_bg = section.settings.section_bg
+  if tug_bg == blank
+    assign tug_bg = '#FAF7F2'
+  endif
+-%}
+
+{%- capture tug_scope -%}.tug--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap');
+
+  {{ tug_scope }} {
+    --tug-bone: #faf7f2;
+    --tug-clay: #b98b6f;
+    --tug-onyx: #26241f;
+    --tug-gap: 12px;
+    display: block;
+    background-color: {{ tug_bg }};
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  {{ tug_scope }} .tug__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tug_scope }} .tug__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {{ tug_scope }} .tug__head {
+    margin: 0 0 24px;
+    text-align: center;
+  }
+  {{ tug_scope }} .tug__heading {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.16;
+    letter-spacing: -0.01em;
+    color: var(--tug-onyx);
+  }
+  {{ tug_scope }} .tug__subheading {
+    margin: 9px 0 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    color: rgba(38, 36, 31, 0.6);
+  }
+
+  {{ tug_scope }} .tug__track {
+    display: flex;
+    gap: var(--tug-gap);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-bottom: 6px;
+    margin-bottom: -6px;
+  }
+  {{ tug_scope }} .tug__track::-webkit-scrollbar {
+    display: none;
+  }
+  {{ tug_scope }} .tug__track:focus-visible {
+    outline: 2px solid var(--tug-clay);
+    outline-offset: 3px;
+  }
+
+  {{ tug_scope }} .tug__item {
+    flex: 0 0 40%;
+    max-width: 40%;
+    margin: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+  }
+
+  {{ tug_scope }} .tug__tile {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    margin: 0;
+    border: 1px solid rgba(38, 36, 31, 0.16);
+    border-radius: 18px;
+    background-color: var(--tug-bone);
+    overflow: hidden;
+    box-shadow: 0 10px 30px -18px rgba(38, 36, 31, 0.25);
+  }
+
+  {{ tug_scope }} .tug__media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+  }
+  {{ tug_scope }} .tug__tile video {
+    background-color: var(--tug-onyx);
+  }
+
+  {{ tug_scope }} .tug__empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 18px;
+    text-align: center;
+  }
+  {{ tug_scope }} .tug__play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 54px;
+    height: 54px;
+    flex: none;
+    border: 1px solid rgba(185, 139, 111, 0.45);
+    border-radius: 50%;
+    background-color: rgba(185, 139, 111, 0.1);
+    color: var(--tug-clay);
+  }
+  {{ tug_scope }} .tug__play svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin-left: 2px;
+  }
+  {{ tug_scope }} .tug__soon {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: rgba(38, 36, 31, 0.48);
+  }
+
+  {{ tug_scope }} .tug__caption {
+    margin: 9px 0 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.45;
+    letter-spacing: 0.01em;
+    text-align: center;
+    color: rgba(38, 36, 31, 0.72);
+  }
+
+  {{ tug_scope }} .tug__vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tug_scope }} .tug__head {
+      margin-bottom: 30px;
+    }
+    {{ tug_scope }} .tug__track {
+      --tug-gap: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 340px));
+      justify-content: center;
+      overflow-x: visible;
+    }
+    {{ tug_scope }} .tug__item {
+      flex: initial;
+      max-width: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ tug_scope }} .tug__track {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<div class="tug tug--{{ section.id }}">
+  <div class="page-width tug__inner">
+    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="tug__head">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="tug__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="tug__subheading">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="tug__track" role="region" aria-label="{{ section.settings.heading | default: 'UGC gallery' | escape }}" tabindex="0">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign tug_alt = block.settings.caption | default: 'Customer media' | escape
+          assign tug_src = ''
+          if block.settings.media_type == 'video' and block.settings.video != blank
+            for tug_source in block.settings.video.sources
+              if tug_source.format == 'mp4' and tug_source.width >= 720
+                assign tug_src = tug_source.url
+              endif
+            endfor
+            if tug_src == ''
+              for tug_source in block.settings.video.sources
+                if tug_source.format == 'mp4' and tug_src == ''
+                  assign tug_src = tug_source.url
+                endif
+              endfor
+            endif
+          endif
+        -%}
+        <div class="tug__item" {{ block.shopify_attributes }}>
+          <div class="tug__tile">
+            {%- if block.settings.media_type == 'video' and tug_src != '' -%}
+              <video
+                class="tug__media"
+                src="{{ tug_src }}"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+                {% if block.settings.video.preview_image %}poster="{{ block.settings.video.preview_image | image_url: width: 720 }}"{% endif %}
+                data-tug-video
+              ></video>
+            {%- elsif block.settings.media_type == 'image' and block.settings.image != blank -%}
+              {%- assign tug_img_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio -%}
+              {{
+                block.settings.image
+                | image_url: width: 900
+                | image_tag:
+                  loading: 'lazy',
+                  width: block.settings.image.width,
+                  height: tug_img_height,
+                  class: 'tug__media',
+                  widths: '300, 450, 600, 900',
+                  sizes: '(min-width: 750px) 340px, 40vw',
+                  alt: tug_alt
+              }}
+            {%- else -%}
+              <div class="tug__empty" aria-hidden="true">
+                <span class="tug__play">
+                  <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
+                </span>
+                <p class="tug__soon">Coming soon</p>
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.caption != blank -%}
+            <p class="tug__caption">{{ block.settings.caption | escape }}</p>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.tug--{{ section.id }}');
+    if (!root) return;
+    var videos = root.querySelectorAll('[data-tug-video]');
+    if (!videos.length) return;
+
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function safePlay(video) {
+      var attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+    }
+
+    if (reduced.matches) {
+      Array.prototype.forEach.call(videos, function (video) {
+        video.addEventListener('pointerenter', function () { safePlay(video); });
+        video.addEventListener('pointerleave', function () { video.pause(); });
+        video.addEventListener('click', function () {
+          if (video.paused) { safePlay(video); } else { video.pause(); }
+        });
+      });
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.intersectionRatio >= 0.35) {
+            safePlay(entry.target);
+          } else {
+            entry.target.pause();
+          }
+        });
+      },
+      { threshold: [0, 0.35, 1] }
+    );
+
+    Array.prototype.forEach.call(videos, function (video) {
+      observer.observe(video);
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "UGC Gallery",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See it in action"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub-heading",
+      "default": "Real routines. Real results."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 99,
+      "step": 3,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 99,
+      "step": 3,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ugc-item",
+      "name": "UGC item",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "media_type",
+          "label": "Media type",
+          "options": [
+            {
+              "value": "video",
+              "label": "Video"
+            },
+            {
+              "value": "image",
+              "label": "Image"
+            }
+          ],
+          "default": "video"
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Shopify-hosted mp4. Plays muted and looping when scrolled into view."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "info": "Optional short label under the tile."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC Gallery",
+      "blocks": [
+        {
+          "type": "ugc-item"
+        },
+        {
+          "type": "ugc-item"
+        },
+        {
+          "type": "ugc-item"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}
