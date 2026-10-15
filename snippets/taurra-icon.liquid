@@ -1,6 +1,6 @@
 {% liquid
   assign taurra_icon = icon | strip | downcase | replace: ' ', '_'
-  assign svg_aliases = 'cleaning_services=scrubber,brush=scrubber,dry=hook,anchor=hook,security=shield_check,shield=shield_check,fact_check=magnifier_check,checklist=magnifier_check,search=magnifier_check,do_not_disturb_on=no_bacteria,do_not_disturb=no_bacteria'
+  assign svg_aliases = 'cleaning_services=scrubber,brush=scrubber,dry=hook,anchor=hook,security=shield_check,shield=shield_check,fact_check=magnifier_check,checklist=magnifier_check,search=magnifier_check,do_not_disturb_on=no_bacteria,do_not_disturb=no_bacteria,soap=handwash,clean_hands=handwash,wash=handwash,soap_bar=soapbar'
   assign alias_pairs = svg_aliases | split: ','
   for pair in alias_pairs
     assign parts = pair | split: '='
@@ -10,7 +10,7 @@
     endif
   endfor
 
-  assign icon_urls = 'water_drop=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-droplet.png?v=1792096095|no_bacteria=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-droplet.png?v=1792096095|timer=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-stopwatch.png?v=1792096095|scrubber=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-scrubber.png?v=1792096098|hook=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-hook.png?v=1792096097|infinity=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-infinity.png?v=1792096096|shield_check=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticonfinal-shield_check.png?v=1789957227|magnifier_check=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticonfinal-magnifier_check.png?v=1789957208|truck=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-truck.png?v=1792096097'
+  assign icon_urls = 'water_drop=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-droplet.png?v=1792097627|no_bacteria=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-droplet.png?v=1792097627|timer=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-stopwatch.png?v=1792097628|scrubber=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-scrubber.png?v=1792097630|hook=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-hook.png?v=1792097629|infinity=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-infinity.png?v=1792097628|shield_check=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticonfinal-shield_check.png?v=1789957227|magnifier_check=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ticonfinal-magnifier_check.png?v=1789957208|truck=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr2-truck.png?v=1792097629|handwash=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-handwash.png?v=1792097609|soapbar=https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-dr-soapbar.png?v=1792097610'
   assign icon_pairs = icon_urls | split: '|'
   assign icon_url = blank
   for pair in icon_pairs
