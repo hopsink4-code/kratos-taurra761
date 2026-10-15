@@ -1,4 +1,4 @@
-/* Taurra — GSAP scroll layer (COMPONENTS.md section 9). PDP (main-product.liquid) + homepage and contact page (theme.liquid, index + page.contact only).
+/* Taurra — GSAP scroll layer (COMPONENTS.md section 9). PDP (main-product.liquid) + homepage, contact and remaining pages (theme.liquid, every template but product/password/gift_card/advertorials).
    Section entrance: fade + 12px rise, ScrollTrigger start 'top 88%', once. Card grids stagger 70ms.
    Hero (main product section) never animates. Transform/opacity only. Off under prefers-reduced-motion. */
 (function () {
@@ -82,6 +82,8 @@
     contact_form: { head: '', items: '.tcc-card' },
     contact_faq17: { head: '.faq17-eyebrow, .faq17-title, .faq17-sub, .faq17-tabs', items: '.faq17-item' },
     contact_emailcapture: { head: '.ec-eyebrow, .ec-title, .ec-sub', items: '#taurra-email-capture form, .ec-note' },
+    'main-collection-product-grid': { head: '', items: '.grid__item' },
+    main: { head: '.template-search__header, .template-404 > *', items: '.template-search .grid__item' },
     'related-products': { head: 'h2', items: '.card-wrapper, .grid__item' }
   };
 

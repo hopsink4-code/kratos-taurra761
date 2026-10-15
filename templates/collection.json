@@ -1,1 +1,148 @@
-{"sections":{"main-collection-banner":{"type":"main-collection-banner","settings":{"show_collection_description":true,"show_collection_image":true,"color_scheme":"background-1"}},"main-collection-product-grid":{"type":"main-collection-product-grid","custom_css":[],"settings":{"products_per_page":20,"columns_desktop":4,"stretch_cards":false,"columns_mobile":"2","image_ratio":"adapt","show_secondary_image":true,"badges":"regular","show_vendor":false,"show_rating":false,"enable_quick_add":true,"button_funcionality":"add-to-cart","button_label":"Go to product","swatches_option_name":"","swatches_position":"top","swatches_desktop_size":36,"swatches_mobile_size":24,"enable_filtering":true,"filter_type":"horizontal","facets_vertical_open_rows":"first","facets_swatches_options":"","facets_swatches_radius":100,"facets_pills_options":"","facets_pills_color":"accent-1","facets_pills_inactive_bg_opacity":4,"facets_pills_inactive_border_width":1,"facets_pills_inactive_border_opacity":30,"facets_pills_radius":100,"facets_price_color":"accent-1","facets_price_price_position":"top","facets_price_btn_style":"outline","facets_price_btn_border_width":3,"active_buttons_text":"[value]","active_buttons_text_color":"text","active_buttons_bg_type":"overlay","active_buttons_bg_color":"text","active_buttons_bg_opacity":4,"active_buttons_border_width":1,"active_buttons_border_color":"text","active_buttons_border_opacity":40,"facets_drawer_open_mode":"accordion","facets_drawer_open_rows":"none","facets_drawer_separator_opacity":5,"facets_drawer_sticky_button":"after_scrolling","facets_drawer_sticky_button_color":"accent-1","facets_drawer_sticky_button_text_color":"#ffffff","facets_drawer_sticky_button_bg_color":"#dd1d1d","facets_drawer_sticky_button_radius":100,"enable_sorting":true,"padding_top":0,"padding_bottom":36}},"collage":{"type":"collage","blocks":{"product":{"type":"product","settings":{"product":"","second_image":false}},"collection":{"type":"collection","settings":{"collection":"all"}}},"block_order":["product","collection"],"disabled":true,"settings":{"display_id":false,"visibility":"always-display","title":"Multimedia collage","title_highlight_1":"solid-color","title_highlight_1_gradient":"linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)","title_highlight_1_bg-color":"#f9efff","title_highlight_1_color":"#6d388b","highlighted-1_border_radius":8,"highlighted-1_border_width":0,"highlighted-1_border":"solid","highlighted-1_border_color":"#6d388b","highlighted-1_padding-block":0.3,"highlighted-1_padding-inline":0.3,"title_highlight_1_underline-thickness":2,"title_highlight_1_underline-color":"#6d388b","title_highlight_1_underline-color--gradient":"linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)","title_highlight_1_underline-color-position":25,"title_highlight_1_handwritten-color":"#6d388b","title_highlight_1_handwritten-stroke-width":3,"title_highlight_1_handwritten-position":60,"title_highlight_2":"none","title_highlight_2_gradient":"linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)","title_highlight_2_bg-color":"#f9efff","title_highlight_2_color":"#6d388b","highlighted-2_border_radius":8,"highlighted-2_border_width":0,"highlighted-2_border":"solid","highlighted-2_border_color":"#6d388b","highlighted-2_padding-block":0.3,"highlighted-2_padding-inline":0.3,"title_highlight_2_underline-thickness":2,"title_highlight_2_underline-color":"#6d388b","title_highlight_2_underline-color--gradient":"linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)","title_highlight_2_underline-color-position":25,"title_highlight_2_handwritten-color":"#6d388b","title_highlight_2_handwritten-stroke-width":3,"title_highlight_2_handwritten-position":60,"heading_size":"h2","custom_desktop_size":39,"custom_mobile_size":28,"desktop_layout":"right","mobile_layout":"collage","card_styles":"product-card-wrapper","color_scheme":"background-1","custom_colors_background":"#ffffff","custom_gradient_background":"","custom_colors_text":"#2e2a39","pattern_bg":"none","pattern_color":"#6d388b","pattern_size":20,"pattern_thickness":2,"pattern_angle":45,"pattern_opacity_mode":"low","pattern_opacity_low":7,"pattern_opacity_normal":80,"padding_top":16,"padding_bottom":64}}},"order":["main-collection-banner","main-collection-product-grid","collage"]}
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+ "sections": {
+  "main-collection-banner": {
+   "type": "main-collection-banner",
+   "settings": {
+    "show_collection_description": true,
+    "show_collection_image": true,
+    "color_scheme": "background-2"
+   },
+   "disabled": true
+  },
+  "main-collection-product-grid": {
+   "type": "main-collection-product-grid",
+   "custom_css": [],
+   "settings": {
+    "products_per_page": 20,
+    "columns_desktop": 4,
+    "stretch_cards": false,
+    "columns_mobile": "2",
+    "image_ratio": "adapt",
+    "show_secondary_image": true,
+    "badges": "regular",
+    "show_vendor": false,
+    "show_rating": false,
+    "enable_quick_add": true,
+    "button_funcionality": "add-to-cart",
+    "button_label": "Go to product",
+    "swatches_option_name": "",
+    "swatches_position": "top",
+    "swatches_desktop_size": 36,
+    "swatches_mobile_size": 24,
+    "enable_filtering": false,
+    "filter_type": "horizontal",
+    "facets_vertical_open_rows": "first",
+    "facets_swatches_options": "",
+    "facets_swatches_radius": 100,
+    "facets_pills_options": "",
+    "facets_pills_color": "accent-1",
+    "facets_pills_inactive_bg_opacity": 4,
+    "facets_pills_inactive_border_width": 1,
+    "facets_pills_inactive_border_opacity": 30,
+    "facets_pills_radius": 100,
+    "facets_price_color": "accent-1",
+    "facets_price_price_position": "top",
+    "facets_price_btn_style": "outline",
+    "facets_price_btn_border_width": 3,
+    "active_buttons_text": "[value]",
+    "active_buttons_text_color": "text",
+    "active_buttons_bg_type": "overlay",
+    "active_buttons_bg_color": "text",
+    "active_buttons_bg_opacity": 4,
+    "active_buttons_border_width": 1,
+    "active_buttons_border_color": "text",
+    "active_buttons_border_opacity": 40,
+    "facets_drawer_open_mode": "accordion",
+    "facets_drawer_open_rows": "none",
+    "facets_drawer_separator_opacity": 5,
+    "facets_drawer_sticky_button": "after_scrolling",
+    "facets_drawer_sticky_button_color": "accent-1",
+    "facets_drawer_sticky_button_text_color": "#ffffff",
+    "facets_drawer_sticky_button_bg_color": "#dd1d1d",
+    "facets_drawer_sticky_button_radius": 100,
+    "enable_sorting": false,
+    "padding_top": 0,
+    "padding_bottom": 36
+   }
+  },
+  "taurra_coll_trustbar": {
+   "type": "icon-bar",
+   "blocks": {
+    "ctb_1": {
+     "type": "column",
+     "settings": {
+      "icon": "verified_user",
+      "filled_icon": false,
+      "title": "30-Day Guarantee",
+      "text": "<p>Risk-free trial</p>"
+     }
+    },
+    "ctb_2": {
+     "type": "column",
+     "settings": {
+      "icon": "local_shipping",
+      "filled_icon": false,
+      "title": "Free Ship $50+",
+      "text": "<p>Same-day dispatch</p>"
+     }
+    },
+    "ctb_3": {
+     "type": "column",
+     "settings": {
+      "icon": "do_not_disturb_on",
+      "filled_icon": false,
+      "title": "Zero Damage",
+      "text": "<p>No drills, no holes</p>"
+     }
+    },
+    "ctb_4": {
+     "type": "column",
+     "settings": {
+      "icon": "home",
+      "filled_icon": false,
+      "title": "Renter-Safe",
+      "text": "<p>Peels off clean</p>"
+     }
+    }
+   },
+   "block_order": [
+    "ctb_1",
+    "ctb_2",
+    "ctb_3",
+    "ctb_4"
+   ],
+   "settings": {
+    "display_id": false,
+    "visibility": "always-display",
+    "title": "",
+    "title_highlight_1": "none",
+    "heading_size": "h1",
+    "color_scheme": "background-2",
+    "pattern_bg": "none",
+    "padding_top": 20,
+    "padding_bottom": 20
+   }
+  },
+  "taurra_catalog_banner": {
+   "type": "custom-liquid",
+   "settings": {
+    "custom_liquid": "<section class=\"tc-hero\">\n  <div class=\"tc-hero__wrap\">\n    <div class=\"tc-hero__left\">\n      <div class=\"tc-hero__badge\">\n        <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"#B98B6F\"><path d=\"M12 2l2.9 6.3 6.9.7-5.1 4.7 1.4 6.8L12 12.4 5.8 15.8l1.4-6.8L1.3 4.5l6.9-.7L12 2z\"/></svg>\n        <span>Premium silicone essentials</span>\n      </div>\n      <h1 class=\"tc-hero__title\">TAURRA CATALOG</h1>\n      <p class=\"tc-hero__sub\">Built for the modern bathroom</p>\n      <ul class=\"tc-hero__points\">\n        <li><span class=\"tc-check\">&#10003;</span> Anti-mold silicone that never smells</li>\n        <li><span class=\"tc-check\">&#10003;</span> No drilling, no wall damage</li>\n        <li><span class=\"tc-check\">&#10003;</span> Quality-inspected before shipping</li>\n        <li><span class=\"tc-check\">&#10003;</span> Real humans, one-business-day support</li>\n      </ul>\n    </div>\n    <div class=\"tc-hero__right\">\n      <img src=\"https://taurra.store/cdn/shop/files/taurra-hero-zellige-v2.png?v=1788913717&amp;width=1200\" alt=\"The Polish silicone body scrubber in a bright shower scene\" loading=\"lazy\">\n    </div>\n  </div>\n</section>\n<style>\n  .tc-hero {\n    background: linear-gradient(180deg, #FDFBF8 0%, #F5EEE3 55%, #EFE4D4 100%);\n    position: relative;\n    overflow: hidden;\n  }\n  .tc-hero:before {\n    content: \"\";\n    position: absolute; top: -60px; right: -60px;\n    width: 340px; height: 340px; border-radius: 50%;\n    background: radial-gradient(circle, rgba(185,139,111,0.22), transparent 70%);\n    pointer-events: none;\n  }\n  .tc-hero__wrap {\n    display: flex; align-items: center; gap: 40px;\n    max-width: 1400px; margin: 0 auto;\n    padding: 56px 24px 48px;\n    position: relative;\n  }\n  .tc-hero__left { flex: 1 1 52%; }\n  .tc-hero__right { flex: 1 1 48%; position: relative; }\n  .tc-hero__right img {\n    width: 100%; height: auto; border-radius: 20px;\n    box-shadow: 0 24px 60px -30px rgba(38,36,31,0.45);\n    display: block;\n  }\n  .tc-hero__badge {\n    display: inline-flex; align-items: center; gap: 8px;\n    background: rgba(255,255,255,0.75);\n    border: 1px solid rgba(185,139,111,0.35);\n    border-radius: 999px;\n    padding: 7px 16px;\n    font-size: 12.5px; font-weight: 600; color: #26241F;\n    margin-bottom: 18px;\n  }\n  .tc-hero__title {\n    font-size: clamp(38px, 6vw, 64px);\n    font-weight: 800;\n    color: #26241F; margin: 0 0 8px; line-height: 1.05;\n    font-family: 'DM Sans', sans-serif;\n  }\n  .tc-hero__sub {\n    font-family: 'DM Serif Display', serif;\n    font-style: italic;\n    font-size: clamp(19px, 2.6vw, 27px);\n    color: #B98B6F;\n    margin: 0 0 22px;\n  }\n  .tc-hero__points { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }\n  .tc-hero__points li {\n    display: flex; align-items: center; gap: 10px;\n    font-size: 14.5px; color: #26241F;\n  }\n  .tc-check {\n    width: 21px; height: 21px; border-radius: 50%;\n    background: #B98B6F; color: #FAF7F2;\n    display: inline-flex; align-items: center; justify-content: center;\n    font-size: 11px; font-weight: 700; flex-shrink: 0;\n  }\n  @media (max-width: 899px) {\n    .tc-hero__wrap { flex-direction: column; padding: 44px 20px 36px; gap: 30px; text-align: center; }\n    .tc-hero__points { justify-items: center; }\n  }\n</style>"
+   }
+  }
+ },
+ "order": [
+  "taurra_catalog_banner",
+  "main-collection-banner",
+  "main-collection-product-grid",
+  "taurra_coll_trustbar"
+ ]
+}

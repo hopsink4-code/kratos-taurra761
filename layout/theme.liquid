@@ -465,6 +465,10 @@
       {{ 'taurra-desert.css' | asset_url | stylesheet_tag }}
       {{ 'taurra-desert-contact.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'taurra-motion.js' | asset_url }}" defer></script>
+    {%- elsif template.name != 'product' and template.name != 'password' and template.name != 'gift_card' and template.suffix != 'advertorial-1' and template.suffix != 'advertorial-2' and template.suffix != 'advertorial-3' -%}
+      {{ 'taurra-desert.css' | asset_url | stylesheet_tag }}
+      {{ 'taurra-desert-pages.css' | asset_url | stylesheet_tag }}
+      <script src="{{ 'taurra-motion.js' | asset_url }}" defer></script>
     {%- endif -%}
 
     {%- unless settings.type_body_font.system? -%}
