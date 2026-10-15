@@ -279,3 +279,38 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 @media (prefers-reduced-motion: reduce) { .section-header .header-wrapper::before { transition: none; } }
 /* active nav pill stays bone-on-ink in every header state (Shrine swaps it to clay once scrolled) */
 .section-header .header__active-menu-item-v2 { background: var(--dr-ink) !important; color: var(--dr-surface) !important; }
+
+/* ---------- Type scale correction: readable kickers + small text (px, because some templates run a 10px root so rem undershoots) ---------- */
+/* kickers / uppercase eyebrow labels: 13.6px, 0.12em */
+.tsd__badge, .ttt__badge, .trt__badge, .tpr__label, .tfr__badge, .tug__badge, .tcp__badge,
+[class*="taurra_hotspot-badge"], [class*="taurra_moneyback-badge"],
+.tcp__vh, .tcp__pill, th.tcp__h, .tug__soon,
+.tc-hero__badge, .caption-with-letter-spacing,
+.tch-eyebrow, .faq17-eyebrow, .ec-eyebrow, .tcc-rowlabel, .hs-cat,
+.tcc-label, .track-order-form .field__label, .form__label,
+.template-404 p:first-child,
+#MainContent .customer th,
+#MainContent :is(.facets__summary, .facet-filters__label, .facets__label, .product-count__text, .facets__heading) {
+  font-size: 13.6px !important; letter-spacing: 0.12em !important;
+}
+/* card sub-text / supporting lines: floor of 14.4px */
+.tsd__card-cta, .tsd__price-note, .ttt__verified, .tpr__chip-text, .tug__caption, .tfr__verified,
+.taurra-duo__swatch-label, .jm-text, .hero-pro-guarantee, .hero-pro-rating__text, .hero-pro-check,
+[class*="taurra_hotspot-row-desc"], .shipping-checkpoint__bottom,
+.qc-sub, .tcc-card-intro, .tcc-rowvalue, .faq17-q, .tch-note,
+#taurra-quick-cards .qc-sub, #taurra-quick-cards .qc-title,
+#taurra-contact-form :is(p, a, span, strong), #taurra-contact-card :is(p, a, span, strong, dd),
+#taurra-faq17 :is(.faq17-a, .faq17-answer, p:not(.faq17-sub)) {
+  font-size: 14.4px !important;
+}
+/* section subheadings under serif headings: min 16px */
+.tch-sub, .faq17-sub, .ec-sub, .tug__subheading, .tfr__subheading { font-size: 16px !important; }
+/* legal micro text can stay readable at 12.5px */
+.ec-note { font-size: 12.5px !important; }
+/* specificity-matched passes (homepage/page rules above use #MainContent + !important) */
+#MainContent :is(.tsd__badge, .ttt__badge, .collapsible-content__header .caption-with-letter-spacing, .caption-with-letter-spacing, .tc-hero__badge, .template-404 .caption-with-letter-spacing, .template-404 p:first-child) {
+  font-size: 13.6px !important; letter-spacing: 0.12em !important;
+}
+#taurra-contact-cards .tcc-links a, #taurra-contact-cards .tcc-links a span, .track-order-form .center p, #taurra-help-search .hs-empty, #taurra-help-search .hs-empty a, #taurra-email-capture .ec-success {
+  font-size: 14.4px !important;
+}
