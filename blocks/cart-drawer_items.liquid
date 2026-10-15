@@ -410,6 +410,154 @@
     </div>
     <div id="CartDrawer-CartErrors" role="alert"></div>
   </form>
+
+  {%- comment -%}
+    Taurra: one-tap Duo cross-sell — compact row under the items, hidden once
+    the cart holds any Duo variant. Adds through the theme's own <product-form>
+    pipeline (same as the PDP Duo card) so the drawer refreshes natively.
+  {%- endcomment -%}
+  {%- liquid
+    assign taurra_duo = all_products['the-polish-duo-2-pack']
+    assign taurra_duo_in_cart = false
+    if taurra_duo != blank
+      for taurra_item in cart.items
+        if taurra_item.product_id == taurra_duo.id
+          assign taurra_duo_in_cart = true
+        endif
+      endfor
+    endif
+  -%}
+  {%- if cart != empty and taurra_duo != blank and taurra_duo_in_cart == false -%}
+    {%- liquid
+      assign taurra_duo_variant = taurra_duo.variants | where: 'title', 'Black + Pink' | first
+      if taurra_duo_variant == blank or taurra_duo_variant.available == false
+        assign taurra_duo_variant = taurra_duo.selected_or_first_available_variant
+      endif
+      assign taurra_duo_form_id = 'TaurraDuoDrawerFormForm-' | append: section.id
+    -%}
+    {%- if taurra_duo_variant != blank -%}
+      <product-form
+        id="TaurraDuoDrawerForm-{{ section.id }}"
+        class="taurra-duo-drawer"
+        data-section="{{ section.id }}"
+        data-main="false"
+      >
+        {%- form 'product', taurra_duo, id: taurra_duo_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+          <input type="hidden" name="id" value="{{ taurra_duo_variant.id }}" class="product-variant-id">
+          <input type="hidden" name="quantity" value="1">
+          <div class="taurra-duo-drawer__row">
+            <div class="taurra-duo-drawer__text">
+              <p class="taurra-duo-drawer__label">
+                Complete your set — <strong>The Polish Duo</strong> (second one 50% OFF)
+              </p>
+              <p class="taurra-duo-drawer__price">{{ taurra_duo_variant.price | money }}</p>
+            </div>
+            <button type="submit" name="add" class="taurra-duo-drawer__add">
+              <span>Add</span>
+              <div class="loading-overlay__spinner hidden">
+                <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
+                  <circle class="path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle>
+                </svg>
+              </div>
+            </button>
+          </div>
+        {%- endform -%}
+      </product-form>
+
+      <style>
+        .taurra-duo-drawer {
+          display: block;
+          padding: 0 1.5rem 0.9rem;
+          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+        }
+        .taurra-duo-drawer__row {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 12px 14px;
+          background: #faf7f2;
+          border: 1px solid rgba(185, 139, 111, 0.25);
+          border-radius: 14px;
+        }
+        .taurra-duo-drawer__text {
+          min-width: 0;
+          flex: 1;
+        }
+        .taurra-duo-drawer__label {
+          margin: 0;
+          font-size: 13px;
+          line-height: 1.4;
+          color: #26241f;
+        }
+        .taurra-duo-drawer__label strong {
+          font-weight: 700;
+          color: #a67b60;
+        }
+        .taurra-duo-drawer__price {
+          margin: 2px 0 0;
+          font-size: 13px;
+          font-weight: 700;
+          color: #26241f;
+        }
+        .taurra-duo-drawer__add {
+          position: relative;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex: none;
+          min-width: 64px;
+          min-height: 36px;
+          padding: 0 16px;
+          border: 0;
+          border-radius: 999px;
+          background: #b98b6f;
+          color: #faf7f2;
+          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+          font-size: 13px;
+          font-weight: 700;
+          letter-spacing: 0.02em;
+          cursor: pointer;
+          transition: background 0.15s ease;
+        }
+        .taurra-duo-drawer__add:hover {
+          background: #a67b60;
+        }
+        .taurra-duo-drawer__add[disabled],
+        .taurra-duo-drawer__add[aria-disabled='true'] {
+          opacity: 0.6;
+          cursor: not-allowed;
+        }
+        .taurra-duo-drawer__add.loading span {
+          opacity: 0.55;
+        }
+        .taurra-duo-drawer__add .loading-overlay__spinner {
+          position: absolute;
+          inset: 0;
+          display: none;
+          align-items: center;
+          justify-content: center;
+        }
+        .taurra-duo-drawer__add.loading .loading-overlay__spinner {
+          display: flex;
+        }
+        .taurra-duo-drawer__add .spinner {
+          width: 18px;
+          height: 18px;
+          animation: taurra-duo-drawer-spin 0.8s linear infinite;
+        }
+        @keyframes taurra-duo-drawer-spin {
+          100% {
+            transform: rotate(360deg);
+          }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .taurra-duo-drawer__add .spinner {
+            animation: none;
+          }
+        }
+      </style>
+    {%- endif -%}
+  {%- endif -%}
 </cart-drawer-items>
 
 {% schema %}

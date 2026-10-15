@@ -38,7 +38,7 @@
       "filled_icon": false,
       "image": "",
       "title": "RINSES CLEAN IN SECONDS",
-      "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean \u2014 hang it on the built-in hook and it dries itself.</p>"
+      "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean — hang it on the built-in hook and it dries itself.</p>"
      }
     },
     "reason_4": {
@@ -48,7 +48,7 @@
       "filled_icon": false,
       "image": "",
       "title": "WORKS WITH ANY WASH",
-      "text": "<p>Body wash, bar soap, exfoliating scrubs \u2014 The Polish lathers with whatever's already in your shower.</p>"
+      "text": "<p>Body wash, bar soap, exfoliating scrubs — The Polish lathers with whatever's already in your shower.</p>"
      }
     },
     "reason_5": {
@@ -58,7 +58,7 @@
       "filled_icon": false,
       "image": "",
       "title": "OUTLASTS EVERY LOOFAH",
-      "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years \u2014 one Polish replaces dozens of loofahs.</p>"
+      "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years — one Polish replaces dozens of loofahs.</p>"
      }
     }
    },
@@ -212,7 +212,7 @@
         "star_color": "#ffcc00",
         "bg_stars_style": "full",
         "bg_star_color": "#ececec",
-        "label": "4.8/5 \u2014 12 reviews",
+        "label": "4.8/5 — 12 reviews",
         "size": 16,
         "scroll_id": "",
         "alignment": "flex-start",
@@ -237,7 +237,7 @@
       "derm_badge": {
        "type": "custom-liquid",
        "settings": {
-        "custom_liquid": "<img class=\"taurra-derm-badge-img\" src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png?v=1790826925\"\n  alt=\"Dermatologist Choice \u2014 The Polish\" width=\"200\" height=\"52\" loading=\"lazy\"\n  style=\"display:block;margin:8px 0 2px;width:200px;height:auto;object-fit:contain;mix-blend-mode:multiply\">\n<style>\n.taurra-derm-badge-img{filter:drop-shadow(0 1px 4px rgba(38,36,31,0.06))}\n@media (max-width:749px){.taurra-derm-badge-img{width:170px;margin:6px 0 2px}}\n</style>"
+        "custom_liquid": "<img class=\"taurra-derm-badge-img\" src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png?v=1790826925\"\n  alt=\"Dermatologist Choice — The Polish\" width=\"200\" height=\"52\" loading=\"lazy\"\n  style=\"display:block;margin:8px 0 2px;width:200px;height:auto;object-fit:contain;mix-blend-mode:multiply\">\n<style>\n.taurra-derm-badge-img{filter:drop-shadow(0 1px 4px rgba(38,36,31,0.06))}\n@media (max-width:749px){.taurra-derm-badge-img{width:170px;margin:6px 0 2px}}\n</style>"
        }
       },
       "benefit_grid": {
@@ -493,7 +493,7 @@
         "atc_custom_label": "",
         "display_price": false,
         "price_position": "left",
-        "price_separator": "\u2022",
+        "price_separator": "•",
         "enable_custom_color": false,
         "custom_color": "#53af01",
         "custom_text_color": "#ffffff",
@@ -643,7 +643,7 @@
         "closed_state_border": "#EDE6DA",
         "closed_state_header_bg": "#FAF7F2",
         "closed_state_header_text": "#26241F",
-        "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions \u2014 the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
+        "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions — the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
        },
        "blocks": {}
       },
@@ -671,7 +671,7 @@
         "closed_state_border": "#EDE6DA",
         "closed_state_header_bg": "#FAF7F2",
         "closed_state_header_text": "#26241F",
-        "content": "<p>100% premium silicone \u2014 non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
+        "content": "<p>100% premium silicone — non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
        },
        "blocks": {}
       },
@@ -1065,7 +1065,7 @@
    "settings": {
     "label": "THE PROBLEM",
     "heading": "Your loofah is alive.",
-    "text": "Loofahs trap moisture, dead skin, and bacteria in their fibers. In 24 hours a damp loofah can start growing mold. The Polish is non-porous silicone \u2014 nothing gets in, nothing grows. Rinse it, hang it, done.",
+    "text": "Loofahs trap moisture, dead skin, and bacteria in their fibers. In 24 hours a damp loofah can start growing mold. The Polish is non-porous silicone — nothing gets in, nothing grows. Rinse it, hang it, done.",
     "stat_1_value": "72H",
     "stat_1_text": "first mold growth on a damp loofah",
     "stat_2_value": "30X",
@@ -1081,7 +1081,7 @@
    "settings": {
     "badge_days": "30 DAYS",
     "headline": "Cleaner Skin In 30 Days Or Your Money Back",
-    "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right \u2014 no questions asked.",
+    "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right — no questions asked.",
     "button_label": "SHOP NOW",
     "button_link": "/products/silicone-body-scrubber-taurra",
     "card_bg": "#FBF1EA",
@@ -1258,6 +1258,16 @@
     "padding_top": 36,
     "padding_bottom": 36
    }
+  },
+  "taurra_face_reviews": {
+   "type": "taurra-face-reviews",
+   "settings": {
+    "heading": "What customers say",
+    "subheading": "4.8 average · 12 reviews",
+    "section_bg": "#FAF7F2",
+    "padding_top": 36,
+    "padding_bottom": 36
+   }
   }
  },
  "order": [
@@ -1265,6 +1275,7 @@
   "taurra_cmp_pro",
   "taurra_moneyback",
   "taurra_testi_pro",
+  "taurra_face_reviews",
   "taurra_ugc_gallery",
   "taurra_hotspot",
   "taurra_ritual",
