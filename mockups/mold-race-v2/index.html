@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Mold Race v2 — continuous 3D film</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;500;600&display=block" rel="stylesheet">
+<style>
+  :root { --ink:#1F1410; --taupe:#9E7B6E; --accent:#D97B5A; --sand:#F5E6D8; }
+  html, body { margin:0; width:1920px; height:1080px; overflow:hidden; background:var(--sand); }
+  #stage { position:relative; width:1920px; height:1080px; }
+  canvas { display:block; }
+  .ov { position:absolute; will-change:opacity, transform; opacity:0; }
+  .kicker { font:500 15px/1 'Inter', sans-serif; letter-spacing:.24em; text-transform:uppercase; color:var(--taupe); display:flex; align-items:center; gap:14px; }
+  .kicker i { display:block; width:28px; height:1px; background:var(--accent); }
+  .stmt { font:400 60px/1.08 'Libre Caslon Display', serif; color:var(--ink); margin-top:18px; letter-spacing:-.005em; }
+  .stmt .caret { display:inline-block; width:2px; height:.82em; background:var(--ink); margin-left:4px; vertical-align:-.06em; }
+  .sub { font:400 22px/1.4 'Inter', sans-serif; color:var(--ink); margin-top:20px; letter-spacing:.01em; }
+  .sub b { font-weight:600; }
+  .sub .dot { color:var(--taupe); padding:0 .35em; }
+  #title, #end { left:128px; bottom:118px; }
+  .tag { transform:translate(-50%,-100%); text-align:center; }
+  .tag .kicker { justify-content:center; font-size:13px; }
+  .tag .kicker i { width:18px; }
+  .tag .cap { font:400 40px/1 'Libre Caslon Display', serif; color:var(--ink); margin-top:12px; height:40px; overflow:hidden; position:relative; white-space:nowrap; }
+  .roll { display:inline-block; height:40px; overflow:hidden; vertical-align:top; }
+  .roll span { display:block; height:40px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="title" class="ov">
+    <div class="kicker"><i></i>The mold race</div>
+    <div class="stmt"><span id="typed"></span><span class="caret" id="caret"></span></div>
+  </div>
+  <div id="tagL" class="ov tag">
+    <div class="kicker">Loofah</div>
+    <div class="cap">Day <span class="roll"><span id="rollIn" style="display:block">
+      <span>1</span><span>2</span><span>3</span></span></span></div>
+  </div>
+  <div id="tagR" class="ov tag">
+    <div class="kicker">taurra scrubber</div>
+    <div class="cap">Every time</div>
+  </div>
+  <div id="end" class="ov">
+    <div class="kicker"><i></i>Silicone, not sponge</div>
+    <div class="stmt">Water rolls off. Nothing stays.</div>
+    <div class="sub"><b>taurra</b> — $24.99<span class="dot">·</span>Free shipping</div>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module" src="./scene.js"></script>
+</body>
+</html>
