@@ -1,4 +1,4 @@
-/* Taurra — GSAP scroll layer (COMPONENTS.md section 9). PDP (main-product.liquid) + homepage (theme.liquid, index only).
+/* Taurra — GSAP scroll layer (COMPONENTS.md section 9). PDP (main-product.liquid) + homepage and contact page (theme.liquid, index + page.contact only).
    Section entrance: fade + 12px rise, ScrollTrigger start 'top 88%', once. Card grids stagger 70ms.
    Hero (main product section) never animates. Transform/opacity only. Off under prefers-reduced-motion. */
 (function () {
@@ -77,6 +77,11 @@
     taurra_testi_teaser: { head: '.ttt__badge, .ttt__heading, .ttt__all', items: '.ttt__card' },
     taurra_ritual_teaser: { head: '.trt__badge, .trt__heading', items: '.trt__step, .trt__cta' },
     taurra_homecmp_pro: { head: '.tcp__title, .tcp__subtitle', items: '.tcp__card' },
+    contact_helpsearch: { head: '.hs-box', items: '.qc' },
+    contact_track: { head: '.track-order-form .center > *', items: '.track-order-form .field, .track-order-form .contact__button' },
+    contact_form: { head: '', items: '.tcc-card' },
+    contact_faq17: { head: '.faq17-eyebrow, .faq17-title, .faq17-sub, .faq17-tabs', items: '.faq17-item' },
+    contact_emailcapture: { head: '.ec-eyebrow, .ec-title, .ec-sub', items: '#taurra-email-capture form, .ec-note' },
     'related-products': { head: 'h2', items: '.card-wrapper, .grid__item' }
   };
 
@@ -87,7 +92,7 @@
       var sec = document.querySelector('#MainContent > [id$="__' + key + '"]');
       if (!sec) return;
       var cfg = MAP[key];
-      var head = Array.prototype.slice.call(sec.querySelectorAll(cfg.head));
+      var head = cfg.head ? Array.prototype.slice.call(sec.querySelectorAll(cfg.head)) : [];
       var items = Array.prototype.slice.call(sec.querySelectorAll(cfg.items));
       var targets = head.concat(items);
       if (!targets.length) return;
