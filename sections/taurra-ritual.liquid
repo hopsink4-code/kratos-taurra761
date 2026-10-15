@@ -1,5 +1,5 @@
 {%- comment -%}
-  Taurra Ritual — 3-step how-to
+  Taurra Ritual — 3-step how-to plus Pro Tips (merged from taurra-protips)
   Ordered list of step cards (image, step number, title, text) following the
   same header pattern as Taurra Testimonials Pro: pill badge plus a two-tone
   heading (DM Sans bold + italic DM Serif Display accent). All styles are
@@ -128,8 +128,73 @@
     color: rgba(38, 36, 31, 0.8);
   }
 
+  {{ trt_scope }} .trt__tips-head {
+    margin: 42px 0 0;
+  }
+  {{ trt_scope }} .trt__tips-title {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--trt-onyx);
+  }
+  {{ trt_scope }} .trt__tips-title-accent {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--trt-clay);
+  }
+  {{ trt_scope }} .trt__tips {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  {{ trt_scope }} .trt__tip {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+    padding: 18px 18px;
+    background-color: {{ trt_card_bg }};
+    border: 1px solid rgba(185, 139, 111, 0.2);
+    border-radius: 18px;
+  }
+  {{ trt_scope }} .trt__tip-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  {{ trt_scope }} .trt__tip-icon .material-icon img {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+  {{ trt_scope }} .trt__tip-title {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--trt-onyx);
+  }
+  {{ trt_scope }} .trt__tip-text {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(38, 36, 31, 0.72);
+  }
+
   @media screen and (min-width: 750px) {
     {{ trt_scope }} .trt__steps {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    {{ trt_scope }} .trt__tips {
       grid-template-columns: repeat(3, 1fr);
       gap: 24px;
     }
@@ -156,9 +221,12 @@
       </div>
     {%- endif -%}
 
-    {%- if section.blocks.size > 0 -%}
+    {%- assign trt_steps = section.blocks | where: 'type', 'step' -%}
+    {%- assign trt_tips = section.blocks | where: 'type', 'tip' -%}
+
+    {%- if trt_steps.size > 0 -%}
       <ol class="trt__steps">
-        {%- for block in section.blocks -%}
+        {%- for block in trt_steps -%}
           <li class="trt__step" {{ block.shopify_attributes }}>
             <div class="trt__step-figure">
               {%- if block.settings.image != blank -%}
@@ -191,13 +259,38 @@
         {%- endfor -%}
       </ol>
     {%- endif -%}
+
+    {%- if trt_tips.size > 0 -%}
+      {%- if section.settings.tips_heading != blank or section.settings.tips_accent != blank -%}
+        <div class="trt__tips-head">
+          <h3 class="trt__tips-title">{{ section.settings.tips_heading | escape }} <span class="trt__tips-title-accent">{{ section.settings.tips_accent | escape }}</span></h3>
+        </div>
+      {%- endif -%}
+      <ul class="trt__tips">
+        {%- for block in trt_tips -%}
+          <li class="trt__tip" {{ block.shopify_attributes }}>
+            {%- if block.settings.icon != blank -%}
+              <div class="trt__tip-top">
+                <span class="trt__tip-icon">{% render 'material-icon', icon: block.settings.icon %}</span>
+              </div>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h4 class="trt__tip-title">{{ block.settings.title | escape }}</h4>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <p class="trt__tip-text">{{ block.settings.text | escape }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 </div>
 
 {% schema %}
 {
   "name": "Taurra Ritual",
-  "max_blocks": 3,
+  "max_blocks": 6,
   "settings": [
     {
       "type": "header",
@@ -221,6 +314,22 @@
       "label": "Heading accent",
       "default": "Every shower.",
       "info": "Shown after the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "header",
+      "content": "Pro Tips sub-heading"
+    },
+    {
+      "type": "text",
+      "id": "tips_heading",
+      "label": "Tips heading",
+      "default": "Small habits,"
+    },
+    {
+      "type": "text",
+      "id": "tips_accent",
+      "label": "Tips heading accent",
+      "default": "better results"
     },
     {
       "type": "header",
@@ -285,6 +394,29 @@
           "id": "text",
           "label": "Text",
           "default": "Get the Polish wet and add your favorite body wash."
+        }
+      ]
+    },
+    {
+      "type": "tip",
+      "name": "Tip",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "icon",
+          "label": "Icon",
+          "info": "Material icon name (e.g. water_drop, cleaning_services, dry)."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
         }
       ]
     }

@@ -900,12 +900,39 @@
       "title": "Rinse",
       "text": "Rinse clean in seconds and hang it by the hook."
      }
+    },
+    "tip_1": {
+     "type": "tip",
+     "settings": {
+      "icon": "water_drop",
+      "title": "Lather before you scrub",
+      "text": "Work up suds on wet skin first."
+     }
+    },
+    "tip_2": {
+     "type": "tip",
+     "settings": {
+      "icon": "cleaning_services",
+      "title": "Pressure is optional",
+      "text": "The bristles do the work; light circles beat hard scrubbing."
+     }
+    },
+    "tip_3": {
+     "type": "tip",
+     "settings": {
+      "icon": "dry",
+      "title": "Rinse and hang",
+      "text": "A 5-second rinse and the hook keep it fresh between showers."
+     }
     }
    },
    "block_order": [
     "step_1",
     "step_2",
-    "step_3"
+    "step_3",
+    "tip_1",
+    "tip_2",
+    "tip_3"
    ],
    "settings": {
     "badge_text": "THE RITUAL",
@@ -913,7 +940,9 @@
     "heading_accent": "Every shower.",
     "section_bg": "#FFFFFF",
     "padding_top": 36,
-    "padding_bottom": 36
+    "padding_bottom": 36,
+    "tips_heading": "Small habits,",
+    "tips_accent": "better results"
    }
   },
   "taurra_problem": {
@@ -1006,48 +1035,6 @@
     "custom_liquid": "{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}"
    }
   },
-  "taurra_protips": {
-   "type": "taurra-protips",
-   "blocks": {
-    "tip_1": {
-     "type": "tip",
-     "settings": {
-      "icon": "water_drop",
-      "title": "Lather before you scrub",
-      "text": "Work up suds on wet skin first."
-     }
-    },
-    "tip_2": {
-     "type": "tip",
-     "settings": {
-      "icon": "cleaning_services",
-      "title": "Pressure is optional",
-      "text": "The bristles do the work; light circles beat hard scrubbing."
-     }
-    },
-    "tip_3": {
-     "type": "tip",
-     "settings": {
-      "icon": "dry",
-      "title": "Rinse and hang",
-      "text": "A 5-second rinse and the hook keep it fresh between showers."
-     }
-    }
-   },
-   "block_order": [
-    "tip_1",
-    "tip_2",
-    "tip_3"
-   ],
-   "settings": {
-    "badge_text": "Pro Tips",
-    "heading": "Small habits, ",
-    "heading_accent": "better results",
-    "section_bg": "#FFFFFF",
-    "padding_top": 48,
-    "padding_bottom": 48
-   }
-  },
   "taurra_ugc_gallery": {
    "type": "taurra-ugc-gallery",
    "blocks": {
@@ -1131,7 +1118,6 @@
   "taurra_face_reviews",
   "taurra_ugc_gallery",
   "taurra_ritual",
-  "taurra_protips",
   "taurra_cmp_pro",
   "taurra_moneyback",
   "judgeme_reviews",
