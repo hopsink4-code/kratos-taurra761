@@ -1,4 +1,4 @@
-/* Taurra — GSAP scroll layer (COMPONENTS.md section 9). PDP only (loaded from main-product.liquid).
+/* Taurra — GSAP scroll layer (COMPONENTS.md section 9). PDP (main-product.liquid) + homepage (theme.liquid, index only).
    Section entrance: fade + 12px rise, ScrollTrigger start 'top 88%', once. Card grids stagger 70ms.
    Hero (main product section) never animates. Transform/opacity only. Off under prefers-reduced-motion. */
 (function () {
@@ -25,6 +25,45 @@
     });
   }
 
+  /* Mobile: hide the buy-box ATC (visibility, layout kept) while the sticky bar overlaps it,
+     so only ONE accent button is ever on screen. IntersectionObserver watches the buy-box ATC
+     against the strip of viewport the sticky bar occupies. */
+  function initStickyOverlap() {
+    var sticky = document.querySelector('sticky-atc');
+    var atc = document.querySelector('.atc-button.main-product-atc') || document.querySelector('.atc-button');
+    if (!sticky || !atc || !('IntersectionObserver' in window)) return;
+    var io = null, inStrip = false;
+    var stickyShown = function () { return sticky.getBoundingClientRect().top < window.innerHeight - 2; };
+    var apply = function () { atc.classList.toggle('is-sticky-covered', inStrip && stickyShown()); };
+    var watch = function () {
+      if (io) io.disconnect();
+      var strip = Math.ceil(sticky.getBoundingClientRect().height) || 80;
+      var inset = Math.max(window.innerHeight - strip, 0);
+      io = new IntersectionObserver(function (es) { inStrip = es[es.length - 1].isIntersecting; apply(); },
+        { rootMargin: '-' + inset + 'px 0px 0px 0px' });
+      io.observe(atc);
+    };
+    watch();
+    window.addEventListener('resize', watch);
+    window.addEventListener('scroll', apply, { passive: true });
+  }
+
+  /* Header: surface + hairline layer fades in (opacity only, CSS) once the first section (hero) is scrolled past.
+     No hero on the PDP header (Shrine already paints it opaque), so it starts solid there. */
+  function initHeader() {
+    var hdr = document.querySelector('.section-header');
+    var first = document.querySelector('#MainContent > .shopify-section');
+    if (!hdr) return;
+    if (!document.querySelector('[id$="__taurra_hero_v2"]') || !first || !('IntersectionObserver' in window)) {
+      hdr.classList.add('dr-solid');
+      return;
+    }
+    var h = Math.round(hdr.getBoundingClientRect().height) || 0;
+    new IntersectionObserver(function (es) {
+      hdr.classList.toggle('dr-solid', !es[es.length - 1].isIntersecting);
+    }, { rootMargin: '-' + h + 'px 0px 0px 0px' }).observe(first);
+  }
+
   /* [section id suffix] -> { head: selectors animated together, items: card selector staggered } */
   var MAP = {
     taurra_problem: { head: '.tpr__label, .tpr__heading, .tpr__text', items: '.tpr__chip' },
@@ -34,6 +73,10 @@
     taurra_ritual: { head: '.trt__badge, .trt__heading', items: '.trt__step, .trt__tip' },
     taurra_cmp_pro: { head: '.tcp__badge, .tcp__title, .tcp__subtitle', items: '.tcp__card' },
     taurra_moneyback: { head: '[class*="moneyback-badge"], [class*="moneyback-headline"], [class*="moneyback-body"]', items: '[class*="moneyback-card"]' },
+    taurra_shades: { head: '.tsd__badge, .tsd__heading', items: '.tsd__card, .tsd__price, .tsd__foot' },
+    taurra_testi_teaser: { head: '.ttt__badge, .ttt__heading, .ttt__all', items: '.ttt__card' },
+    taurra_ritual_teaser: { head: '.trt__badge, .trt__heading', items: '.trt__step, .trt__cta' },
+    taurra_homecmp_pro: { head: '.tcp__title, .tcp__subtitle', items: '.tcp__card' },
     'related-products': { head: 'h2', items: '.card-wrapper, .grid__item' }
   };
 
@@ -67,6 +110,8 @@
 
   function init() {
     initStepper();
+    initStickyOverlap();
+    initHeader();
     if (reduce) return;
     var base = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/';
     load(base + 'gsap.min.js', function () {

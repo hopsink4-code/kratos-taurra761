@@ -178,12 +178,12 @@
 .main-quantity .quantity__input { color: var(--dr-ink); font-weight: 700; }
 
 /* primary CTA — accent, state machine (Shrine drives button colour via --color-button; scope it, leave cart drawer alone) */
-#MainContent, .sticky-atc { --color-button: 217, 123, 90; --color-button-text: 251, 241, 229; }
+#MainContent, .sticky-atc { --color-button: 217, 123, 90; --color-button-text: 31, 20, 16; }
 html body #MainContent .atc-button.main-product-atc,
-html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !important; color: var(--dr-surface) !important; }
+html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !important; color: var(--dr-ink) !important; }
 .atc-button, .taurra-duo__button, .sticky-atc__add_button {
   position: relative; overflow: hidden;
-  background: var(--dr-rose) !important; color: var(--dr-surface) !important;
+  background: var(--dr-rose) !important; color: var(--dr-ink) !important;
   border: 0 !important; border-radius: 10px !important;
   font-family: Inter, sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   padding: 14px 26px;
@@ -191,7 +191,7 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 }
 .atc-button::before, .sticky-atc__add_button::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
-  background: rgba(251, 241, 229, 0.28); transform: skewX(-20deg) translateX(0);
+  background: rgba(251, 241, 229, 0.34); transform: skewX(-20deg) translateX(0);
   transition: transform 600ms var(--dr-ease); opacity: 0;
 }
 .atc-button:hover::before, .sticky-atc__add_button:hover::before { opacity: 1; transform: skewX(-20deg) translateX(480%); }
@@ -207,7 +207,16 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 .atc-button .loading-overlay__spinner { position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; }
 .atc-button .loading-overlay__spinner.hidden { display: none; }
 .atc-button .spinner { width: 16px; height: 16px; }
-.atc-button .spinner .path { stroke: var(--dr-surface); }
+.atc-button .spinner .path { stroke: var(--dr-ink); }
+
+/* ink label on accent (4.9:1, AA): every descendant inherits; shine sweep sits under the label */
+.atc-button > *, .sticky-atc__add_button > * { position: relative; z-index: 1; }
+.atc-button :is(span, svg, path), .sticky-atc__add_button :is(span, svg, path) { color: var(--dr-ink) !important; }
+.atc-button svg:not(.spinner), .sticky-atc__add_button svg { fill: currentColor; }
+[class*="taurra_moneyback-cta"] { color: var(--dr-ink) !important; }
+
+/* mobile: while the sticky bar overlaps the buy-box ATC, only the sticky accent button shows (layout kept) */
+.atc-button.is-sticky-covered, .product-form__buttons .is-sticky-covered { visibility: hidden !important; }
 
 /* secondary: Buy it now, Duo add */
 .product-form__buttons .button--secondary, .shopify-payment-button__button {
@@ -256,3 +265,17 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 .trt__tip-title { font-size: 19px !important; line-height: 1.25; }
 .trt__tips-title { font-size: 26px !important; }
 [class*="taurra_hotspot-row-title"] { font-size: 20px !important; }
+
+/* ---------- 5. Header scroll state (home + PDP) ----------
+   Shrine keeps the header transparent over the hero. A surface + hairline layer sits behind the nav
+   and fades in (opacity only, 250ms) once the page scrolls past the hero. taurra-motion.js toggles .dr-solid. */
+.section-header .header-wrapper { position: relative; isolation: isolate; background: transparent !important; border-bottom: 0 !important; }
+.section-header .header-wrapper::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--dr-surface); border-bottom: 1px solid var(--dr-hair);
+  opacity: 0; transition: opacity 250ms ease;
+}
+.section-header.dr-solid .header-wrapper::before { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .section-header .header-wrapper::before { transition: none; } }
+/* active nav pill stays bone-on-ink in every header state (Shrine swaps it to clay once scrolled) */
+.section-header .header__active-menu-item-v2 { background: var(--dr-ink) !important; color: var(--dr-surface) !important; }
