@@ -7,9 +7,31 @@
 ---
 
 **Project:** Taurra
-**Generated:** 2026-10-15 09:07:34
+**Generated:** 2026-10-15 09:07:34 · **Style anchor adopted:** 2026-10-15
 **Category:** E-commerce Luxury
 **Design Dials:** Variance 3/10 (Centered / Minimal) | Motion 3/10 (Subtle) | Density 4/10 (Standard)
+
+## Named Style Anchor — "Nature Distilled" (overrides generic style guidance)
+
+Adopted from the ui-ux-pro-max style library (style ID `nature-distilled`) on
+2026-10-15. This section overrides the "Style Guidelines" section below
+wherever they conflict.
+
+- **Keywords:** muted earthy, skin tones, wood, soil, sand, terracotta, warmth,
+  organic materials, handmade warmth
+- **Best for:** wellness brands, spa/beauty, artisan goods — Taurra's exact lane
+- **Token mapping (Taurra canon wins over the style's suggested hexes):**
+  Terracotta #C67B5C → Clay `#B98B6F`; Sand Beige #D4C4A8 → Sand; Soft Cream
+  #F5F0E1 → Bone `#FAF7F2`; foreground → Onyx `#26241F`
+- **Effects adopted:** soft natural shadows (already in use), natural ease-out
+  transitions, optional grain/texture overlay at ~0.1 opacity (Phase B
+  flourish — subtle, on bone sections only)
+- **Typography resolved:** style calls for a humanist sans-serif → **DM Sans
+  stays** (headings 700, body 500). The generated Cormorant + Montserrat
+  pairing is REJECTED for now (fashion-luxury direction); revisit only as a
+  deliberate page-wide swap.
+- **Structural rules from Swiss base still apply:** grid discipline, generous
+  whitespace, one message per section, 4.5:1 contrast
 
 ---
 

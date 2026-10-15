@@ -1,95 +1,5 @@
 {
  "sections": {
-  "taurra_5reasons": {
-   "type": "icons-with-content",
-   "blocks": {
-    "reason_heading": {
-     "type": "heading",
-     "settings": {
-      "title": "5 Reasons Everyone's Switching to The Polish",
-      "title_highlight_color": "#B98B6F",
-      "heading_size": "h1"
-     }
-    },
-    "reason_1": {
-     "type": "icon",
-     "settings": {
-      "icon": "fitness_center",
-      "filled_icon": false,
-      "image": "",
-      "title": "ANTI-MOLD BY DESIGN",
-      "text": "<p>Silicone doesn't trap moisture or bacteria the way loofah fibers do. Rinses clean, hangs to dry, stays fresh for years.</p>"
-     }
-    },
-    "reason_2": {
-     "type": "icon",
-     "settings": {
-      "icon": "do_not_disturb_on",
-      "filled_icon": false,
-      "image": "",
-      "title": "GENTLE EXFOLIATION",
-      "text": "<p>Soft-touch bristles lift away dry skin without scratching. Gentle enough for daily use, effective enough to feel it work.</p>"
-     }
-    },
-    "reason_3": {
-     "type": "icon",
-     "settings": {
-      "icon": "timer",
-      "filled_icon": false,
-      "image": "",
-      "title": "RINSES CLEAN IN SECONDS",
-      "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean — hang it on the built-in hook and it dries itself.</p>"
-     }
-    },
-    "reason_4": {
-     "type": "icon",
-     "settings": {
-      "icon": "water_drop",
-      "filled_icon": false,
-      "image": "",
-      "title": "WORKS WITH ANY WASH",
-      "text": "<p>Body wash, bar soap, exfoliating scrubs — The Polish lathers with whatever's already in your shower.</p>"
-     }
-    },
-    "reason_5": {
-     "type": "icon",
-     "settings": {
-      "icon": "home",
-      "filled_icon": false,
-      "image": "",
-      "title": "OUTLASTS EVERY LOOFAH",
-      "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years — one Polish replaces dozens of loofahs.</p>"
-     }
-    }
-   },
-   "block_order": [
-    "reason_heading",
-    "reason_1",
-    "reason_2",
-    "reason_3",
-    "reason_4",
-    "reason_5"
-   ],
-   "settings": {
-    "display_id": false,
-    "visibility": "always-display",
-    "color_scheme": "background-1",
-    "pattern_bg": "none",
-    "icon_size": "xl",
-    "icon_position": "above",
-    "icon_color": "accent-1",
-    "icon_heading_size": "h3",
-    "icon_text_alignment": "center",
-    "icons_desktop_layout": "1-column",
-    "icons_mobile_layout": "1-column",
-    "desktop_content_alignment": "center",
-    "layout": "image_first",
-    "mobile_layout": "text_first",
-    "hide_content_on_mobile": false,
-    "padding_top": 48,
-    "padding_bottom": 48
-   }
-  },
   "taurra_statsbar": {
    "type": "icon-bar",
    "blocks": {
@@ -955,66 +865,6 @@
     "others_image": "shopify://shop_images/cmp-cut-loofah.png"
    }
   },
-  "taurra_testi_pro": {
-   "type": "taurra-testimonials-pro",
-   "blocks": {
-    "t_1": {
-     "type": "testimonial",
-     "settings": {
-      "photo": "shopify://shop_images/polish-review-photo-1.jpg",
-      "review_text": "Honestly I highly recommend this product. Works well and the texture feels great in the shower.",
-      "author_name": "Alina K.",
-      "stars": 5,
-      "verified_badge": true
-     }
-    },
-    "t_2": {
-     "type": "testimonial",
-     "settings": {
-      "photo": "shopify://shop_images/polish-review-photo-3.jpg",
-      "review_text": "Very good scrubber. Comfortable to hold, easy to use, and it rinses clean in seconds.",
-      "author_name": "Marcus T.",
-      "stars": 5,
-      "verified_badge": true
-     }
-    },
-    "t_3": {
-     "type": "testimonial",
-     "settings": {
-      "photo": "shopify://shop_images/polish-review-photo-4.jpg",
-      "review_text": "Good product. Solid quality for the price and it doesn't get slimy like my old loofah.",
-      "author_name": "Derek H.",
-      "stars": 5,
-      "verified_badge": true
-     }
-    },
-    "t_4": {
-     "type": "testimonial",
-     "settings": {
-      "photo": "shopify://shop_images/polish-review-photo-2.jpg",
-      "review_text": "Looks even better than the pictures. Cleans well and hangs to dry right on the tile.",
-      "author_name": "Priya S.",
-      "stars": 4,
-      "verified_badge": true
-     }
-    }
-   },
-   "block_order": [
-    "t_1",
-    "t_2",
-    "t_3",
-    "t_4"
-   ],
-   "settings": {
-    "badge_text": "VERIFIED REVIEWS",
-    "heading_main": "What Our Customers Say",
-    "heading_accent": "About Their Experience",
-    "desktop_slides": 3,
-    "gap": 20,
-    "padding_top": 36,
-    "padding_bottom": 36
-   }
-  },
   "taurra_ritual": {
    "type": "taurra-ritual",
    "blocks": {
@@ -1149,12 +999,6 @@
     "custom_liquid": "{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}"
    }
   },
-  "taurra_reviews_header": {
-   "type": "custom-liquid",
-   "settings": {
-    "custom_liquid": "{% assign rev = product.metafields.judgeme %}\n<div class=\"tbx-reviews-header\">\n  <span class=\"tbx-stars\" aria-hidden=\"true\">\n    {% for i in (1..5) %}<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"#E5A84B\"><path d=\"M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z\"/></svg>{% endfor %}\n  </span>\n  <strong class=\"tbx-score\">4.8</strong>\n  <span class=\"tbx-count\">(12)</span>\n  <span class=\"tbx-divider\"></span>\n  <span class=\"tbx-trust\">TRUSTED BY 5,000+ CUSTOMERS</span>\n</div>\n<style>\n.tbx-reviews-header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#F8F7F5;border-radius:12px;margin-bottom:18px;flex-wrap:wrap}\n.tbx-stars{display:inline-flex;gap:2px}\n.tbx-score{font-weight:700;font-size:16px;color:#26241F}\n.tbx-count{color:#8a8a86;font-size:14px}\n.tbx-divider{width:1px;height:18px;background:#d8d5d0;display:inline-block}\n.tbx-trust{font-size:11px;letter-spacing:0.08em;color:#8a8a86;font-weight:500}\n@media (max-width:749px){.tbx-reviews-header{padding:12px 14px}}\n</style>"
-   }
-  },
   "taurra_protips": {
    "type": "taurra-protips",
    "blocks": {
@@ -1264,7 +1108,7 @@
    "settings": {
     "heading": "What customers say",
     "subheading": "4.8 average · 12 reviews",
-    "section_bg": "#FAF7F2",
+    "section_bg": "#FFFFFF",
     "padding_top": 36,
     "padding_bottom": 36
    }
@@ -1272,18 +1116,15 @@
  },
  "order": [
   "main",
-  "taurra_cmp_pro",
-  "taurra_moneyback",
-  "taurra_testi_pro",
+  "taurra_problem",
+  "taurra_statsbar",
+  "taurra_hotspot",
   "taurra_face_reviews",
   "taurra_ugc_gallery",
-  "taurra_hotspot",
   "taurra_ritual",
   "taurra_protips",
-  "taurra_problem",
-  "taurra_5reasons",
-  "taurra_statsbar",
-  "taurra_reviews_header",
+  "taurra_cmp_pro",
+  "taurra_moneyback",
   "judgeme_reviews",
   "related-products"
  ]

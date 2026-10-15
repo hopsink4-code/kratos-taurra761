@@ -35,13 +35,12 @@ UGC (routines) > Ritual + tips > Comparison (objections) > Money-back
 (guarantee) > Judge.me (all reviews). Funnel logic from the pattern match:
 problem → solution → action, CTA repetition via sticky ATC (already live).
 
-## Typography (OPEN DECISION — Nadil to pick)
+## Typography (RESOLVED 2026-10-15)
 
-- **Option A (status quo):** DM Sans everywhere (current; zero risk)
-- **Option B (Master match):** Cormorant headings + Montserrat body —
-  luxury e-commerce mood; the single biggest visual lever of the rebuild.
-  Adopt only page-wide in Phase B, never mixed per-section.
-Until decided: DM Sans. No mixing.
+DM Sans stays (headings 700, body 500). Resolved by the "Nature Distilled"
+style anchor in MASTER.md, which calls for a humanist sans-serif. The
+Cormorant + Montserrat luxury pairing was rejected as fashion-direction;
+revisit only as a deliberate page-wide swap, never per-section.
 
 ## Motion
 
