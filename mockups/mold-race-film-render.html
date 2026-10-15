@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Mold Race — motion film (render)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+  /* No animations, no transitions: every pixel is a pure function of t via window.setTime(t). */
+  :root{--sand:#F5E6D8;--surface:#FBF1E5;--taupe:#9E7B6E;--ink:#1F1410;--accent:#D97B5A}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{width:1920px;height:1080px;overflow:hidden;background:var(--sand)}
+  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:var(--sand)}
+  svg{position:absolute;left:0;top:0}
+  .abs{position:absolute;white-space:pre}
+  .kicker{font:600 22px/1 'Inter',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:var(--taupe)}
+  .kicker.ink{color:var(--ink)}
+  .mask{position:absolute;overflow:hidden;white-space:pre;color:var(--ink);font-family:'Libre Caslon Display',serif;line-height:1.12;padding:.06em 0 .22em}
+  .mask span{display:inline-block;will-change:transform}
+  .num{font:400 128px/1 'Libre Caslon Display',serif;color:var(--ink)}
+  .daybox{position:absolute;overflow:hidden;height:150px;width:520px}
+  .daycol>div{height:150px;font:400 128px/150px 'Libre Caslon Display',serif;color:var(--ink);white-space:pre}
+  .pct{font:500 30px/1 'Inter',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);white-space:pre}
+  .pct b{font-weight:600}
+  .price{font:500 26px/1 'Inter',sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink);white-space:pre}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="gfx" width="1920" height="1080" viewBox="0 0 1920 1080">
+    <defs>
+      <clipPath id="loofahClip"><ellipse cx="0" cy="0" rx="210" ry="250"/></clipPath>
+    </defs>
+    <!-- LEFT PANEL -->
+    <g id="leftG">
+      <rect x="0" y="0" width="864" height="1080" fill="#FBF1E5"/>
+      <g id="loofah" transform="translate(432,520)">
+        <ellipse cx="0" cy="0" rx="210" ry="250" fill="#F5E6D8"/>
+        <g clip-path="url(#loofahClip)">
+          <g id="fibres" fill="none" stroke="#1F1410" stroke-linecap="round"></g>
+          <rect x="-230" y="-270" width="460" height="540" fill="#9E7B6E" id="dampTaupe" opacity="0"/>
+          <rect x="-230" y="-270" width="460" height="540" fill="#1F1410" id="dampInk" opacity="0"/>
+          <g id="patches"></g>
+        </g>
+        <ellipse cx="0" cy="0" rx="210" ry="250" fill="none" stroke="#1F1410" stroke-width="4"/>
+        <path d="M-34,-244 C-80,-330 80,-330 34,-244" fill="none" stroke="#1F1410" stroke-width="4" stroke-linecap="round"/>
+        <path d="M-34,-244 C-60,-300 60,-300 34,-244" fill="none" stroke="#1F1410" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+      </g>
+      <g id="dropsL"></g>
+      <g id="ringsL"></g>
+    </g>
+    <!-- RIGHT PANEL -->
+    <rect id="rightRect" x="864" y="0" width="1056" height="1080" fill="#FBF1E5"/>
+    <g id="prod"><image id="prodImg" href="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/polish-cutout-clean.png" x="-270.5" y="-350" width="541" height="700" preserveAspectRatio="xMidYMid meet"/></g>
+    <g id="dropsR"></g>
+    <rect id="divider" x="863" y="0" width="2" height="1080" fill="#1F1410"/>
+  </svg>
+
+  <!-- overlay text -->
+  <div id="titleLayer"></div>
+  <div id="leftText" class="abs" style="left:0;top:0;width:864px;height:1080px">
+    <div class="abs kicker" id="kL" style="left:96px;top:104px">The loofah</div>
+    <div class="daybox" id="dayBox" style="left:96px;top:782px"><div class="daycol" id="dayCol"><div>Day 1</div><div>Day 2</div><div>Day 3</div></div></div>
+    <div class="abs pct" id="pctL" style="left:96px;top:958px"></div>
+  </div>
+  <div id="rightText" class="abs" style="left:0;top:0;width:1920px;height:1080px">
+    <div class="abs kicker ink" id="kR" style="left:960px;top:104px">Taurra silicone</div>
+    <div class="abs pct" id="pctR" style="left:1424px;width:400px;text-align:right;top:958px"></div>
+  </div>
+  <div id="captionLayer"></div>
+  <div id="endLayer"></div>
+</div>
+
+<script>
+/* ---------- helpers (pure) ---------- */
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const prog=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+const eOut=x=>1-Math.pow(1-x,3);
+const eIn=x=>x*x;
+const eIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const eOutQ=x=>1-Math.pow(1-x,4);
+const hash=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};
+const $=id=>document.getElementById(id);
+const NS='http://www.w3.org/2000/svg';
+function mk(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+/* ---------- letter-mask text builder ---------- */
+const letterSets=[];
+function maskLine(layer,text,o){
+  const d=document.createElement('div');d.className='mask';
+  d.style.left=o.x+'px';d.style.top=o.y+'px';d.style.fontSize=o.size+'px';
+  if(o.color)d.style.color=o.color;
+  const spans=[];
+  for(const ch of text){const s=document.createElement('span');s.textContent=ch;d.appendChild(s);spans.push(s)}
+  layer.appendChild(d);
+  letterSets.push({d,spans,o});
+  return d;
+}
+function updateLetters(t){
+  for(const L of letterSets){
+    const o=L.o;let any=false;
+    L.spans.forEach((s,i)=>{
+      const p=eOutQ(prog(t,o.in+i*(o.stag||.02),o.in+i*(o.stag||.02)+(o.dur||.55)));
+      let q=0;
+      if(o.out!==undefined)q=eIn(prog(t,o.out+i*.008,o.out+i*.008+.32));
+      const y=(1-p)*1.0*o.size*.95-q*o.size*1.1;
+      s.style.transform='translateY('+y.toFixed(2)+'px)';
+      if(p>0&&q<1)any=true;
+    });
+    L.d.style.visibility=any?'visible':'hidden';
+  }
+}
+
+/* ---------- build static scene ---------- */
+const titleLayer=$('titleLayer'),capLayer=$('captionLayer'),endLayer=$('endLayer');
+// title
+const kT=document.createElement('div');kT.className='abs kicker';kT.style.left='140px';kT.style.top='330px';kT.textContent='Taurra · A water test';titleLayer.appendChild(kT);
+maskLine(titleLayer,'Two scrubbers.',{x:134,y:384,size:170,in:.1,out:1.0});
+maskLine(titleLayer,'Same shower.',{x:134,y:552,size:170,in:.35,out:1.05});
+// caption
+maskLine(capLayer,'Every time.',{x:954,y:880,size:104,in:6.35,out:7.1});
+// end card
+const kE=document.createElement('div');kE.className='abs kicker';kE.style.left='140px';kE.style.top='262px';kE.textContent='Taurra · Silicone body scrubber';endLayer.appendChild(kE);
+maskLine(endLayer,'taurra',{x:130,y:300,size:250,in:8.0,stag:.045,dur:.7});
+maskLine(endLayer,'Water rolls off.',{x:136,y:590,size:92,in:8.35,stag:.02,dur:.6});
+maskLine(endLayer,'Nothing stays.',{x:136,y:690,size:92,in:8.6,stag:.02,dur:.6});
+const accentRule=document.createElement('div');accentRule.className='abs';accentRule.style.cssText='left:140px;top:866px;height:3px;width:0;background:#D97B5A';endLayer.appendChild(accentRule);
+const priceEl=document.createElement('div');priceEl.className='abs price';priceEl.style.left='140px';priceEl.style.top='902px';priceEl.textContent='$24.99 · Free shipping';endLayer.appendChild(priceEl);
+
+// loofah fibres (deterministic tangle: long diagonal strands + knots)
+(function(){
+  const g=$('fibres');
+  const pt=(a)=>[Math.cos(a)*235,Math.sin(a)*275];
+  for(let i=0;i<64;i++){
+    const a0=hash(i)*Math.PI*2, a1=a0+Math.PI*(.55+hash(i+7)*.9);
+    const [x0,y0]=pt(a0),[x1,y1]=pt(a1);
+    const c1=[(hash(i+20)-.5)*260,(hash(i+30)-.5)*300],c2=[(hash(i+40)-.5)*260,(hash(i+50)-.5)*300];
+    mk('path',{d:`M${x0.toFixed(1)},${y0.toFixed(1)} C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`,'stroke-width':(1.4+hash(i+60)*2.2).toFixed(2),opacity:(.3+hash(i+70)*.45).toFixed(2)},g);
+  }
+  for(let i=0;i<26;i++){
+    const cx=-175+hash(i+80)*350,cy=-215+hash(i+90)*430,r=10+hash(i+100)*26;
+    mk('ellipse',{cx:cx.toFixed(1),cy:cy.toFixed(1),rx:r.toFixed(1),ry:(r*.6).toFixed(1),transform:`rotate(${(hash(i+110)*180-90).toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})`,'stroke-width':(1.6+hash(i+120)*1.4).toFixed(2),opacity:.5},g);
+  }
+})();
+
+/* ---------- drops ---------- */
+const DROPS=[
+  {t0:3.15,dx:-96},{t0:3.6,dx:46},{t0:4.05,dx:-30},{t0:4.55,dx:118},
+  {t0:5.05,dx:-124},{t0:5.6,dx:8},{t0:6.2,dx:78}
+];
+const FALL=.55;
+const LX=432, LCY=520, LRX=210, LRY=250;        // loofah (inside left panel)
+const PCX=1392, PCY=540, PHW=270.5;               // product centre / half-width
+const PTOP=PCY-350;
+const TEAR='M0,-32 C15,-10 19,8 0,19 C-19,8 -15,-10 0,-32Z';
+const dropsL=$('dropsL'),dropsR=$('dropsR'),patches=$('patches'),ringsL=$('ringsL');
+DROPS.forEach((d,i)=>{
+  d.gl=mk('g',{},dropsL);mk('path',{d:TEAR,fill:'#1F1410',opacity:.9},d.gl);
+  d.hl=mk('ellipse',{cx:-6,cy:2,rx:3.6,ry:6,fill:'#FBF1E5',opacity:.7},d.gl);
+  d.gr=mk('g',{},dropsR);d.br=mk('path',{d:TEAR,fill:'#1F1410',opacity:.9},d.gr);
+  d.hr=mk('ellipse',{cx:-6,cy:2,rx:3.6,ry:6,fill:'#FBF1E5',opacity:.7},d.gr);
+  d.sat=mk('ellipse',{rx:8,ry:8,fill:'#1F1410',opacity:.9},dropsR);
+  d.patch=mk('circle',{fill:'#1F1410',opacity:0},patches);
+  d.ring=mk('ellipse',{fill:'none',stroke:'#1F1410','stroke-width':2,opacity:0},ringsL);
+  // left impact point (loofah dome), local to leftG
+  const k=clamp(Math.abs(d.dx)/LRX,0,.98);
+  d.ly=LCY-LRY*Math.sqrt(1-k*k)+16;
+  d.lx=LX+d.dx;
+  // right impact point (upper face of product)
+  d.rx=PCX+d.dx; d.ry=PTOP+84+(Math.abs(d.dx)>100?26:0);
+  // roll
+  const sgn=d.dx<0?-1:1, ang=52*Math.PI/180;
+  d.ux=sgn*Math.cos(ang); d.uy=Math.sin(ang);
+  const edge=PHW*.9, Lx=edge-Math.abs(d.dx);
+  const L=Lx/Math.cos(ang);
+  d.a=1250; d.T=Math.sqrt(2*L/d.a); d.hold=.14;
+});
+function rollPos(d,tau,lag){ // tau seconds since roll start; returns {x,y,vx,vy}
+  tau-=lag;if(tau<0)tau=0;
+  if(tau<=d.T){const s=.5*d.a*tau*tau,v=d.a*tau;return{x:d.rx+d.ux*s,y:d.ry+d.uy*s,vx:d.ux*v,vy:d.uy*v}}
+  const s=.5*d.a*d.T*d.T,v=d.a*d.T,vx=d.ux*v,vy=d.uy*v,u=tau-d.T,g=2400;
+  return{x:d.rx+d.ux*s+vx*u,y:d.ry+d.uy*s+vy*u+.5*g*u*u,vx,vy:vy+g*u};
+}
+
+/* ---------- master timeline ---------- */
+function setTime(t){
+  /* title layer (0-1.5) */
+  const tk=eOut(prog(t,.0,.6))*(1-eIn(prog(t,.95,1.3)));
+  kT.style.opacity=tk;kT.style.visibility=tk>0?'visible':'hidden';
+
+  /* split build (1.5-3.0) */
+  const pl=eIO(prog(t,1.5,2.5)), pr=eIO(prog(t,1.6,2.6));
+  const ex=eIO(prog(t,7.5,8.5));          // panels recede
+  const lx=-864*(1-pl)-864*ex;
+  $('leftG').setAttribute('transform',`translate(${lx.toFixed(2)},0)`);
+  $('leftText').style.transform=`translateX(${lx.toFixed(2)}px)`;
+  const rectX=864+(1-pr)*1056+ex*236;      // right panel narrows to 1100 at end
+  $('rightRect').setAttribute('x',rectX.toFixed(2));
+  $('rightRect').setAttribute('width',(1920-rectX).toFixed(2));
+  // divider draws in (2.2-3.0) top->bottom, retracts 7.5-8.0 and follows panel edge
+  const dd=eOut(prog(t,2.2,3.0)), dr=eIn(prog(t,7.5,8.0));
+  const div=$('divider');
+  div.setAttribute('x',(rectX-1).toFixed(2));
+  div.setAttribute('y',(dr*1080).toFixed(1));
+  div.setAttribute('height',(1080*dd*(1-dr)).toFixed(1));
+  // product
+  const sIn=.96+.04*eOut(prog(t,1.9,3.0)), fadeIn=eOut(prog(t,1.9,2.7));
+  const sEnd=1-.16*eIO(prog(t,7.6,8.6));
+  const cx=PCX+(1500-PCX)*eIO(prog(t,7.6,8.6)), drift=1+.018*prog(t,8.6,10);
+  const ps=sIn*sEnd*drift;
+  $('prod').setAttribute('transform',`translate(${cx.toFixed(2)},${PCY}) scale(${ps.toFixed(4)})`);
+  $('prod').setAttribute('opacity',fadeIn.toFixed(3));
+
+  /* panel labels */
+  const lab=eOut(prog(t,2.5,3.1))*(1-eIn(prog(t,7.3,7.8)));
+  for(const id of ['kL','dayBox','pctL','kR','pctR']){$(id).style.opacity=lab.toFixed(3)}
+  $('rightText').style.visibility=t<8?'visible':'hidden';
+  $('kL').style.transform=`translateY(${((1-eOut(prog(t,2.5,3.1)))*18).toFixed(1)}px)`;
+  $('kR').style.transform=$('kL').style.transform;
+
+  /* drops */
+  let dampSum=0;
+  DROPS.forEach((d,i)=>{
+    const s=prog(t,d.t0,d.t0+FALL), ti=d.t0+FALL;
+    // --- LEFT ---
+    const gl=d.gl;
+    if(t<d.t0||t>ti+.5){gl.setAttribute('opacity',0)}
+    else if(t<ti){
+      const y=-50+(d.ly+50)*eIn(s);
+      gl.setAttribute('opacity',1);
+      gl.setAttribute('transform',`translate(${d.lx},${y.toFixed(1)}) scale(${(1-.12*s).toFixed(3)},${(1+.55*s).toFixed(3)})`);
+    }else{
+      const q=prog(t,ti,ti+.5);
+      const sq=Math.sin(Math.min(1,q*2.2)*Math.PI);      // squash pulse
+      const r=(1-eOut(q));
+      gl.setAttribute('opacity',r>0?1:0);
+      gl.setAttribute('transform',`translate(${d.lx},${(d.ly+4).toFixed(1)}) scale(${(1+.7*sq).toFixed(3)},${(Math.max(.05,.55*r+.0)*(1-.35*sq)).toFixed(3)})`);
+    }
+    // ring
+    const rq=prog(t,ti,ti+.4);
+    d.ring.setAttribute('cx',d.lx-LX);d.ring.setAttribute('cy',d.ly-LCY);
+    d.ring.setAttribute('rx',(16+56*eOut(rq)).toFixed(1));d.ring.setAttribute('ry',(6+20*eOut(rq)).toFixed(1));
+    d.ring.setAttribute('opacity',(t>=ti&&rq<1?.5*(1-rq):0).toFixed(3));
+    d.ring.setAttribute('transform',`translate(${LX},${LCY})`);
+    // damp patch spreads
+    const pg=eOut(prog(t,ti,ti+1.6)), creep=prog(t,ti,7.5);
+    d.patch.setAttribute('cx',d.lx-LX);d.patch.setAttribute('cy',d.ly-LCY);
+    d.patch.setAttribute('r',(t<ti?0:20+80*pg+30*creep).toFixed(1));
+    d.patch.setAttribute('opacity',(t<ti?0:.13*eOut(prog(t,ti,ti+.4))).toFixed(3));
+    dampSum+=eIO(prog(t,ti+.1,ti+1.3));
+    // --- RIGHT ---
+    const gr=d.gr, sat=d.sat;
+    const tr0=ti+d.hold;                       // roll starts after bead pause
+    if(t<d.t0){gr.setAttribute('opacity',0);sat.setAttribute('opacity',0)}
+    else if(t<ti){
+      const y=-50+(d.ry+50)*eIn(s);
+      gr.setAttribute('opacity',1);sat.setAttribute('opacity',0);
+      gr.setAttribute('transform',`translate(${d.rx},${y.toFixed(1)}) scale(${(1-.12*s).toFixed(3)},${(1+.55*s).toFixed(3)})`);
+    }else if(t<tr0){
+      const q=prog(t,ti,tr0), sq=Math.sin(Math.min(1,q*2)*Math.PI);
+      gr.setAttribute('opacity',1);
+      // bead: round, slightly flattened at impact, holds its shape (surface tension)
+      gr.setAttribute('transform',`translate(${d.rx},${(d.ry+2).toFixed(1)}) scale(${(.8+.35*sq).toFixed(3)},${(.5-.12*sq).toFixed(3)})`);
+      // satellite bead springs off
+      sat.setAttribute('opacity',1);
+      sat.setAttribute('cx',(d.rx+d.ux*26*eOut(q)).toFixed(1));sat.setAttribute('cy',(d.ry-8*Math.sin(q*Math.PI)).toFixed(1));
+    }else{
+      const tau=t-tr0, p=rollPos(d,tau,0), ps2=rollPos(d,tau,.18);
+      const sp=Math.hypot(p.vx,p.vy), stretch=1+Math.min(.9,sp/1500);
+      const out=p.y>1180||p.x<-100||p.x>2020;
+      gr.setAttribute('opacity',out?0:1);
+      const rot=Math.atan2(p.vy,p.vx)*180/Math.PI-90+180;
+      gr.setAttribute('transform',`translate(${p.x.toFixed(1)},${p.y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(.8).toFixed(3)},${(.55*stretch).toFixed(3)})`);
+      const so=ps2.y>1180||ps2.x<-100||ps2.x>2020;
+      sat.setAttribute('opacity',so?0:1);
+      sat.setAttribute('cx',(ps2.x+d.ux*26).toFixed(1));sat.setAttribute('cy',(ps2.y-8*0).toFixed(1));
+    }
+  });
+  const damp=dampSum/DROPS.length;
+  $('dampTaupe').setAttribute('opacity',(.62*damp).toFixed(3));
+  $('dampInk').setAttribute('opacity',(.26*damp).toFixed(3));
+  const pct=Math.round(94*damp);
+  $('pctL').innerHTML=`<b style="color:#D97B5A">${pct}%</b> damp`;
+  $('pctR').innerHTML=`<b>0%</b> damp`;
+  // Day odometer
+  const step=eIO(prog(t,4.35,4.7))+eIO(prog(t,5.85,6.2));
+  $('dayCol').style.transform=`translateY(${(-150*step).toFixed(2)}px)`;
+
+  updateLetters(t);
+  // accent rule + price
+  const ar=eOut(prog(t,8.9,9.5));
+  accentRule.style.width=(ar*220)+'px';
+  const pp=eOut(prog(t,9.0,9.6));
+  priceEl.style.opacity=pp;priceEl.style.transform=`translateY(${((1-pp)*14).toFixed(1)}px)`;
+  kE.style.opacity=eOut(prog(t,7.9,8.5));
+}
+window.setTime=setTime;
+window.__ready=Promise.all([document.fonts.load("170px 'Libre Caslon Display'"),document.fonts.load("600 22px Inter"),document.fonts.load("500 22px Inter"),
+  new Promise(r=>{const im=$('prodImg');const i2=new Image();i2.onload=r;i2.onerror=r;i2.src=im.getAttribute('href')})]).then(()=>document.fonts.ready);
+setTime(0);
+</script>
+</body>
+</html>
