@@ -12,6 +12,12 @@
     assign tpt_bg = '#FAF7F2'
   endif
 
+  assign tpt_card_bg = '#ffffff'
+  assign tpt_bg_dc = tpt_bg | downcase
+  if tpt_bg_dc == '#ffffff'
+    assign tpt_card_bg = '#faf7f2'
+  endif
+
   assign tpt_padding_top = section.settings.padding_top | times: 0.75 | round: 0
   assign tpt_padding_bottom = section.settings.padding_bottom | times: 0.75 | round: 0
 -%}
@@ -87,7 +93,7 @@
     gap: 9px;
     margin: 0;
     padding: 18px 17px;
-    background-color: #ffffff;
+    background-color: {{ tpt_card_bg }};
     border: 1px solid rgba(185, 139, 111, 0.2);
     border-radius: 18px;
     box-shadow: 0 8px 24px -14px rgba(38, 36, 31, 0.15);

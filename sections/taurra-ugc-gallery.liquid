@@ -47,6 +47,21 @@
     margin: 0 0 24px;
     text-align: center;
   }
+  {{ tug_scope }} .tug__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.09);
+    color: #b98b6f;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
   {{ tug_scope }} .tug__heading {
     margin: 0;
     font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
@@ -209,8 +224,11 @@
 
 <div class="tug tug--{{ section.id }}">
   <div class="page-width tug__inner">
-    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+    {%- if section.settings.badge_text != blank or section.settings.heading != blank or section.settings.subheading != blank -%}
       <div class="tug__head">
+        {%- if section.settings.badge_text != blank -%}
+          <span class="tug__badge">{{ section.settings.badge_text | escape }}</span>
+        {%- endif -%}
         {%- if section.settings.heading != blank -%}
           <h2 class="tug__heading">{{ section.settings.heading | escape }}</h2>
         {%- endif -%}
@@ -341,6 +359,12 @@
     {
       "type": "header",
       "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Eyebrow badge",
+      "info": "Small clay pill above the heading. Leave empty to hide."
     },
     {
       "type": "text",

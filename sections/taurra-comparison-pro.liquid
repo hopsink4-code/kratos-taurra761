@@ -87,7 +87,7 @@
 {%- capture tcp_scope -%}.tcp--{{ section.id }}{%- endcapture -%}
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&display=swap');
 
   {{ tcp_scope }} {
     --tcp-card: {{ tcp_card_r }}, {{ tcp_card_g }}, {{ tcp_card_b }};
@@ -124,10 +124,25 @@
     margin: 0 0 30px;
     text-align: center;
   }
+  {{ tcp_scope }} .tcp__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.09);
+    color: #b98b6f;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
   {{ tcp_scope }} .tcp__title {
     margin: 0 0 12px;
-    font-family: 'DM Serif Display', serif;
-    font-weight: 400;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
     font-size: clamp(30px, 3.6vw, 42px);
     line-height: 1.12;
     letter-spacing: -0.01em;
@@ -349,8 +364,11 @@
 
 <div class="tcp tcp--{{ section.id }}{% if tcp_scroll %} tcp--scroll{% endif %}">
   <div class="page-width tcp__inner">
-    {%- if section.settings.heading != blank or section.settings.subheading != blank -%}
+    {%- if section.settings.badge_text != blank or section.settings.heading != blank or section.settings.subheading != blank -%}
       <div class="tcp__head-wrap">
+        {%- if section.settings.badge_text != blank -%}
+          <span class="tcp__badge">{{ section.settings.badge_text | escape }}</span>
+        {%- endif -%}
         {%- if section.settings.heading != blank -%}
           <h2 class="tcp__title">{{ section.settings.heading | escape }}</h2>
         {%- endif -%}
@@ -487,6 +505,12 @@
     {
       "type": "header",
       "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Eyebrow badge",
+      "info": "Small clay pill above the heading. Leave empty to hide."
     },
     {
       "type": "text",
