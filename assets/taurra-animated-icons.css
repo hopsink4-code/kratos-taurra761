@@ -1,0 +1,64 @@
+/* Taurra animated benefit icons (Desert Rose matte set). Markup: snippets/taurra-animated-icon.liquid.
+   transform / opacity / stroke-dashoffset only; every loop's first frame == last frame. */
+.tai { display: block; width: 100%; height: 100%; overflow: visible; }
+.tai [class] { transform-box: fill-box; transform-origin: center; }
+
+/* Droplet: small drop falls in, one ripple, check draws, hold, reset (2.9s) */
+.tai-drop { animation: tai-drop 2.9s ease-in infinite; opacity: 0; }
+.tai-ripple { animation: tai-ripple 2.9s ease-out infinite; opacity: 0; }
+.tai-check { stroke-dasharray: 100; animation: tai-check 2.9s ease-in-out infinite; stroke-dashoffset: 100; }
+@keyframes tai-drop {
+  0% { transform: translateY(-40px); opacity: 0; }
+  8% { opacity: 1; }
+  26% { transform: translateY(250px); opacity: 1; }
+  30%, 100% { transform: translateY(260px); opacity: 0; }
+}
+@keyframes tai-ripple {
+  0%, 26% { transform: scale(.3); opacity: 0; }
+  30% { opacity: .5; }
+  52%, 100% { transform: scale(1.1); opacity: 0; }
+}
+@keyframes tai-check {
+  0%, 30% { stroke-dashoffset: 100; opacity: 1; }
+  52% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* Stopwatch: hand sweeps one revolution, marks pulse, button blinks (2.8s) */
+.tai-hand { transform-origin: 239px 352px; transform-box: view-box; animation: tai-sweep 2.8s ease-in-out infinite; }
+.tai-marks { animation: tai-marks 2.8s ease-out infinite; }
+.tai-btn { animation: tai-btn 2.8s ease-in-out infinite; }
+@keyframes tai-sweep { 0% { transform: rotate(0); } 72%, 100% { transform: rotate(360deg); } }
+@keyframes tai-marks {
+  0%, 68% { transform: translateX(0); opacity: 1; }
+  80% { transform: translateX(12px); opacity: .35; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes tai-btn { 0%, 70% { opacity: 1; } 78% { opacity: .35; } 88%, 100% { opacity: 1; } }
+
+/* Infinity: two short rose dashes travel the loop half a cycle apart (3s) */
+.tai-flow { stroke-dasharray: 12 88; }
+.tai-flow--a { animation: tai-flow-a 3s linear infinite; }
+.tai-flow--b { animation: tai-flow-b 3s linear infinite; }
+@keyframes tai-flow-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes tai-flow-b { from { stroke-dashoffset: -50; } to { stroke-dashoffset: -150; } }
+
+/* Truck: wheels turn, body bobs, ground dashes scroll left (2.6s) */
+.tai-wheel { animation: tai-wheel 1.3s linear infinite; }
+.tai-truck-body { animation: tai-bob 2.6s ease-in-out infinite; }
+.tai-ground { animation: tai-ground 1.3s linear infinite; }
+@keyframes tai-wheel { to { transform: rotate(360deg); } }
+@keyframes tai-bob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes tai-ground { to { stroke-dashoffset: 76; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tai *, .tai-check, .tai-drop, .tai-ripple { animation: none !important; }
+  .tai-check { stroke-dashoffset: 0; }
+  .tai-drop, .tai-ripple { opacity: 0; }
+  .tai-flow--b { display: none; }
+  .tai-flow--a { stroke-dasharray: 38 62; stroke-dashoffset: -8; }
+}
+
+/* Sizing inside icon-bar cards (matches the previous PNG icons: 1.5em of --icon-size) */
+.taurra-anim-icon { display: inline-flex; align-items: center; justify-content: center; font-size: var(--icon-size, 3rem); width: 1.5em; height: 1.5em; }

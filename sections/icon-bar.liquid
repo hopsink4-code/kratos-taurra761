@@ -1,3 +1,4 @@
+{{ 'taurra-animated-icons.css' | asset_url | stylesheet_tag }}
 {%- style -%}
   .section-{{ section.id }}-padding {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
@@ -137,7 +138,24 @@
                 <div class="icon-bar-card icon-bar-card--{{ section.settings.icon_layout }} multicolumn-card center content-container cards-color-scheme-{{ section.id }} color-{{ section.settings.cards_color_scheme }} gradient{{ bg_diff_class }} animate-item animate-item--child">
                   <div class="icon-bar-card__icon icon-bar-card__icon--{{ section.settings.icon_size }} text-color-{{ section.settings.icon_color }} flex-shrink-0">
                     {%- if block.settings.image == blank -%}
-                      {% render 'material-icon', icon: block.settings.icon, filled: block.settings.filled_icon %}
+                      {%- liquid
+                        assign tai_name = blank
+                        case block.settings.icon
+                          when 'water_drop'
+                            assign tai_name = 'droplet'
+                          when 'timer'
+                            assign tai_name = 'stopwatch'
+                          when 'all_inclusive'
+                            assign tai_name = 'infinity'
+                          when 'local_shipping'
+                            assign tai_name = 'truck'
+                        endcase
+                      -%}
+                      {%- if tai_name != blank -%}
+                        <span class="taurra-anim-icon taurra-anim-icon--{{ tai_name }}">{% render 'taurra-animated-icon', name: tai_name %}</span>
+                      {%- else -%}
+                        {% render 'material-icon', icon: block.settings.icon, filled: block.settings.filled_icon %}
+                      {%- endif -%}
                     {%- else -%}
                       <img
                         src="{{ block.settings.image | image_url }}"
