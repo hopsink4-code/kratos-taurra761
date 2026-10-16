@@ -52,13 +52,38 @@
 @keyframes tai-bob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
 @keyframes tai-ground { to { stroke-dashoffset: 76; } }
 
+/* Scrubber: rose zigzag texture slides one pattern period (60 units, ~2.6px at 34px) then holds (3s) */
+.tai-scr-lines { animation: tai-scr 3s ease-in-out infinite; }
+@keyframes tai-scr { 0% { transform: translateX(0); } 65%, 100% { transform: translateX(60px); } }
+
+/* Hook: gentle sway from the top, two drops fall and fade half a cycle apart (3s) */
+.tai-hook-swing { transform-box: view-box; transform-origin: 172px 75px; animation: tai-hook-sway 3s ease-in-out infinite; }
+.tai-hook-drop { animation: tai-hook-drop 3s ease-in infinite; }
+.tai-hook-drop--b { animation-delay: -1.5s; }
+@keyframes tai-hook-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(2deg); } 75% { transform: rotate(-2deg); } }
+@keyframes tai-hook-drop {
+  0% { transform: translateY(-30px); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateY(30px); opacity: 1; }
+  100% { transform: translateY(30px); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tai *, .tai-check, .tai-drop, .tai-ripple { animation: none !important; }
   .tai-check { stroke-dashoffset: 0; }
   .tai-drop, .tai-ripple { opacity: 0; }
   .tai-flow--b { display: none; }
   .tai-flow--a { stroke-dasharray: 38 62; stroke-dashoffset: -8; }
+  .tai-hook-drop { opacity: 1; transform: none; }
 }
 
 /* Sizing inside icon-bar cards (matches the previous PNG icons: 1.5em of --icon-size) */
 .taurra-anim-icon { display: inline-flex; align-items: center; justify-content: center; font-size: var(--icon-size, 3rem); width: 1.5em; height: 1.5em; }
+
+/* Icon rows (PDP): icons centred in their row containers; row icons share one 34px size.
+   Black Material/Lucide glyph sets stay static, only their size/centering is normalised. */
+.icon-bar-card__icon, .shipping-checkpoint__icon, .trt__tip-icon, .tpt__icon, .trt__tip-top, .tpt__tip-top { display: flex; align-items: center; justify-content: center; }
+.taurra-icon-anim { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; line-height: 1; }
+.taurra-icon-anim .tai { width: 34px; height: 34px; }
+.shipping-checkpoint__icon .material-symbols-outlined,
+.summary__title .material-symbols-outlined { font-size: 34px; width: 34px; height: 34px; line-height: 34px; }

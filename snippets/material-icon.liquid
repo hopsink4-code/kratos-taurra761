@@ -25,7 +25,15 @@
     endfor
   endif
 %}
-{%- if mi_url != blank and mi_plain != true -%}
+{%- assign mi_anim = blank -%}
+{%- case mi_mapped -%}
+  {%- when 'water_drop', 'no_bacteria' -%}{%- assign mi_anim = 'droplet' -%}
+  {%- when 'timer' -%}{%- assign mi_anim = 'stopwatch' -%}
+  {%- when 'infinity', 'truck', 'scrubber', 'hook' -%}{%- assign mi_anim = mi_mapped -%}
+{%- endcase -%}
+{%- if mi_anim != blank and mi_plain != true -%}
+<span class="taurra-icon-anim material-icon{{ class }}" aria-hidden="true">{% render 'taurra-animated-icon', name: mi_anim %}</span>
+{%- elsif mi_url != blank and mi_plain != true -%}
 <span class="taurra-icon-img material-icon material-symbols-outlined{% if filled %} filled{% endif %}{% if custom_color != blank %} material-icon--custom-color color-icon-{{ custom_color }}{% endif %}{{ class }}">
   <img
     src="{{ mi_url }}"

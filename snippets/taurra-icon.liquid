@@ -21,7 +21,15 @@
     endif
   endfor
 %}
-{%- if icon_url != blank -%}
+{%- assign tai_name = blank -%}
+{%- case taurra_icon -%}
+  {%- when 'no_bacteria' -%}{%- assign tai_name = 'droplet' -%}
+  {%- when 'timer' -%}{%- assign tai_name = 'stopwatch' -%}
+  {%- when 'infinity', 'truck', 'scrubber', 'hook' -%}{%- assign tai_name = taurra_icon -%}
+{%- endcase -%}
+{%- if tai_name != blank -%}
+  <span class="taurra-icon-anim{{ class }}" aria-hidden="true">{% render 'taurra-animated-icon', name: tai_name %}</span>
+{%- elsif icon_url != blank -%}
   <span class="taurra-icon-img{{ class }}" style="display: inline-flex; align-items: center;" aria-hidden="true">
     <img
       src="{{ icon_url }}"

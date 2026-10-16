@@ -840,5 +840,17 @@
         customElements.define('cart-discount-block', CartDiscountBlock);
       }
     </script>
+    <script>
+      {%- comment -%} Taurra offline fallback: guarded registration; the worker caches assets/offline.html on install {%- endcomment -%}
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          try {
+            navigator.serviceWorker
+              .register({{ 'sw.js' | asset_url | json }} + '&offline=' + encodeURIComponent({{ 'offline.html' | asset_url | json }}), { scope: '/' })
+              .catch(function () {});
+          } catch (e) {}
+        });
+      }
+    </script>
   </body>
 </html>

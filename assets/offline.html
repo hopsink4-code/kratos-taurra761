@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offline | Taurra</title>
+<style>
+/* Taurra animated benefit icons (Desert Rose matte set). Markup: snippets/taurra-animated-icon.liquid.
+   transform / opacity / stroke-dashoffset only; every loop's first frame == last frame. */
+.tai { display: block; width: 100%; height: 100%; overflow: visible; }
+.tai [class] { transform-box: fill-box; transform-origin: center; }
+
+/* Droplet: small drop falls in, one ripple, check draws, hold, reset (2.9s) */
+.tai-drop { animation: tai-drop 2.9s ease-in infinite; opacity: 0; }
+.tai-ripple { animation: tai-ripple 2.9s ease-out infinite; opacity: 0; }
+.tai-check { stroke-dasharray: 100; animation: tai-check 2.9s ease-in-out infinite; stroke-dashoffset: 100; }
+@keyframes tai-drop {
+  0% { transform: translateY(-40px); opacity: 0; }
+  8% { opacity: 1; }
+  26% { transform: translateY(250px); opacity: 1; }
+  30%, 100% { transform: translateY(260px); opacity: 0; }
+}
+@keyframes tai-ripple {
+  0%, 26% { transform: scale(.3); opacity: 0; }
+  30% { opacity: .5; }
+  52%, 100% { transform: scale(1.1); opacity: 0; }
+}
+@keyframes tai-check {
+  0%, 30% { stroke-dashoffset: 100; opacity: 1; }
+  52% { stroke-dashoffset: 0; opacity: 1; }
+  92% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+
+/* Stopwatch: hand sweeps one revolution, marks pulse, button blinks (2.8s) */
+.tai-hand { transform-origin: 239px 352px; transform-box: view-box; animation: tai-sweep 2.8s ease-in-out infinite; }
+.tai-marks { animation: tai-marks 2.8s ease-out infinite; }
+.tai-btn { animation: tai-btn 2.8s ease-in-out infinite; }
+@keyframes tai-sweep { 0% { transform: rotate(0); } 72%, 100% { transform: rotate(360deg); } }
+@keyframes tai-marks {
+  0%, 68% { transform: translateX(0); opacity: 1; }
+  80% { transform: translateX(12px); opacity: .35; }
+  100% { transform: translateX(0); opacity: 1; }
+}
+@keyframes tai-btn { 0%, 70% { opacity: 1; } 78% { opacity: .35; } 88%, 100% { opacity: 1; } }
+
+/* Infinity: two short rose dashes travel the loop half a cycle apart (3s) */
+.tai-flow { stroke-dasharray: 12 88; }
+.tai-flow--a { animation: tai-flow-a 3s linear infinite; }
+.tai-flow--b { animation: tai-flow-b 3s linear infinite; }
+@keyframes tai-flow-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
+@keyframes tai-flow-b { from { stroke-dashoffset: -50; } to { stroke-dashoffset: -150; } }
+
+/* Truck: wheels turn, body bobs, ground dashes scroll left (2.6s) */
+.tai-wheel { animation: tai-wheel 1.3s linear infinite; }
+.tai-truck-body { animation: tai-bob 2.6s ease-in-out infinite; }
+.tai-ground { animation: tai-ground 1.3s linear infinite; }
+@keyframes tai-wheel { to { transform: rotate(360deg); } }
+@keyframes tai-bob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes tai-ground { to { stroke-dashoffset: 76; } }
+
+/* Scrubber: rose zigzag texture slides one pattern period (60 units, ~2.6px at 34px) then holds (3s) */
+.tai-scr-lines { animation: tai-scr 3s ease-in-out infinite; }
+@keyframes tai-scr { 0% { transform: translateX(0); } 65%, 100% { transform: translateX(60px); } }
+
+/* Hook: gentle sway from the top, two drops fall and fade half a cycle apart (3s) */
+.tai-hook-swing { transform-box: view-box; transform-origin: 172px 75px; animation: tai-hook-sway 3s ease-in-out infinite; }
+.tai-hook-drop { animation: tai-hook-drop 3s ease-in infinite; }
+.tai-hook-drop--b { animation-delay: -1.5s; }
+@keyframes tai-hook-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(2deg); } 75% { transform: rotate(-2deg); } }
+@keyframes tai-hook-drop {
+  0% { transform: translateY(-30px); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translateY(30px); opacity: 1; }
+  100% { transform: translateY(30px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tai *, .tai-check, .tai-drop, .tai-ripple { animation: none !important; }
+  .tai-check { stroke-dashoffset: 0; }
+  .tai-drop, .tai-ripple { opacity: 0; }
+  .tai-flow--b { display: none; }
+  .tai-flow--a { stroke-dasharray: 38 62; stroke-dashoffset: -8; }
+  .tai-hook-drop { opacity: 1; transform: none; }
+}
+
+/* Sizing inside icon-bar cards (matches the previous PNG icons: 1.5em of --icon-size) */
+
+
+
+html, body { height: 100%; margin: 0; }
+body { display: flex; align-items: center; justify-content: center; background: #F5E6D8; color: #1F1410; text-align: center; padding: 24px; box-sizing: border-box; }
+main { max-width: 520px; }
+h1 { margin: 0 0 12px; font-family: 'Libre Caslon Display', 'Libre Caslon Text', Baskerville, Georgia, serif; font-weight: 400; font-size: clamp(34px, 8vw, 52px); line-height: 1.12; letter-spacing: -0.01em; color: #1F1410; }
+p { margin: 0; font-family: Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.5; color: #9E7B6E; }
+.icons { display: flex; justify-content: center; align-items: center; gap: 24px; margin: 0 0 36px; }
+.ico { display: block; width: 56px; height: 56px; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="icons" aria-hidden="true">
+      <span class="ico"><svg class="tai tai--droplet" viewBox="0 0 527 723" fill="none" aria-hidden="true" focusable="false">
+      <path d="M264 35C285 35 296 50 305 65L480 360C505 405 508 440 508 470A244 232 0 0 1 20 470C20 440 23 405 48 360L223 65C232 50 243 35 264 35Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="30" stroke-linejoin="round"/>
+      <circle class="tai-ripple" cx="264" cy="450" r="120" stroke="#D97B5A" stroke-width="14"/>
+      <path class="tai-check" d="M170 450L237 515L378 365" pathLength="100" stroke="#D97B5A" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+      <path class="tai-drop" d="M264 150C272 170 288 188 288 208A24 24 0 0 1 240 208C240 188 256 170 264 150Z" fill="#D97B5A"/>
+    </svg></span>
+      <span class="ico"><svg class="tai tai--stopwatch" viewBox="0 0 569 593" fill="none" aria-hidden="true" focusable="false">
+      <ellipse cx="240" cy="72" rx="68" ry="46" stroke="#1F1410" stroke-width="24"/>
+      <rect x="210" y="88" width="56" height="52" rx="12" fill="#D97B5A" stroke="#1F1410" stroke-width="20"/>
+      <g transform="rotate(35 383 160)"><rect class="tai-btn" x="352" y="140" width="62" height="40" rx="12" fill="#D97B5A" stroke="#1F1410" stroke-width="20"/></g>
+      <circle cx="240" cy="355" r="205" fill="#EAD9C4" stroke="#1F1410" stroke-width="28"/>
+      <circle cx="240" cy="355" r="158" stroke="#1F1410" stroke-width="20"/>
+      <line class="tai-hand" x1="239" y1="238" x2="239" y2="352" stroke="#1F1410" stroke-width="20" stroke-linecap="round"/>
+      <g class="tai-marks" stroke="#1F1410" stroke-width="16" stroke-linecap="round">
+        <path d="M462 222Q508 330 492 382"/>
+        <path d="M522 246Q546 282 545 322"/>
+        <path d="M488 434L468 474"/>
+      </g>
+    </svg></span>
+      <span class="ico"><svg class="tai tai--infinity" viewBox="0 0 699 369" fill="none" aria-hidden="true" focusable="false">
+      <path d="M350 185C290 110 235 40 160 40C85 40 40 105 40 185C40 265 85 330 160 330C235 330 290 260 350 185C410 110 465 40 540 40C615 40 660 105 660 185C660 265 615 330 540 330C465 330 410 260 350 185Z" stroke="#1F1410" stroke-width="96" stroke-linejoin="round"/>
+      <path d="M350 185C290 110 235 40 160 40C85 40 40 105 40 185C40 265 85 330 160 330C235 330 290 260 350 185C410 110 465 40 540 40C615 40 660 105 660 185C660 265 615 330 540 330C465 330 410 260 350 185Z" stroke="#EAD9C4" stroke-width="56" stroke-linejoin="round"/>
+      <path class="tai-flow tai-flow--a" d="M350 185C290 110 235 40 160 40C85 40 40 105 40 185C40 265 85 330 160 330C235 330 290 260 350 185C410 110 465 40 540 40C615 40 660 105 660 185C660 265 615 330 540 330C465 330 410 260 350 185Z" pathLength="100" stroke="#D97B5A" stroke-width="16" stroke-linecap="round"/>
+      <path class="tai-flow tai-flow--b" d="M350 185C290 110 235 40 160 40C85 40 40 105 40 185C40 265 85 330 160 330C235 330 290 260 350 185C410 110 465 40 540 40C615 40 660 105 660 185C660 265 615 330 540 330C465 330 410 260 350 185Z" pathLength="100" stroke="#D97B5A" stroke-width="16" stroke-linecap="round"/>
+    </svg></span>
+      <span class="ico"><svg class="tai tai--truck" viewBox="0 0 655 490" fill="none" aria-hidden="true" focusable="false">
+      <g class="tai-truck-body">
+        <rect x="32" y="32" width="368" height="322" rx="34" fill="#EAD9C4" stroke="#1F1410" stroke-width="28"/>
+        <path d="M410 100H518Q542 100 556 120L618 216Q634 238 634 258V338Q634 366 606 366H410Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="28" stroke-linejoin="round"/>
+        <path d="M455 110V218Q455 232 470 232H608" stroke="#1F1410" stroke-width="22" stroke-linecap="round"/>
+        <line x1="88" y1="175" x2="345" y2="175" stroke="#D97B5A" stroke-width="28" stroke-linecap="round"/>
+        <g>
+          <circle cx="165" cy="366" r="62" fill="#EAD9C4" stroke="#1F1410" stroke-width="28"/>
+          <g class="tai-wheel"><circle cx="165" cy="366" r="30" fill="#1F1410"/><circle cx="165" cy="354" r="7" fill="#EAD9C4"/></g>
+        </g>
+        <g>
+          <circle cx="510" cy="366" r="62" fill="#EAD9C4" stroke="#1F1410" stroke-width="28"/>
+          <g class="tai-wheel"><circle cx="510" cy="366" r="30" fill="#1F1410"/><circle cx="510" cy="354" r="7" fill="#EAD9C4"/></g>
+        </g>
+      </g>
+      <line class="tai-ground" x1="20" y1="468" x2="635" y2="468" stroke="#1F1410" stroke-width="12" stroke-linecap="round" stroke-dasharray="40 36" opacity=".5"/>
+    </svg></span>
+      </div>
+    <h1>You're offline.</h1>
+    <p>Check your connection and try again.</p>
+  </main>
+</body>
+</html>
