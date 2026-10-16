@@ -68,6 +68,25 @@
   100% { transform: translateY(30px); opacity: 0; }
 }
 
+/* Handwash: three suds bubbles rise gently, the right-hand one pops softly (ring peaks at .8), 3s */
+.tai-hw-b--a { animation: tai-hw-rise 3s ease-in-out infinite; }
+.tai-hw-b--b { animation: tai-hw-rise 3s ease-in-out -1s infinite; }
+.tai-hw-b--c { animation: tai-hw-bubble 3s ease-in-out infinite; }
+.tai-hw-pop { opacity: 0; animation: tai-hw-pop 3s ease-out infinite; }
+@keyframes tai-hw-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
+@keyframes tai-hw-bubble {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-22px) scale(1); opacity: 1; }
+  62% { transform: translateY(-26px) scale(1.2); opacity: 0; }
+  86% { transform: translateY(0) scale(.9); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes tai-hw-pop {
+  0%, 48% { transform: translateY(0) scale(1); opacity: 0; }
+  54% { transform: translateY(-24px) scale(1.05); opacity: .8; }
+  72%, 100% { transform: translateY(-26px) scale(1.7); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .tai *, .tai-check, .tai-drop, .tai-ripple { animation: none !important; }
   .tai-check { stroke-dashoffset: 0; }
@@ -85,6 +104,7 @@
    Black Material/Lucide glyph sets stay static, only their size/centering is normalised. */
 .icon-bar-card__icon, .shipping-checkpoint__icon, .trt__tip-icon, .tpt__icon, .trt__tip-top, .tpt__tip-top { display: flex; align-items: center; justify-content: center; }
 .icon-bar-card__icon, .trt__tip-top, .tpt__tip-top { --tai-size: 56px; margin-bottom: 6px; }
+.icons-with-text__icon__icon { --tai-size: 56px; }
 .shipping-checkpoint__icon { --tai-size: 44px; }
 .taurra-icon-anim { display: inline-flex; align-items: center; justify-content: center; width: var(--tai-size, 34px); height: var(--tai-size, 34px); line-height: 1; }
 .taurra-icon-anim .tai { width: 100%; height: 100%; }
@@ -98,6 +118,6 @@
 .shipping-checkpoint__icon .material-symbols-outlined,
 .summary__title .material-symbols-outlined { font-size: var(--tai-size, 34px); width: var(--tai-size, 34px); height: var(--tai-size, 34px); line-height: var(--tai-size, 34px); }
 @media (max-width: 768px) {
-  .icon-bar-card__icon, .trt__tip-top, .tpt__tip-top { --tai-size: 44px; }
+  .icon-bar-card__icon, .trt__tip-top, .tpt__tip-top, .icons-with-text__icon__icon { --tai-size: 44px; }
   .shipping-checkpoint__icon { --tai-size: 36px; }
 }

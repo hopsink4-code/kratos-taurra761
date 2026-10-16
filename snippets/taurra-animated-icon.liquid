@@ -1,6 +1,6 @@
 {%- comment -%}
   Taurra animated benefit icons (Desert Rose matte set): inline SVG, animated by assets/taurra-animated-icons.css.
-  Param: name = droplet | stopwatch | infinity | truck | scrubber | hook. Renders nothing for other names.
+  Param: name = droplet | stopwatch | infinity | truck | scrubber | hook | handwash. Renders nothing for other names.
 {%- endcomment -%}
 {%- case name -%}
   {%- when 'droplet' -%}
@@ -67,5 +67,24 @@
       </g>
       <path class="tai-hook-drop tai-hook-drop--a" d="M298 365C306 378 322 392 322 406A24 24 0 0 1 274 406C274 392 290 378 298 365Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="16" stroke-linejoin="round"/>
       <path class="tai-hook-drop tai-hook-drop--b" d="M228 436C240 456 262 474 262 494A34 34 0 0 1 194 494C194 474 216 456 228 436Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="18" stroke-linejoin="round"/>
+    </svg>
+  {%- when 'handwash' -%}
+    <svg class="tai tai--handwash" viewBox="0 0 541 534" fill="none" aria-hidden="true" focusable="false">
+      <path d="M26 376C70 356 104 318 152 306C200 296 238 322 288 338C330 350 378 352 398 346C430 318 462 302 490 304C516 308 522 336 504 356C482 386 440 428 380 452C330 470 270 472 222 466C180 460 150 456 118 478C88 500 66 512 48 498Z" fill="#EAD9C4"/>
+      <path d="M26 376C70 356 104 318 152 306C200 296 238 322 288 338C330 350 378 352 398 346C430 318 462 302 490 304C516 308 522 336 504 356C482 386 440 428 380 452C330 470 270 472 222 466C180 460 150 456 118 478C88 500 66 512 48 498" stroke="#1F1410" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M236 412C290 400 338 408 376 392" stroke="#1F1410" stroke-width="20" stroke-linecap="round"/>
+      <g class="tai-hw-b tai-hw-b--a">
+        <circle cx="190" cy="160" r="66" fill="#D97B5A" stroke="#1F1410" stroke-width="22"/>
+        <circle cx="162" cy="140" r="14" fill="#EAD9C4"/><circle cx="194" cy="152" r="9" fill="#EAD9C4"/>
+      </g>
+      <g class="tai-hw-b tai-hw-b--b">
+        <circle cx="327" cy="78" r="46" fill="#D97B5A" stroke="#1F1410" stroke-width="20"/>
+        <circle cx="308" cy="66" r="10" fill="#EAD9C4"/><circle cx="338" cy="74" r="5" fill="#EAD9C4"/>
+      </g>
+      <g class="tai-hw-b tai-hw-b--c">
+        <circle cx="352" cy="232" r="64" fill="#D97B5A" stroke="#1F1410" stroke-width="22"/>
+        <circle cx="324" cy="214" r="14" fill="#EAD9C4"/><circle cx="356" cy="198" r="8" fill="#EAD9C4"/><circle cx="362" cy="228" r="9" fill="#EAD9C4"/>
+      </g>
+      <circle class="tai-hw-pop" cx="352" cy="206" r="64" stroke="#D97B5A" stroke-width="14"/>
     </svg>
 {%- endcase -%}

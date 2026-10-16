@@ -29,7 +29,7 @@
 {%- case mi_mapped -%}
   {%- when 'water_drop', 'no_bacteria' -%}{%- assign mi_anim = 'droplet' -%}
   {%- when 'timer' -%}{%- assign mi_anim = 'stopwatch' -%}
-  {%- when 'infinity', 'truck', 'scrubber', 'hook' -%}{%- assign mi_anim = mi_mapped -%}
+  {%- when 'infinity', 'truck', 'scrubber', 'hook', 'handwash' -%}{%- assign mi_anim = mi_mapped -%}
 {%- endcase -%}
 {%- if mi_anim != blank and mi_plain != true -%}
 <span class="taurra-icon-anim material-icon{{ class }}" aria-hidden="true">{% render 'taurra-animated-icon', name: mi_anim %}</span>
