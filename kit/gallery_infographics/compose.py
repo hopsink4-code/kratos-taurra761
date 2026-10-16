@@ -21,8 +21,8 @@ S=[
 dict(n=1,kick="THE POLISH · BODY SCRUBBER",head=["GENTLE ON SKIN.","TOUGH ON GRIME."],
  fs=64,panel=(1140,80,700,0),head_pos=(0,0,0),
  stat=(1220,370,("1 piece","All-silicone body")),
- chips=[(1,"sparkle","Deep clean, no scratch",1140,610,700,(880,290),'l'),(2,"piece","Stays put, soapy hands",1140,760,700,(745,520),'l')],
- mob=dict(ox=0,stat=(40,820))),
+ chips=[(1,"sparkle","Deep clean, no scratch",1140,610,700,(905,450),'l'),(2,"piece","Stays put, soapy hands",1140,760,700,(745,520),'l')],
+ mob=dict(ox=0,stat=(40,820),tags=[(55,-55),(-70,55)])),
 dict(n=2,kick="THE POLISH · BODY SCRUBBER",head=["ONE SCRUBBER.","NONE OF THE USUAL","PROBLEMS."],
  panel=(880,80,940,0),head_pos=(0,0,0),
  stat=None,
@@ -32,22 +32,22 @@ dict(n=3,kick="THE POLISH · BODY SCRUBBER",head=["TURN YOUR SHOWER","INTO A RES
  fs=64,panel=(60,70,760,0),head_pos=(0,0,0),
  stat=(100,300,("Seconds","To rinse clean")),
  chips=[(1,"sparkle","Exfoliate",60,500,520,(1050,640),'r'),(2,"heart","Stimulate circulation",60,650,520,(940,700),'r'),(3,"droplet","Rinse in seconds",60,800,520,(1000,830),'r')],
- mob=dict(ox=110,stat=None,tags=[(-60,-45),(-75,0),(-75,45)])),
+ mob=dict(ox=58,stat=None,tags=[(-60,-45),(-75,0),(-75,45)])),
 dict(n=4,kick="THE POLISH · BODY SCRUBBER",head=["BUILT TO LAST.","NOT TO BE REPLACED."],
  fs=58,panel=(1120,80,720,0),head_pos=(0,0,0),
  stat=(1160,300,("Built-in hook","Hangs on any peg")),
  chips=[(1,"hook","Hangs to dry",1120,540,720,(690,262),'l'),(2,"infinity","One scrubber, years of use",1120,670,720,(890,430),'l'),(3,"dish","Dishwasher-safe deep clean",1120,800,720,(850,840),'l')],
- mob=dict(ox=60,stat=None)),
+ mob=dict(ox=58,stat=None)),
 dict(n=5,kick="THE POLISH · BODY SCRUBBER",head=["MADE OF ONE THING.","DONE WITH COMPROMISE."],
  fs=56,panel=(50,60,780,780),head_pos=(0,0,0),
  stat=(90,810,("1 material","Silicone, end to end")),
  chips=[(1,"piece","One-piece silicone",90,470,700,(1100,235),'r'),(2,"shield","Nothing gets in, nothing grows",90,590,700,(940,575),'r'),(3,"droplet","Rinse it, hang it, done",90,710,700,(850,900),'r')],
- mob=dict(ox=60,stat=None)),
+ mob=dict(ox=58,stat=None)),
 dict(n=6,kick="THE POLISH · BODY SCRUBBER",head=["WORKS WITH ANY WASH"],
  fs=84,panel=(60,60,1040,0),head_pos=(0,0,0),
  stat=(1560,90,("3 ways","To wash")),
  chips=[(1,"bottle","Body wash",560,900,350,(1205,790),'t'),(2,"soap","Bar soap",940,900,350,(1410,835),'t'),(3,"jar","Exfoliating scrubs",1320,900,460,(1625,830),'t')],
- mob=dict(ox=110,stat=None,tags=[(0,85),(0,85),(0,85)])),
+ mob=dict(ox=58,stat=None,tags=[(0,85),(0,85),(0,85)])),
 ]
 CSS=f"""
 *{{box-sizing:border-box;margin:0}}
@@ -85,34 +85,27 @@ def desktop(s):
         x,y,(a,b)=s['stat'];o.append(f'<div class="stat" style="left:{x}px;top:{y}px"><b style="font-size:46px">{a}</b><span style="font-size:15px;margin-top:6px">{b}</span></div>')
     return W,H,f'<svg class="abs" style="left:0;top:0" width="{W}" height="{H}">{"".join(svg)}</svg>'+"".join(o)
 def mobile(s):
-    W,H=1080,1350;o=[];sc=670/1080;ox=s['mob']['ox'];top=330
-    def m(x,y): return (x*sc*1.0-ox*sc*0+0,y*sc+top)
-    # image placed with width 1920*sc, offset -ox*sc... ox given in output px
+    W,H=1080,1350;o=[];PH=640;sc=PH/1080;ox=s['mob']['ox'];top=0
     svg=[]
-    o.append(f'<div class="abs" style="left:0;top:0;width:{W}px;height:{top}px;background:{SURF}"></div>')
-    o.append(f'<div class="abs" style="left:0;top:1000px;width:{W}px;height:350px;background:{SURF}"></div>')
-    o.append(f'<div class="abs" style="left:48px;top:44px;width:984px"><div class="kick" style="font-size:17px;margin-bottom:16px">{s["kick"]}</div><div class="head" style="font-size:{62 if s["n"]!=6 else 66}px">{"<br>".join(s["head"])}</div></div>')
-    n=len(s['chips']);ch=84 if n==3 else 96;gap=14;y0=1000+ (350-(n*ch+(n-1)*gap))/2
+    chips=[]
     for i,(num,icon,text,x,y,w,(ax,ay),side) in enumerate(s['chips']):
-        yy=y0+i*(ch+gap)
-        o.append(f'<div class="chip" style="left:40px;top:{yy}px;width:1000px;height:{ch}px;padding:0 20px 0 12px;gap:16px;background:{SAND}"><div class="num" style="width:40px;height:40px;font-size:19px">{num}</div><div class="ico" style="width:60px;height:60px;background:{SURF}">{ICONS[icon]}</div><div class="txt" style="font-size:{28 if len(text)<30 else 25}px">{text}</div></div>')
+        chips.append(f'<div class="chip" style="position:relative;width:1000px;height:84px;padding:0 20px 0 12px;gap:16px;background:{SAND}"><div class="num" style="width:40px;height:40px;font-size:19px">{num}</div><div class="ico" style="width:60px;height:60px;background:{SURF}">{ICONS[icon]}</div><div class="txt" style="font-size:{28 if len(text)<30 else 25}px;white-space:nowrap">{text}</div></div>')
         X=ax*sc-ox;Y=ay*sc+top
-        # leader: short line toward nearest free side, number tag
         dx=-1 if X>540 else 1
-        tx=X+dx*70;ty=Y-60 if Y>top+120 else Y+60
+        tx=X+dx*70;ty=Y-60 if Y>120 else Y+60
         tg=s['mob'].get('tags')
         if tg: tx,ty=X+tg[i][0],Y+tg[i][1]
-        svg.append(f'<line x1="{X}" y1="{Y}" x2="{tx}" y2="{ty}" stroke="{INK}" stroke-width="2.5"/><circle cx="{X}" cy="{Y}" r="9" fill="{SURF}"/><circle cx="{X}" cy="{Y}" r="5" fill="{INK}"/><circle cx="{tx}" cy="{ty}" r="22" fill="{CLAY}"/><text x="{tx}" y="{ty+7}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="21" fill="{SURF}">{num}</text>')
+        svg.append(f'<line x1="{X}" y1="{Y}" x2="{tx}" y2="{ty}" stroke="{INK}" stroke-width="2.5"/><circle cx="{X}" cy="{Y}" r="9" fill="{SURF}"/><circle cx="{X}" cy="{Y}" r="5" fill="{INK}"/><circle cx="{tx}" cy="{ty}" r="22" fill="{CLAY}"/><text x="{tx}" y="{ty+7}" text-anchor="middle" font-family="Inter" font-weight="700" font-size="21" fill="{SURF}">{i+1}</text>')
+    o.append(f'<div class="abs" style="left:0;top:{PH}px;width:{W}px;height:{H-PH}px;background:{SURF};padding:36px 40px;display:flex;flex-direction:column;justify-content:space-evenly"><div><div class="kick" style="font-size:17px;margin-bottom:14px">{s["kick"]}</div><div class="head" style="font-size:{62 if s["n"]!=6 else 66}px;white-space:nowrap">{"<br>".join(s["head"])}</div></div><div style="display:flex;flex-direction:column;gap:12px">{"".join(chips)}</div></div>')
     if s['stat']:
         a,b=s['stat'][2]
-        sx,sy=(s['mob']['stat'] or (40,880))
-        o.append(f'<div class="stat" style="left:{sx}px;top:{sy}px;padding:12px 20px"><b style="font-size:36px">{a}</b><span style="font-size:13px;margin-top:4px">{b}</span></div>')
+        o.append(f'<div class="stat" style="left:40px;top:{PH-120}px;padding:12px 20px"><b style="font-size:36px">{a}</b><span style="font-size:13px;margin-top:4px">{b}</span></div>')
     return W,H,f'<svg class="abs" style="left:0;top:0" width="{W}" height="{H}">{"".join(svg)}</svg>'+"".join(o)
 def page(s,kind,base):
     if kind=='d':
         W,H,body=desktop(s);bg=f'<img class="abs" src="{base}" style="left:0;top:0;width:{W}px;height:{H}px">'
     else:
-        W,H,body=mobile(s);sc=670/1080;bg=f'<img class="abs" src="{base}" style="left:{-s["mob"]["ox"]}px;top:330px;width:{1920*sc}px;height:670px">'
+        W,H,body=mobile(s);sc=640/1080;bg=f'<img class="abs" src="{base}" style="left:{-s["mob"]["ox"]}px;top:0;width:{1920*sc}px;height:640px">'
     return f'<!doctype html><meta charset=utf-8>{FONT}<style>{CSS}</style><div class="c" style="width:{W}px;height:{H}px">{bg}{body}</div>'
 out=sys.argv[1]
 os.makedirs(out,exist_ok=True)
