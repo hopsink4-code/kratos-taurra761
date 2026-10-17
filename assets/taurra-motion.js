@@ -115,10 +115,36 @@
     document.head.appendChild(s);
   }
 
+  /* Gallery badges (BEST SELLER / 5,000+) show only on the packshot slide; hidden elsewhere.
+     Sets data-badge-hidden on .product__media-wrapper, read by base.css. */
+  function initBadges() {
+    var wrap = document.querySelector('.product__media-wrapper');
+    var list = wrap && wrap.querySelector('.product__media-list');
+    if (!list) return;
+    function sync() {
+      var slides = list.querySelectorAll('.product__media-item');
+      var box = list.getBoundingClientRect();
+      var mid = box.left + box.width / 2;
+      var active = list.querySelector('.product__media-item.is-active');
+      for (var i = 0; list.scrollWidth > list.clientWidth + 1 && i < slides.length; i++) {
+        var r = slides[i].getBoundingClientRect();
+        if (r.width && r.left <= mid && r.right > mid) { active = slides[i]; break; }
+      }
+      var img = active && active.querySelector('img');
+      var src = img ? (img.currentSrc || img.src || '') : '';
+      var show = src ? src.indexOf('final-01-hero') !== -1 : (active && slides[1] === active);
+      wrap.setAttribute('data-badge-hidden', show ? 'false' : 'true');
+    }
+    list.addEventListener('scroll', sync, { passive: true });
+    new MutationObserver(sync).observe(list, { attributes: true, attributeFilter: ['class'], subtree: true });
+    sync();
+  }
+
   function init() {
     initStepper();
     initStickyOverlap();
     initHeader();
+    initBadges();
     if (reduce) return;
     var base = 'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/';
     load(base + 'gsap.min.js', function () {
