@@ -123,11 +123,7 @@
             >
               <img
                 src="{{ block.settings.image | image_url }}"
-                {% if block.settings.image.alt != blank %}
-                  alt="{{ block.settings.image.alt | escape }}"
-                {% else %}
-                  role="presentation"
-                {% endif %}
+                alt=""
                 height="auto"
                 width="auto"
                 loading="lazy"
@@ -160,21 +156,18 @@
           {% for block in section.blocks %}
             {% case block.type %}
               {% when 'text' %}
-                <p class="custom-font-size horizontal-ticker__item{% if section.settings.italic_text %} horizontal-ticker__item--italic{% endif %}{% if section.settings.uppercase_text %} horizontal-ticker__item--uppercase{% endif %}{% if section.settings.bold_text %} horizontal-ticker__item--bold{% endif %}">
+                <p aria-hidden="true" class="custom-font-size horizontal-ticker__item{% if section.settings.italic_text %} horizontal-ticker__item--italic{% endif %}{% if section.settings.uppercase_text %} horizontal-ticker__item--uppercase{% endif %}{% if section.settings.bold_text %} horizontal-ticker__item--bold{% endif %}">
                   {{ block.settings.title }}
                 </p>
               {% when 'image' %}
-                <div
+                <div aria-hidden="true"
+                  <div
                   class="horizontal-ticker__image media media--transparent media--fit-contain custom-image-height custom-image-width"
                   style="--mobile-width: {{ section.settings.mobile_image_height | times: block.settings.image.aspect_ratio | divided_by: 10.0 }}rem;--desktop-width: {{ section.settings.desktop_image_height | times: block.settings.image.aspect_ratio | divided_by: 10.0 }}rem;"
                 >
                   <img
                     src="{{ block.settings.image | image_url }}"
-                    {% if block.settings.image.alt != blank %}
-                      alt="{{ block.settings.image.alt | escape }}"
-                    {% else %}
-                      role="presentation"
-                    {% endif %}
+                    alt=""
                     height="auto"
                     width="auto"
                     loading="lazy"
