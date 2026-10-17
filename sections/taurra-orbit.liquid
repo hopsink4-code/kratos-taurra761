@@ -1,0 +1,176 @@
+{%- comment -%}
+  Taurra Orbit — PDP product film with a synced numbered feature list.
+  Desert Rose tokens (DESIGN.md / COMPONENTS.md / MOTION.md). Left: the 12s
+  looping orbit clip in a hairline-bordered 20px card. Right: four numbered
+  features that highlight in turn from video.currentTime (a quarter of the
+  loop each). The clip autoplays only while in view; under reduced motion it
+  stays on the poster with item 1 active. No overlay dots on the video.
+  Classes are prefixed with the section id so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign tor_pt = section.settings.padding_top
+  assign tor_pb = section.settings.padding_bottom
+-%}
+{%- capture tor_p -%}tor--{{ section.id }}{%- endcapture -%}
+
+<style>
+  .{{ tor_p }} { padding: {{ tor_pt }}px 20px {{ tor_pb }}px; color: var(--dr-ink, #1F1410); overflow: hidden; }
+  .{{ tor_p }}-wrap { max-width: 1200px; margin: 0 auto; }
+  .{{ tor_p }}-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
+  .{{ tor_p }}-kicker { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(31, 20, 16, 0.78); }
+  .{{ tor_p }}-heading { margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.12; font-weight: 400; color: var(--dr-ink, #1F1410); }
+  .{{ tor_p }}-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+  .{{ tor_p }}-stage { position: relative; border: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4)); border-radius: 20px; overflow: hidden; background: var(--dr-card, #FBF1E5); aspect-ratio: 1920 / 1072; }
+  .{{ tor_p }}-video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .{{ tor_p }}-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .{{ tor_p }}-item { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px 18px; border-radius: 10px; color: rgba(31, 20, 16, 0.78); text-align: left; transition: color 200ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1)); }
+  .{{ tor_p }}-item:focus-visible { outline: 2px solid var(--dr-ink, #1F1410); outline-offset: 3px; }
+  .{{ tor_p }}-num { position: relative; display: block; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--dr-ink, #1F1410); font-size: 14px; font-weight: 700; line-height: 34px; text-align: center; color: var(--dr-ink, #1F1410); overflow: hidden; isolation: isolate; }
+  .{{ tor_p }}-num::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--dr-ink, #1F1410); opacity: 0; transform: scale(0.6); transition: opacity 200ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1)), transform 200ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1)); }
+  .{{ tor_p }}-title { display: block; margin: 0 0 4px; font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .{{ tor_p }}-text { display: block; margin: 0; font-size: 15px; font-weight: 400; line-height: 1.55; }
+  .{{ tor_p }}-item.is-active { color: var(--dr-ink, #1F1410); }
+  .{{ tor_p }}-item.is-active .{{ tor_p }}-num { color: var(--dr-sand, #F5E6D8); }
+  .{{ tor_p }}-item.is-active .{{ tor_p }}-num::before { opacity: 1; transform: none; }
+  @media (max-width: 989px) {
+    .{{ tor_p }}-item { text-align: center; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 10px; padding: 14px 8px; }
+  }
+  @media (min-width: 990px) {
+    .{{ tor_p }} { padding-left: 40px; padding-right: 40px; }
+    .{{ tor_p }}-head { margin-bottom: 48px; }
+    .{{ tor_p }}-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .{{ tor_p }}-anim .{{ tor_p }}-reveal { opacity: 0; transform: translateY(12px); transition: opacity 400ms cubic-bezier(0.165, 0.84, 0.44, 1), transform 400ms cubic-bezier(0.165, 0.84, 0.44, 1); }
+    .{{ tor_p }}-anim .{{ tor_p }}-reveal.in { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .{{ tor_p }}-item, .{{ tor_p }}-num::before { transition: none; }
+  }
+</style>
+
+<section class="{{ tor_p }}" data-tor-root>
+  <div class="{{ tor_p }}-wrap">
+    <div class="{{ tor_p }}-head {{ tor_p }}-reveal">
+      {%- if section.settings.kicker != blank -%}<p class="{{ tor_p }}-kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="{{ tor_p }}-heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    </div>
+    <div class="{{ tor_p }}-grid">
+      <div class="{{ tor_p }}-stage {{ tor_p }}-reveal">
+        {%- if section.settings.video_1080 != blank -%}
+          <video class="{{ tor_p }}-video" data-tor-video muted loop playsinline preload="metadata" width="1920" height="1072"
+            {% if section.settings.poster != blank %}poster="{{ section.settings.poster }}"{% endif %}
+            aria-label="The Polish silicone body scrubber turning slowly on a pedestal">
+            {%- if section.settings.video_720 != blank -%}<source src="{{ section.settings.video_720 }}" media="(max-width: 749px)" type="video/mp4">{%- endif -%}
+            <source src="{{ section.settings.video_1080 }}" type="video/mp4">
+          </video>
+        {%- elsif section.settings.poster != blank -%}
+          <img class="{{ tor_p }}-video" src="{{ section.settings.poster }}" alt="The Polish silicone body scrubber" width="1920" height="1072" loading="lazy">
+        {%- endif -%}
+      </div>
+      <ol class="{{ tor_p }}-list {{ tor_p }}-reveal">
+        {%- for block in section.blocks -%}
+          <li class="{{ tor_p }}-item{% if forloop.first %} is-active{% endif %}" tabindex="0" data-tor-item {{ block.shopify_attributes }}>
+            <span class="{{ tor_p }}-num" aria-hidden="true">{{ forloop.index }}</span>
+            <span>
+              <span class="{{ tor_p }}-title">{{ block.settings.title | escape }}</span>
+              <span class="{{ tor_p }}-text">{{ block.settings.text | escape }}</span>
+            </span>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.currentScript.previousElementSibling;
+    if (!root) return;
+    var P = {{ tor_p | json }};
+    var video = root.querySelector('[data-tor-video]');
+    var items = root.querySelectorAll('[data-tor-item]');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = 0;
+
+    function setActive(i) {
+      if (i === current || !items[i]) return;
+      for (var k = 0; k < items.length; k++) items[k].classList.toggle('is-active', k === i);
+      current = i;
+    }
+
+    if (video && !reduce) {
+      video.addEventListener('timeupdate', function () {
+        var d = video.duration;
+        if (!d || !items.length) return;
+        setActive(Math.min(items.length - 1, Math.floor((video.currentTime / d) * items.length)));
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          var e = entries[entries.length - 1];
+          if (e.isIntersecting) {
+            var p = video.play();
+            if (p && p.catch) p.catch(function () {});
+          } else {
+            video.pause();
+          }
+        }, { threshold: 0.35 }).observe(video);
+      }
+    }
+
+    root.classList.add(P + '-anim');
+    var targets = root.querySelectorAll('.' + P + '-reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < targets.length; j++) targets[j].classList.add('in');
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].isIntersecting) {
+            io.unobserve(entries[k].target);
+            entries[k].target.classList.add('in');
+          }
+        }
+      }, { threshold: 0.12 });
+      for (var m = 0; m < targets.length; m++) io.observe(targets[m]);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Orbit",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Built around the details" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Four details, one calm routine" },
+    { "type": "text", "id": "poster", "label": "Poster image URL (also the reduced-motion fallback)" },
+    { "type": "text", "id": "video_1080", "label": "Video URL, desktop (mp4)" },
+    { "type": "text", "id": "video_720", "label": "Video URL, mobile (mp4)" },
+    { "type": "range", "id": "padding_top", "label": "Padding top", "min": 0, "max": 120, "step": 3, "unit": "px", "default": 60 },
+    { "type": "range", "id": "padding_bottom", "label": "Padding bottom", "min": 0, "max": 120, "step": 3, "unit": "px", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Hanging hook" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Rinse clean, hang to dry. Never sits in a wet puddle." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Orbit",
+      "blocks": [
+        { "type": "feature", "settings": { "title": "Hanging hook", "text": "Rinse clean, hang to dry. Never sits in a wet puddle." } },
+        { "type": "feature", "settings": { "title": "Center grip pad", "text": "Soft-touch grip stays secure even with soapy hands." } },
+        { "type": "feature", "settings": { "title": "Textured chevron pattern", "text": "Raised V-pattern bristles exfoliate without irritation." } },
+        { "type": "feature", "settings": { "title": "Silicone body", "text": "Non-porous silicone, so nothing gets in and nothing grows. Rinse it, hang it, done." } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}
