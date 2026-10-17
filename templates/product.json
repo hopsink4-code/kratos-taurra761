@@ -1,12 +1,3 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
     "taurra_statsbar": {
@@ -158,10 +149,10 @@
               },
               "blocks": {}
             },
-            "derm_badge": {
+            "buy_bullets": {
               "type": "custom-liquid",
               "settings": {
-                "custom_liquid": "<img class=\"taurra-derm-badge-img\" src=\"https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png?v=1790826925\"\n  alt=\"Dermatologist Choice \u2014 The Polish\" width=\"200\" height=\"52\" loading=\"lazy\"\n  style=\"display:block;margin:8px 0 2px;width:200px;height:auto;object-fit:contain;mix-blend-mode:multiply\">\n<style>\n.taurra-derm-badge-img{filter:drop-shadow(0 1px 4px rgba(38,36,31,0.06))}\n@media (max-width:749px){.taurra-derm-badge-img{width:170px;margin:6px 0 2px}}\n</style>"
+                "custom_liquid": "{% render 'taurra-buy-bullets' %}"
               }
             },
             "benefit_grid": {
@@ -433,7 +424,7 @@
             "benefit_grid_mobile": {
               "type": "custom-liquid",
               "settings": {
-                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid' %}</div>"
+                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid', uid: 'm' %}</div>"
               },
               "blocks": {}
             },
@@ -638,7 +629,7 @@
           "block_order": [
             "a6eb81db-40e4-43e0-972f-32db010a4a56",
             "title",
-            "derm_badge",
+            "buy_bullets",
             "benefit_grid",
             "price",
             "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
@@ -669,7 +660,7 @@
         "pattern_opacity_mode": "low",
         "pattern_opacity_low": 7,
         "pattern_opacity_normal": 80,
-        "display_variant_image_first": true,
+        "display_variant_image_first": false,
         "disable_prepend": true,
         "hide_variants": false,
         "variant_image_filtering": "none",

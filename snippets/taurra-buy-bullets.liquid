@@ -1,0 +1,36 @@
+{% comment %}
+  Taurra buy-box bullets: three one-line claims under the PDP title. Every claim is already published on the PDP
+  (description bullets, Material & Care, How To Use). Ink checkmarks are inline SVG, no glyphs or emoji.
+{% endcomment %}
+<ul class="taurra-buy-bullets">
+  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F1410" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Gentle on skin, polishes without scratching</span></li>
+  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F1410" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Silicone that doesn't trap moisture</span></li>
+  <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#1F1410" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Rinse in seconds, hang it, done</span></li>
+</ul>
+<style>
+  .taurra-buy-bullets {
+    list-style: none;
+    margin: 9px 0 15px;
+    padding: 0;
+    text-align: left;
+  }
+  .taurra-buy-bullets li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 0 0 9px;
+    padding: 0;
+    font-family: Inter, var(--font-body-family, sans-serif);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #1F1410;
+  }
+  .taurra-buy-bullets li:last-child { margin-bottom: 0; }
+  .taurra-buy-bullets svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    margin-top: 3px;
+  }
+</style>
