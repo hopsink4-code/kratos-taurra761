@@ -1,35 +1,65 @@
 {% comment %}
-  Taurra benefit chip grid — six Lucide line-art icons (#26241F, 1.75 stroke, 28px)
-  replacing the gold ticonfinal image chips (benefit_row_1/benefit_row_2).
-  Self-contained: scoped CSS + inline SVGs, no external assets.
+  Param: uid (optional) keeps the scrubber clipPath id unique when the grid renders twice (desktop + mobile blocks).
+  Taurra benefit grid: six animated Desert Rose icons (snippets/taurra-animated-icon.liquid, assets/taurra-animated-icons.css).
+  Each icon plays once when the grid scrolls into view, replays on hover (fine pointers) or tap (touch), then rests.
+  No infinite loops; prefers-reduced-motion is fully static. Labels are plain text beside aria-hidden icons.
   Also hides the Shopify pay-over-time line on the PDP (scoped to .product).
 {% endcomment %}
+{%- assign gid = uid | default: 'd' | prepend: '-' -%}
 <div class="taurra-benefit-grid">
   <div class="taurra-benefit-grid__item">
-    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/lia-anti-mold_443578c4-e163-4163-9814-184ee8a15051.png?v=1790821789" alt="Anti-Mold" width="64" height="64" style="width:44px;height:44px;object-fit:contain;display:block;flex-shrink:0" loading="lazy">
+    <span class="taurra-benefit-grid__ico">{% render 'taurra-animated-icon', name: 'antimold' %}</span>
     <span class="taurra-benefit-grid__label">Anti-Mold</span>
   </div>
   <div class="taurra-benefit-grid__item">
-    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/lia-non-porous_d14ea580-5c01-40a5-9cfe-71020fc0778b.png?v=1790821788" alt="Non-Porous" width="64" height="64" style="width:44px;height:44px;object-fit:contain;display:block;flex-shrink:0" loading="lazy">
+    <span class="taurra-benefit-grid__ico">{% render 'taurra-animated-icon', name: 'nonporous' %}</span>
     <span class="taurra-benefit-grid__label">Non-Porous</span>
   </div>
   <div class="taurra-benefit-grid__item">
-    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/lia-rinses-clean_61f150b8-2ed6-4a27-ac00-1678c2d6f5bd.png?v=1790821788" alt="Rinses Clean" width="64" height="64" style="width:44px;height:44px;object-fit:contain;display:block;flex-shrink:0" loading="lazy">
+    <span class="taurra-benefit-grid__ico">{% render 'taurra-animated-icon', name: 'droplet' %}</span>
     <span class="taurra-benefit-grid__label">Rinses Clean</span>
   </div>
   <div class="taurra-benefit-grid__item">
-    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/lia-gentle-exfoliation_54e094c8-eb64-4edd-9b94-f063bf79d36d.png?v=1790821788" alt="Gentle Exfoliation" width="64" height="64" style="width:44px;height:44px;object-fit:contain;display:block;flex-shrink:0" loading="lazy">
+    <span class="taurra-benefit-grid__ico">{% render 'taurra-animated-icon', name: 'scrubber', uid: gid %}</span>
     <span class="taurra-benefit-grid__label">Gentle Exfoliation</span>
   </div>
   <div class="taurra-benefit-grid__item">
-    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/lia-hangs-to-dry_c375207c-30ac-4f33-af0f-96f3f6af11e6.png?v=1790821788" alt="Hangs to Dry" width="64" height="64" style="width:44px;height:44px;object-fit:contain;display:block;flex-shrink:0" loading="lazy">
+    <span class="taurra-benefit-grid__ico">{% render 'taurra-animated-icon', name: 'hook' %}</span>
     <span class="taurra-benefit-grid__label">Hangs to Dry</span>
   </div>
   <div class="taurra-benefit-grid__item">
-    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/lia-lasts-years_c228e577-75cc-4c13-bc5f-7e8d963eecb1.png?v=1790821788" alt="Lasts Years" width="64" height="64" style="width:44px;height:44px;object-fit:contain;display:block;flex-shrink:0" loading="lazy">
+    <span class="taurra-benefit-grid__ico">{% render 'taurra-animated-icon', name: 'infinity' %}</span>
     <span class="taurra-benefit-grid__label">Lasts Years</span>
   </div>
 </div>
+<script>
+  (function () {
+    var grids = document.querySelectorAll('.taurra-benefit-grid:not([data-tbg])');
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function play(item) {
+      item.classList.remove('is-play');
+      void item.offsetWidth;
+      item.classList.add('is-play');
+    }
+    Array.prototype.forEach.call(grids, function (grid) {
+      grid.setAttribute('data-tbg', '');
+      if (still) return;
+      var items = grid.querySelectorAll('.taurra-benefit-grid__item');
+      Array.prototype.forEach.call(items, function (item) {
+        if (hover) item.addEventListener('pointerenter', function () { play(item); });
+        else item.addEventListener('click', function () { play(item); });
+      });
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        Array.prototype.forEach.call(items, function (item, i) { setTimeout(function () { play(item); }, i * 70); });
+      }, { threshold: 0.4 });
+      io.observe(grid);
+    });
+  })();
+</script>
 <style>
   .taurra-benefit-grid {
     display: grid;
@@ -45,12 +75,6 @@
     text-align: center;
     gap: 6px;
     min-width: 0;
-  }
-  .taurra-benefit-grid__item svg {
-    width: 44px;
-    height: 44px;
-    display: block;
-    flex-shrink: 0;
   }
   .taurra-benefit-grid__label {
     font-size: 13px;

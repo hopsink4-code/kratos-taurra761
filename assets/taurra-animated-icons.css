@@ -121,3 +121,54 @@
   .icon-bar-card__icon, .trt__tip-top, .tpt__tip-top, .icons-with-text__icon__icon { --tai-size: 44px; }
   .shipping-checkpoint__icon { --tai-size: 36px; }
 }
+
+/* ---------- Buy-box benefit grid (snippets/taurra-benefit-grid.liquid) ----------
+   Overrides the infinite loops above for THIS grid only: each icon plays once when its cell gets .is-play
+   (scroll into view, hover on fine pointers, tap on touch), then rests. transform/opacity only
+   (the infinity dashes travel by stroke-dashoffset, the one SVG-only exception). */
+.taurra-benefit-grid__ico { display: block; width: 44px; height: 44px; flex-shrink: 0; }
+.taurra-benefit-grid .tai * { animation: none; }
+.taurra-benefit-grid .tai-check { stroke-dashoffset: 0; opacity: 0; }
+.taurra-benefit-grid .tai-flow--b { stroke-dashoffset: -50; }
+.tai-am-s { opacity: .55; }
+.tai-am-s1 { --ax: -46px; --ay: 36px; }
+.tai-am-s2 { --ax: -48px; --ay: 0px; }
+.tai-am-s3 { --ax: 40px; --ay: -34px; }
+.tai-np-b { opacity: 0; transform-origin: 50% 100%; }
+
+.taurra-benefit-grid__item.is-play .tai-drop { animation: tbg-drop .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-ripple { animation: tbg-ripple .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-check { animation: tbg-check .9s cubic-bezier(.165,.84,.44,1) 1 both; }
+.taurra-benefit-grid__item.is-play .tai-scr-lines { animation: tbg-scr .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-hook-swing { animation: tbg-sway .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-hook-drop { animation: tbg-hdrop .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-hook-drop--b { animation-delay: .12s; }
+.taurra-benefit-grid__item.is-play .tai-flow--a { animation: tbg-flow-a .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-flow--b { animation: tbg-flow-b .9s cubic-bezier(.165,.84,.44,1) 1; }
+.taurra-benefit-grid__item.is-play .tai-am-s { animation: tbg-am-spore .9s cubic-bezier(.165,.84,.44,1) 1 both; }
+.taurra-benefit-grid__item.is-play .tai-am-slash { animation: tbg-am-slash .6s cubic-bezier(.165,.84,.44,1) .15s 1 both; }
+.taurra-benefit-grid__item.is-play .tai-np-b { animation: tbg-np-roll .9s cubic-bezier(.165,.84,.44,1) 1 both; }
+
+@keyframes tbg-drop { 0% { transform: translateY(-40px); opacity: 0; } 12% { opacity: 1; } 42% { transform: translateY(250px); opacity: 1; } 48%, 100% { transform: translateY(260px); opacity: 0; } }
+@keyframes tbg-ripple { 0%, 42% { transform: scale(.3); opacity: 0; } 50% { opacity: .5; } 100% { transform: scale(1.1); opacity: 0; } }
+@keyframes tbg-check { 0%, 50% { transform: scale(.6); opacity: 0; } 80%, 100% { transform: scale(1); opacity: 1; } }
+@keyframes tbg-scr { from { transform: translateX(0); } to { transform: translateX(60px); } }
+@keyframes tbg-sway { 0% { transform: rotate(0); } 30% { transform: rotate(4deg); } 60% { transform: rotate(-3deg); } 100% { transform: rotate(0); } }
+@keyframes tbg-hdrop { 0% { transform: translateY(0); opacity: 1; } 55% { transform: translateY(34px); opacity: 0; } 56% { transform: translateY(-14px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+@keyframes tbg-flow-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -50; } }
+@keyframes tbg-flow-b { from { stroke-dashoffset: -50; } to { stroke-dashoffset: -100; } }
+/* Anti-Mold: spores start close, back off to their resting distance and dim; the slash sweeps in */
+@keyframes tbg-am-spore { from { transform: translate(var(--ax), var(--ay)); opacity: 1; } to { transform: none; opacity: .55; } }
+@keyframes tbg-am-slash { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+/* Non-Porous: a second bead squashes onto the surface, rolls to the edge and drops off; the first bead never soaks in */
+@keyframes tbg-np-roll {
+  0% { transform: scale(1.18, .7); opacity: 1; }
+  18% { transform: scale(1, 1); opacity: 1; }
+  58% { transform: translateX(150px); opacity: 1; }
+  82% { transform: translate(205px, 70px) rotate(24deg); opacity: .6; }
+  100% { transform: translate(215px, 140px) rotate(30deg); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .taurra-benefit-grid .tai-check { opacity: 1; }
+  .taurra-benefit-grid__item .tai * { animation: none !important; }
+}
