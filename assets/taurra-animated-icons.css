@@ -3,10 +3,10 @@
 .tai { display: block; width: 100%; height: 100%; overflow: visible; }
 .tai [class] { transform-box: fill-box; transform-origin: center; }
 
-/* Droplet: small drop falls in, one ripple, check draws, hold, reset (2.9s) */
-.tai-drop { animation: tai-drop 2.9s ease-in infinite; opacity: 0; }
-.tai-ripple { animation: tai-ripple 2.9s ease-out infinite; opacity: 0; }
-.tai-check { stroke-dasharray: 100; animation: tai-check 2.9s ease-in-out infinite; stroke-dashoffset: 100; }
+/* Droplet: small drop falls in, one ripple, check draws, hold, reset (5.8s) */
+.tai-drop { animation: tai-drop 5.8s ease-in infinite; opacity: 0; }
+.tai-ripple { animation: tai-ripple 5.8s ease-out infinite; opacity: 0; }
+.tai-check { stroke-dasharray: 100; animation: tai-check 5.8s ease-in-out infinite; stroke-dashoffset: 100; }
 @keyframes tai-drop {
   0% { transform: translateY(-40px); opacity: 0; }
   8% { opacity: 1; }
@@ -25,10 +25,10 @@
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 
-/* Stopwatch: hand sweeps one revolution, marks pulse, button blinks (2.8s) */
-.tai-hand { transform-origin: 239px 352px; transform-box: view-box; animation: tai-sweep 2.8s ease-in-out infinite; }
-.tai-marks { animation: tai-marks 2.8s ease-out infinite; }
-.tai-btn { animation: tai-btn 2.8s ease-in-out infinite; }
+/* Stopwatch: hand sweeps one revolution, marks pulse, button blinks (5.6s) */
+.tai-hand { transform-origin: 239px 352px; transform-box: view-box; animation: tai-sweep 5.6s ease-in-out infinite; }
+.tai-marks { animation: tai-marks 5.6s ease-out infinite; }
+.tai-btn { animation: tai-btn 5.6s ease-in-out infinite; }
 @keyframes tai-sweep { 0% { transform: rotate(0); } 72%, 100% { transform: rotate(360deg); } }
 @keyframes tai-marks {
   0%, 68% { transform: translateX(0); opacity: 1; }
@@ -37,29 +37,29 @@
 }
 @keyframes tai-btn { 0%, 70% { opacity: 1; } 78% { opacity: .35; } 88%, 100% { opacity: 1; } }
 
-/* Infinity: two short rose dashes travel the loop half a cycle apart (3s) */
+/* Infinity: two short rose dashes travel the loop half a cycle apart (6.0s) */
 .tai-flow { stroke-dasharray: 12 88; }
-.tai-flow--a { animation: tai-flow-a 3s linear infinite; }
-.tai-flow--b { animation: tai-flow-b 3s linear infinite; }
+.tai-flow--a { animation: tai-flow-a 6.0s linear infinite; }
+.tai-flow--b { animation: tai-flow-b 6.0s linear infinite; }
 @keyframes tai-flow-a { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -100; } }
 @keyframes tai-flow-b { from { stroke-dashoffset: -50; } to { stroke-dashoffset: -150; } }
 
-/* Truck: wheels turn, body bobs, ground dashes scroll left (2.6s) */
-.tai-wheel { animation: tai-wheel 1.3s linear infinite; }
-.tai-truck-body { animation: tai-bob 2.6s ease-in-out infinite; }
-.tai-ground { animation: tai-ground 1.3s linear infinite; }
+/* Truck: wheels turn, body bobs, ground dashes scroll left (5.2s) */
+.tai-wheel { animation: tai-wheel 2.6s linear infinite; }
+.tai-truck-body { animation: tai-bob 5.2s ease-in-out infinite; }
+.tai-ground { animation: tai-ground 2.6s linear infinite; }
 @keyframes tai-wheel { to { transform: rotate(360deg); } }
 @keyframes tai-bob { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
 @keyframes tai-ground { to { stroke-dashoffset: 76; } }
 
-/* Scrubber: rose zigzag texture slides one pattern period (60 units, ~2.6px at 34px) then holds (3s) */
-.tai-scr-lines { animation: tai-scr 3s ease-in-out infinite; }
+/* Scrubber: rose zigzag texture slides one pattern period (60 units, ~2.6px at 34px) then holds (6.0s) */
+.tai-scr-lines { animation: tai-scr 6.0s ease-in-out infinite; }
 @keyframes tai-scr { 0% { transform: translateX(0); } 65%, 100% { transform: translateX(60px); } }
 
-/* Hook: gentle sway from the top, two drops fall and fade half a cycle apart (3s) */
-.tai-hook-swing { transform-box: view-box; transform-origin: 172px 75px; animation: tai-hook-sway 3s ease-in-out infinite; }
-.tai-hook-drop { animation: tai-hook-drop 3s ease-in infinite; }
-.tai-hook-drop--b { animation-delay: -1.5s; }
+/* Hook: gentle sway from the top, two drops fall and fade half a cycle apart (6.0s) */
+.tai-hook-swing { transform-box: view-box; transform-origin: 172px 75px; animation: tai-hook-sway 6.0s ease-in-out infinite; }
+.tai-hook-drop { animation: tai-hook-drop 6.0s ease-in infinite; }
+.tai-hook-drop--b { animation-delay: -3.0s; }
 @keyframes tai-hook-sway { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(2deg); } 75% { transform: rotate(-2deg); } }
 @keyframes tai-hook-drop {
   0% { transform: translateY(-30px); opacity: 0; }
@@ -68,11 +68,11 @@
   100% { transform: translateY(30px); opacity: 0; }
 }
 
-/* Handwash: three suds bubbles rise gently, the right-hand one pops softly (ring peaks at .8), 3s */
-.tai-hw-b--a { animation: tai-hw-rise 3s ease-in-out infinite; }
-.tai-hw-b--b { animation: tai-hw-rise 3s ease-in-out -1s infinite; }
-.tai-hw-b--c { animation: tai-hw-bubble 3s ease-in-out infinite; }
-.tai-hw-pop { opacity: 0; animation: tai-hw-pop 3s ease-out infinite; }
+/* Handwash: three suds bubbles rise gently, the right-hand one pops softly (ring peaks at .8), 6.0s */
+.tai-hw-b--a { animation: tai-hw-rise 6.0s ease-in-out infinite; }
+.tai-hw-b--b { animation: tai-hw-rise 6.0s ease-in-out -2.0s infinite; }
+.tai-hw-b--c { animation: tai-hw-bubble 6.0s ease-in-out infinite; }
+.tai-hw-pop { opacity: 0; animation: tai-hw-pop 6.0s ease-out infinite; }
 @keyframes tai-hw-rise { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-18px); } }
 @keyframes tai-hw-bubble {
   0% { transform: translateY(0) scale(1); opacity: 1; }
@@ -127,7 +127,7 @@
    (scroll into view, hover on fine pointers, tap on touch), then rests. transform/opacity only
    (the infinity dashes travel by stroke-dashoffset, the one SVG-only exception). */
 .taurra-benefit-grid__ico { display: block; width: 44px; height: 44px; flex-shrink: 0; }
-.taurra-benefit-grid .tai * { animation: none; }
+/* looping icons */
 .taurra-benefit-grid .tai-check { stroke-dashoffset: 0; opacity: 0; }
 .taurra-benefit-grid .tai-flow--b { stroke-dashoffset: -50; }
 .tai-am-s { opacity: .55; }
@@ -136,18 +136,18 @@
 .tai-am-s3 { --ax: 40px; --ay: -34px; }
 .tai-np-b { opacity: 0; transform-origin: 50% 100%; }
 
-.taurra-benefit-grid__item.is-play .tai-drop { animation: tbg-drop .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-ripple { animation: tbg-ripple .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-check { animation: tbg-check .9s cubic-bezier(.165,.84,.44,1) 1 both; }
-.taurra-benefit-grid__item.is-play .tai-scr-lines { animation: tbg-scr .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-hook-swing { animation: tbg-sway .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-hook-drop { animation: tbg-hdrop .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-hook-drop--b { animation-delay: .12s; }
-.taurra-benefit-grid__item.is-play .tai-flow--a { animation: tbg-flow-a .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-flow--b { animation: tbg-flow-b .9s cubic-bezier(.165,.84,.44,1) 1; }
-.taurra-benefit-grid__item.is-play .tai-am-s { animation: tbg-am-spore .9s cubic-bezier(.165,.84,.44,1) 1 both; }
-.taurra-benefit-grid__item.is-play .tai-am-slash { animation: tbg-am-slash .6s cubic-bezier(.165,.84,.44,1) .15s 1 both; }
-.taurra-benefit-grid__item.is-play .tai-np-b { animation: tbg-np-roll .9s cubic-bezier(.165,.84,.44,1) 1 both; }
+.taurra-benefit-grid .tai-drop { animation: tbg-drop 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-ripple { animation: tbg-ripple 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-check { animation: tbg-check 1.8s cubic-bezier(.165,.84,.44,1) infinite both; }
+.taurra-benefit-grid .tai-scr-lines { animation: tbg-scr 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-hook-swing { animation: tbg-sway 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-hook-drop { animation: tbg-hdrop 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-hook-drop--b { animation-delay: 1.2s; }
+.taurra-benefit-grid .tai-flow--a { animation: tbg-flow-a 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-flow--b { animation: tbg-flow-b 1.8s cubic-bezier(.165,.84,.44,1) infinite; }
+.taurra-benefit-grid .tai-am-s { animation: tbg-am-spore 1.8s cubic-bezier(.165,.84,.44,1) infinite both; }
+.taurra-benefit-grid .tai-am-slash { animation: tbg-am-slash 1.2s cubic-bezier(.165,.84,.44,1) 3.0s infinite both; }
+.taurra-benefit-grid .tai-np-b { animation: tbg-np-roll 1.8s cubic-bezier(.165,.84,.44,1) infinite both; }
 
 @keyframes tbg-drop { 0% { transform: translateY(-40px); opacity: 0; } 12% { opacity: 1; } 42% { transform: translateY(250px); opacity: 1; } 48%, 100% { transform: translateY(260px); opacity: 0; } }
 @keyframes tbg-ripple { 0%, 42% { transform: scale(.3); opacity: 0; } 50% { opacity: .5; } 100% { transform: scale(1.1); opacity: 0; } }
