@@ -29,10 +29,11 @@
 
     if item.original_price != item.final_price
       for discount in item.discounts
+        assign discount_amount = discount.amount | money
         capture discount_html
           echo '<div class="badge">'
           render 'icon-discount'
-          echo '<span>' | append: discount.title | append: ' (-' | append: item.original_price | minus: item.final_price | money | append: ')</span></div>'
+          echo '<span>' | append: discount.title | append: ' (-' | append: discount_amount | append: ')</span></div>'
         endcapture
 
         if product_discounts_number > 0

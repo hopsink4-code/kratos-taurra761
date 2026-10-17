@@ -111,7 +111,7 @@
                           {% capture discount_html %}
                             <div class="badge">
                               {%- render 'icon-discount' -%}
-                              <span>{{ discount.title }} (-{{ item.original_price | minus: item.final_price | money }})</span>
+                              <span>{{ discount.title }} (-{{ discount.amount | money }})</span>
                             </div>
                           {% endcapture %}
                           {% liquid
@@ -147,7 +147,7 @@
                               {%- for discount in item.discounts -%}
                                 <div class="badge">
                                   {%- render 'icon-discount' -%}
-                                  <span>{{ discount.title }}</span>
+                                  <span>{{ discount.title }} (-{{ discount.amount | money }})</span>
                                 </div>
                               {%- endfor -%}
                             </div>
@@ -412,47 +412,70 @@
   </form>
 
   {%- comment -%}
-    Taurra: one-tap Duo cross-sell — compact row under the items, hidden once
-    the cart holds any Duo variant. Adds through the theme's own <product-form>
-    pipeline (same as the PDP Duo card) so the drawer refreshes natively.
+    Taurra: second-Polish cross-sell. Shown only while the cart holds exactly ONE Polish unit; hidden at 2+.
+    Pick a color, tap Add: ordinary single-scrubber line through the theme's own <product-form> pipeline, so the
+    drawer refreshes natively and Shopify's automatic discount "Second Polish 50% off" applies to the pair.
+    taurra_second_live: set to false if that automatic discount is ever deactivated (the row then stops rendering).
   {%- endcomment -%}
   {%- liquid
-    assign taurra_duo = all_products['the-polish-duo-2-pack']
-    assign taurra_duo_in_cart = false
-    if taurra_duo != blank
+    assign taurra_second_live = true
+    assign taurra_p = all_products['silicone-body-scrubber-taurra']
+    assign taurra_units = 0
+    if taurra_p != blank
       for taurra_item in cart.items
-        if taurra_item.product_id == taurra_duo.id
-          assign taurra_duo_in_cart = true
+        if taurra_item.product_id == taurra_p.id
+          assign taurra_units = taurra_units | plus: taurra_item.quantity
+          assign taurra_in_cart_id = taurra_item.variant_id
         endif
       endfor
     endif
   -%}
-  {%- if cart != empty and taurra_duo != blank and taurra_duo_in_cart == false -%}
+  {%- if cart != empty and taurra_second_live and taurra_p != blank and taurra_units == 1 -%}
     {%- liquid
-      assign taurra_duo_variant = taurra_duo.variants | where: 'title', 'Black + Pink' | first
-      if taurra_duo_variant == blank or taurra_duo_variant.available == false
-        assign taurra_duo_variant = taurra_duo.selected_or_first_available_variant
+      assign taurra_pick = null
+      for taurra_v in taurra_p.variants
+        if taurra_v.available and taurra_v.id != taurra_in_cart_id and taurra_pick == null
+          assign taurra_pick = taurra_v
+        endif
+      endfor
+      if taurra_pick == null
+        assign taurra_pick = taurra_p.selected_or_first_available_variant
       endif
-      assign taurra_duo_form_id = 'TaurraDuoDrawerFormForm-' | append: section.id
+      assign taurra_half = taurra_pick.price | divided_by: 2
+      assign taurra_second_price = taurra_pick.price | minus: taurra_half
+      assign taurra_color_idx = 0
+      for taurra_o in taurra_p.options_with_values
+        if taurra_o.name == 'Color' or taurra_o.name == 'Colour'
+          assign taurra_color_idx = forloop.index0
+        endif
+      endfor
+      assign taurra_form_id = 'TaurraSecondDrawerFormForm-' | append: section.id
     -%}
-    {%- if taurra_duo_variant != blank -%}
+    {%- if taurra_pick != blank -%}
       <product-form
-        id="TaurraDuoDrawerForm-{{ section.id }}"
-        class="taurra-duo-drawer"
+        id="TaurraSecondDrawerForm-{{ section.id }}"
+        class="taurra-second"
         data-section="{{ section.id }}"
         data-main="false"
       >
-        {%- form 'product', taurra_duo, id: taurra_duo_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
-          <input type="hidden" name="id" value="{{ taurra_duo_variant.id }}" class="product-variant-id">
+        {%- form 'product', taurra_p, id: taurra_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
           <input type="hidden" name="quantity" value="1">
-          <div class="taurra-duo-drawer__row">
-            <div class="taurra-duo-drawer__text">
-              <p class="taurra-duo-drawer__label">
-                Complete your set — <strong>The Polish Duo</strong> (second one 50% OFF)
-              </p>
-              <p class="taurra-duo-drawer__price">{{ taurra_duo_variant.price | money }}</p>
+          <div class="taurra-second__row">
+            <div class="taurra-second__text">
+              <p class="taurra-second__label" id="TaurraSecondLbl-{{ section.id }}">Add a second Polish, 50% off</p>
+              <p class="taurra-second__price">{{ taurra_second_price | money }}</p>
             </div>
-            <button type="submit" name="add" class="taurra-duo-drawer__add">
+            <div class="taurra-second__sw" role="radiogroup" aria-labelledby="TaurraSecondLbl-{{ section.id }}">
+              {%- for taurra_v in taurra_p.variants -%}
+                {%- assign taurra_cname = taurra_v.options[taurra_color_idx] -%}
+                <label class="taurra-second__swatch">
+                  <input type="radio" name="id" value="{{ taurra_v.id }}"{% if taurra_v.id == taurra_pick.id %} checked{% endif %}{% unless taurra_v.available %} disabled{% endunless %}>
+                  <span class="taurra-second__dot taurra-second__dot--{{ taurra_cname | handleize }}" aria-hidden="true"></span>
+                  <span class="visually-hidden">{{ taurra_cname }}{% unless taurra_v.available %}, sold out{% endunless %}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+            <button type="submit" name="add" class="taurra-second__add">
               <span>Add</span>
               <div class="loading-overlay__spinner hidden">
                 <svg aria-hidden="true" focusable="false" class="spinner" viewBox="0 0 66 66" xmlns="http://www.w3.org/2000/svg">
@@ -465,95 +488,35 @@
       </product-form>
 
       <style>
-        .taurra-duo-drawer {
-          display: block;
-          padding: 0 1.5rem 0.9rem;
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-        }
-        .taurra-duo-drawer__row {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-          padding: 12px 14px;
-          background: #faf7f2;
-          border: 1px solid rgba(185, 139, 111, 0.25);
-          border-radius: 14px;
-        }
-        .taurra-duo-drawer__text {
-          min-width: 0;
-          flex: 1;
-        }
-        .taurra-duo-drawer__label {
-          margin: 0;
-          font-size: 13px;
-          line-height: 1.4;
-          color: #26241f;
-        }
-        .taurra-duo-drawer__label strong {
-          font-weight: 700;
-          color: #a67b60;
-        }
-        .taurra-duo-drawer__price {
-          margin: 2px 0 0;
-          font-size: 13px;
-          font-weight: 700;
-          color: #26241f;
-        }
-        .taurra-duo-drawer__add {
-          position: relative;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          flex: none;
-          min-width: 64px;
-          min-height: 36px;
-          padding: 0 16px;
-          border: 0;
-          border-radius: 999px;
-          background: #b98b6f;
-          color: #faf7f2;
-          font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-          font-size: 13px;
-          font-weight: 700;
-          letter-spacing: 0.02em;
-          cursor: pointer;
-          transition: background 0.15s ease;
-        }
-        .taurra-duo-drawer__add:hover {
-          background: #a67b60;
-        }
-        .taurra-duo-drawer__add[disabled],
-        .taurra-duo-drawer__add[aria-disabled='true'] {
-          opacity: 0.6;
-          cursor: not-allowed;
-        }
-        .taurra-duo-drawer__add.loading span {
-          opacity: 0.55;
-        }
-        .taurra-duo-drawer__add .loading-overlay__spinner {
-          position: absolute;
-          inset: 0;
-          display: none;
-          align-items: center;
-          justify-content: center;
-        }
-        .taurra-duo-drawer__add.loading .loading-overlay__spinner {
-          display: flex;
-        }
-        .taurra-duo-drawer__add .spinner {
-          width: 18px;
-          height: 18px;
-          animation: taurra-duo-drawer-spin 0.8s linear infinite;
-        }
-        @keyframes taurra-duo-drawer-spin {
-          100% {
-            transform: rotate(360deg);
-          }
-        }
+        .taurra-second { display: block; padding: 0.6rem 1.5rem 0.9rem; font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+        .taurra-second__row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; padding: 12px 15px; background: #F5E6D8; border: 1px solid rgba(158, 123, 110, 0.4); border-radius: 10px; color: #1F1410; }
+        .taurra-second__text { min-width: 0; flex: 1 1 140px; }
+        .taurra-second__label { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700; }
+        .taurra-second__price { margin: 2px 0 0; font-size: 14px; color: rgba(31, 20, 16, 0.78); }
+        .taurra-second__sw { display: flex; flex: none; }
+        .taurra-second__swatch { position: relative; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+        .taurra-second__swatch input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+        .taurra-second__dot { position: relative; display: block; width: 28px; height: 28px; border-radius: 50%; background: #9E7B6E; box-shadow: inset 0 0 0 1px rgba(31, 20, 16, 0.15); }
+        .taurra-second__dot--black { background: #1A1714; }
+        .taurra-second__dot--gray, .taurra-second__dot--grey { background: #9C9C9C; }
+        .taurra-second__dot--pink { background: #ECA3B5; }
+        .taurra-second__dot::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #1F1410; opacity: 0; transform: scale(0.8); transition: transform 200ms ease-out, opacity 200ms ease-out; pointer-events: none; }
+        .taurra-second__swatch input:checked + .taurra-second__dot::after { opacity: 1; transform: scale(1); }
+        .taurra-second__swatch input:focus-visible + .taurra-second__dot::after { opacity: 1; transform: scale(1); outline: 2px solid #1F1410; outline-offset: 2px; }
+        .taurra-second__swatch:has(input:disabled) { cursor: not-allowed; }
+        .taurra-second__swatch:has(input:disabled) .taurra-second__dot { opacity: 0.35; }
+        .taurra-second__add { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 72px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 10px; background: #D97B5A; color: #1F1410; font: 700 14px Inter, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: transform 150ms ease-out, opacity 200ms ease-out; }
+        .taurra-second__add:active { transform: scale(0.97); }
+        .taurra-second__add:focus-visible { outline: 2px solid #1F1410; outline-offset: 3px; }
+        .taurra-second__add[disabled], .taurra-second__add[aria-disabled='true'] { opacity: 0.4; cursor: not-allowed; }
+        .taurra-second__add.loading span { opacity: 0; }
+        .taurra-second__add .loading-overlay__spinner { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+        .taurra-second__add.loading .loading-overlay__spinner { display: flex; }
+        .taurra-second__add .spinner { width: 16px; height: 16px; animation: taurra-second-spin 0.8s linear infinite; }
+        .taurra-second__add .spinner .path { stroke: #1F1410; }
+        @keyframes taurra-second-spin { 100% { transform: rotate(360deg); } }
         @media (prefers-reduced-motion: reduce) {
-          .taurra-duo-drawer__add .spinner {
-            animation: none;
-          }
+          .taurra-second__add .spinner, .taurra-second__dot::after, .taurra-second__add { animation: none; transition: none; }
         }
       </style>
     {%- endif -%}
