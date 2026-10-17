@@ -1,0 +1,402 @@
+{% comment %}
+  Taurra unified buy box (one card): "Choose your set" (One / Two, second 50% off), a color picker per scrubber,
+  Add to cart + Buy it now, and the animated benefit icons as the card footer.
+  Rendered once by the custom-liquid block "taurra_buybox", straight after the rating / title / bullets blocks, which
+  the stylesheet (taurra-buybox.css) joins into the same card. The theme's own variant picker, quantity selector, price
+  and buy-buttons blocks stay in the DOM (hidden once JS runs, html.tbb-on) so <product-form>, the sticky bar and
+  analytics keep working; this block drives the real variant picker for scrubber 1.
+
+  Param: product (the main product).
+
+  Pricing is computed from the variant price: second unit 50% off = price - floor(price / 2), which matches
+  Shopify's automatic discount "Second Polish 50% off" (buy 1 Polish, get 1 Polish 50% off).
+  tbb_discount_live: set to false if that automatic discount is ever deactivated; the UI then stops promising it.
+{% endcomment %}
+{%- liquid
+  assign tbb_discount_live = true
+  assign tbb_first = product.selected_or_first_available_variant
+  assign tbb_price = tbb_first.price
+  assign tbb_half = tbb_price | divided_by: 2
+  assign tbb_two_price = tbb_price | times: 2
+  if tbb_discount_live
+    assign tbb_two_price = tbb_two_price | minus: tbb_half
+  endif
+  assign tbb_two_compare = tbb_price | times: 2
+  assign tbb_one_compare = tbb_first.compare_at_price
+  assign tbb_color_idx = 0
+  for option in product.options_with_values
+    if option.name == 'Color' or option.name == 'Colour'
+      assign tbb_color_idx = forloop.index0
+    endif
+  endfor
+-%}
+<script>document.documentElement.classList.add('tbb-on');</script>
+{{ 'taurra-buybox.css' | asset_url | stylesheet_tag }}
+
+<div class="tbb" data-tbb data-currency="{{ cart.currency.symbol }}" data-section="{{ section.id }}">
+  <div class="tbb__sec">
+    <div class="tbb__lbl" id="tbb-set-lbl-{{ section.id }}">Choose your set</div>
+    <div class="tbb__sets" role="radiogroup" aria-labelledby="tbb-set-lbl-{{ section.id }}">
+      <label class="tbb__opt is-on" data-tbb-opt="one">
+        <input class="tbb__radio" type="radio" name="tbb-set-{{ section.id }}" value="one" checked>
+        <span class="tbb__dot" aria-hidden="true"></span>
+        <span class="tbb__opt-text"><b>The Polish</b><span>One scrubber</span></span>
+        <span class="tbb__opt-price">
+          <b>{{ tbb_price | money }}</b>
+          {%- if tbb_one_compare > tbb_price -%}<s>{{ tbb_one_compare | money }}</s>{%- endif -%}
+        </span>
+      </label>
+      <label class="tbb__opt tbb__opt--two" data-tbb-opt="two">
+        {%- if tbb_discount_live -%}<span class="tbb__tag">MOST POPULAR</span>{%- endif -%}
+        <input class="tbb__radio" type="radio" name="tbb-set-{{ section.id }}" value="two">
+        <span class="tbb__dot" aria-hidden="true"></span>
+        <span class="tbb__opt-text"><b>Two scrubbers</b><span>{% if tbb_discount_live %}Second one 50% off{% else %}Pick each color{% endif %}</span></span>
+        <span class="tbb__opt-price">
+          <b data-tbb-two-price>{{ tbb_two_price | money }}</b>
+          {%- if tbb_discount_live -%}<s>{{ tbb_two_compare | money }}</s>{%- endif -%}
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <div class="tbb__sec tbb__sec--color">
+    <div class="tbb__pickers">
+      <div class="tbb__pick tbb__pick--one is-shown" data-tbb-pick="one">
+        <div class="tbb__lbl"><span id="tbb-c-lbl-{{ section.id }}">Color</span><span class="tbb__lbl-val" data-tbb-name="0">{{ tbb_first.options[tbb_color_idx] }}</span></div>
+        <div class="tbb__sw" role="radiogroup" aria-labelledby="tbb-c-lbl-{{ section.id }}" data-tbb-sw="0">
+          {%- for variant in product.variants -%}
+            {%- assign tbb_cname = variant.options[tbb_color_idx] | downcase -%}
+            <label class="tbb__swatch">
+              <input class="tbb__radio" type="radio" name="tbb-c0-{{ section.id }}" value="{{ variant.id }}" data-name="{{ variant.options[tbb_color_idx] | escape }}"{% if variant.id == tbb_first.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+              <span class="tbb__swatch-dot tbb__swatch-dot--{{ tbb_cname | handleize }}" aria-hidden="true"></span>
+              <span class="visually-hidden">{{ variant.options[tbb_color_idx] }}{% unless variant.available %}, sold out{% endunless %}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="tbb__pick tbb__pick--two" data-tbb-pick="two" aria-hidden="true">
+        <div class="tbb__lbl"><span>Colors</span><span class="tbb__lbl-val">Mix any two</span></div>
+        <div class="tbb__pair">
+          {%- for slot in (1..2) -%}
+            {%- assign tbb_slot = forloop.index0 -%}
+            <div class="tbb__cell">
+              <div class="tbb__cell-lbl" id="tbb-s{{ tbb_slot }}-lbl-{{ section.id }}">Scrubber {{ slot }}</div>
+              <div class="tbb__sw" role="radiogroup" aria-label="Scrubber {{ slot }} color" data-tbb-sw="{{ tbb_slot }}b">
+                {%- for variant in product.variants -%}
+                  {%- assign tbb_cname = variant.options[tbb_color_idx] | downcase -%}
+                  <label class="tbb__swatch">
+                    <input class="tbb__radio" type="radio" name="tbb-s{{ slot }}-{{ section.id }}" value="{{ variant.id }}" data-name="{{ variant.options[tbb_color_idx] | escape }}" tabindex="-1"{% if variant.id == tbb_first.id %} checked{% endif %}{% unless variant.available %} disabled{% endunless %}>
+                    <span class="tbb__swatch-dot tbb__swatch-dot--{{ tbb_cname | handleize }}" aria-hidden="true"></span>
+                    <span class="visually-hidden">{{ variant.options[tbb_color_idx] }}{% unless variant.available %}, sold out{% endunless %}</span>
+                  </label>
+                {%- endfor -%}
+              </div>
+              <div class="tbb__cell-name" data-tbb-name="{{ tbb_slot }}b">{{ tbb_first.options[tbb_color_idx] }}</div>
+            </div>
+          {%- endfor -%}
+        </div>
+        <div class="tbb__summary" aria-live="polite">
+          <span class="tbb__mini" data-tbb-mini="0"></span><span class="tbb__plus" aria-hidden="true">+</span><span class="tbb__mini" data-tbb-mini="1"></span>
+          <span data-tbb-summary>{{ tbb_first.options[tbb_color_idx] }} + {{ tbb_first.options[tbb_color_idx] }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tbb__sec tbb__sec--buy">
+    <button type="button" class="tbb__atc" data-tbb-atc>
+      <span class="tbb__atc-label">Add to cart &middot; <span data-tbb-total>{{ tbb_price | money }}</span></span>
+      <span class="tbb__spin" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle class="tbb__spin-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg></span>
+    </button>
+    <button type="button" class="tbb__buy" data-tbb-buy>
+      <span class="tbb__atc-label">Buy it now</span>
+      <span class="tbb__spin" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle class="tbb__spin-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg></span>
+    </button>
+    <p class="tbb__error" role="alert" data-tbb-error hidden></p>
+    <p class="tbb__ship">Free shipping on every order</p>
+  </div>
+
+  <div class="tbb__foot">
+    {% render 'taurra-benefit-grid', uid: 'f' %}
+  </div>
+
+  <script type="application/json" data-tbb-data>
+    {
+      "colorIndex": {{ tbb_color_idx }},
+      "discountLive": {{ tbb_discount_live }},
+      "variants": [
+        {%- for variant in product.variants -%}
+          {"id": {{ variant.id }}, "name": {{ variant.options[tbb_color_idx] | json }}, "price": {{ variant.price }}, "available": {{ variant.available }}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>
+
+<script>
+  (function () {
+    var STORE = 'tbb-set';
+    var state = window.__tbbState = window.__tbbState || { mode: null, c: [null, null] };
+    try { if (!state.mode) state.mode = sessionStorage.getItem(STORE) === 'two' ? 'two' : 'one'; } catch (e) { if (!state.mode) state.mode = 'one'; }
+
+    function init(root) {
+      if (!root || root.hasAttribute('data-tbb-ready')) return;
+      root.setAttribute('data-tbb-ready', '');
+      var data = JSON.parse(root.querySelector('[data-tbb-data]').textContent);
+      var sym = root.getAttribute('data-currency') || '$';
+      var byId = {};
+      data.variants.forEach(function (v) { byId[v.id] = v; });
+      var realId = function () {
+        var el = document.querySelector('product-form[data-main="true"] .product-variant-id');
+        return el ? Number(el.value) : null;
+      };
+      var firstAvail = function (not) {
+        for (var i = 0; i < data.variants.length; i++) if (data.variants[i].available && data.variants[i].id !== not) return data.variants[i].id;
+        return data.variants[0].id;
+      };
+      if (!state.c[0] || !byId[state.c[0]]) state.c[0] = realId() || firstAvail();
+      if (!state.c[1] || !byId[state.c[1]]) state.c[1] = state.c[0];
+
+      var $ = function (s) { return root.querySelector(s); };
+      var $$ = function (s) { return Array.prototype.slice.call(root.querySelectorAll(s)); };
+      var money = function (c) { return sym + (c / 100).toFixed(2); };
+      var atc = $('[data-tbb-atc]'), buy = $('[data-tbb-buy]'), err = $('[data-tbb-error]');
+      var sticky = document.querySelector('sticky-atc');
+      var stickySum = null;
+      // the theme shows the sticky bar once its reference ATC button has scrolled past; the real one is hidden, so point it at ours
+      if (sticky && 'mainAtcBtn' in sticky) {
+        sticky.mainAtcBtn = atc;
+        if (typeof sticky.checkScroll === 'function') sticky.checkScroll();
+      }
+
+      function total() {
+        var p = byId[state.c[0]].price;
+        if (state.mode === 'one') return p;
+        var q = byId[state.c[1]].price;
+        var hi = Math.max(p, q), lo = Math.min(p, q);
+        return data.discountLive ? hi + lo - Math.floor(lo / 2) : p + q;
+      }
+      function lines() {
+        if (state.mode === 'one') return [{ id: state.c[0], quantity: 1 }];
+        if (state.c[0] === state.c[1]) return [{ id: state.c[0], quantity: 2 }];
+        return [{ id: state.c[0], quantity: 1 }, { id: state.c[1], quantity: 1 }];
+      }
+      function names() { return state.c.map(function (id) { return byId[id].name; }); }
+      function showError(msg) {
+        err.textContent = msg || '';
+        if (msg) err.removeAttribute('hidden'); else err.setAttribute('hidden', '');
+      }
+      function dotColor(id) {
+        var el = root.querySelector('[data-tbb-sw="0"] input[value="' + id + '"] + .tbb__swatch-dot');
+        return el ? getComputedStyle(el).backgroundColor : 'transparent';
+      }
+
+      function render() {
+        var two = state.mode === 'two';
+        $$('[data-tbb-opt]').forEach(function (l) {
+          var on = l.getAttribute('data-tbb-opt') === state.mode;
+          l.classList.toggle('is-on', on);
+          l.querySelector('input').checked = on;
+        });
+        $$('[data-tbb-pick]').forEach(function (p) {
+          var show = p.getAttribute('data-tbb-pick') === state.mode;
+          p.classList.toggle('is-shown', show);
+          p.setAttribute('aria-hidden', show ? 'false' : 'true');
+          Array.prototype.forEach.call(p.querySelectorAll('input'), function (i) {
+            if (!show) i.setAttribute('tabindex', '-1'); else i.removeAttribute('tabindex');
+          });
+        });
+        [['0', 0], ['0b', 0], ['1b', 1]].forEach(function (m) {
+          var group = $('[data-tbb-sw="' + m[0] + '"]');
+          if (!group) return;
+          Array.prototype.forEach.call(group.querySelectorAll('input'), function (i) {
+            i.checked = Number(i.value) === state.c[m[1]];
+          });
+        });
+        var n = names();
+        $$('[data-tbb-name]').forEach(function (el) {
+          var k = el.getAttribute('data-tbb-name');
+          el.textContent = n[k === '1b' ? 1 : 0];
+        });
+        $$('[data-tbb-mini]').forEach(function (el) { el.style.background = dotColor(state.c[Number(el.getAttribute('data-tbb-mini'))]); });
+        var sum = $('[data-tbb-summary]');
+        if (sum) sum.textContent = n[0] + ' + ' + n[1];
+        var t = money(total());
+        $('[data-tbb-total]').textContent = t;
+        updateSticky(t, n);
+      }
+
+      function updateSticky(t, n) {
+        if (!sticky) return;
+        var label = sticky.querySelector('.sticky-atc__label__text');
+        if (label) label.textContent = 'Add to cart · ' + t;
+        var host = sticky.querySelector('.sticky-atc__price');
+        if (host && !stickySum) {
+          stickySum = document.createElement('div');
+          stickySum.className = 'tbb-sticky-sum';
+          host.parentNode.insertBefore(stickySum, host);
+        }
+        if (stickySum) {
+          stickySum.innerHTML = '';
+          var b = document.createElement('b'); b.textContent = t;
+          var s = document.createElement('span'); s.textContent = state.mode === 'two' ? 'Two · ' + n[0] + ' + ' + n[1] : 'One · ' + n[0];
+          stickySum.appendChild(b); stickySum.appendChild(s);
+        }
+      }
+
+      function driveReal(id) {
+        var v = byId[id];
+        var inputs = document.querySelectorAll('variant-selects input[type="radio"][value="' + v.name.replace(/"/g, '') + '"]');
+        var r = inputs[0];
+        if (r && !r.checked) r.click();
+      }
+
+      function setMode(m) {
+        if (state.mode === m) return;
+        state.mode = m;
+        try { sessionStorage.setItem(STORE, m); } catch (e) {}
+        showError('');
+        render();
+      }
+      function setColor(slot, id) {
+        state.c[slot] = Number(id);
+        if (slot === 0) driveReal(state.c[0]);
+        showError('');
+        render();
+      }
+
+      $$('[data-tbb-opt] input').forEach(function (i) {
+        i.addEventListener('change', function () { if (i.checked) setMode(i.value); });
+      });
+      $$('[data-tbb-sw] input').forEach(function (i) {
+        i.addEventListener('change', function () {
+          if (!i.checked) return;
+          var k = i.closest('[data-tbb-sw]').getAttribute('data-tbb-sw');
+          setColor(k === '1b' ? 1 : 0, i.value);
+        });
+        i.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') { e.preventDefault(); i.click(); }
+        });
+      });
+      $$('[data-tbb-opt] input').forEach(function (i) {
+        i.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); i.click(); } });
+      });
+
+      // keep scrubber 1 in step with the real variant picker (gallery thumbs, sticky bar select, URL variant)
+      document.addEventListener('change', function () {
+        setTimeout(function () {
+          var id = realId();
+          if (id && byId[id] && id !== state.c[0]) {
+            var wasSame = state.c[1] === state.c[0];
+            state.c[0] = id;
+            if (state.mode === 'one' && wasSame) state.c[1] = id;
+            render();
+          }
+        }, 60);
+      }, true);
+
+      function setBusy(btn, on) {
+        btn.classList.toggle('is-loading', on);
+        btn.setAttribute('aria-busy', on ? 'true' : 'false');
+        btn.disabled = on;
+        atc.disabled = on;
+        buy.disabled = on;
+      }
+
+      function blocked() {
+        var bad = lines().filter(function (l) { return !byId[l.id].available; });
+        if (bad.length) {
+          showError(byId[bad[0].id].name + ' is sold out. Please choose another color.');
+          return true;
+        }
+        return false;
+      }
+
+      function cartAdd(withSections) {
+        var body = { items: lines() };
+        if (withSections) body.sections = 'cart-drawer,cart-icon-bubble';
+        return fetch('/cart/add.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(body)
+        }).then(function (r) {
+          return r.json().then(function (j) {
+            if (!r.ok) throw new Error(j.description || j.message || 'Could not add to cart');
+            return j;
+          });
+        });
+      }
+
+      function addToCart() {
+        if (blocked()) return;
+        showError('');
+        if (state.mode === 'one') {
+          // single scrubber: the theme's own product-form pipeline (drawer, analytics, states)
+          var real = document.querySelector('product-form[data-main="true"] [name="add"]');
+          var form = document.querySelector('product-form[data-main="true"] form');
+          if (real && form) {
+            if (realId() !== state.c[0]) driveReal(state.c[0]);
+            var qty = form.querySelector('input[name="quantity"]');
+            if (qty) qty.value = 1;
+            setBusy(atc, true);
+            var done = function () { setBusy(atc, false); };
+            var mo = new MutationObserver(function () {
+              if (!real.classList.contains('loading') && !real.hasAttribute('aria-disabled')) { mo.disconnect(); done(); }
+            });
+            mo.observe(real, { attributes: true, attributeFilter: ['class', 'aria-disabled', 'disabled'] });
+            real.click();
+            setTimeout(function () { mo.disconnect(); done(); }, 6000);
+            return;
+          }
+        }
+        setBusy(atc, true);
+        cartAdd(true).then(function (j) {
+          var drawer = document.querySelector('cart-drawer');
+          if (drawer && typeof drawer.renderContents === 'function') {
+            // multi-line add responses carry items[] instead of a single line's fields; give the drawer the key it expects
+            if (!j.key && j.items && j.items.length) { j.key = j.items[0].key; j.id = j.items[0].id; }
+            drawer.renderContents(j);
+            drawer.classList.remove('is-empty');
+            if (!drawer.classList.contains('active') && typeof drawer.open === 'function') drawer.open();
+          } else {
+            window.location.href = '/cart';
+          }
+        }).catch(function (e) { showError(e.message); }).then(function () { setBusy(atc, false); });
+      }
+
+      function buyNow() {
+        if (blocked()) return;
+        showError('');
+        setBusy(buy, true);
+        cartAdd(false).then(function () { window.location.href = '/checkout'; })
+          .catch(function (e) { showError(e.message); setBusy(buy, false); });
+      }
+
+      atc.addEventListener('click', addToCart);
+      buy.addEventListener('click', buyNow);
+
+      // sticky bar: Two adds both lines; One falls through to the theme's own handler
+      document.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('.sticky-atc__add_button');
+        if (!b || state.mode !== 'two') return;
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        addToCart();
+      }, true);
+
+      render();
+    }
+
+    function boot() {
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tbb]:not([data-tbb-ready])'), init);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+    document.addEventListener('shopify:section:load', boot);
+    if (window.MutationObserver && !window.__tbbObserver) {
+      var t = null;
+      window.__tbbObserver = new MutationObserver(function () { clearTimeout(t); t = setTimeout(boot, 80); });
+      window.__tbbObserver.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  })();
+</script>
