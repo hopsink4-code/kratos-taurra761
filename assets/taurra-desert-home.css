@@ -58,7 +58,7 @@
 #MainContent .icon-bar-card .material-symbols-outlined:not(.taurra-icon-img),
 #MainContent .icons-with-text__icon__icon .material-symbols-outlined:not(.taurra-icon-img) { color: var(--dr-ink) !important; }
 #MainContent .icon-bar-card p, #MainContent .icon-bar-card .rte, #MainContent .icons-with-text__icon__text .rte { color: rgba(31, 20, 16, 0.78) !important; }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   #MainContent :is(.tsd__card, .ttt__card, .icon-bar-card, .icons-with-text__icon-item) { transition: transform 250ms var(--dr-ease), box-shadow 250ms var(--dr-ease); }
   #MainContent :is(.tsd__card, .ttt__card, .icon-bar-card, .icons-with-text__icon-item):hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important; border-color: var(--dr-hair) !important; }
 }

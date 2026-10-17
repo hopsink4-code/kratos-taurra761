@@ -145,7 +145,7 @@
 .product-page-price .main-price { color: var(--dr-ink) !important; }
 .product-page-price s.price-item { color: var(--dr-taupe) !important; }
 .price__badge-sale, .price__badge-sale.color-accent-2 {
-  background: var(--dr-rose) !important; color: var(--dr-ink) !important; border: 0 !important;
+  background: var(--dr-ink) !important; color: var(--dr-surface) !important; border: 0 !important;
   border-radius: 4px !important; font-size: 11.5px; letter-spacing: 0.1em; font-weight: 700;
 }
 .price__badge-sale svg { fill: currentColor; }
@@ -194,8 +194,10 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
   background: rgba(251, 241, 229, 0.34); transform: skewX(-20deg) translateX(0);
   transition: transform 600ms var(--dr-ease); opacity: 0;
 }
-.atc-button:hover::before, .sticky-atc__add_button:hover::before { opacity: 1; transform: skewX(-20deg) translateX(480%); }
-.atc-button:hover, .sticky-atc__add_button:hover { filter: brightness(1.05); }
+@media (hover: hover) and (pointer: fine) {
+  .atc-button:hover::before, .sticky-atc__add_button:hover::before { opacity: 1; transform: skewX(-20deg) translateX(480%); }
+  .atc-button:hover, .sticky-atc__add_button:hover { filter: brightness(1.05); }
+}
 .atc-button:active, .sticky-atc__add_button:active { transform: scale(0.97); transition-duration: 150ms; }
 .atc-button:focus-visible, .sticky-atc__add_button:focus-visible, .taurra-duo__button:focus-visible { outline: 2px solid var(--dr-ink) !important; outline-offset: 3px !important; box-shadow: none !important; }
 .atc-button[disabled]:not(.loading), .atc-button[aria-disabled="true"]:not(.loading) { opacity: 0.4; pointer-events: none; }
@@ -248,7 +250,7 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 .thumbnail-list__item, .product-media-thumb, [class*="thumbnail"] button { transition: transform 150ms var(--dr-ease), opacity 150ms var(--dr-ease); }
 
 /* cards lift on hover (desktop pointers only) */
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .tfr__card, .tug__tile, .trt__step, .trt__tip { transition: transform 250ms var(--dr-ease), box-shadow 250ms var(--dr-ease); }
   .tfr__card:hover, .tug__tile:hover, .trt__step:hover, .trt__tip:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); }
 }
@@ -314,3 +316,32 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 #taurra-contact-cards .tcc-links a, #taurra-contact-cards .tcc-links a span, .track-order-form .center p, #taurra-help-search .hs-empty, #taurra-help-search .hs-empty a, #taurra-email-capture .ec-success {
   font-size: 14.4px !important;
 }
+
+/* ---------- UX audit fixes (2026-10-17) ---------- */
+/* #2 caption contrast: taupe text fails AA at caption sizes (3.12:1 on Sand). Text goes ink 78% (7.93:1); taupe stays for borders and --dr-hair */
+.rating-stars__label, .price-item--regular.main-comapre-price, s.price-item--regular, .quantity__label,
+.tsd__badge, .ttt__badge, .tsd__price-note, .tpr__label, .tfr__verified,
+.product-page-price s.price-item, .sticky-atc s.price-item { color: rgba(31, 20, 16, 0.78) !important; }
+s.taurra-duo__compare, #MainContent .tug__soon { color: rgba(31, 20, 16, 0.72) !important; }
+.jm-review-widget, .jm-review-item { --jm-review-widget-lighter-text-color: #5A4A42; }
+.jm-reviewer-info__details span.jm-text { color: #5A4A42 !important; }
+
+/* #3 mobile fold: benefit grid moves below the buy buttons (mobile copy is the tbg-mobile block) */
+.tbg-mobile { display: none; }
+@media (max-width: 749px) {
+  .product__info-container > .taurra-benefit-grid { display: none; }
+  /* empty Shop Pay installments wrapper (renders no text) costs 39px above the ATC */
+  .product__info-container > div:has(> form.installment) { display: none; }
+  .tbg-mobile { display: block; margin-top: 24px; }
+}
+
+/* #7 header focus ring + skip link */
+.header__menu-item:focus-visible, .header__icon:focus-visible, .header__heading-link:focus-visible { outline: 2px solid var(--dr-ink) !important; outline-offset: 3px !important; box-shadow: none !important; }
+.skip-to-content-link:focus { background: var(--dr-ink) !important; }
+
+/* #8 sticky stepper hit area */
+@media (max-width: 749px) {
+  .sticky-atc quantity-input button, .sticky-atc .sticky-atc__qty-btn { min-width: 40px; min-height: 40px; }
+}
+/* narrow phones: the 40px stepper pushes the ATC to the edge, so the thumbnail steps aside */
+@media (max-width: 380px) { .sticky-atc__image { display: none; } }
