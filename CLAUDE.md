@@ -24,3 +24,11 @@ This is the working copy of the Taurra Shopify store's Shrine Pro theme (store: 
 - After code changes, changes get pushed/synced by @taurra-shop (Admin API or GitHub integration) — commit with clear messages describing WHAT changed and WHY
 - Do not create new git branches; work on the current branch as instructed by the task spec
 - If a requested change conflicts with a Shrine quirk above, flag it in your response instead of forcing it
+
+## SKILL PRECEDENCE (locked Oct 15)
+DESIGN.md (Desert Rose), COMPONENTS.md and MOTION.md are LAW for palette, type, radii, motion tokens.
+Installed skills (tastemaker, frontend-design, ui-ux-pro-max, impeccable, emil-*, make-interfaces-feel-better,
+ux-laws-reviewer) ADVISE on craft and audit only. They must NEVER generate a new palette, swap fonts,
+add gradients, or override these files. tastemaker: use its audit scripts (anti_slop_scan, audit_motion,
+check_contrast, check_component_coherence, extract_palette on reference images) ONLY - never generate_palette,
+never create a style-lock that differs from DESIGN.md. ux-laws-reviewer is read-only: report findings, no edits.
