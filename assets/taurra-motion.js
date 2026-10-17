@@ -118,10 +118,12 @@
   /* Gallery badges (BEST SELLER / 5,000+) show only on the packshot slide; hidden elsewhere.
      Sets data-badge-hidden on .product__media-wrapper, read by base.css. */
   function initBadges() {
-    var wrap = document.querySelector('.product__media-wrapper');
-    var list = wrap && wrap.querySelector('.product__media-list');
-    if (!list) return;
+    var queued = false;
     function sync() {
+      queued = false;
+      var wrap = document.querySelector('.product__media-wrapper');
+      var list = wrap && wrap.querySelector('.product__media-list');
+      if (!list) return;
       var slides = list.querySelectorAll('.product__media-item');
       var box = list.getBoundingClientRect();
       var mid = box.left + box.width / 2;
@@ -133,10 +135,30 @@
       var img = active && active.querySelector('img');
       var src = img ? (img.currentSrc || img.src || '') : '';
       var show = src ? src.indexOf('final-01-hero') !== -1 : (active && slides[1] === active);
-      wrap.setAttribute('data-badge-hidden', show ? 'false' : 'true');
+      var val = show ? 'false' : 'true';
+      if (wrap.getAttribute('data-badge-hidden') !== val) wrap.setAttribute('data-badge-hidden', val);
     }
-    list.addEventListener('scroll', sync, { passive: true });
-    new MutationObserver(sync).observe(list, { attributes: true, attributeFilter: ['class'], subtree: true });
+    function queue() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(sync);
+    }
+    // scroll does not bubble: capture on document survives gallery re-renders
+    document.addEventListener('scroll', function (e) {
+      var t = e.target;
+      if (t && t.classList && t.classList.contains('product__media-list')) queue();
+    }, { capture: true, passive: true });
+    document.addEventListener('click', queue, true);
+    document.addEventListener('shopify:section:load', queue);
+    document.addEventListener('variant:change', queue);
+    document.addEventListener('change', queue, true);
+    window.addEventListener('pageshow', queue);
+    window.addEventListener('load', queue);
+    window.addEventListener('resize', queue);
+    var root = document.querySelector('main') || document.body;
+    new MutationObserver(queue).observe(root, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'src']
+    });
     sync();
   }
 

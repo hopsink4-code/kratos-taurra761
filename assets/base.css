@@ -262,7 +262,7 @@
 }
 
 /* ===== TAURRA: badges only on the first gallery slide ===== */
-.product__media-wrapper[data-badge-hidden="true"] .bestseller-badge-block {
+.product__media-wrapper:not([data-badge-hidden="false"]) .bestseller-badge-block {
   opacity: 0;
   pointer-events: none;
 }
