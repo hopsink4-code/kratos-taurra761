@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
  "sections": {
   "taurra_statsbar": {
@@ -421,6 +430,13 @@
        },
        "blocks": {}
       },
+      "benefit_grid_mobile": {
+       "type": "custom-liquid",
+       "settings": {
+        "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid' %}</div>"
+       },
+       "blocks": {}
+      },
       "taurra_duo": {
        "type": "custom-liquid",
        "settings": {
@@ -628,6 +644,7 @@
       "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
       "quantity_selector_4KXChJ",
       "buy_buttons",
+      "benefit_grid_mobile",
       "taurra_duo",
       "e0a0b690-50df-4ca4-acfd-ce2980696cce",
       "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
@@ -652,7 +669,7 @@
     "pattern_opacity_mode": "low",
     "pattern_opacity_low": 7,
     "pattern_opacity_normal": 80,
-    "display_variant_image_first": false,
+    "display_variant_image_first": true,
     "disable_prepend": true,
     "hide_variants": false,
     "variant_image_filtering": "none",
@@ -681,7 +698,7 @@
     "mobile_media_corner_radius": 0,
     "mobile_spacing_pixels": 0,
     "mobile_arrows_position": "sides",
-    "mobile_pagination": "dots_overlay",
+    "mobile_pagination": "numeric",
     "mobile_thumbnails_position": "hidden",
     "mobile_thumbnails_count": 5,
     "mobile_vertical_thumbnails_width": 22,
