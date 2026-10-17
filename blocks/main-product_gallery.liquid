@@ -37,6 +37,17 @@
 
 <div class="grid__item product__media-wrapper{% if section.settings.media_position == 'right' %} medium-hide large-up-hide{% endif %}{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}">
   {% content_for 'blocks' %}
+  {%- comment -%} Dermatologist badge card (moved from the buy box): sits under the gallery, no copy beyond the logo's own alt. {%- endcomment -%}
+  <div class="taurra-derm-card">
+    <img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png?v=1790826925" alt="Dermatologist Choice — The Polish" width="200" height="52" loading="lazy">
+  </div>
+  <style>
+    /* keeps the absolutely-positioned thumbnail strip sized to the gallery, not to the wrapper that now also holds the card */
+    .product__media-wrapper media-gallery { position: relative; }
+    .taurra-derm-card { display: flex; align-items: center; justify-content: center; margin-top: 15px; padding: 21px 24px; background: var(--dr-card, #FBF1E5); border: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4)); border-radius: 20px; box-shadow: none; }
+    .taurra-derm-card img { display: block; width: 200px; height: auto; object-fit: contain; mix-blend-mode: multiply; }
+    @media (max-width: 749px) { .taurra-derm-card { margin: 15px 15px 9px; padding: 18px 24px; } .taurra-derm-card img { width: 170px; } }
+  </style>
 </div>
 
 {%- if section.settings.media_position == 'right' -%}

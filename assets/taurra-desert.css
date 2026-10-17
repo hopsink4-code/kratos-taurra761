@@ -330,10 +330,12 @@ s.taurra-duo__compare, #MainContent .tug__soon { color: rgba(31, 20, 16, 0.72) !
 .tbg-mobile { display: none; }
 @media (max-width: 749px) {
   .product__info-container > .taurra-benefit-grid { display: none; }
-  /* empty Shop Pay installments wrapper (renders no text) costs 39px above the ATC */
-  .product__info-container > div:has(> form.installment) { display: none; }
   .tbg-mobile { display: block; margin-top: 24px; }
 }
+
+/* Pay-over-time (Shop Pay installments) line removed on all viewports; its wrapper also cost 39px above the ATC on mobile. Checkout/Shop Pay buttons untouched. */
+.product__info-container > div:has(> form.installment),
+.product form.installment { display: none; }
 
 /* #7 header focus ring + skip link */
 .header__menu-item:focus-visible, .header__icon:focus-visible, .header__heading-link:focus-visible { outline: 2px solid var(--dr-ink) !important; outline-offset: 3px !important; box-shadow: none !important; }
