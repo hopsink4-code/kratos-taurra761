@@ -1,8 +1,8 @@
 {% comment %}
-  Taurra unified buy box (one card): "Choose your set" (One / Two, second 50% off), a color picker per scrubber,
-  Add to cart + Buy it now, and the animated benefit icons as the card footer.
+  Taurra unified buy box (open layout, no container): animated benefit icons, live price row, "Choose your set"
+  (One / Two rows, second 50% off), a color picker per scrubber, Add to cart + Buy it now.
   Rendered once by the custom-liquid block "taurra_buybox", straight after the rating / title / bullets blocks, which
-  the stylesheet (taurra-buybox.css) joins into the same card. The theme's own variant picker, quantity selector, price
+  the stylesheet (taurra-buybox.css) lays out in the same open column. The theme's own variant picker, quantity selector, price
   and buy-buttons blocks stay in the DOM (hidden once JS runs, html.tbb-on) so <product-form>, the sticky bar and
   analytics keep working; this block drives the real variant picker for scrubber 1.
 
@@ -34,6 +34,21 @@
 {{ 'taurra-buybox.css' | asset_url | stylesheet_tag }}
 
 <div class="tbb" data-tbb data-currency="{{ cart.currency.symbol }}" data-section="{{ section.id }}">
+  <div class="tbb__foot">
+    {% render 'taurra-benefit-grid', uid: 'f' %}
+  </div>
+
+  {%- assign tbb_has_save = false -%}
+  {%- if tbb_one_compare > tbb_price -%}
+    {%- assign tbb_has_save = true -%}
+    {%- assign tbb_save_pct = tbb_one_compare | minus: tbb_price | times: 100 | divided_by: tbb_one_compare -%}
+  {%- endif -%}
+  <div class="tbb__price" data-tbb-pricerow>
+    <b class="tbb__price-now" data-tbb-total>{{ tbb_price | money }}</b>
+    <s class="tbb__price-was" data-tbb-compare{% unless tbb_has_save %} hidden{% endunless %}>{% if tbb_has_save %}{{ tbb_one_compare | money }}{% endif %}</s>
+    <em class="tbb__price-save" data-tbb-save{% unless tbb_has_save %} hidden{% endunless %}>{% if tbb_has_save %}SAVE {{ tbb_save_pct }}%{% endif %}</em>
+  </div>
+
   <div class="tbb__sec">
     <div class="tbb__lbl" id="tbb-set-lbl-{{ section.id }}">Choose your set</div>
     <div class="tbb__sets" role="radiogroup" aria-labelledby="tbb-set-lbl-{{ section.id }}">
@@ -106,7 +121,7 @@
 
   <div class="tbb__sec tbb__sec--buy">
     <button type="button" class="tbb__atc" data-tbb-atc>
-      <span class="tbb__atc-label">Add to cart &middot; <span data-tbb-total>{{ tbb_price | money }}</span></span>
+      <span class="tbb__atc-label">Add to cart</span>
       <span class="tbb__spin" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle class="tbb__spin-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg></span>
     </button>
     <button type="button" class="tbb__buy" data-tbb-buy>
@@ -117,17 +132,13 @@
     <p class="tbb__ship">Free shipping on every order</p>
   </div>
 
-  <div class="tbb__foot">
-    {% render 'taurra-benefit-grid', uid: 'f' %}
-  </div>
-
   <script type="application/json" data-tbb-data>
     {
       "colorIndex": {{ tbb_color_idx }},
       "discountLive": {{ tbb_discount_live }},
       "variants": [
         {%- for variant in product.variants -%}
-          {"id": {{ variant.id }}, "name": {{ variant.options[tbb_color_idx] | json }}, "price": {{ variant.price }}, "available": {{ variant.available }}}{% unless forloop.last %},{% endunless %}
+          {"id": {{ variant.id }}, "name": {{ variant.options[tbb_color_idx] | json }}, "price": {{ variant.price }}, "compare": {{ variant.compare_at_price | default: 0 }}, "available": {{ variant.available }}}{% unless forloop.last %},{% endunless %}
         {%- endfor -%}
       ]
     }
@@ -224,7 +235,29 @@
         if (sum) sum.textContent = n[0] + ' + ' + n[1];
         var t = money(total());
         $('[data-tbb-total]').textContent = t;
+        renderPrice(two);
         updateSticky(t, n);
+      }
+
+      // price row: One = variant price vs compare-at; Two = total vs the two scrubbers at full price (never hard-coded)
+      function renderPrice(two) {
+        var p = byId[state.c[0]].price, cmp, now = total();
+        if (two) cmp = p + byId[state.c[1]].price;
+        else cmp = byId[state.c[0]].compare;
+        var was = $('[data-tbb-compare]'), save = $('[data-tbb-save]');
+        var show = cmp > now;
+        was.hidden = save.hidden = !show;
+        if (show) {
+          was.textContent = money(cmp);
+          // whole percent, rounded down (never overstated) with 0.05 of tolerance for cent rounding
+          save.textContent = 'SAVE ' + Math.floor((cmp - now) * 100 / cmp + 0.05) + '%';
+        }
+        var one = $('[data-tbb-one-price]'), tw = $('[data-tbb-two-price]');
+        if (one) one.textContent = money(p);
+        if (tw) {
+          var q = byId[state.c[1]].price, hi = Math.max(p, q), lo = Math.min(p, q);
+          tw.textContent = money(data.discountLive ? hi + lo - Math.floor(lo / 2) : p + q);
+        }
       }
 
       function updateSticky(t, n) {

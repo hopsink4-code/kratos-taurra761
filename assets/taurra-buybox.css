@@ -1,6 +1,7 @@
-/* Taurra unified buy box (snippets/taurra-buybox.liquid). Desert Rose tokens, flat, one radius family:
-   card 14px, controls 10px. The card is the rating / title / bullets blocks (segments joined below) plus .tbb.
-   No overflow:hidden on the card so the MOST POPULAR tag can sit on the row edge without clipping.
+/* Taurra unified buy box (snippets/taurra-buybox.liquid), open layout (Option B). Desert Rose tokens, flat, one 10px
+   control radius. No container: the page sand shows through; structure is hairline rules and whitespace only.
+   Order: rating, title, bullets, benefit icons, price row, Choose your set (rows), Color, Add to cart.
+   No overflow:hidden on the set rows or any ancestor so the MOST POPULAR tag never clips.
    Motion: 150-250ms, transform/opacity only; prefers-reduced-motion is fully static. */
 
 .tbb,
@@ -12,48 +13,29 @@ html.tbb-on .main-product__info-container {
   --tbb-rose: var(--dr-rose, #D97B5A);
   --tbb-hair: var(--dr-hair, rgba(158, 123, 110, 0.4));
   --tbb-ease: var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1));
-  --tbb-pad: 24px;
 }
 .tbb { display: none; }
-@media (max-width: 749px) { .tbb, html.tbb-on .main-product__info-container { --tbb-pad: 18px; } }
 html.tbb-on .tbb {
   display: block;
   margin: 0 0 24px;
-  background: var(--tbb-surface);
-  border: 1px solid var(--tbb-hair);
-  border-top: 0;
-  border-radius: 0 0 14px 14px;
   color: var(--tbb-ink);
   font-family: Inter, sans-serif;
-  box-shadow: none;
 }
 
-/* ---------- card segments: existing blocks join the card ---------- */
+/* ---------- rating / title / bullets sit open on the page ---------- */
 html.tbb-on .main-product__info-container > .rating-stars,
 html.tbb-on .main-product__info-container > .product__title,
 html.tbb-on .main-product__info-container > .taurra-buy-bullets {
-  background: var(--tbb-surface);
-  border: 0 solid var(--tbb-hair);
-  border-left-width: 1px;
-  border-right-width: 1px;
   margin: 0 !important;
-  padding-left: var(--tbb-pad) !important;
-  padding-right: var(--tbb-pad) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
 }
-html.tbb-on .main-product__info-container > .rating-stars {
-  width: auto !important;
-  background: var(--tbb-surface) !important;
-  border-top-width: 1px;
-  border-radius: 14px 14px 0 0 !important;
-  padding-top: var(--tbb-pad) !important;
-  padding-bottom: 6px !important;
-  height: auto;
-}
+html.tbb-on .main-product__info-container > .rating-stars { width: auto !important; padding-top: 0 !important; padding-bottom: 6px !important; height: auto; }
 html.tbb-on .main-product__info-container > .product__title { padding-top: 6px !important; padding-bottom: 12px !important; }
 html.tbb-on .main-product__info-container > .product__title > * { margin-top: 0; margin-bottom: 0; }
 html.tbb-on .main-product__info-container > .taurra-buy-bullets { padding-top: 0 !important; padding-bottom: 18px !important; }
 
-/* superseded by the card (kept in the DOM so <product-form>, the sticky bar and analytics keep working) */
+/* superseded by the buy box (kept in the DOM so <product-form>, the sticky bar and analytics keep working) */
 html.tbb-on .main-product__info-container > .product-page-price,
 html.tbb-on .main-product__info-container > variant-selects,
 html.tbb-on .main-product__info-container > .product-form__quantity,
@@ -61,9 +43,19 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   display: none !important;
 }
 
-/* ---------- sections ---------- */
-.tbb__sec { padding: 18px var(--tbb-pad); border-top: 1px solid var(--tbb-hair); }
-.tbb__sec--buy { padding-bottom: var(--tbb-pad); }
+/* ---------- price row ---------- */
+.tbb__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 18px 0; border-top: 1px solid var(--tbb-hair); }
+.tbb__price-now { font-size: 28px; font-weight: 700; line-height: 1.2; }
+.tbb__price-was { font-size: 16px; line-height: 1.2; color: var(--tbb-ink78); }
+.tbb__price-save {
+  align-self: center; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; line-height: 1;
+  background: var(--tbb-ink); color: var(--tbb-surface); padding: 6px 9px; border-radius: 6px;
+}
+.tbb__price [hidden] { display: none; }
+
+/* ---------- rows ---------- */
+.tbb__sec { padding: 18px 0; border-top: 1px solid var(--tbb-hair); }
+.tbb__sec--buy { padding-bottom: 0; }
 .tbb__lbl {
   display: flex; justify-content: space-between; gap: 12px;
   margin: 0 0 9px;
@@ -179,7 +171,7 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 @media (hover: hover) and (pointer: fine) {
   .tbb__atc:hover::before { opacity: 1; transform: skewX(-20deg) translateX(480%); }
   .tbb__atc:hover { filter: brightness(1.05); }
-  .tbb__buy:hover { background: var(--tbb-sand); }
+  .tbb__buy:hover { background: var(--tbb-surface); }
 }
 .tbb__buy {
   height: 50px; margin-top: 9px; border: 1px solid var(--tbb-ink); background: transparent; color: var(--tbb-ink);
@@ -197,16 +189,12 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 .tbb__atc.is-loading .tbb__spin, .tbb__buy.is-loading .tbb__spin { display: flex; }
 .tbb__atc:disabled:not(.is-loading), .tbb__buy:disabled:not(.is-loading) { opacity: 0.4; pointer-events: none; }
 .tbb__error { margin: 12px 0 0; font-size: 14.4px; line-height: 1.4; color: var(--tbb-ink); text-align: center; }
-.tbb__ship { margin: 12px 0 0; font-size: 14.4px; color: var(--tbb-ink78); text-align: center; }
+.tbb__ship { margin: 12px 0 0; font-size: 13.5px; color: var(--tbb-ink78); text-align: center; }
 
-/* ---------- footer strip ---------- */
-.tbb__foot {
-  padding: 18px 15px 15px;
-  border-top: 1px solid var(--tbb-hair);
-  background: var(--tbb-sand);
-  border-radius: 0 0 13px 13px;
-}
-.tbb__foot .taurra-benefit-grid { margin: 0; grid-template-columns: repeat(3, 1fr) !important; column-gap: 6px; }
+/* ---------- benefit icons (3x2, directly under the bullets) ---------- */
+.tbb__foot { padding: 0 0 18px; }
+.tbb__foot .taurra-benefit-grid { margin: 0; grid-template-columns: repeat(3, 1fr) !important; column-gap: 6px; row-gap: 18px; }
+.tbb__foot .taurra-benefit-grid__item { padding: 3px 0; }
 
 /* ---------- sticky bar: Two shows its own summary; stepper replaced by the set choice ---------- */
 html.tbb-on .sticky-atc__quantity,
