@@ -153,6 +153,39 @@
     margin-right: 0.5rem;
     fill: #e5a84b;
   }
+
+  /* Taurra CTA animation: shine sweep on hover + soft idle pulse */
+  .hero-{{ section.id }} .button--primary {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-{{ section.id }} .button--primary::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
+  }
+  .hero-{{ section.id }} .button--primary:hover::after {
+    animation: hero-shine-{{ section.id }} 0.8s ease forwards;
+  }
+  @keyframes hero-shine-{{ section.id }} {
+    to { left: 130%; }
+  }
+  .hero-{{ section.id }} .button--primary {
+    animation: hero-pulse-{{ section.id }} 5s ease-in-out 3s infinite;
+  }
+  @keyframes hero-pulse-{{ section.id }} {
+    0%, 92%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(185, 139, 111, 0); }
+    95% { transform: scale(1.025); box-shadow: 0 6px 22px rgba(185, 139, 111, 0.35); }
+  }
+  @media (prefers-reduced-motion: reduce), (max-width: 749px) {
+    .hero-{{ section.id }} .button--primary { animation: none; }
+  }
+@media (max-width: 749px) { .hero-slide__bg-video, .hero-slide__scrim { display: none !important; } }
 {%- endstyle -%}
 
 <div
@@ -182,7 +215,7 @@
             <div class="splide__slide__container">
               {% liquid
                 assign has_desktop_bg = false
-                if block.settings.desktop_bg_image != blank or block.settings.desktop_bg_video != blank
+                if block.settings.desktop_bg_image != blank or block.settings.desktop_bg_video != blank or block.settings.desktop_bg_video_url != blank
                   assign has_desktop_bg = true
                 endif
                 assign has_mobile_bg = false
@@ -224,11 +257,22 @@
                     {%- liquid
                       if forloop.index == 1
                         assign loading = 'auto'
+                        assign fetchpriority = 'high'
                       else
                         assign loading = 'lazy'
+                        assign fetchpriority = 'auto'
                       endif
                     -%}
-                    {% if block.settings.desktop_bg_video != blank %}
+                    {% if block.settings.desktop_bg_video_url != blank %}
+                      <video
+                        class="hero-slide__bg-video hero-slide--scrim"
+                        autoplay muted loop playsinline preload="metadata"
+                        poster="https://d8j0ntlcm91z4.cloudfront.net/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9/hf_20261003_210729_665cfc80-2f3f-4c9b-9350-22d43e644010.png"
+                        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+                        src="https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/hero-ritual-1080.mp4?v=1791064367"
+                      ></video>
+                        {% if block.settings.desktop_bg_video_url != blank %}<div class="hero-slide__scrim" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(250,247,242,0.85) 0%, rgba(250,247,242,0) 26%);"></div>{% endif %}
+                      {% elsif block.settings.desktop_bg_video != blank %}
                       <internal-video
                         class="internal-video internal-video--playing internal-video--muted"
                         data-autoplay="true"
@@ -272,6 +316,7 @@
                         | image_url: width: 3840
                         | image_tag:
                           loading: loading,
+                          fetchpriority: fetchpriority,
                           width: block.settings.desktop_bg_image.width,
                           height: image_height,
                           sizes: sizes,
@@ -280,7 +325,7 @@
                       }}
                       <div class="hero-slide__overlay{% if has_mobile_bg %} mobile-hidden{% endif %}">&nbsp</div>
                     {% endif %}
-                    {% if has_mobile_bg %}
+                                        {% if has_mobile_bg %}
                       {% if block.settings.mobile_bg_video != blank %}
                         <internal-video
                           class="internal-video internal-video--playing internal-video--muted desktop-hidden"
@@ -325,6 +370,7 @@
                           | image_url: width: 3840
                           | image_tag:
                             loading: loading,
+                            fetchpriority: fetchpriority,
                             width: block.settings.mobile_bg_image.width,
                             height: image_height,
                             sizes: sizes,
@@ -387,7 +433,13 @@
                         {%- endfor -%}
                       </div>
                     {% endif %}
-                    {% unless block.settings.button_label_1 == blank and block.settings.button_label_2 == blank %}
+                    {% comment %} social proof pill: avatars + stars + claim {% endcomment %}
+                      <div class="hero__social" style="display:flex;align-items:center;gap:12px;margin:18px 0 4px;">
+  <span style="display:flex;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-1.jpg?v=1791055963" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-2.jpg?v=1791055964" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-3.jpg?v=1791055966" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;"></span>
+  <span style="color:#ECA3B5;font-size:14px;letter-spacing:2px;line-height:1;">★★★★★</span>
+  <span style="font-size:14px;font-weight:600;color:#26241F;line-height:1.3;">Loved by <strong>5,000+</strong> customers</span>
+</div>
+{% unless block.settings.button_label_1 == blank and block.settings.button_label_2 == blank %}
                       <div class="hero__buttons">
                         {%- if block.settings.button_label_1 != blank -%}
                           <a
@@ -758,6 +810,16 @@
         {
           "type": "header",
           "content": "Desktop background"
+        },
+        {
+          "type": "text",
+          "id": "desktop_bg_video_url",
+          "label": "Desktop background video URL (mp4)"
+        },
+        {
+          "type": "text",
+          "id": "desktop_bg_video_poster_url",
+          "label": "Desktop video poster URL"
         },
         {
           "type": "image_picker",
