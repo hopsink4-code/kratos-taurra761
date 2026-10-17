@@ -150,6 +150,9 @@
     var STORE = 'tbb-set';
     var state = window.__tbbState = window.__tbbState || { mode: null, c: [null, null] };
     try { if (!state.mode) state.mode = sessionStorage.getItem(STORE) === 'two' ? 'two' : 'one'; } catch (e) { if (!state.mode) state.mode = 'one'; }
+    // newest initialized root; document-level handlers always act on it, so theme section
+    // re-renders (which replace the buy box DOM) never leave stale closures running
+    var active = null;
 
     function init(root) {
       if (!root || root.hasAttribute('data-tbb-ready')) return;
@@ -261,7 +264,13 @@
       }
 
       function updateSticky(t, n) {
+        sticky = document.querySelector('sticky-atc') || sticky; // re-render may have replaced the bar
         if (!sticky) return;
+        if (stickySum && !stickySum.isConnected) stickySum = null; // ...and wiped our summary node
+        // the bar's dropdown carries a single variant; in Two mode it could only desync the pair,
+        // so it is disabled and the summary line above it names both chosen colours
+        var sels = sticky.querySelectorAll('select');
+        for (var i = 0; i < sels.length; i++) sels[i].disabled = state.mode === 'two';
         var label = sticky.querySelector('.sticky-atc__label__text');
         if (label) label.textContent = 'Add to cart · ' + t;
         var host = sticky.querySelector('.sticky-atc__price');
@@ -278,11 +287,19 @@
         }
       }
 
+      // while we drive the theme's radio, its section re-render updates the hidden variant id
+      // asynchronously; the sync handler must not read that stale id back into our state
+      var driving = { id: null, until: 0 };
+
       function driveReal(id) {
         var v = byId[id];
         var inputs = document.querySelectorAll('variant-selects input[type="radio"][value="' + v.name.replace(/"/g, '') + '"]');
         var r = inputs[0];
-        if (r && !r.checked) r.click();
+        if (r && !r.checked) {
+          driving.id = Number(id);
+          driving.until = Date.now() + 800;
+          r.click();
+        }
       }
 
       function setMode(m) {
@@ -409,17 +426,44 @@
       atc.addEventListener('click', addToCart);
       buy.addEventListener('click', buyNow);
 
-      // sticky bar: Two adds both lines; One falls through to the theme's own handler
-      document.addEventListener('click', function (e) {
-        var b = e.target.closest && e.target.closest('.sticky-atc__add_button');
-        if (!b || state.mode !== 'two') return;
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        addToCart();
-      }, true);
+      active = { state: state, byId: byId, render: render, driveReal: driveReal, realId: realId, driving: driving, addToCart: addToCart };
 
       render();
     }
+
+    // sticky bar: Two adds both lines; One falls through to the theme's own handler
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.sticky-atc__add_button');
+      if (!b || !active || state.mode !== 'two') return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      active.addToCart();
+    }, true);
+
+    // keep scrubber 1 in step with the real variant picker (gallery thumbs, sticky bar select, URL variant).
+    // Changes WE initiated skip the read-back until the theme's re-render catches up (or 800ms passes),
+    // so the lagging hidden variant id can never overwrite the colour that was just picked; changes that
+    // arrive from anywhere else clear the guard and sync immediately.
+    document.addEventListener('change', function (e) {
+      var d = active && active.driving;
+      if (d && d.id !== null && !(e.target && e.target.closest && e.target.closest('variant-selects'))) d.id = null;
+      setTimeout(function () {
+        if (!active) return;
+        var g = active.driving;
+        if (g.id !== null) {
+          if (active.realId() === g.id) g.id = null;
+          else if (Date.now() < g.until) return;
+          else g.id = null;
+        }
+        var id = active.realId();
+        if (id && active.byId[id] && id !== state.c[0]) {
+          var wasSame = state.c[1] === state.c[0];
+          state.c[0] = id;
+          if (state.mode === 'one' && wasSame) state.c[1] = id;
+          active.render();
+        }
+      }, 60);
+    }, true);
 
     function boot() {
       Array.prototype.forEach.call(document.querySelectorAll('[data-tbb]:not([data-tbb-ready])'), init);
@@ -433,3 +477,4 @@
     }
   })();
 </script>
+
