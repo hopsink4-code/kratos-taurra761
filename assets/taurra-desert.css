@@ -347,3 +347,38 @@ s.taurra-duo__compare, #MainContent .tug__soon { color: rgba(31, 20, 16, 0.72) !
 }
 /* narrow phones: the 40px stepper pushes the ATC to the edge, so the thumbnail steps aside */
 @media (max-width: 380px) { .sticky-atc__image { display: none; } }
+/* ============================================================
+   Mobile PDP: keep Add to Cart above the fold (390x844, cold Meta traffic)
+   - cap media gallery on mobile
+   - hide duplicate benefit bullets (tbb__quick repeats them)
+   - compact buy box, move benefit icon grid below the buy buttons
+   ============================================================ */
+@media (max-width: 749px) {
+  media-gallery .product__media-item { max-height: 210px !important; }
+  media-gallery .product__media-item .product-media-container,
+  media-gallery .product__media-item img { height: 210px !important; max-height: 210px !important; }
+  media-gallery .product__media-item img { object-fit: contain !important; width: 100% !important; }
+
+  .taurra-buy-bullets { display: none !important; }
+
+  .tbb { display: flex !important; flex-direction: column !important; }
+  .tbb__foot { order: 10 !important; margin-top: .5rem !important; }
+  .tbb__match { font-size: .78rem; margin-bottom: .15rem; }
+  .tbb__quick { display: grid !important; grid-template-columns: 1fr 1fr; gap: .15rem .5rem; font-size: .7rem; margin-bottom: .3rem; }
+
+  .taurra-benefit-grid__ico { width: 30px !important; height: 30px !important; }
+  .taurra-benefit-grid__label { font-size: .68rem !important; }
+
+  .tbb__price { font-size: 1.35rem !important; margin: .2rem 0 !important; }
+  .tbb__frame { display: none !important; }
+
+  .tbb__opt { padding: .35rem .6rem !important; min-height: 0 !important; }
+  .tbb__opt--two { padding-top: 22px !important; }
+  .tbb__opt-text, .tbb__opt-price { font-size: .75rem !important; line-height: 1.15 !important; }
+  .tbb__lbl { margin-bottom: .2rem !important; font-size: .72rem !important; }
+  .tbb__sw .tbb__swatch, .tbb__sw label, .tbb__sw button { width: 30px !important; height: 30px !important; }
+
+  .tbb__sec { margin-bottom: .15rem !important; padding: 0 !important; }
+  .tbb__sec--buy { margin-top: .1rem !important; padding-top: 0 !important; }
+  .tbb__atc { margin: 0 !important; }
+}
