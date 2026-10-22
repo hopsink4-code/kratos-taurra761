@@ -55,18 +55,6 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 }
 .tbb__price [hidden] { display: none; }
 
-/* ---------- price framing (variant-independent copy under the live price row) ---------- */
-.tbb__frame { padding: 0 0 15px; }
-.tbb__frame-head {
-  margin: 0 0 6px;
-  font-family: var(--tbb-display);
-  font-size: 21px;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--tbb-ink);
-}
-.tbb__frame-sub { margin: 0; font-size: 14.4px; line-height: 1.45; color: var(--tbb-ink78); }
-
 /* ---------- rows ---------- */
 .tbb__sec { padding: 18px 0; border-top: 1px solid var(--tbb-hair); }
 .tbb__sec--buy { padding-bottom: 0; }
@@ -221,8 +209,6 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   .tbb { margin: 0 0 21px; }
   .tbb__foot { padding-bottom: 12px; }
   .tbb__price { padding: 12px 0; }
-  .tbb__frame { padding-bottom: 12px; }
-  .tbb__frame-head { font-size: 19px; }
   .tbb__sec { padding: 12px 0; }
   .tbb__sets { gap: 12px; }
   .tbb__opt { padding: 12px; }
