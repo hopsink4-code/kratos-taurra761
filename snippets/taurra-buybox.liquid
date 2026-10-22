@@ -22,7 +22,7 @@
   if tbb_discount_live
     assign tbb_two_price = tbb_two_price | minus: tbb_half
   endif
-  assign tbb_two_compare = tbb_price | times: 2
+  assign tbb_two_compare = tbb_first.compare_at_price | times: 2
   assign tbb_one_compare = tbb_first.compare_at_price
   assign tbb_color_idx = 0
   for option in product.options_with_values
@@ -250,7 +250,7 @@
       // price row: One = variant price vs compare-at; Two = total vs the two scrubbers at full price (never hard-coded)
       function renderPrice(two) {
         var p = byId[state.c[0]].price, cmp, now = total();
-        if (two) cmp = p + byId[state.c[1]].price;
+        if (two) cmp = (byId[state.c[0]].compare || p) + (byId[state.c[1]].compare || byId[state.c[1]].price);
         else cmp = byId[state.c[0]].compare;
         var was = $('[data-tbb-compare]'), save = $('[data-tbb-save]');
         var show = cmp > now;
