@@ -35,14 +35,6 @@
 {{ 'taurra-buybox.css' | asset_url | stylesheet_tag }}
 
 <div class="tbb" data-tbb data-currency="{{ cart.currency.symbol }}" data-section="{{ section.id }}">
-  <p class="tbb__match">Gentle on skin. Tough on grime.</p>
-  <ul class="tbb__quick">
-    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Doesn't hold odor</span></li>
-    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Dries in seconds</span></li>
-    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>No bacteria build-up</span></li>
-    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Gentle exfoliation</span></li>
-  </ul>
-
   <div class="tbb__foot">
     {% render 'taurra-benefit-grid', uid: 'f' %}
   </div>
