@@ -1,6 +1,7 @@
 {% comment %}
-  Taurra unified buy box (open layout, no container): animated benefit icons, live price row, "Choose your set"
-  (One / Two rows, second 50% off), a color picker per scrubber, Add to cart + Buy it now.
+  Taurra unified buy box (open layout, no container): message-match line + quick bullets, animated benefit icons,
+  live price row + price framing, "Choose your set" (One / Two rows, second 50% off), a color picker per scrubber,
+  Add to cart + Buy it now + 30-day guarantee line.
   Rendered once by the custom-liquid block "taurra_buybox", straight after the rating / title / bullets blocks, which
   the stylesheet (taurra-buybox.css) lays out in the same open column. The theme's own variant picker, quantity selector, price
   and buy-buttons blocks stay in the DOM (hidden once JS runs, html.tbb-on) so <product-form>, the sticky bar and
@@ -34,6 +35,14 @@
 {{ 'taurra-buybox.css' | asset_url | stylesheet_tag }}
 
 <div class="tbb" data-tbb data-currency="{{ cart.currency.symbol }}" data-section="{{ section.id }}">
+  <p class="tbb__match">Gentle on skin. Tough on grime.</p>
+  <ul class="tbb__quick">
+    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Doesn't hold odor</span></li>
+    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Dries in seconds</span></li>
+    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>No bacteria build-up</span></li>
+    <li><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg><span>Gentle exfoliation</span></li>
+  </ul>
+
   <div class="tbb__foot">
     {% render 'taurra-benefit-grid', uid: 'f' %}
   </div>
@@ -47,6 +56,11 @@
     <b class="tbb__price-now" data-tbb-total>{{ tbb_price | money }}</b>
     <s class="tbb__price-was" data-tbb-compare{% unless tbb_has_save %} hidden{% endunless %}>{% if tbb_has_save %}{{ tbb_one_compare | money }}{% endif %}</s>
     <em class="tbb__price-save" data-tbb-save{% unless tbb_has_save %} hidden{% endunless %}>{% if tbb_has_save %}SAVE {{ tbb_save_pct }}%{% endif %}</em>
+  </div>
+
+  <div class="tbb__frame">
+    <p class="tbb__frame-head">The last body scrubber you’ll buy</p>
+    <p class="tbb__frame-sub">Replaces ~12 loofahs a year ($48+) — pays for itself in months.</p>
   </div>
 
   <div class="tbb__sec">
@@ -129,6 +143,10 @@
       <span class="tbb__spin" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle class="tbb__spin-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg></span>
     </button>
     <p class="tbb__error" role="alert" data-tbb-error hidden></p>
+    <p class="tbb__guarantee">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></svg>
+      <span>30-Day Money-Back Guarantee — Try It, Love It or Return It.</span>
+    </p>
     <p class="tbb__ship">Free shipping on every order</p>
   </div>
 

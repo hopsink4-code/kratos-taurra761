@@ -1,6 +1,7 @@
 /* Taurra unified buy box (snippets/taurra-buybox.liquid), open layout (Option B). Desert Rose tokens, flat, one 10px
    control radius. No container: the page sand shows through; structure is hairline rules and whitespace only.
-   Order: rating, title, bullets, benefit icons, price row, Choose your set (rows), Color, Add to cart.
+   Order: rating, title, bullets, message match + quick bullets, benefit icons, price row, price framing,
+   Choose your set (rows), Color, Add to cart, guarantee, free shipping.
    No overflow:hidden on the set rows or any ancestor so the MOST POPULAR tag never clips.
    Motion: 150-250ms, transform/opacity only; prefers-reduced-motion is fully static. */
 
@@ -12,6 +13,7 @@ html.tbb-on .main-product__info-container {
   --tbb-sand: var(--dr-sand, #F5E6D8);
   --tbb-rose: var(--dr-rose, #D97B5A);
   --tbb-hair: var(--dr-hair, rgba(158, 123, 110, 0.4));
+  --tbb-display: var(--dr-display, Georgia, serif);
   --tbb-ease: var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1));
 }
 .tbb { display: none; }
@@ -43,6 +45,29 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   display: none !important;
 }
 
+/* ---------- message match + quick bullets (mobile scannability) ---------- */
+.tbb__match {
+  margin: 0 0 9px;
+  font-family: var(--tbb-display);
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--tbb-ink);
+}
+.tbb__quick {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.tbb__quick li {
+  display: flex; align-items: flex-start; gap: 6px;
+  font-size: 14.4px; line-height: 1.4; color: var(--tbb-ink78);
+}
+.tbb__quick svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--tbb-ink78); }
+
 /* ---------- price row ---------- */
 .tbb__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 18px 0; border-top: 1px solid var(--tbb-hair); }
 .tbb__price-now { font-size: 28px; font-weight: 700; line-height: 1.2; }
@@ -52,6 +77,18 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   background: var(--tbb-ink); color: var(--tbb-surface); padding: 6px 9px; border-radius: 6px;
 }
 .tbb__price [hidden] { display: none; }
+
+/* ---------- price framing (variant-independent copy under the live price row) ---------- */
+.tbb__frame { padding: 0 0 15px; }
+.tbb__frame-head {
+  margin: 0 0 6px;
+  font-family: var(--tbb-display);
+  font-size: 21px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--tbb-ink);
+}
+.tbb__frame-sub { margin: 0; font-size: 14.4px; line-height: 1.45; color: var(--tbb-ink78); }
 
 /* ---------- rows ---------- */
 .tbb__sec { padding: 18px 0; border-top: 1px solid var(--tbb-hair); }
@@ -189,12 +226,32 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 .tbb__atc.is-loading .tbb__spin, .tbb__buy.is-loading .tbb__spin { display: flex; }
 .tbb__atc:disabled:not(.is-loading), .tbb__buy:disabled:not(.is-loading) { opacity: 0.4; pointer-events: none; }
 .tbb__error { margin: 12px 0 0; font-size: 14.4px; line-height: 1.4; color: var(--tbb-ink); text-align: center; }
-.tbb__ship { margin: 12px 0 0; font-size: 13.5px; color: var(--tbb-ink78); text-align: center; }
+.tbb__guarantee {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 12px 0 0;
+  font-size: 13px; line-height: 1.4; color: var(--tbb-ink78); text-align: center;
+}
+.tbb__guarantee svg { flex: none; width: 16px; height: 16px; color: var(--tbb-ink78); }
+.tbb__ship { margin: 6px 0 0; font-size: 13.5px; color: var(--tbb-ink78); text-align: center; }
 
 /* ---------- benefit icons (3x2, directly under the bullets) ---------- */
 .tbb__foot { padding: 0 0 18px; }
 .tbb__foot .taurra-benefit-grid { margin: 0; grid-template-columns: repeat(3, 1fr) !important; column-gap: 6px; row-gap: 18px; }
 .tbb__foot .taurra-benefit-grid__item { padding: 3px 0; }
+
+/* ---------- mobile: tighten vertical rhythm (margin steps of 3) to lift Add to cart toward the fold ---------- */
+@media screen and (max-width: 749px) {
+  .tbb { margin: 0 0 21px; }
+  .tbb__match { font-size: 18px; }
+  .tbb__quick { gap: 3px 9px; margin-bottom: 3px; }
+  .tbb__foot { padding-bottom: 12px; }
+  .tbb__price { padding: 12px 0; }
+  .tbb__frame { padding-bottom: 12px; }
+  .tbb__frame-head { font-size: 19px; }
+  .tbb__sec { padding: 12px 0; }
+  .tbb__sets { gap: 12px; }
+  .tbb__opt { padding: 12px; }
+}
 
 /* ---------- sticky bar: Two shows its own summary; stepper replaced by the set choice ---------- */
 html.tbb-on .sticky-atc__quantity,
