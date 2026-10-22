@@ -45,29 +45,6 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   display: none !important;
 }
 
-/* ---------- message match + quick bullets (mobile scannability) ---------- */
-.tbb__match {
-  margin: 0 0 9px;
-  font-family: var(--tbb-display);
-  font-size: 20px;
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  color: var(--tbb-ink);
-}
-.tbb__quick {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 6px 12px;
-  margin: 0 0 6px;
-  padding: 0;
-  list-style: none;
-}
-.tbb__quick li {
-  display: flex; align-items: flex-start; gap: 6px;
-  font-size: 14.4px; line-height: 1.4; color: var(--tbb-ink78);
-}
-.tbb__quick svg { flex: none; width: 14px; height: 14px; margin-top: 3px; color: var(--tbb-ink78); }
-
 /* ---------- price row ---------- */
 .tbb__price { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; padding: 18px 0; border-top: 1px solid var(--tbb-hair); }
 .tbb__price-now { font-size: 28px; font-weight: 700; line-height: 1.2; }
@@ -242,8 +219,6 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 /* ---------- mobile: tighten vertical rhythm (margin steps of 3) to lift Add to cart toward the fold ---------- */
 @media screen and (max-width: 749px) {
   .tbb { margin: 0 0 21px; }
-  .tbb__match { font-size: 18px; }
-  .tbb__quick { gap: 3px 9px; margin-bottom: 3px; }
   .tbb__foot { padding-bottom: 12px; }
   .tbb__price { padding: 12px 0; }
   .tbb__frame { padding-bottom: 12px; }
