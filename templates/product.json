@@ -1191,6 +1191,7 @@
   },
   "order": [
     "main",
+    "ugc_marquee",
     "taurra_problem",
     "taurra_statsbar",
     "taurra_hotspot",
@@ -1200,7 +1201,6 @@
     "taurra_ritual",
     "taurra_cmp_pro",
     "taurra_moneyback",
-    "ugc_marquee",
     "judgeme_reviews",
     "related-products"
   ]
