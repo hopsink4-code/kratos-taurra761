@@ -514,7 +514,8 @@
                 "margin_top": 24,
                 "margin_bottom": 24
               },
-              "blocks": {}
+              "blocks": {},
+              "disabled": true
             },
             "acc_details": {
               "type": "collapsible-row",
@@ -540,7 +541,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p><strong>Material:</strong> soft-touch silicone</p><p><strong>Dimensions:</strong> oval, palm-sized with built-in hanging hook</p><p><strong>Care:</strong> rinse and hang after use. Dishwasher safe for deep cleans.</p><p><strong>Colors:</strong> Black, Gray, Pink</p><p><strong>Skin-friendly:</strong> Gentle enough for sensitive skin, eczema, keratosis pilaris and bacne.</p>"
+                "content": "<p>Gentle exfoliation that actually stays clean. The Polish is a soft silicone body scrubber that lifts away dry skin without the bacteria problem of a loofah.</p><ul><li><strong>Gentle on skin, tough on dryness</strong> &mdash; soft silicone bristles polish without scratching</li><li><strong>Anti-mold by design</strong> &mdash; silicone doesn&#39;t trap moisture or bacteria the way loofahs do</li><li><strong>Rinses clean in seconds</strong> &mdash; no scrubbing the scrubber</li><li><strong>Hangs to dry</strong> &mdash; built-in hook for the shower wall</li><li><strong>Works with any wash</strong> &mdash; body wash, soap, or exfoliating scrubs</li></ul><p><strong>Material:</strong> soft-touch silicone</p><p><strong>Dimensions:</strong> oval, palm-sized with built-in hanging hook</p><p><strong>Care:</strong> rinse and hang after use. Dishwasher safe for deep cleans.</p><p><strong>Colors:</strong> Black, Gray, Pink</p><p><strong>Skin-friendly:</strong> Gentle enough for sensitive skin, eczema, keratosis pilaris and bacne.</p>"
               },
               "blocks": {}
             },
@@ -968,11 +969,11 @@
       "settings": {
         "label": "THE PROBLEM",
         "heading": "Your loofah is alive.",
-        "text": "Loofahs trap moisture, dead skin, and bacteria in their fibers. In 24 hours a damp loofah can start growing mold. The Polish is non-porous silicone — nothing gets in, nothing grows. Rinse it, hang it, done.",
-        "stat_1_value": "72H",
-        "stat_1_text": "first mold growth on a damp loofah",
-        "stat_2_value": "30X",
-        "stat_2_text": "bacteria vs fresh silicone",
+        "text": "Loofah fibers hold onto water long after you step out. The Polish is non-porous silicone, so nothing soaks in. Rinse it, hang it, done.",
+        "stat_1_value": "0",
+        "stat_1_text": "pores to soak up water",
+        "stat_2_value": "100%",
+        "stat_2_text": "premium silicone, BPA-free",
         "stat_3_value": "60S",
         "stat_3_text": "to rinse The Polish clean",
         "padding_top": 48,
@@ -1175,6 +1176,17 @@
         "padding_bottom": 60,
         "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/orbit_pdp_poster.jpg?v=1792251694"
       }
+    },
+    "ugc_marquee": {
+      "type": "ugc-marquee",
+      "settings": {
+        "heading": "In the shower, every day",
+        "image_urls": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-01-bralette-arm.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-02-towel-shoulder.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-03-closeup-suds.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-04-bikini-chest.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-05-green-tile-hand.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-06-outdoor-shower.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-07-wooden-shelf.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-08-marble-vanity.jpg?v=1793023938",
+        "image_alt": "Taurra Polish silicone body scrubber in use — lifestyle photo",
+        "loop_seconds": 70,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
     }
   },
   "order": [
@@ -1188,6 +1200,7 @@
     "taurra_ritual",
     "taurra_cmp_pro",
     "taurra_moneyback",
+    "ugc_marquee",
     "judgeme_reviews",
     "related-products"
   ]

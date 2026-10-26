@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;700&display=swap");
+/* Taurra — UGC marquee (Desert Rose). Flat and matte: the only gradient is the edge-fade mask. */
+
+.tmq {
+  --tmq-sand: #F5E6D8;
+  --tmq-ink: #1F1410;
+  --tmq-hair: rgba(158, 123, 110, 0.4);
+  --tmq-card-w: 220px;
+  --tmq-gap: 16px;
+  --tmq-radius: 20px;
+  --tmq-speed: 70s;
+  background-color: var(--tmq-sand);
+  color: var(--tmq-ink);
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  overflow: hidden;
+  overflow: clip;
+}
+
+.tmq__inner {
+  padding-top: var(--tmq-pt);
+  padding-bottom: var(--tmq-pb);
+}
+
+.tmq__heading {
+  margin: 0 0 30px;
+  padding: 0 20px;
+  text-align: center;
+  font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.16;
+  color: var(--tmq-ink);
+}
+
+.tmq__viewport {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.tmq__track {
+  display: flex;
+  width: max-content;
+  animation: tmq-drift var(--tmq-speed) linear infinite;
+  will-change: transform;
+}
+
+.tmq__viewport:hover .tmq__track,
+.tmq__viewport:active .tmq__track,
+.tmq__viewport:focus-within .tmq__track {
+  animation-play-state: paused;
+}
+
+.tmq__set {
+  display: flex;
+  gap: var(--tmq-gap);
+  padding-right: var(--tmq-gap);
+  margin: 0;
+  list-style: none;
+}
+
+.tmq__card {
+  flex: 0 0 var(--tmq-card-w);
+  width: var(--tmq-card-w);
+  aspect-ratio: 3 / 4;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--tmq-hair);
+  border-radius: var(--tmq-radius);
+  background-color: var(--tmq-sand);
+}
+
+.tmq__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 750px) {
+  .tmq { --tmq-card-w: 300px; }
+}
+
+@keyframes tmq-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tmq__viewport {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .tmq__track { animation: none; }
+  .tmq__set--dup { display: none; }
+}

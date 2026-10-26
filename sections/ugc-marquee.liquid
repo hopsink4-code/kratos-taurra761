@@ -1,0 +1,111 @@
+{%- comment -%}
+  Taurra UGC marquee — slow auto-drifting strip of lifestyle images.
+  Image list = one URL per line (setting "Image URLs"). The set is rendered twice
+  so the track can loop seamlessly (translateX 0 to -50%). The copy is aria-hidden.
+  Reduced motion: no drift, the first set becomes a horizontally scrollable row.
+{%- endcomment -%}
+
+{{ 'taurra-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign tmq_urls = section.settings.image_urls | newline_to_br | strip_newlines | split: '<br />'
+  assign tmq_alt = section.settings.image_alt
+-%}
+
+<div
+  class="tmq tmq--{{ section.id }}"
+  style="--tmq-pt: {{ section.settings.padding_top }}px; --tmq-pb: {{ section.settings.padding_bottom }}px; --tmq-speed: {{ section.settings.loop_seconds }}s;"
+>
+  <div class="tmq__inner">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="tmq__heading">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    <div class="tmq__viewport">
+      <div class="tmq__track">
+        {%- for pass in (1..2) -%}
+          <ul class="tmq__set{% if pass == 2 %} tmq__set--dup{% endif %}"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+            {%- for raw in tmq_urls -%}
+              {%- assign url = raw | strip -%}
+              {%- if url != blank -%}
+                <li class="tmq__card">
+                  <img
+                    src="{{ url }}"
+                    alt="{% if pass == 1 %}{{ tmq_alt | escape }}{% endif %}"
+                    width="300"
+                    height="400"
+                    {% if pass == 1 and forloop.index <= 2 %}loading="eager"{% else %}loading="lazy"{% endif %}
+                    decoding="async"
+                  >
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "UGC marquee",
+  "tag": "section",
+  "class": "section-ugc-marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "In the shower, every day"
+    },
+    {
+      "type": "textarea",
+      "id": "image_urls",
+      "label": "Image URLs (one per line)",
+      "info": "Paste CDN image URLs from Content > Files, one per line."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Taurra Polish silicone body scrubber in use — lifestyle photo"
+    },
+    {
+      "type": "range",
+      "id": "loop_seconds",
+      "min": 40,
+      "max": 120,
+      "step": 10,
+      "unit": "s",
+      "label": "Seconds per loop",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 96,
+      "step": 3,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 96,
+      "step": 3,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "UGC marquee"
+    }
+  ]
+}
+{% endschema %}
