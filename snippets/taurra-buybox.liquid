@@ -25,6 +25,7 @@
   assign tbb_two_compare = tbb_first.compare_at_price | times: 2
   assign tbb_one_compare = tbb_first.compare_at_price
   assign tbb_color_idx = 0
+  assign tbb_wallet_form_id = 'tbb-wallet-form-' | append: section.id
   for option in product.options_with_values
     if option.name == 'Color' or option.name == 'Colour'
       assign tbb_color_idx = forloop.index0
@@ -129,12 +130,27 @@
       <span class="tbb__atc-label">Buy it now</span>
       <span class="tbb__spin" aria-hidden="true"><svg viewBox="0 0 66 66" focusable="false"><circle class="tbb__spin-path" fill="none" stroke-width="6" cx="33" cy="33" r="30"></circle></svg></span>
     </button>
+    {%- comment -%} Express checkout: a dedicated product form so the dynamic checkout button renders for the selected variant (One set only; Two keeps the custom flow). {%- endcomment -%}
+    <div class="tbb__wallet" data-tbb-wallet>
+      {%- form 'product', product, id: tbb_wallet_form_id, class: 'tbb__wallet-form' -%}
+        <input type="hidden" name="id" value="{{ tbb_first.id }}" data-tbb-wallet-id>
+        <input type="hidden" name="quantity" value="1">
+        {{ form | payment_button }}
+      {%- endform -%}
+    </div>
     <p class="tbb__error" role="alert" data-tbb-error hidden></p>
     <p class="tbb__guarantee">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></svg>
       <span>30-Day Money-Back Guarantee — Try It, Love It or Return It.</span>
     </p>
     <p class="tbb__ship">Free shipping on every order</p>
+    {%- if shop.enabled_payment_types.size > 0 -%}
+      <ul class="tbb__pay list-payment" role="list" aria-label="Accepted payment methods">
+        {%- for type in shop.enabled_payment_types -%}
+          <li class="tbb__pay-item">{{ type | payment_type_svg_tag: class: 'tbb__pay-icon' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
   </div>
 
   <script type="application/json" data-tbb-data>
@@ -244,7 +260,20 @@
         var t = money(total());
         $('[data-tbb-total]').textContent = t;
         renderPrice(two);
+        syncWallet(two);
         updateSticky(t, n);
+      }
+
+      // wallet button binds to the hidden form's variant id: keep it on scrubber 1, hide it for Two (custom cart flow)
+      function syncWallet(two) {
+        var w = $('[data-tbb-wallet]');
+        if (!w) return;
+        w.hidden = two;
+        var idEl = w.querySelector('[data-tbb-wallet-id]');
+        if (idEl && idEl.value !== String(state.c[0])) {
+          idEl.value = String(state.c[0]);
+          idEl.dispatchEvent(new Event('change', { bubbles: true }));
+        }
       }
 
       // price row: One = variant price vs compare-at; Two = total vs the two scrubbers at full price (never hard-coded)
