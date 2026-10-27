@@ -3,8 +3,7 @@
   Desert Rose tokens (DESIGN.md / COMPONENTS.md / MOTION.md). Left: the 12s
   looping orbit clip in a hairline-bordered 20px card. Right: four numbered
   features that highlight in turn from video.currentTime (a quarter of the
-  loop each). Hover/tap on a feature seeks the clip to its data-tor-start
-  (seconds on the 12s loop) and holds briefly. The clip autoplays only while in view; under reduced motion it
+  loop each). The feature list never touches playback. The clip autoplays only while in view; under reduced motion it
   stays on the poster with item 1 active. No overlay dots on the video.
   Classes are prefixed with the section id so instances cannot clash.
 {%- endcomment -%}
@@ -88,7 +87,7 @@
       </div>
       <ol class="{{ tor_p }}-list {{ tor_p }}-reveal">
         {%- for block in section.blocks -%}
-          <li class="{{ tor_p }}-item{% if forloop.first %} is-active{% endif %}" tabindex="0" data-tor-item data-tor-start="{{ forloop.index0 | times: 12.0 | divided_by: section.blocks.size | round: 2 }}" {{ block.shopify_attributes }}>
+          <li class="{{ tor_p }}-item{% if forloop.first %} is-active{% endif %}" data-tor-item {{ block.shopify_attributes }}>
             <span class="{{ tor_p }}-num" aria-hidden="true">{{ forloop.index }}</span>
             <span>
               <span class="{{ tor_p }}-title">{{ block.settings.title | escape }}</span>
@@ -110,10 +109,7 @@
     var items = root.querySelectorAll('[data-tor-item]');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var fill = root.querySelector('[data-tor-fill]');
-    var LOOP = 12;
     var current = 0;
-    var inView = false;
-    var holdTimer = null;
     var lastP = 0;
 
     function setActive(i) {
@@ -144,7 +140,6 @@
         near.observe(video);
         new IntersectionObserver(function (entries) {
           var e = entries[entries.length - 1];
-          inView = e.isIntersecting;
           if (e.isIntersecting) {
             var p = video.play();
             if (p && p.catch) p.catch(function () {});
@@ -155,36 +150,6 @@
       }
     }
 
-    function seekTo(i) {
-      var el = items[i];
-      if (!el) return;
-      clearTimeout(holdTimer);
-      setActive(i);
-      if (!video || reduce || !video.pause) return;
-      var d = video.duration;
-      var t = parseFloat(el.getAttribute('data-tor-start'));
-      if (isNaN(t)) return;
-      if (d) t = (t / LOOP) * d;
-      if (video.readyState === 0) { video.preload = 'metadata'; video.load(); }
-      try { video.currentTime = t + 0.05; } catch (err) { return; }
-      video.pause();
-      holdTimer = setTimeout(function () {
-        if (inView) {
-          var p = video.play();
-          if (p && p.catch) p.catch(function () {});
-        }
-      }, 1500);
-    }
-    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
-    for (var n = 0; n < items.length; n++) {
-      (function (idx) {
-        items[idx].addEventListener('click', function () { seekTo(idx); });
-        items[idx].addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); seekTo(idx); }
-        });
-        if (canHover) items[idx].addEventListener('mouseenter', function () { seekTo(idx); });
-      })(n);
-    }
 
     root.classList.add(P + '-anim');
     var targets = root.querySelectorAll('.' + P + '-reveal');
