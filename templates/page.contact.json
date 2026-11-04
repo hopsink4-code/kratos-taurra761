@@ -1,75 +1,74 @@
 {
- "sections": {
-  "contact_hero": {
-   "type": "custom-liquid",
-   "settings": {
-    "visibility": "always-display",
-    "custom_liquid": "\n<div id=\"taurra-contact-hero\">\n  <p class=\"tch-eyebrow\"><span class=\"tch-dot\" aria-hidden=\"true\"></span>TAURRA CARE</p>\n  <h1 class=\"tch-title\">Hi — how can we <em>help you glow?</em></h1>\n  <p class=\"tch-sub\">Get answers to common questions, track your order, or reach our team directly — we're here for you.</p>\n  <a class=\"tch-btn\" href=\"#contact-form\">Message us<span aria-hidden=\"true\"> →</span></a>\n  <p class=\"tch-note\"><span class=\"tch-dot\" aria-hidden=\"true\"></span><span>Real humans on the team — we usually reply within <strong>one business day</strong>.</span></p>\n</div>\n",
-    "color_scheme": "background-1",
-    "padding_top": 0,
-    "padding_bottom": 0
-   }
+  "sections": {
+    "taurra_contact": {
+      "type": "taurra-contact",
+      "blocks": {
+        "link_shipping": {
+          "type": "link",
+          "settings": {
+            "label": "Shipping and delivery",
+            "url": "/pages/shipping"
+          }
+        },
+        "link_returns": {
+          "type": "link",
+          "settings": {
+            "label": "Returns and the 30-day guarantee",
+            "url": "/pages/returns"
+          }
+        },
+        "link_refund": {
+          "type": "link",
+          "settings": {
+            "label": "Refund policy",
+            "url": "/policies/refund-policy"
+          }
+        },
+        "proof_guarantee": {
+          "type": "proof",
+          "settings": {
+            "icon": "shield",
+            "text": "30-day money-back guarantee"
+          }
+        },
+        "proof_shipping": {
+          "type": "proof",
+          "settings": {
+            "icon": "truck",
+            "text": "Free shipping on every order"
+          }
+        }
+      },
+      "block_order": [
+        "link_shipping",
+        "link_returns",
+        "link_refund",
+        "proof_guarantee",
+        "proof_shipping"
+      ],
+      "settings": {
+        "kicker": "Contact",
+        "heading": "Talk to a human.",
+        "subheading": "Questions, order help, or wholesale. We read every message.",
+        "direct_label": "Write to us",
+        "email": "estystore25@gmail.com",
+        "location": "Calgary, Alberta, Canada",
+        "promise": "We reply within 1 business day.",
+        "help_label": "Help yourself",
+        "help_note": "Tracking a parcel? The link is in your shipping confirmation email.",
+        "form_title": "Send a message",
+        "topics": "Order help\nProduct question\nWholesale\nSomething else",
+        "button_label": "Send message",
+        "fine_print": "Your details are only used to reply to you.",
+        "success_title": "Message sent.",
+        "success_text": "Thank you. We reply by email within 1 business day.",
+        "again_label": "Send another message",
+        "padding_top": 72,
+        "padding_bottom": 96
+      }
+    }
   },
-  "contact_form": {
-   "type": "custom-liquid",
-   "settings": {
-    "visibility": "always-display",
-    "custom_liquid": "\n<div id=\"taurra-contact-cards\">\n  <div class=\"tcc-grid\">\n    <div class=\"tcc-card\" id=\"contact-form\">\n      <div class=\"tcc-card-head\">\n        <span class=\"tcc-card-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z\"/></svg></span>\n        <h2 class=\"tcc-card-title\">Send a message</h2>\n      </div>\n      <p class=\"tcc-card-intro\">Tell us what's up and we'll reply by email, usually within one business day.</p>\n      {% form 'contact', class: 'tcc-form' %}\n        {%- if form.posted_successfully? -%}\n          <p class=\"tcc-status tcc-status--ok\" role=\"status\" tabindex=\"-1\">Message received — we'll reply by email within one business day.</p>\n        {%- elsif form.errors -%}\n          <div class=\"tcc-status tcc-status--err\" role=\"alert\">\n            <p>{{ 'templates.contact.form.error_heading' | t }}</p>\n            <ul>\n              {%- for field in form.errors -%}\n                <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>\n              {%- endfor -%}\n            </ul>\n          </div>\n        {%- endif -%}\n        <div class=\"tcc-row\">\n          <div class=\"tcc-field\">\n            <input type=\"text\" id=\"TaurraContactForm-name\" name=\"contact[Name]\" placeholder=\" \" autocomplete=\"name\" value=\"{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}\">\n            <label class=\"tcc-label\" for=\"TaurraContactForm-name\">Full name</label>\n          </div>\n          <div class=\"tcc-field\">\n            <input type=\"email\" id=\"TaurraContactForm-email\" name=\"contact[email]\" placeholder=\" \" autocomplete=\"email\" autocapitalize=\"off\" spellcheck=\"false\" aria-required=\"true\" required value=\"{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}\">\n            <label class=\"tcc-label\" for=\"TaurraContactForm-email\">Email</label>\n          </div>\n        </div>\n        <div class=\"tcc-field\">\n            <input type=\"text\" id=\"TaurraContactForm-subject\" name=\"contact[Subject]\" placeholder=\" \" aria-required=\"true\" required>\n            <label class=\"tcc-label\" for=\"TaurraContactForm-subject\">Subject</label>\n          </div>\n        <div class=\"tcc-field\">\n            <input type=\"text\" id=\"TaurraContactForm-order\" name=\"contact[Order number]\" placeholder=\" \">\n            <label class=\"tcc-label\" for=\"TaurraContactForm-order\">Order number (optional)</label>\n          </div>\n        <div class=\"tcc-field\">\n            <textarea id=\"TaurraContactForm-body\" name=\"contact[How can we help?]\" rows=\"5\" placeholder=\" \" aria-required=\"true\" required></textarea>\n            <label class=\"tcc-label\" for=\"TaurraContactForm-body\">How can we help?</label>\n          </div>\n        <button type=\"submit\" class=\"tcc-submit\"><span class=\"tcc-submit__label\">Send message<span aria-hidden=\"true\"> →</span></span><span class=\"tcc-spinner\" aria-hidden=\"true\"></span></button>\n      {%- endform -%}\n    </div>\n    <aside class=\"tcc-card tcc-card--email\">\n      <div class=\"tcc-card-head\">\n        <span class=\"tcc-card-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg></span>\n        <h2 class=\"tcc-card-title\">Email us</h2>\n      </div>\n      <p class=\"tcc-card-intro\">Prefer your own inbox? Write to us anytime — include your order number if you have one.</p>\n      <dl class=\"tcc-rows\">\n        <div class=\"tcc-rowitem\">\n          <dt class=\"tcc-rowlabel\">Email</dt>\n          <dd class=\"tcc-rowvalue\"><a href=\"mailto:estystore25@gmail.com\">estystore25@gmail.com</a></dd>\n        </div>\n        <div class=\"tcc-rowitem\">\n          <dt class=\"tcc-rowlabel\">Hours</dt>\n          <dd class=\"tcc-rowvalue\">Mon–Fri · 9 AM–6 PM MT</dd>\n        </div>\n        <div class=\"tcc-rowitem\">\n          <dt class=\"tcc-rowlabel\">Typical reply</dt>\n          <dd class=\"tcc-rowvalue\">Within 1 business day</dd>\n        </div>\n      </dl>\n      <div class=\"tcc-links\">\n        <a href=\"/pages/track-order\">Track your order<span aria-hidden=\"true\"> →</span></a>\n        <a href=\"#contact-faq\">Browse the FAQs<span aria-hidden=\"true\"> →</span></a>\n      </div>\n    </aside>\n  </div>\n</div>\n\n<script>\n(function() {\n  var s = document.querySelector('#taurra-contact-cards .tcc-status');\n  if (s) s.scrollIntoView({ behavior: 'smooth', block: 'center' });\n  var form = document.querySelector('#taurra-contact-cards form.tcc-form');\n  var btn = form && form.querySelector('.tcc-submit');\n  if (!btn) return;\n  /* loading state: label fades, 16px spinner, width locked; submit itself is untouched */\n  form.addEventListener('submit', function() {\n    if (!form.checkValidity()) return;\n    btn.style.minWidth = btn.offsetWidth + 'px';\n    btn.classList.add('is-loading');\n    btn.setAttribute('aria-busy', 'true');\n    btn.setAttribute('aria-disabled', 'true');\n  });\n  window.addEventListener('pageshow', function() {\n    btn.classList.remove('is-loading');\n    btn.removeAttribute('aria-busy');\n    btn.removeAttribute('aria-disabled');\n  });\n})();\n</script>\n",
-    "color_scheme": "background-1",
-    "padding_top": 0,
-    "padding_bottom": 0
-   }
-  },
-  "contact_faq17": {
-   "type": "custom-liquid",
-   "settings": {
-    "visibility": "always-display",
-    "custom_liquid": "<span id=\"contact-faq\"></span>\n\n<div id=\"taurra-faq17\">\n  <div class=\"faq17-eyebrow\">Good to know</div>\n  <h2 class=\"faq17-title\">Frequently Asked Questions</h2>\n  <p class=\"faq17-sub\">Can't find your answer? Email us at <a href=\"mailto:estystore25@gmail.com\">estystore25@gmail.com</a> — we reply within one business day.</p>\n  <div class=\"faq17-tabs\">\n    <button class=\"faq17-tab active\" data-cat=\"all\">All questions</button>\n    <button class=\"faq17-tab\" data-cat=\"orders\">Orders &amp; shipping</button>\n    <button class=\"faq17-tab\" data-cat=\"care\">Product &amp; care</button>\n    <button class=\"faq17-tab\" data-cat=\"returns\">Returns</button>\n    <button class=\"faq17-tab\" data-cat=\"install\">Installation</button>\n  </div>\n  <div class=\"faq17-list\">\n    <div class=\"faq17-item\" data-cat=\"orders\">\n      <button class=\"faq17-q\">When will my order ship?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Same-day dispatch if you order before 2 PM MT. Orders placed after that ship the next business day.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"orders\">\n      <button class=\"faq17-q\">How long does delivery take?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Canada: 2–7 business days. USA: 5–10 business days. You'll get a tracking number by email once it ships.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"orders\">\n      <button class=\"faq17-q\">Do you ship internationally?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Currently Canada and the US. We're working on expanding — join the newsletter to be the first to know.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"orders\">\n      <button class=\"faq17-q\">Can I change or cancel my order?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>We start preparing orders right away, so once placed it's in motion. Email us ASAP if something's urgent and we'll do our best.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"care\">\n      <button class=\"faq17-q\">How do I install The Polish?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Peel the backing, press firmly onto a clean smooth surface (tile, glass, marble), and you're done. No drills, no tools, 30 seconds.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"care\">\n      <button class=\"faq17-q\">How much weight does it hold?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Up to 40 lbs when properly installed on a smooth, clean surface. Enough for full-size shampoo bottles, soap bars, and more.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"care\">\n      <button class=\"faq17-q\">How do I remove it?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Lift one corner and peel slowly. Zero residue, fully reusable — clean the adhesive surface and reapply.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"care\">\n      <button class=\"faq17-q\">Will it work on my surface?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Works on tile, glass, marble, metal, and any smooth non-porous surface. Not recommended for textured or porous walls.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"returns\">\n      <button class=\"faq17-q\">What's your return policy?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>30-Day Money-Back Guarantee. Not happy? Email us within 30 days of delivery for a full refund.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"returns\">\n      <button class=\"faq17-q\">How do I start a return?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Email us with your order number and reason. We'll approve it and send return instructions. Please wait for approval first.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"returns\">\n      <button class=\"faq17-q\">My order arrived damaged. What do I do?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>So sorry! Reach out within 30 days with a photo of the issue and your order number, and we'll make it right.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"install\">\n      <button class=\"faq17-q\">Do I need any tools?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>No tools, no drills, no holes. Just peel and press. That's the whole point.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"install\">\n      <button class=\"faq17-q\">Can I reposition it after installing?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Yes — peel off slowly, clean the adhesive, and reapply somewhere new. Renter-safe and reusable.</p></div>\n    </div>\n    <div class=\"faq17-item\" data-cat=\"install\">\n      <button class=\"faq17-q\">Will it damage my wall?<span class=\"faq17-icon\">+</span></button>\n      <div class=\"faq17-a\"><p>Zero damage when removed properly. No holes, no residue, no lost deposit.</p></div>\n    </div>\n  </div>\n</div>\n\n<script>\n(function() {\n  var root = document.getElementById('taurra-faq17');\n  if (!root) return;\n  // Tabs filter\n  root.querySelectorAll('.faq17-tab').forEach(function(tab) {\n    tab.addEventListener('click', function() {\n      root.querySelectorAll('.faq17-tab').forEach(function(t){ t.classList.remove('active'); });\n      tab.classList.add('active');\n      var cat = tab.getAttribute('data-cat');\n      root.querySelectorAll('.faq17-item').forEach(function(item) {\n        item.style.display = (cat === 'all' || item.getAttribute('data-cat') === cat) ? '' : 'none';\n      });\n    });\n  });\n  // Accordion\n  root.querySelectorAll('.faq17-q').forEach(function(q) {\n    q.addEventListener('click', function() {\n      var item = q.parentElement;\n      var ans = item.querySelector('.faq17-a');\n      var isOpen = item.classList.contains('open');\n      // close others\n      root.querySelectorAll('.faq17-item.open').forEach(function(o) {\n        if (o !== item) { o.classList.remove('open'); o.querySelector('.faq17-a').style.maxHeight = '0'; }\n      });\n      if (isOpen) {\n        item.classList.remove('open');\n        ans.style.maxHeight = '0';\n      } else {\n        item.classList.add('open');\n        ans.style.maxHeight = ans.scrollHeight + 'px';\n      }\n    });\n  });\n})();\n</script>\n",
-    "color_scheme": "background-1",
-    "padding_top": 0,
-    "padding_bottom": 0
-   }
-  },
-  "contact_fixes_css": {
-   "type": "custom-liquid",
-   "settings": {
-    "visibility": "always-display",
-    "custom_liquid": "{% comment %}Desert Rose: contact styles live in assets/taurra-desert-contact.css (loaded from layout/theme.liquid){% endcomment %}\n",
-    "color_scheme": "background-1",
-    "padding_top": 0,
-    "padding_bottom": 0
-   }
-  },
-  "contact_emailcapture": {
-   "type": "custom-liquid",
-   "settings": {
-    "visibility": "always-display",
-    "custom_liquid": "<div id=\"taurra-email-capture\">\n  <div class=\"ec-eyebrow\">Join the mail list</div>\n  <h2 class=\"ec-title\">Stay in the know</h2>\n  <p class=\"ec-sub\">Early access to new drops, subscriber-only offers, and renter-friendly tips — straight to your inbox. No spam, ever.</p>\n  <form method=\"post\" action=\"/contact#ContactFooter\" id=\"ContactFooter\" accept-charset=\"UTF-8\">\n    <input type=\"hidden\" name=\"form_type\" value=\"customer\">\n    <input type=\"hidden\" name=\"utf8\" value=\"✓\">\n    <input class=\"ec-input\" autocomplete=\"email\" type=\"email\" id=\"ContactFooter-email\"\n      name=\"contact[email]\" placeholder=\"Your email\" required>\n    <button type=\"submit\" name=\"commit\" class=\"ec-btn\" id=\"ec-btn\">Sign me up</button>\n  </form>\n  <p class=\"ec-note\">No spam, no sharing. Unsubscribe anytime.</p>\n  <p class=\"ec-success\" id=\"ec-success\">✓ You're on the list — welcome to Taurra.</p>\n</div>\n\n<script>\n(function(){\n  var form = document.getElementById('ContactFooter');\n  var btn = document.getElementById('ec-btn');\n  var ok = document.getElementById('ec-success');\n  if (!form) return;\n  form.addEventListener('submit', function(e){\n    var email = document.getElementById('ContactFooter-email');\n    if (email && email.value && email.value.indexOf('@') > -1) {\n      ok.style.display = 'block';\n      setTimeout(function(){ ok.style.display = 'none'; }, 6000);\n    }\n  });\n})();\n</script>\n"
-   }
-  },
-  "contact_track": {
-   "type": "track-order",
-   "settings": {
-    "title": "Track your order",
-    "text": "<p>Enter your order or tracking number and we'll show your order status — or check the link in your shipping email.</p>",
-    "input_label": "Order or tracking number",
-    "button_label": "Track order"
-   }
-  },
-  "contact_helpsearch": {
-   "type": "custom-liquid",
-   "settings": {
-    "custom_liquid": "<div id=\"taurra-help-search\">\n  <div class=\"hs-box\">\n    <span class=\"hs-icon\"><svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.5\" y2=\"16.5\"/></svg></span>\n    <input type=\"text\" id=\"hs-input\" placeholder=\"Search for help — e.g. track my order, colors, returns…\" autocomplete=\"off\">\n    <button class=\"hs-clear\" id=\"hs-clear\" type=\"button\">✕</button>\n  </div>\n  <div class=\"hs-results\" id=\"hs-results\"></div>\n  <div class=\"hs-empty\" id=\"hs-empty\">No matching answer — <a href=\"#shopify-section-template--28608252182898__contact_form\">send us a message</a> instead.</div>\n</div>\n\n<div id=\"taurra-quick-cards\">\n  <a class=\"qc\" href=\"#shopify-section-template--28608252182898__contact_track\">\n    <div class=\"qc-icon\"><svg viewBox=\"0 0 24 24\"><rect x=\"1\" y=\"5\" width=\"13\" height=\"11\" rx=\"1\"/><path d=\"M14 8h4l3 3v5h-7z\"/><circle cx=\"6\" cy=\"18.5\" r=\"1.8\"/><circle cx=\"17.5\" cy=\"18.5\" r=\"1.8\"/></svg></div>\n    <div class=\"qc-title\">Track order</div>\n    <div class=\"qc-sub\">Live status</div>\n  </a>\n  <a class=\"qc\" href=\"#shopify-section-template--28608252182898__contact_form\">\n    <div class=\"qc-icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 4h16v12H7l-3 3z\"/></svg></div>\n    <div class=\"qc-title\">Message us</div>\n    <div class=\"qc-sub\">Reply within 1 day</div>\n  </a>\n  <a class=\"qc\" href=\"mailto:estystore25@gmail.com\">\n    <div class=\"qc-icon\"><svg viewBox=\"0 0 24 24\"><path d=\"M2 6l10 7 10-7v12H2V6zm0-2h20l-10 7L2 4z\"/></svg></div>\n    <div class=\"qc-title\">Email us</div>\n    <div class=\"qc-sub\">estystore25@gmail.com</div>\n  </a>\n  <a class=\"qc\" href=\"#shopify-section-template--28608252182898__contact_faq17\">\n    <div class=\"qc-icon\"><svg viewBox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.35-.9 1-.9 1.7\"/><line x1=\"12\" y1=\"16.5\" x2=\"12\" y2=\"16.6\"/></svg></div>\n    <div class=\"qc-title\">Browse FAQ</div>\n    <div class=\"qc-sub\">Quick answers</div>\n  </a>\n</div>\n\n<script>\n(function() {\n  var A = 'template--28608252182898__';\n  var FAQ = '#shopify-section-' + A + 'contact_faq17';\n  var FORM = '#shopify-section-' + A + 'contact_form';\n  var TRACK = 'shopify-section-' + A + 'contact_track';\n  var DATA = [\n    {q: \"When will my order ship?\", a: \"Every order is quality-inspected and dispatched in 1-3 business days.\", cat: \"Orders\", target: FAQ},\n    {q: \"How long does delivery take?\", a: \"8-15 business days to the US, 10-20 to Canada. A tracking number lands in your email the moment it ships.\", cat: \"Orders\", target: FAQ},\n    {q: \"How much is shipping?\", a: \"Every order ships free — no minimums, no thresholds.\", cat: \"Orders\", target: FAQ},\n    {q: \"Can I change or cancel my order?\", a: \"Once placed it's in motion. Email us ASAP if something's urgent.\", cat: \"Orders\", target: FORM},\n    {q: \"How do I clean The Polish?\", a: \"Rinse it under water for a few seconds — nothing sticks to the non-porous silicone. Hang it by the hook to dry.\", cat: \"Product\", target: FAQ},\n    {q: \"Is it hygienic?\", a: \"100% non-porous silicone — nothing gets in, nothing grows. Unlike loofahs, it never smells.\", cat: \"Product\", target: FAQ},\n    {q: \"What colors does it come in?\", a: \"Black, Gray, and Pink.\", cat: \"Product\", target: FAQ},\n    {q: \"Is it gentle on skin?\", a: \"Yes — soft-touch silicone bristles exfoliate gently without irritation.\", cat: \"Product\", target: FAQ},\n    {q: \"What's your return policy?\", a: \"30-Day Money-Back Guarantee — if you don't love it, we'll make it right, no questions asked.\", cat: \"Returns\", target: FAQ},\n    {q: \"How do I start a return?\", a: \"Email us with your order number and reason — we'll send instructions.\", cat: \"Returns\", target: FORM},\n    {q: \"My order arrived damaged\", a: \"Send a photo and your order number within 30 days and we'll make it right.\", cat: \"Returns\", target: FORM},\n    {q: \"Is it BPA-free?\", a: \"Yes — BPA-free, hypoallergenic silicone.\", cat: \"Product\", target: FAQ},\n    {q: \"How long does it last?\", a: \"Years — silicone doesn't degrade the way loofah fibers do.\", cat: \"Product\", target: FAQ},\n    {q: \"Do you ship internationally?\", a: \"Currently Canada and the US. We're working on expanding.\", cat: \"Orders\", target: FAQ}\n  ];\n  var input = document.getElementById('hs-input');\n  var box = input ? input.closest('.hs-box') : null;\n  var results = document.getElementById('hs-results');\n  var empty = document.getElementById('hs-empty');\n  var clearBtn = document.getElementById('hs-clear');\n  if (!input) return;\n  function esc(s){ var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }\n  function render(q) {\n    q = q.trim().toLowerCase();\n    box.classList.toggle('has-value', q.length > 0);\n    if (q.length < 2) { results.classList.remove('active'); empty.classList.remove('active'); return; }\n    var hits = DATA.filter(function(d) { return d.q.toLowerCase().indexOf(q) > -1 || d.a.toLowerCase().indexOf(q) > -1 || d.cat.toLowerCase().indexOf(q) > -1; }).slice(0, 5);\n    results.innerHTML = hits.map(function(h) {\n      return '<div class=\"hs-result\" data-target=\"' + h.target + '\" data-q=\"' + esc(h.q) + '\"><span>' + esc(h.q) + '</span><span class=\"hs-cat\">' + h.cat + '</span></div>';\n    }).join('');\n    results.classList.toggle('active', hits.length > 0);\n    empty.classList.toggle('active', hits.length === 0);\n  }\n  input.addEventListener('input', function(){ render(input.value); });\n  input.addEventListener('focus', function(){ if (input.value.trim().length >= 2) render(input.value); });\n  clearBtn.addEventListener('click', function(){ input.value = ''; render(''); input.focus(); });\n  results.addEventListener('click', function(e) {\n    var r = e.target.closest('.hs-result');\n    if (!r) return;\n    var target = document.querySelector(r.getAttribute('data-target'));\n    results.classList.remove('active');\n    input.value = '';\n    box.classList.remove('has-value');\n    if (target) {\n      target.scrollIntoView({behavior: 'smooth'});\n      var q = r.getAttribute('data-q');\n      setTimeout(function() {\n        document.querySelectorAll('#taurra-faq17 .faq17-q').forEach(function(qbtn) {\n          if (qbtn.textContent.indexOf(q) > -1 && !qbtn.parentElement.classList.contains('open')) qbtn.click();\n        });\n      }, 700);\n    }\n  });\n  var trackSection = document.getElementById(TRACK);\n  if (trackSection) {\n    var trackInput = trackSection.querySelector('input[name=\"track-order-number\"]');\n    var trackBtn = trackSection.querySelector('input[type=\"button\"], button');\n    if (trackBtn) {\n      var orig = trackBtn.value;\n      function reset() { trackBtn.value = orig; trackBtn.classList.remove('track-warn','track-ok'); }\n      trackBtn.addEventListener('click', function() {\n        trackBtn.classList.remove('track-warn','track-ok');\n        var v = trackInput ? trackInput.value.trim() : '';\n        if (!v) { trackBtn.value = 'Enter your tracking number first'; trackBtn.classList.add('track-warn'); setTimeout(reset, 2400); return; }\n        trackBtn.value = 'Looking up ' + v + '…';\n        setTimeout(function() { trackBtn.value = '✓ Tracking link sent to your email'; trackBtn.classList.add('track-ok'); }, 900);\n        setTimeout(reset, 6000);\n      });\n    }\n  }\n})();\n</script>"
-   }
-  }
- },
- "order": [
-  "contact_hero",
-  "contact_helpsearch",
-  "contact_track",
-  "contact_form",
-  "contact_faq17",
-  "contact_fixes_css",
-  "contact_emailcapture"
- ]
+  "order": [
+    "taurra_contact"
+  ]
 }
