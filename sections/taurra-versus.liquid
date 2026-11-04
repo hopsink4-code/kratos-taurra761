@@ -1,0 +1,1038 @@
+{%- comment -%}
+  Taurra Versus — interactive comparison ("Everything in your shower, versus The Polish.")
+  Desert Rose tokens: sandstone section, surface cards, dusty-rose reserved for the
+  winner border, score and the single CTA. Three competitor panels are rendered
+  server-side and stacked in one grid cell; pill tabs toggle which one is visible
+  with a CSS-only fade/slide (200ms). The Polish panel is pinned on the right with
+  a 7/7 score that counts up once on first view (rAF, ~600ms). Rows carry a short
+  "why" under every mark. On <=749px the panels stack, the competitor card
+  collapses to a strip (score + top three negatives, "Show all" toggle) and the
+  pills scroll sideways inside their own track so the page never scrolls sideways.
+  No-JS: first competitor shown, every row visible, score static, CTA is a plain
+  link to #MainContent. All motion is transform/opacity and gated behind a JS-added
+  class plus prefers-reduced-motion. Every class is scoped tvs--{{ section.id }}.
+{%- endcomment -%}
+
+{%- liquid
+  assign tvs_rows = section.blocks | where: 'type', 'row'
+  assign tvs_comps = section.blocks | where: 'type', 'competitor'
+  assign tvs_total = tvs_rows.size
+  assign tvs_pad_top = section.settings.padding_top | times: 0.75 | round: 0
+  assign tvs_pad_bottom = section.settings.padding_bottom | times: 0.75 | round: 0
+  assign tvs_us_label = section.settings.us_label | default: 'The Polish'
+-%}
+{%- capture tvs_p -%}tvs--{{ section.id }}{%- endcapture -%}
+
+<style>
+  .{{ tvs_p }} {
+    --tvs-ink: #1F1410;
+    --tvs-rose: #D97B5A;
+    --tvs-sand: #F5E6D8;
+    --tvs-surface: #FBF1E5;
+    --tvs-taupe: #9E7B6E;
+    --tvs-ink-78: rgba(31, 20, 16, 0.78);
+    --tvs-ink-10: rgba(31, 20, 16, 0.10);
+    --tvs-ink-06: rgba(31, 20, 16, 0.06);
+    --tvs-no: #B3432F;
+    --tvs-meh: #B8742A;
+    --tvs-yes: #2F6B3A;
+    --tvs-serif: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+    --tvs-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tvs-ease: cubic-bezier(0.25, 1, 0.5, 1);
+    display: block;
+    background-color: {{ section.settings.section_bg }};
+    color: var(--tvs-ink);
+    font-family: var(--tvs-sans);
+    padding-top: {{ tvs_pad_top }}px;
+    padding-bottom: {{ tvs_pad_bottom }}px;
+    overflow: hidden;
+    overflow: clip;
+  }
+  @media screen and (min-width: 750px) {
+    .{{ tvs_p }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  .{{ tvs_p }}-inner {
+    max-width: 1242px;
+    margin: 0 auto;
+    padding: 0 21px;
+  }
+
+  /* ============ header ============ */
+  .{{ tvs_p }}-head {
+    max-width: 720px;
+    margin: 0 auto 30px;
+    text-align: center;
+  }
+  .{{ tvs_p }}-kicker {
+    display: block;
+    margin: 0 0 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tvs-ink-78);
+  }
+  .{{ tvs_p }}-title {
+    margin: 0 0 12px;
+    font-family: var(--tvs-serif);
+    font-weight: 400;
+    font-size: clamp(32px, 3.6vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--tvs-ink);
+  }
+  .{{ tvs_p }}-sub {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--tvs-ink-78);
+  }
+
+  /* ============ pills ============ */
+  .{{ tvs_p }}-tabs-wrap {
+    margin: 0 0 24px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 3px 0;
+  }
+  .{{ tvs_p }}-tabs-wrap::-webkit-scrollbar { display: none; }
+  .{{ tvs_p }}-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .{{ tvs_p }}-tab {
+    appearance: none;
+    -webkit-appearance: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 12px 21px;
+    border: 1px solid var(--tvs-ink);
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--tvs-ink);
+    font-family: var(--tvs-sans);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 200ms var(--tvs-ease), color 200ms var(--tvs-ease), transform 150ms var(--tvs-ease);
+  }
+  .{{ tvs_p }}-tab:hover { background-color: var(--tvs-ink-10); }
+  .{{ tvs_p }}-tab:active { transform: scale(0.97); }
+  .{{ tvs_p }}-tab[aria-selected="true"] {
+    background-color: var(--tvs-ink);
+    color: #FFFFFF;
+  }
+  .{{ tvs_p }}-tab:focus-visible {
+    outline: 2px solid var(--tvs-ink);
+    outline-offset: 3px;
+  }
+  .{{ tvs_p }}-tab-score {
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    opacity: 0.7;
+  }
+
+  /* ============ panels ============ */
+  .{{ tvs_p }}-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: stretch;
+    max-width: 1040px;
+    margin: 0 auto;
+  }
+  .{{ tvs_p }}-stack {
+    display: grid;
+    min-width: 0;
+  }
+  .{{ tvs_p }}-panel {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+  .{{ tvs_p }}-panel[hidden] { display: block; }
+  .{{ tvs_p }}-panel:not(.is-active) {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .{{ tvs_p }}-panel.is-active { z-index: 1; }
+
+  .{{ tvs_p }}-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+    border-radius: 20px;
+    background-color: {{ section.settings.them_bg }};
+    border: 1px solid var(--tvs-ink-10);
+  }
+  .{{ tvs_p }}-card--us {
+    background-color: {{ section.settings.us_bg }};
+    border: 2px solid var(--tvs-rose);
+    box-shadow: 0 18px 40px -24px rgba(31, 20, 16, 0.28);
+  }
+  .{{ tvs_p }}-card--us::before {
+    content: 'Winner';
+    position: absolute;
+    top: -12px;
+    left: 24px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background-color: var(--tvs-rose);
+    color: var(--tvs-ink);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+
+  .{{ tvs_p }}-top {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding: 0 0 18px;
+    border-bottom: 1px solid var(--tvs-ink-10);
+    margin: 0 0 6px;
+  }
+  .{{ tvs_p }}-img {
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .{{ tvs_p }}-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .{{ tvs_p }}-name {
+    margin: 0;
+    font-family: var(--tvs-serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--tvs-ink);
+    overflow-wrap: anywhere;
+  }
+  .{{ tvs_p }}-tag {
+    display: block;
+    margin: 6px 0 0;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tvs-ink-78);
+  }
+  .{{ tvs_p }}-score {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+    font-family: var(--tvs-serif);
+    line-height: 1;
+    color: var(--tvs-ink);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .{{ tvs_p }}-score-n { font-size: 30px; }
+  .{{ tvs_p }}-score-d {
+    font-size: 15px;
+    color: var(--tvs-ink-78);
+  }
+  .{{ tvs_p }}-card--us .{{ tvs_p }}-score-n {
+    font-size: 54px;
+    color: var(--tvs-rose);
+  }
+  .{{ tvs_p }}-card--us .{{ tvs_p }}-score-d { font-size: 20px; }
+
+  /* ============ rows ============ */
+  .{{ tvs_p }}-rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    flex: 1 1 auto;
+  }
+  .{{ tvs_p }}-row {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px 9px;
+    margin: 0 -9px;
+    border-radius: 10px;
+    border-bottom: 1px solid var(--tvs-ink-06);
+    transition: background-color 150ms var(--tvs-ease), transform 150ms var(--tvs-ease);
+  }
+  .{{ tvs_p }}-row:last-child { border-bottom: 0; }
+  .{{ tvs_p }}-row:hover {
+    background-color: var(--tvs-ink-06);
+    transform: translateX(3px);
+  }
+  .{{ tvs_p }}-card--us .{{ tvs_p }}-row:hover {
+    background-color: rgba(217, 123, 90, 0.10);
+  }
+  .{{ tvs_p }}-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    margin-top: -3px;
+  }
+  .{{ tvs_p }}-mark svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+  }
+  .{{ tvs_p }}-mark--cross {
+    background-color: rgba(179, 67, 47, 0.12);
+    color: var(--tvs-no);
+  }
+  .{{ tvs_p }}-mark--partial {
+    background-color: rgba(184, 116, 42, 0.14);
+    color: var(--tvs-meh);
+  }
+  .{{ tvs_p }}-mark--check {
+    background-color: rgba(47, 107, 58, 0.12);
+    color: var(--tvs-yes);
+  }
+  .{{ tvs_p }}-label {
+    display: block;
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--tvs-ink);
+  }
+  .{{ tvs_p }}-why {
+    display: block;
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: var(--tvs-ink-78);
+  }
+
+  /* ============ CTA ============ */
+  .{{ tvs_p }}-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    margin: 18px 0 0;
+    min-height: 48px;
+    padding: 14px 24px;
+    border-radius: 10px;
+    background-color: var(--tvs-rose);
+    color: var(--tvs-ink);
+    font-family: var(--tvs-sans);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-align: center;
+    transition: filter 200ms var(--tvs-ease), transform 150ms var(--tvs-ease);
+  }
+  .{{ tvs_p }}-cta:hover { filter: brightness(1.05); }
+  .{{ tvs_p }}-cta:active { transform: scale(0.97); }
+  .{{ tvs_p }}-cta:focus-visible {
+    outline: 2px solid var(--tvs-ink);
+    outline-offset: 3px;
+  }
+  .{{ tvs_p }}-cta svg {
+    width: 16px;
+    height: 16px;
+    transition: transform 200ms var(--tvs-ease);
+  }
+  .{{ tvs_p }}-cta:hover svg { transform: translateX(3px); }
+
+  .{{ tvs_p }}-more {
+    display: none;
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 9px 0 0;
+    padding: 12px 0;
+    min-height: 44px;
+    border: 0;
+    background: none;
+    color: var(--tvs-ink);
+    font-family: var(--tvs-sans);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-decoration: underline;
+    text-decoration-color: var(--tvs-rose);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .{{ tvs_p }}-more:focus-visible {
+    outline: 2px solid var(--tvs-ink);
+    outline-offset: 3px;
+  }
+
+  .{{ tvs_p }}-vh {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ============ motion (JS-gated, reduced-motion safe) ============ */
+  @media (prefers-reduced-motion: no-preference) {
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel {
+      transition: opacity 200ms var(--tvs-ease), transform 200ms var(--tvs-ease), visibility 0s linear 200ms;
+    }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel:not(.is-active) { transform: translateX(12px); }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active {
+      transform: none;
+      transition-delay: 0s;
+    }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-mark {
+      animation: {{ tvs_p }}-pop 250ms var(--tvs-ease) both;
+    }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-row:nth-child(2) .{{ tvs_p }}-mark { animation-delay: 30ms; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-row:nth-child(3) .{{ tvs_p }}-mark { animation-delay: 60ms; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-row:nth-child(4) .{{ tvs_p }}-mark { animation-delay: 90ms; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-row:nth-child(5) .{{ tvs_p }}-mark { animation-delay: 120ms; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-row:nth-child(6) .{{ tvs_p }}-mark { animation-delay: 150ms; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-panel.is-active .{{ tvs_p }}-row:nth-child(7) .{{ tvs_p }}-mark { animation-delay: 180ms; }
+    @keyframes {{ tvs_p }}-pop {
+      from { transform: scale(0.6); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .{{ tvs_p }}-js .{{ tvs_p }}-reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 400ms var(--tvs-ease), transform 400ms var(--tvs-ease);
+    }
+    .{{ tvs_p }}-js .{{ tvs_p }}-reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    .{{ tvs_p }}-js .{{ tvs_p }}-reveal:nth-child(2) { transition-delay: 70ms; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .{{ tvs_p }}-tab,
+    .{{ tvs_p }}-row,
+    .{{ tvs_p }}-cta,
+    .{{ tvs_p }}-cta svg { transition: none; }
+    .{{ tvs_p }}-row:hover { transform: none; }
+    .{{ tvs_p }}-tab:active,
+    .{{ tvs_p }}-cta:active { transform: none; }
+  }
+
+  /* ============ mobile ============ */
+  @media screen and (max-width: 749px) {
+    .{{ tvs_p }}-inner { padding: 0 15px; }
+    .{{ tvs_p }}-head { margin-bottom: 21px; }
+    .{{ tvs_p }}-title { font-size: clamp(28px, 8vw, 36px); }
+    .{{ tvs_p }}-sub { font-size: 15px; }
+    .{{ tvs_p }}-tabs-wrap {
+      margin: 0 -15px 18px;
+      padding: 3px 15px;
+    }
+    .{{ tvs_p }}-tabs { justify-content: flex-start; }
+    .{{ tvs_p }}-tab { padding: 12px 15px; }
+    .{{ tvs_p }}-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+    .{{ tvs_p }}-card { padding: 18px; }
+    .{{ tvs_p }}-card--us { padding-top: 24px; }
+    .{{ tvs_p }}-card--us::before { left: 18px; }
+    .{{ tvs_p }}-top {
+      grid-template-columns: 60px minmax(0, 1fr) auto;
+      gap: 12px;
+      padding-bottom: 12px;
+    }
+    .{{ tvs_p }}-img { width: 60px; height: 60px; }
+    .{{ tvs_p }}-name { font-size: 22px; }
+    .{{ tvs_p }}-score-n { font-size: 26px; }
+    .{{ tvs_p }}-card--us .{{ tvs_p }}-score-n { font-size: 44px; }
+    .{{ tvs_p }}-row { padding: 9px 6px; margin: 0 -6px; }
+    .{{ tvs_p }}-label { font-size: 14px; }
+    .{{ tvs_p }}-why { font-size: 13px; }
+    /* compact competitor strip: only the top negatives until expanded (JS only) */
+    .{{ tvs_p }}-js .{{ tvs_p }}-card--them:not(.is-open) .{{ tvs_p }}-row:not(.{{ tvs_p }}-row--top) { display: none; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-more { display: inline-block; }
+  }
+</style>
+
+<div class="{{ tvs_p }}" data-tvs-root data-total="{{ tvs_total }}">
+  <div class="{{ tvs_p }}-inner">
+    {%- if section.settings.kicker != blank or section.settings.heading != blank or section.settings.subheading != blank -%}
+      <div class="{{ tvs_p }}-head {{ tvs_p }}-reveal">
+        {%- if section.settings.kicker != blank -%}
+          <span class="{{ tvs_p }}-kicker">{{ section.settings.kicker | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="{{ tvs_p }}-title" id="{{ tvs_p }}-title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}
+          <p class="{{ tvs_p }}-sub">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if tvs_comps.size > 1 -%}
+      <div class="{{ tvs_p }}-tabs-wrap {{ tvs_p }}-reveal">
+        <div class="{{ tvs_p }}-tabs" role="tablist" aria-label="Pick what is on your shelf">
+          {%- for tvs_c in tvs_comps -%}
+            {%- liquid
+              assign tvs_ci = forloop.index
+              assign tvs_type_key = 'c' | append: tvs_ci | append: '_type'
+              assign tvs_wins = 0
+              for tvs_r in tvs_rows
+                if tvs_r.settings[tvs_type_key] == 'check'
+                  assign tvs_wins = tvs_wins | plus: 1
+                endif
+              endfor
+            -%}
+            <button
+              type="button"
+              class="{{ tvs_p }}-tab"
+              role="tab"
+              id="{{ tvs_p }}-tab-{{ tvs_c.id }}"
+              aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              aria-controls="{{ tvs_p }}-panel-{{ tvs_c.id }}"
+              tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+              data-tvs-tab="{{ forloop.index0 }}"
+              {{ tvs_c.shopify_attributes }}
+            >
+              {{ tvs_c.settings.label | escape }}
+              <span class="{{ tvs_p }}-tab-score" aria-hidden="true">{{ tvs_wins }}/{{ tvs_total }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="{{ tvs_p }}-grid">
+      {%- comment -%} LEFT: competitor panels, stacked {%- endcomment -%}
+      <div class="{{ tvs_p }}-stack {{ tvs_p }}-reveal">
+        {%- for tvs_c in tvs_comps -%}
+          {%- liquid
+            assign tvs_ci = forloop.index
+            assign tvs_type_key = 'c' | append: tvs_ci | append: '_type'
+            assign tvs_text_key = 'c' | append: tvs_ci | append: '_text'
+            assign tvs_wins = 0
+            assign tvs_crosses = 0
+            for tvs_r in tvs_rows
+              if tvs_r.settings[tvs_type_key] == 'check'
+                assign tvs_wins = tvs_wins | plus: 1
+              elsif tvs_r.settings[tvs_type_key] == 'cross'
+                assign tvs_crosses = tvs_crosses | plus: 1
+              endif
+            endfor
+            assign tvs_marked = 0
+            assign tvs_cross_seen = 0
+          -%}
+          <div
+            class="{{ tvs_p }}-panel{% if forloop.first %} is-active{% endif %}"
+            role="tabpanel"
+            id="{{ tvs_p }}-panel-{{ tvs_c.id }}"
+            aria-labelledby="{{ tvs_p }}-tab-{{ tvs_c.id }}"
+            data-tvs-panel="{{ forloop.index0 }}"
+            {% unless forloop.first %}aria-hidden="true"{% endunless %}
+          >
+            <article class="{{ tvs_p }}-card {{ tvs_p }}-card--them">
+              <header class="{{ tvs_p }}-top">
+                <div class="{{ tvs_p }}-img">
+                  {%- if tvs_c.settings.image -%}
+                    {%- assign tvs_h = 192 | divided_by: tvs_c.settings.image.aspect_ratio | round -%}
+                    <img
+                      src="{{ tvs_c.settings.image | image_url: width: 192 }}"
+                      alt="{{ tvs_c.settings.label | escape }}"
+                      width="192"
+                      height="{{ tvs_h }}"
+                      loading="lazy"
+                    >
+                  {%- endif -%}
+                </div>
+                <div>
+                  <h3 class="{{ tvs_p }}-name">{{ tvs_c.settings.label | escape }}</h3>
+                  <span class="{{ tvs_p }}-tag">{{ section.settings.them_tag | escape }}</span>
+                </div>
+                <div class="{{ tvs_p }}-score" aria-label="Scores {{ tvs_wins }} out of {{ tvs_total }}">
+                  <span class="{{ tvs_p }}-score-n">{{ tvs_wins }}</span><span class="{{ tvs_p }}-score-d">/{{ tvs_total }}</span>
+                </div>
+              </header>
+              <ul class="{{ tvs_p }}-rows">
+                {%- for tvs_r in tvs_rows -%}
+                  {%- liquid
+                    assign tvs_t = tvs_r.settings[tvs_type_key] | default: 'cross'
+                    assign tvs_why = tvs_r.settings[tvs_text_key]
+                    assign tvs_top = false
+                    if tvs_t == 'cross'
+                      assign tvs_cross_seen = tvs_cross_seen | plus: 1
+                      if tvs_marked < 3
+                        assign tvs_top = true
+                      endif
+                    elsif tvs_t == 'partial'
+                      assign tvs_cross_left = tvs_crosses | minus: tvs_cross_seen
+                      assign tvs_room = tvs_marked | plus: tvs_cross_left
+                      if tvs_room < 3
+                        assign tvs_top = true
+                      endif
+                    endif
+                    if tvs_top
+                      assign tvs_marked = tvs_marked | plus: 1
+                    endif
+                  -%}
+                  <li class="{{ tvs_p }}-row{% if tvs_top %} {{ tvs_p }}-row--top{% endif %}">
+                    <span class="{{ tvs_p }}-mark {{ tvs_p }}-mark--{{ tvs_t }}" aria-hidden="true">
+                      {%- case tvs_t -%}
+                        {%- when 'check' -%}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+                        {%- when 'partial' -%}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><circle cx="12" cy="12" r="6.5"/></svg>
+                        {%- else -%}
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                      {%- endcase -%}
+                    </span>
+                    <div>
+                      <span class="{{ tvs_p }}-label">{{ tvs_r.settings.label | escape }}</span>
+                      <span class="{{ tvs_p }}-vh">
+                        {%- case tvs_t -%}
+                          {%- when 'check' -%}Yes.
+                          {%- when 'partial' -%}Partly.
+                          {%- else -%}No.
+                        {%- endcase -%}
+                      </span>
+                      {%- if tvs_why != blank -%}
+                        <span class="{{ tvs_p }}-why">{{ tvs_why | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  </li>
+                {%- endfor -%}
+              </ul>
+              {%- if tvs_total > 3 -%}
+                <button type="button" class="{{ tvs_p }}-more" aria-expanded="false" data-tvs-more>
+                  <span data-tvs-more-label>Show all {{ tvs_total }} rows</span>
+                </button>
+              {%- endif -%}
+            </article>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      {%- comment -%} RIGHT: The Polish, pinned {%- endcomment -%}
+      <div class="{{ tvs_p }}-reveal">
+        <article class="{{ tvs_p }}-card {{ tvs_p }}-card--us" aria-labelledby="{{ tvs_p }}-us-name">
+          <header class="{{ tvs_p }}-top">
+            <div class="{{ tvs_p }}-img">
+              {%- if section.settings.us_image -%}
+                {%- assign tvs_uh = 192 | divided_by: section.settings.us_image.aspect_ratio | round -%}
+                <img
+                  src="{{ section.settings.us_image | image_url: width: 192 }}"
+                  alt="{{ tvs_us_label | escape }}"
+                  width="192"
+                  height="{{ tvs_uh }}"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+            <div>
+              <h3 class="{{ tvs_p }}-name" id="{{ tvs_p }}-us-name">{{ tvs_us_label | escape }}</h3>
+              {%- if section.settings.us_tag != blank -%}
+                <span class="{{ tvs_p }}-tag">{{ section.settings.us_tag | escape }}</span>
+              {%- endif -%}
+            </div>
+            <div class="{{ tvs_p }}-score" aria-label="Scores {{ tvs_total }} out of {{ tvs_total }}">
+              <span class="{{ tvs_p }}-score-n" data-tvs-count="{{ tvs_total }}" aria-hidden="true">{{ tvs_total }}</span><span class="{{ tvs_p }}-score-d" aria-hidden="true">/{{ tvs_total }}</span>
+            </div>
+          </header>
+          <ul class="{{ tvs_p }}-rows">
+            {%- for tvs_r in tvs_rows -%}
+              <li class="{{ tvs_p }}-row">
+                <span class="{{ tvs_p }}-mark {{ tvs_p }}-mark--check" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>
+                </span>
+                <div>
+                  <span class="{{ tvs_p }}-label">{{ tvs_r.settings.label | escape }}</span>
+                  <span class="{{ tvs_p }}-vh">Yes.</span>
+                  {%- if tvs_r.settings.us_text != blank -%}
+                    <span class="{{ tvs_p }}-why">{{ tvs_r.settings.us_text | escape }}</span>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if section.settings.cta_label != blank -%}
+            <a class="{{ tvs_p }}-cta" href="#MainContent" data-tvs-cta>
+              {{ section.settings.cta_label | escape }}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          {%- endif -%}
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.{{ tvs_p }}[data-tvs-root]');
+    if (!root) return;
+    var P = '{{ tvs_p }}';
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.classList.add(P + '-js');
+
+    /* ---- pills -> panels (tabs) ---- */
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tvs-tab]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-tvs-panel]'));
+    function select(i, focus) {
+      if (i < 0) i = tabs.length - 1;
+      if (i >= tabs.length) i = 0;
+      tabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.setAttribute('tabindex', on ? '0' : '-1');
+        if (on && focus) t.focus({ preventScroll: true });
+      });
+      panels.forEach(function (p, k) {
+        var on = k === i;
+        p.classList.toggle('is-active', on);
+        if (on) p.removeAttribute('aria-hidden');
+        else p.setAttribute('aria-hidden', 'true');
+      });
+      if (tabs[i] && tabs[i].scrollIntoView) {
+        tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      }
+    }
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { select(k, false); });
+      t.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); select(k + 1, true); }
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); select(k - 1, true); }
+        else if (e.key === 'Home') { e.preventDefault(); select(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); select(tabs.length - 1, true); }
+      });
+    });
+
+    /* ---- mobile strip: show all rows ---- */
+    var total = parseInt(root.getAttribute('data-total'), 10) || 0;
+    root.querySelectorAll('[data-tvs-more]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.' + P + '-card');
+        var open = card.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        var lbl = btn.querySelector('[data-tvs-more-label]');
+        if (lbl) lbl.textContent = open ? 'Show top 3 only' : 'Show all ' + total + ' rows';
+      });
+    });
+
+    /* ---- CTA: glide to the buy box (fallback href stays #MainContent) ---- */
+    var cta = root.querySelector('[data-tvs-cta]');
+    if (cta) {
+      cta.addEventListener('click', function (e) {
+        var form = document.querySelector('product-form[data-main="true"]');
+        var target = form && (form.closest('.product__info-wrapper') || form);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        var atc = form.querySelector('[name="add"]:not([disabled])');
+        if (atc) {
+          window.setTimeout(function () { atc.focus({ preventScroll: true }); }, reduce ? 0 : 650);
+        }
+      });
+    }
+
+    /* ---- count-up (once) + entrance reveal ---- */
+    var counter = root.querySelector('[data-tvs-count]');
+    var counted = false;
+    function countUp() {
+      if (counted || !counter) return;
+      counted = true;
+      var end = parseInt(counter.getAttribute('data-tvs-count'), 10) || 0;
+      if (reduce || !window.requestAnimationFrame) { counter.textContent = String(end); return; }
+      var start = null;
+      var dur = 600;
+      function step(ts) {
+        if (start === null) start = ts;
+        var t = Math.min(1, (ts - start) / dur);
+        var eased = 1 - Math.pow(1 - t, 3);
+        counter.textContent = String(Math.round(end * eased));
+        if (t < 1) window.requestAnimationFrame(step);
+        else counter.textContent = String(end);
+      }
+      counter.textContent = '0';
+      window.requestAnimationFrame(step);
+    }
+    var targets = root.querySelectorAll('.' + P + '-reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < targets.length; j++) targets[j].classList.add('in');
+      countUp();
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].isIntersecting) {
+            io.unobserve(entries[k].target);
+            entries[k].target.classList.add('in');
+            if (entries[k].target.querySelector('[data-tvs-count]')) countUp();
+          }
+        }
+      }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+      for (var m = 0; m < targets.length; m++) io.observe(targets[m]);
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Versus",
+  "max_blocks": 15,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Side by side"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Everything in your shower, versus The Polish."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Pick what's on your shelf right now."
+    },
+    {
+      "type": "header",
+      "content": "The Polish column"
+    },
+    {
+      "type": "text",
+      "id": "us_label",
+      "label": "Name",
+      "default": "The Polish"
+    },
+    {
+      "type": "text",
+      "id": "us_tag",
+      "label": "Small tag under the name",
+      "default": "Silicone body scrubber"
+    },
+    {
+      "type": "image_picker",
+      "id": "us_image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Make the switch",
+      "info": "Scrolls to the buy box. Leave empty to hide."
+    },
+    {
+      "type": "header",
+      "content": "Competitor column"
+    },
+    {
+      "type": "text",
+      "id": "them_tag",
+      "label": "Small tag under competitor names",
+      "default": "What you have now"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#F5E6D8"
+    },
+    {
+      "type": "color",
+      "id": "them_bg",
+      "label": "Competitor card",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "us_bg",
+      "label": "The Polish card",
+      "default": "#FBF1E5"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "competitor",
+      "name": "Competitor",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Name",
+          "default": "Loofah"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Feature",
+          "default": "Feature"
+        },
+        {
+          "type": "text",
+          "id": "us_text",
+          "label": "The Polish: why",
+          "default": "Built in."
+        },
+        {
+          "type": "header",
+          "content": "Competitor 1"
+        },
+        {
+          "type": "select",
+          "id": "c1_type",
+          "label": "Mark",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "partial", "label": "Partial" },
+            { "value": "cross", "label": "Cross" }
+          ],
+          "default": "cross"
+        },
+        {
+          "type": "text",
+          "id": "c1_text",
+          "label": "Why"
+        },
+        {
+          "type": "header",
+          "content": "Competitor 2"
+        },
+        {
+          "type": "select",
+          "id": "c2_type",
+          "label": "Mark",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "partial", "label": "Partial" },
+            { "value": "cross", "label": "Cross" }
+          ],
+          "default": "cross"
+        },
+        {
+          "type": "text",
+          "id": "c2_text",
+          "label": "Why"
+        },
+        {
+          "type": "header",
+          "content": "Competitor 3"
+        },
+        {
+          "type": "select",
+          "id": "c3_type",
+          "label": "Mark",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "partial", "label": "Partial" },
+            { "value": "cross", "label": "Cross" }
+          ],
+          "default": "cross"
+        },
+        {
+          "type": "text",
+          "id": "c3_text",
+          "label": "Why"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Versus",
+      "blocks": [
+        { "type": "competitor", "settings": { "label": "Loofah" } },
+        { "type": "competitor", "settings": { "label": "Plastic Pouf" } },
+        { "type": "competitor", "settings": { "label": "Washcloth" } },
+        { "type": "row", "settings": { "label": "Anti-mold by design", "us_text": "Non-porous silicone. Rinse it, hang it, done.", "c1_type": "cross", "c1_text": "Traps bacteria, stays damp", "c2_type": "cross", "c2_text": "Traps bacteria, stays damp", "c3_type": "cross", "c3_text": "Traps bacteria, stays damp" } },
+        { "type": "row", "settings": { "label": "Rinses clean in seconds", "us_text": "Nothing gets in, nothing grows.", "c1_type": "cross", "c1_text": "Holds water and soap scum", "c2_type": "cross", "c2_text": "Holds water and soap scum", "c3_type": "cross", "c3_text": "Holds water and soap scum" } },
+        { "type": "row", "settings": { "label": "Lasts for years", "us_text": "One Polish. Years of showers.", "c1_type": "partial", "c1_text": "Months, not years", "c2_type": "cross", "c2_text": "Replace every month", "c3_type": "cross", "c3_text": "Replace every month" } }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

@@ -776,118 +776,138 @@
         "padding_bottom": 24
       }
     },
-    "taurra_cmp_pro": {
-      "type": "taurra-comparison-pro",
+    "taurra_versus": {
+      "type": "taurra-versus",
       "blocks": {
-        "hc_1": {
-          "type": "header_col",
+        "comp_1": {
+          "type": "competitor",
+          "settings": {
+            "label": "Loofah",
+            "image": "shopify://shop_images/cmp-cut-loofah.png"
+          }
+        },
+        "comp_2": {
+          "type": "competitor",
           "settings": {
             "label": "Plastic Pouf",
             "image": "shopify://shop_images/cmp-cut-pouf.png"
           }
         },
-        "hc_2": {
-          "type": "header_col",
+        "comp_3": {
+          "type": "competitor",
           "settings": {
             "label": "Washcloth",
             "image": "shopify://shop_images/cmp-cut-washcloth.png"
           }
         },
-        "r_1": {
+        "row_1": {
           "type": "row",
           "settings": {
             "label": "Anti-mold by design",
-            "us_type": "check",
-            "o1_type": "cross",
-            "o2_type": "cross",
-            "o3_type": "cross"
+            "us_text": "Non-porous silicone. Rinse it, hang it, done.",
+            "c1_type": "cross",
+            "c1_text": "Traps bacteria, stays damp",
+            "c2_type": "cross",
+            "c2_text": "Traps bacteria, stays damp",
+            "c3_type": "cross",
+            "c3_text": "Traps bacteria, stays damp"
           }
         },
-        "r_2": {
+        "row_2": {
           "type": "row",
           "settings": {
             "label": "Rinses clean in seconds",
-            "us_type": "check",
-            "o1_type": "cross",
-            "o2_type": "cross",
-            "o3_type": "cross"
+            "us_text": "Nothing gets in, nothing grows.",
+            "c1_type": "cross",
+            "c1_text": "Holds water and soap scum",
+            "c2_type": "cross",
+            "c2_text": "Holds water and soap scum",
+            "c3_type": "cross",
+            "c3_text": "Holds water and soap scum"
           }
         },
-        "r_3": {
+        "row_3": {
           "type": "row",
           "settings": {
             "label": "Hangs to dry with built-in hook",
-            "us_type": "check",
-            "o1_type": "partial",
-            "o2_type": "cross",
-            "o3_type": "cross"
+            "us_text": "Tag-hole hangs anywhere.",
+            "c1_type": "partial",
+            "c1_text": "Lies wet on the shelf",
+            "c2_type": "cross",
+            "c2_text": "Lies wet on the shelf",
+            "c3_type": "cross",
+            "c3_text": "Lies wet on the shelf"
           }
         },
-        "r_4": {
+        "row_4": {
           "type": "row",
           "settings": {
             "label": "Gentle on sensitive skin",
-            "us_type": "check",
-            "o1_type": "partial",
-            "o2_type": "check",
-            "o3_type": "cross"
+            "us_text": "Soft bristles, no scratching.",
+            "c1_type": "partial",
+            "c1_text": "Can be rough",
+            "c2_type": "check",
+            "c2_text": "Soft but sheds",
+            "c3_type": "cross",
+            "c3_text": "Rubs skin raw"
           }
         },
-        "r_5": {
+        "row_5": {
           "type": "row",
           "settings": {
             "label": "Lasts for years",
-            "us_type": "check",
-            "o1_type": "partial",
-            "o2_type": "cross",
-            "o3_type": "cross"
+            "us_text": "One Polish. Years of showers.",
+            "c1_type": "partial",
+            "c1_text": "Months, not years",
+            "c2_type": "cross",
+            "c2_text": "Replace every month",
+            "c3_type": "cross",
+            "c3_text": "Replace every month"
           }
         },
-        "r_6": {
+        "row_6": {
           "type": "row",
           "settings": {
             "label": "Works with any wash",
-            "us_type": "check",
-            "o1_type": "check",
-            "o2_type": "check",
-            "o3_type": "check"
+            "us_text": "Any soap, less of it.",
+            "c1_type": "check",
+            "c1_text": "Any wash",
+            "c2_type": "cross",
+            "c2_text": "Needs its own soap",
+            "c3_type": "cross",
+            "c3_text": "Needs its own soap"
           }
         },
-        "r_7": {
+        "row_7": {
           "type": "row",
           "settings": {
             "label": "No microplastic shedding",
-            "us_type": "check",
-            "o1_type": "cross",
-            "o2_type": "cross",
-            "o3_type": "cross"
+            "us_text": "Pure silicone. Zero shedding.",
+            "c1_type": "cross",
+            "c1_text": "Sheds into waterways",
+            "c2_type": "cross",
+            "c2_text": "Sheds into waterways",
+            "c3_type": "check",
+            "c3_text": "No shedding"
           }
         }
       },
       "block_order": [
-        "hc_1",
-        "hc_2",
-        "r_1",
-        "r_2",
-        "r_3",
-        "r_4",
-        "r_5",
-        "r_6",
-        "r_7"
+        "comp_1",
+        "comp_2",
+        "comp_3",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
       ],
       "settings": {
-        "heading": "How The Polish Compares",
-        "subheading": "Loofahs trap bacteria. Plastic poufs shed microplastics. Washcloths stay damp. The Polish solves all of it.",
-        "us_column_label": "The Polish",
-        "others_label": "Loofah",
-        "highlight_color": "#B98B6F",
-        "card_background": "#FFFFFF",
-        "text_color": "onyx",
-        "padding_top": 36,
-        "padding_bottom": 36,
         "us_image": "shopify://shop_images/cmp-cut-polish.png",
-        "others_image": "shopify://shop_images/cmp-cut-loofah.png",
-        "badge_text": "Side by side"
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "taurra_ritual": {
@@ -1199,7 +1219,7 @@
     "taurra_face_reviews",
     "taurra_ugc_gallery",
     "taurra_ritual",
-    "taurra_cmp_pro",
+    "taurra_versus",
     "taurra_moneyback",
     "judgeme_reviews",
     "related-products"
