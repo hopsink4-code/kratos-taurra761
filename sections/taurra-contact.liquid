@@ -30,6 +30,21 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
+  /* Bolder non-heading type. Only Inter 400/700 are loaded, so 700 is used for all bolding (no faux weights). */
+  #shopify-section-{{ section.id }} .tct__kicker,
+  #shopify-section-{{ section.id }} .tct__label,
+  #shopify-section-{{ section.id }} .tct__sub,
+  #shopify-section-{{ section.id }} .tct__email,
+  #shopify-section-{{ section.id }} .tct__meta,
+  #shopify-section-{{ section.id }} .tct__promise,
+  #shopify-section-{{ section.id }} .tct__link,
+  #shopify-section-{{ section.id }} .tct__note,
+  #shopify-section-{{ section.id }} .tct__proof li,
+  #shopify-section-{{ section.id }} .tct__float,
+  #shopify-section-{{ section.id }} .tct__submit,
+  #shopify-section-{{ section.id }} .tct__fine {
+    font-weight: 700;
+  }
 {%- endstyle -%}
 
 <div class="tct" data-tct>
