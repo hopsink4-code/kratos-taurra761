@@ -134,7 +134,7 @@
     line-height: 1.55;
     color: var(--tct-ink-78);
   }
-  #shopify-section-{{ section.id }} .tct__proof li + li::before {
+  #shopify-section-{{ section.id }} .tct__proof li:not(:last-child)::after {
     content: '\00B7';
     margin: 0 12px;
     color: var(--tct-taupe);
@@ -155,6 +155,75 @@
   @media screen and (min-width: 1200px) {
     #shopify-section-{{ section.id }} .tct__grid { gap: 96px; }
   }
+  /* ---------- Composition (batch 2): photograph + Option A split ---------- */
+  /* The photograph sits between the sub-line and the first hairline block, 4:5, full column width. */
+  #shopify-section-{{ section.id }} .tct__photo {
+    display: block;
+    margin: 48px 0 0;
+    padding: 0;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--tct-surface);
+  }
+  #shopify-section-{{ section.id }} .tct__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 40% 50%;
+  }
+
+  /* Option A: no card. The form sits on sandstone and a single full-height hairline divides the
+     columns at the 5/7 boundary. The intro scrolls; the form is the sticky column. */
+  #shopify-section-{{ section.id }} .tct__card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__input:-webkit-autofill,
+  #shopify-section-{{ section.id }} .tct__input:-webkit-autofill:hover {
+    -webkit-box-shadow: 0 0 0 1000px var(--tct-sand) inset;
+  }
+  #shopify-section-{{ section.id }} .tct__input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 1px 0 0 var(--tct-rose), 0 0 0 1000px var(--tct-sand) inset;
+  }
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .tct__photo { order: 0; margin-top: 32px; }
+    #shopify-section-{{ section.id }} .tct__card {
+      margin-top: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--tct-hair);
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct__grid { position: relative; }
+    #shopify-section-{{ section.id }} .tct__grid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc((100% - 72px) * 5 / 12 + 36px);
+      width: 1px;
+      background: var(--tct-hair);
+      pointer-events: none;
+    }
+    #shopify-section-{{ section.id }} .tct__intro {
+      position: static;
+      top: auto;
+    }
+    #shopify-section-{{ section.id }} .tct__card {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 112px;
+      align-self: start;
+    }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .tct__grid::before { left: calc((100% - 96px) * 5 / 12 + 48px); }
+  }
 {%- endstyle -%}
 
 <div class="tct" data-tct>
@@ -171,7 +240,21 @@
           {%- endif -%}
         </header>
 
-        <div class="tct__block" data-reveal style="--i: 1">
+        {%- comment -%} One photograph: the PDP's travertine still (gallery media 5), hotlinked from the CDN, 4:5 crop in CSS. {%- endcomment -%}
+        <figure class="tct__photo" data-reveal style="--i: 1">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=900&format=pjpg"
+            srcset="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=600&format=pjpg 600w, https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=900&format=pjpg 900w, https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=1024&format=pjpg 1024w"
+            sizes="(min-width: 1200px) 452px, (min-width: 990px) 38vw, calc(100vw - 40px)"
+            width="1024"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+            alt="The Polish silicone body scrubber hanging to dry on a travertine shower wall"
+          >
+        </figure>
+
+        <div class="tct__block" data-reveal style="--i: 2">
           <p class="tct__label">{{ section.settings.direct_label | escape }}</p>
           <a class="tct__email" href="mailto:{{ tct_email }}">{{ tct_email }}</a>
           {%- if section.settings.location != blank -%}
@@ -183,7 +266,7 @@
         </div>
 
         {%- if tct_links.size > 0 -%}
-          <nav class="tct__block" data-reveal style="--i: 2" aria-label="{{ section.settings.help_label | escape }}">
+          <nav class="tct__block" data-reveal style="--i: 3" aria-label="{{ section.settings.help_label | escape }}">
             <p class="tct__label">{{ section.settings.help_label | escape }}</p>
             <ul class="tct__links">
               {%- for block in tct_links -%}
@@ -204,7 +287,7 @@
         {%- endif -%}
 
         {%- if tct_proof.size > 0 -%}
-          <ul class="tct__proof tct__block" data-reveal style="--i: 3" aria-label="Reassurance">
+          <ul class="tct__proof tct__block" data-reveal style="--i: 4" aria-label="Reassurance">
             {%- for block in tct_proof -%}
               {%- if block.settings.text != blank -%}
                 <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
