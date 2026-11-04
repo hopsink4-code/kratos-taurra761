@@ -15,14 +15,19 @@
   assign tct_proof = section.blocks | where: 'type', 'proof'
   assign tct_email = section.settings.email | default: shop.email
   assign tct_topics = section.settings.topics | newline_to_br | split: '<br />'
-  assign tct_pad_top = section.settings.padding_top | times: 0.75 | round: 0
-  assign tct_pad_bottom = section.settings.padding_bottom | times: 0.75 | round: 0
+  assign tct_pad_top = section.settings.padding_top | times: 0.75 | divided_by: 8.0 | round | times: 8
+  assign tct_pad_bottom = section.settings.padding_bottom | times: 0.75 | divided_by: 8.0 | round | times: 8
+  assign tct_pad_top_lg = section.settings.padding_top | plus: 24
+  assign tct_pad_bottom_lg = section.settings.padding_bottom | plus: 24
 -%}
 
 {%- style -%}
+  /* Art-direction pass (contact_art_direction_spec.md). Overrides assets/taurra-desert-contact.css,
+     scoped to this section id so the asset stays untouched. */
   #shopify-section-{{ section.id }} .tct {
     padding-top: {{ tct_pad_top }}px;
     padding-bottom: {{ tct_pad_bottom }}px;
+    letter-spacing: 0;
   }
   @media screen and (min-width: 750px) {
     #shopify-section-{{ section.id }} .tct {
@@ -30,20 +35,125 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
-  /* Bolder non-heading type. Only Inter 400/700 are loaded, so 700 is used for all bolding (no faux weights). */
-  #shopify-section-{{ section.id }} .tct__kicker,
-  #shopify-section-{{ section.id }} .tct__label,
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct {
+      padding-top: {{ tct_pad_top_lg }}px;
+      padding-bottom: {{ tct_pad_bottom_lg }}px;
+    }
+  }
+
+  /* Tonal range: Inter 400 for body roles, 700 only where weight signals a role
+     (uppercase labels, help links, floated form labels, button). Only 400/700 are loaded. */
   #shopify-section-{{ section.id }} .tct__sub,
-  #shopify-section-{{ section.id }} .tct__email,
   #shopify-section-{{ section.id }} .tct__meta,
   #shopify-section-{{ section.id }} .tct__promise,
-  #shopify-section-{{ section.id }} .tct__link,
   #shopify-section-{{ section.id }} .tct__note,
   #shopify-section-{{ section.id }} .tct__proof li,
   #shopify-section-{{ section.id }} .tct__float,
-  #shopify-section-{{ section.id }} .tct__submit,
-  #shopify-section-{{ section.id }} .tct__fine {
+  #shopify-section-{{ section.id }} .tct__fine,
+  #shopify-section-{{ section.id }} .tct__success-text {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__kicker,
+  #shopify-section-{{ section.id }} .tct__label,
+  #shopify-section-{{ section.id }} .tct__link,
+  #shopify-section-{{ section.id }} .tct__submit {
     font-weight: 700;
+  }
+
+  /* Rhythm: 8 / 16 / 24 / 32 / 48 / 72. Hairlines sit 48 above, 24 below. */
+  #shopify-section-{{ section.id }} .tct__kicker { margin: 0 0 16px; }
+  #shopify-section-{{ section.id }} .tct__sub {
+    margin: 24px 0 0;
+    max-width: 34ch;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct__sub { font-size: 18px; }
+  }
+  #shopify-section-{{ section.id }} .tct__block {
+    margin: 48px 0 0;
+    padding: 24px 0 0;
+  }
+  #shopify-section-{{ section.id }} .tct__label { margin: 0 0 16px; }
+
+  /* The email address is the object of the column: display serif, hero size. */
+  #shopify-section-{{ section.id }} .tct__email {
+    font-family: var(--tct-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 20px + 1.2vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--tct-ink);
+  }
+  #shopify-section-{{ section.id }} .tct__email::after { bottom: -4px; }
+  #shopify-section-{{ section.id }} .tct__meta {
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  #shopify-section-{{ section.id }} .tct__promise {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+
+  /* Help links: 56px rows, bold line-art arrow at the buy-box stroke weight. */
+  #shopify-section-{{ section.id }} .tct__link {
+    min-height: 56px;
+    padding: 16px 0;
+  }
+  #shopify-section-{{ section.id }} .tct__link svg {
+    width: 16px;
+    height: 16px;
+  }
+  #shopify-section-{{ section.id }} .tct__note {
+    margin: 16px 0 0;
+    font-size: 14px;
+  }
+
+  /* Reassurance collapses to one quiet line with a middle-dot separator (no icons). */
+  #shopify-section-{{ section.id }} .tct__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    margin: 48px 0 0;
+    padding: 24px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__proof li {
+    display: inline;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__proof li + li::before {
+    content: '\00B7';
+    margin: 0 12px;
+    color: var(--tct-taupe);
+  }
+
+  /* Form card rhythm. */
+  #shopify-section-{{ section.id }} .tct__card-title { margin: 0 0 32px; }
+  #shopify-section-{{ section.id }} .tct__fields { gap: 24px 24px; }
+  #shopify-section-{{ section.id }} .tct__actions { margin: 8px 0 0; gap: 16px; }
+  #shopify-section-{{ section.id }} .tct__err { margin: 8px 0 0; }
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .tct__grid { gap: 32px; }
+    #shopify-section-{{ section.id }} .tct__block { margin-top: 0; }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct__grid { gap: 72px; }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .tct__grid { gap: 96px; }
   }
 {%- endstyle -%}
 
@@ -68,10 +178,7 @@
             <p class="tct__meta">{{ section.settings.location | escape }}</p>
           {%- endif -%}
           {%- if section.settings.promise != blank -%}
-            <p class="tct__promise">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-              <span>{{ section.settings.promise | escape }}</span>
-            </p>
+            <p class="tct__promise">{{ section.settings.promise | escape }}</p>
           {%- endif -%}
         </div>
 
@@ -84,7 +191,7 @@
                   <li {{ block.shopify_attributes }}>
                     <a class="tct__link" href="{{ block.settings.url }}">
                       <span>{{ block.settings.label | escape }}</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
                     </a>
                   </li>
                 {%- endif -%}
@@ -97,22 +204,10 @@
         {%- endif -%}
 
         {%- if tct_proof.size > 0 -%}
-          <ul class="tct__proof tct__block" data-reveal style="--i: 3">
+          <ul class="tct__proof tct__block" data-reveal style="--i: 3" aria-label="Reassurance">
             {%- for block in tct_proof -%}
               {%- if block.settings.text != blank -%}
-                <li {{ block.shopify_attributes }}>
-                  {%- case block.settings.icon -%}
-                    {%- when 'truck' -%}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 9.38a1 1 0 0 0-.78-.38H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>
-                    {%- when 'leaf' -%}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-                    {%- when 'refresh' -%}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-                    {%- else -%}
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                  {%- endcase -%}
-                  <span>{{ block.settings.text | escape }}</span>
-                </li>
+                <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
               {%- endif -%}
             {%- endfor -%}
           </ul>
