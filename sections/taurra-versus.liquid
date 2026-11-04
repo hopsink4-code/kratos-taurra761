@@ -2,12 +2,13 @@
   Taurra Versus — interactive comparison ("Everything in your shower, versus The Polish.")
   Desert Rose tokens: sandstone section, surface cards, dusty-rose reserved for the
   winner border, score and the single CTA. Three competitor panels are rendered
-  server-side and stacked in one grid cell; pill tabs toggle which one is visible
-  with a CSS-only fade/slide (200ms). The Polish panel is pinned on the right with
+  server-side and stacked in one grid cell; a segmented control (one white pill
+  with a sliding ink thumb, 220ms) toggles which one is visible with a CSS-only
+  fade/slide (200ms). The Polish panel is pinned on the right with
   a 7/7 score that counts up once on first view (rAF, ~600ms). Rows carry a short
   "why" under every mark. On <=749px the panels stack, the competitor card
   collapses to a strip (score + top three negatives, "Show all" toggle) and the
-  pills scroll sideways inside their own track so the page never scrolls sideways.
+  segmented control stays centered with labels clamped so it never overflows.
   No-JS: first competitor shown, every row visible, score static, CTA is a plain
   link to #MainContent. All motion is transform/opacity and gated behind a JS-added
   class plus prefers-reduced-motion. Every class is scoped tvs--{{ section.id }}.
@@ -92,62 +93,69 @@
     color: var(--tvs-ink-78);
   }
 
-  /* ============ pills ============ */
+  /* ============ segmented control ============ */
   .{{ tvs_p }}-tabs-wrap {
     margin: 0 0 24px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
     padding: 3px 0;
+    text-align: center;
   }
-  .{{ tvs_p }}-tabs-wrap::-webkit-scrollbar { display: none; }
   .{{ tvs_p }}-tabs {
-    display: flex;
-    justify-content: center;
-    gap: 9px;
-    width: max-content;
-    min-width: 100%;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: top;
+    max-width: 100%;
     margin: 0;
-    padding: 0;
+    padding: 3px;
     list-style: none;
+    background-color: #FFFFFF;
+    border-radius: 999px;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.08);
+  }
+  .{{ tvs_p }}-thumb {
+    position: absolute;
+    top: 3px;
+    left: 0;
+    width: 0;
+    height: calc(100% - 6px);
+    border-radius: 999px;
+    background-color: var(--tvs-ink);
+    transform: translateX(0);
+    pointer-events: none;
   }
   .{{ tvs_p }}-tab {
     appearance: none;
     -webkit-appearance: none;
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    min-height: 44px;
-    padding: 12px 21px;
-    border: 1px solid var(--tvs-ink);
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 22px;
+    border: 0;
     border-radius: 999px;
     background-color: transparent;
     color: var(--tvs-ink);
     font-family: var(--tvs-sans);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    line-height: 1;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0;
+    line-height: 1.2;
     cursor: pointer;
     white-space: nowrap;
-    transition: background-color 200ms var(--tvs-ease), color 200ms var(--tvs-ease), transform 150ms var(--tvs-ease);
+    transition: color 220ms var(--tvs-ease), opacity 150ms var(--tvs-ease), transform 150ms var(--tvs-ease);
   }
-  .{{ tvs_p }}-tab:hover { background-color: var(--tvs-ink-10); }
+  .{{ tvs_p }}-tab:hover:not([aria-selected="true"]) { opacity: 0.7; }
   .{{ tvs_p }}-tab:active { transform: scale(0.97); }
   .{{ tvs_p }}-tab[aria-selected="true"] {
     background-color: var(--tvs-ink);
     color: #FFFFFF;
   }
+  .{{ tvs_p }}-js .{{ tvs_p }}-tab[aria-selected="true"] { background-color: transparent; }
   .{{ tvs_p }}-tab:focus-visible {
     outline: 2px solid var(--tvs-ink);
     outline-offset: 3px;
-  }
-  .{{ tvs_p }}-tab-score {
-    font-weight: 400;
-    letter-spacing: 0.04em;
-    opacity: 0.7;
   }
 
   /* ============ panels ============ */
@@ -439,9 +447,13 @@
       transform: none;
     }
     .{{ tvs_p }}-js .{{ tvs_p }}-reveal:nth-child(2) { transition-delay: 70ms; }
+    .{{ tvs_p }}-js .{{ tvs_p }}-thumb.is-ready {
+      transition: transform 220ms ease, width 220ms ease;
+    }
   }
   @media (prefers-reduced-motion: reduce) {
     .{{ tvs_p }}-tab,
+    .{{ tvs_p }}-thumb,
     .{{ tvs_p }}-row,
     .{{ tvs_p }}-cta,
     .{{ tvs_p }}-cta svg { transition: none; }
@@ -456,12 +468,12 @@
     .{{ tvs_p }}-head { margin-bottom: 21px; }
     .{{ tvs_p }}-title { font-size: clamp(28px, 8vw, 36px); }
     .{{ tvs_p }}-sub { font-size: 15px; }
-    .{{ tvs_p }}-tabs-wrap {
-      margin: 0 -15px 18px;
-      padding: 3px 15px;
+    .{{ tvs_p }}-tabs-wrap { margin: 0 0 18px; }
+    .{{ tvs_p }}-tab {
+      min-height: 38px;
+      padding: 9px 15px;
+      font-size: clamp(12px, 3.6vw, 14px);
     }
-    .{{ tvs_p }}-tabs { justify-content: flex-start; }
-    .{{ tvs_p }}-tab { padding: 12px 15px; }
     .{{ tvs_p }}-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 18px;
@@ -506,17 +518,8 @@
     {%- if tvs_comps.size > 1 -%}
       <div class="{{ tvs_p }}-tabs-wrap {{ tvs_p }}-reveal">
         <div class="{{ tvs_p }}-tabs" role="tablist" aria-label="Pick what is on your shelf">
+          <span class="{{ tvs_p }}-thumb" aria-hidden="true" data-tvs-thumb></span>
           {%- for tvs_c in tvs_comps -%}
-            {%- liquid
-              assign tvs_ci = forloop.index
-              assign tvs_type_key = 'c' | append: tvs_ci | append: '_type'
-              assign tvs_wins = 0
-              for tvs_r in tvs_rows
-                if tvs_r.settings[tvs_type_key] == 'check'
-                  assign tvs_wins = tvs_wins | plus: 1
-                endif
-              endfor
-            -%}
             <button
               type="button"
               class="{{ tvs_p }}-tab"
@@ -529,7 +532,6 @@
               {{ tvs_c.shopify_attributes }}
             >
               {{ tvs_c.settings.label | escape }}
-              <span class="{{ tvs_p }}-tab-score" aria-hidden="true">{{ tvs_wins }}/{{ tvs_total }}</span>
             </button>
           {%- endfor -%}
         </div>
@@ -707,9 +709,17 @@
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     root.classList.add(P + '-js');
 
-    /* ---- pills -> panels (tabs) ---- */
+    /* ---- segmented control -> panels (tabs) ---- */
     var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-tvs-tab]'));
     var panels = Array.prototype.slice.call(root.querySelectorAll('[data-tvs-panel]'));
+    var thumb = root.querySelector('[data-tvs-thumb]');
+    var current = 0;
+    function moveThumb() {
+      var t = tabs[current];
+      if (!thumb || !t) return;
+      thumb.style.width = t.offsetWidth + 'px';
+      thumb.style.transform = 'translateX(' + t.offsetLeft + 'px)';
+    }
     function select(i, focus) {
       if (i < 0) i = tabs.length - 1;
       if (i >= tabs.length) i = 0;
@@ -725,9 +735,18 @@
         if (on) p.removeAttribute('aria-hidden');
         else p.setAttribute('aria-hidden', 'true');
       });
-      if (tabs[i] && tabs[i].scrollIntoView) {
-        tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-      }
+      current = i;
+      moveThumb();
+    }
+    if (thumb && tabs.length) {
+      moveThumb();
+      window.requestAnimationFrame(function () { thumb.classList.add('is-ready'); });
+      var raf = 0;
+      window.addEventListener('resize', function () {
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () { raf = 0; moveThumb(); });
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
     }
     tabs.forEach(function (t, k) {
       t.addEventListener('click', function () { select(k, false); });
