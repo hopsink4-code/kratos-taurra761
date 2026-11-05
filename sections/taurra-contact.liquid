@@ -155,26 +155,7 @@
   @media screen and (min-width: 1200px) {
     #shopify-section-{{ section.id }} .tct__grid { gap: 96px; }
   }
-  /* ---------- Composition (batch 2): photograph + Option A split ---------- */
-  /* The photograph sits between the sub-line and the first hairline block, 4:5, full column width. */
-  #shopify-section-{{ section.id }} .tct__photo {
-    display: block;
-    margin: 48px 0 0;
-    padding: 0;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    border-radius: 10px;
-    overflow: hidden;
-    background: var(--tct-surface);
-  }
-  #shopify-section-{{ section.id }} .tct__photo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 40% 50%;
-  }
-
+  /* ---------- Composition (batch 2): Option A split ---------- */
   /* Option A: no card. The form sits on sandstone and a single full-height hairline divides the
      columns at the 5/7 boundary. The intro scrolls; the form is the sticky column. */
   #shopify-section-{{ section.id }} .tct__card {
@@ -191,7 +172,6 @@
     -webkit-box-shadow: 0 1px 0 0 var(--tct-rose), 0 0 0 1000px var(--tct-sand) inset;
   }
   @media screen and (max-width: 989px) {
-    #shopify-section-{{ section.id }} .tct__photo { order: 0; margin-top: 32px; }
     #shopify-section-{{ section.id }} .tct__card {
       margin-top: 16px;
       padding-top: 24px;
@@ -240,21 +220,7 @@
           {%- endif -%}
         </header>
 
-        {%- comment -%} One photograph: the PDP's travertine still (gallery media 5), hotlinked from the CDN, 4:5 crop in CSS. {%- endcomment -%}
-        <figure class="tct__photo" data-reveal style="--i: 1">
-          <img
-            src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=900&format=pjpg"
-            srcset="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=600&format=pjpg 600w, https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=900&format=pjpg 900w, https://cdn.shopify.com/s/files/1/0996/9267/5442/files/final-08-lifestyle.png?v=1789322335&width=1024&format=pjpg 1024w"
-            sizes="(min-width: 1200px) 452px, (min-width: 990px) 38vw, calc(100vw - 40px)"
-            width="1024"
-            height="1024"
-            loading="lazy"
-            decoding="async"
-            alt="The Polish silicone body scrubber hanging to dry on a travertine shower wall"
-          >
-        </figure>
-
-        <div class="tct__block" data-reveal style="--i: 2">
+        <div class="tct__block" data-reveal style="--i: 1">
           <p class="tct__label">{{ section.settings.direct_label | escape }}</p>
           <a class="tct__email" href="mailto:{{ tct_email }}">{{ tct_email }}</a>
           {%- if section.settings.location != blank -%}
