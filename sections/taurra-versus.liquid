@@ -690,7 +690,7 @@
             {%- endfor -%}
           </ul>
           {%- if section.settings.cta_label != blank -%}
-            <a class="{{ tvs_p }}-cta" href="#MainContent" data-tvs-cta>
+            <a class="{{ tvs_p }}-cta" href="{% if template.name == 'product' %}#MainContent{% else %}{{ all_products['silicone-body-scrubber-taurra'].url | default: '/products/silicone-body-scrubber-taurra' }}{% endif %}" data-tvs-cta>
               {{ section.settings.cta_label | escape }}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
