@@ -539,119 +539,6 @@
         "padding_bottom": 72
       }
     },
-    "taurra_homecmp_pro": {
-      "type": "taurra-comparison-pro",
-      "blocks": {
-        "hc_1": {
-          "type": "header_col",
-          "settings": {
-            "label": "Plastic Pouf",
-            "image": "shopify://shop_images/cmp-cut-pouf.png"
-          }
-        },
-        "hc_2": {
-          "type": "header_col",
-          "settings": {
-            "label": "Washcloth",
-            "image": "shopify://shop_images/cmp-cut-washcloth.png"
-          }
-        },
-        "r_1": {
-          "type": "row",
-          "settings": {
-            "label": "Anti-mold by design",
-            "us_type": "check",
-            "o1_type": "cross",
-            "o2_type": "cross",
-            "o3_type": "cross"
-          }
-        },
-        "r_2": {
-          "type": "row",
-          "settings": {
-            "label": "Rinses clean in seconds",
-            "us_type": "check",
-            "o1_type": "cross",
-            "o2_type": "cross",
-            "o3_type": "cross"
-          }
-        },
-        "r_3": {
-          "type": "row",
-          "settings": {
-            "label": "Hangs to dry with built-in hook",
-            "us_type": "check",
-            "o1_type": "partial",
-            "o2_type": "cross",
-            "o3_type": "cross"
-          }
-        },
-        "r_4": {
-          "type": "row",
-          "settings": {
-            "label": "Gentle on sensitive skin",
-            "us_type": "check",
-            "o1_type": "partial",
-            "o2_type": "check",
-            "o3_type": "cross"
-          }
-        },
-        "r_5": {
-          "type": "row",
-          "settings": {
-            "label": "Lasts for years",
-            "us_type": "check",
-            "o1_type": "partial",
-            "o2_type": "cross",
-            "o3_type": "cross"
-          }
-        },
-        "r_6": {
-          "type": "row",
-          "settings": {
-            "label": "Works with any wash",
-            "us_type": "check",
-            "o1_type": "check",
-            "o2_type": "check",
-            "o3_type": "check"
-          }
-        },
-        "r_7": {
-          "type": "row",
-          "settings": {
-            "label": "No microplastic shedding",
-            "us_type": "check",
-            "o1_type": "cross",
-            "o2_type": "cross",
-            "o3_type": "cross"
-          }
-        }
-      },
-      "block_order": [
-        "hc_1",
-        "hc_2",
-        "r_1",
-        "r_2",
-        "r_3",
-        "r_4",
-        "r_5",
-        "r_6",
-        "r_7"
-      ],
-      "settings": {
-        "heading": "How The Polish Compares",
-        "subheading": "Loofahs trap bacteria. Plastic poufs shed microplastics. Washcloths stay damp. The Polish solves all of it.",
-        "us_column_label": "The Polish",
-        "others_label": "Loofah",
-        "highlight_color": "#B98B6F",
-        "card_background": "#FAF7F2",
-        "text_color": "onyx",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "us_image": "shopify://shop_images/cmp-cut-polish.png",
-        "others_image": "shopify://shop_images/cmp-cut-loofah.png"
-      }
-    },
     "taurra_versus": {
       "type": "taurra-versus",
       "blocks": {
@@ -796,7 +683,6 @@
     "taurra_trustbar",
     "taurra_meet",
     "taurra_homereasons",
-    "taurra_homecmp_pro",
     "taurra_homefaq",
     "taurra_versus",
     "taurra_moneyback"
