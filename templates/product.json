@@ -49,14 +49,14 @@
                 "title_highlight_1": "none",
                 "heading_size": "h1",
                 "color_scheme": "custom",
-                "pattern_bg": "none",
-                "padding_top": 24,
-                "padding_bottom": 24,
                 "custom_colors_background": "#FFFFFF",
                 "custom_colors_text": "#26241F",
+                "pattern_bg": "none",
                 "cards_color_scheme": "custom",
                 "custom_cards_colors_background": "#FFFFFF",
-                "custom_cards_colors_text": "#26241F"
+                "custom_cards_colors_text": "#26241F",
+                "padding_top": 24,
+                "padding_bottom": 24
             }
         },
         "main": {
@@ -157,11 +157,11 @@
                         },
                         "benefit_grid": {
                             "type": "custom-liquid",
+                            "disabled": true,
                             "settings": {
                                 "custom_liquid": "{% render 'taurra-benefit-grid' %}"
                             },
-                            "blocks": {},
-                            "disabled": true
+                            "blocks": {}
                         },
                         "price": {
                             "type": "product_price",
@@ -424,18 +424,18 @@
                         },
                         "benefit_grid_mobile": {
                             "type": "custom-liquid",
+                            "disabled": true,
                             "settings": {
                                 "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid', uid: 'm' %}</div>"
                             },
-                            "blocks": {},
-                            "disabled": true
+                            "blocks": {}
                         },
                         "taurra_duo": {
                             "type": "custom-liquid",
+                            "disabled": true,
                             "settings": {
                                 "custom_liquid": "{% render 'taurra-duo-bundle' %}"
-                            },
-                            "disabled": true
+                            }
                         },
                         "e0a0b690-50df-4ca4-acfd-ce2980696cce": {
                             "type": "product_shipping-checkpoints",
@@ -479,6 +479,7 @@
                             "settings": {
                                 "display_when": "after_scroll",
                                 "color_scheme": "background-1",
+                                "show_quantity": true,
                                 "function": "add_to_cart",
                                 "button_label": "Add to cart",
                                 "enable_custom_btn_color": false,
@@ -503,19 +504,18 @@
                                 "mobile_variant_picker": false,
                                 "mobile_full_button_width": false,
                                 "mobile_show_price_in_button": false,
-                                "mobile_transparent_bg": false,
-                                "show_quantity": true
+                                "mobile_transparent_bg": false
                             },
                             "blocks": {}
                         },
                         "description": {
                             "type": "product_description",
+                            "disabled": true,
                             "settings": {
                                 "margin_top": 24,
                                 "margin_bottom": 24
                             },
-                            "blocks": {},
-                            "disabled": true
+                            "blocks": {}
                         },
                         "acc_details": {
                             "type": "collapsible-row",
@@ -977,11 +977,11 @@
                 "badge_text": "THE RITUAL",
                 "heading_main": "Three steps.",
                 "heading_accent": "Every shower.",
+                "tips_heading": "Small habits,",
+                "tips_accent": "better results",
                 "section_bg": "#FFFFFF",
                 "padding_top": 36,
-                "padding_bottom": 36,
-                "tips_heading": "Small habits,",
-                "tips_accent": "better results"
+                "padding_bottom": 36
             }
         },
         "taurra_problem": {
@@ -1016,13 +1016,6 @@
         },
         "taurra_hotspot": {
             "type": "taurra-hotspot",
-            "settings": {
-                "badge_text": "WHY IT'S BETTER",
-                "heading_main": "Explore The Polish.",
-                "heading_accent": "Feature by feature.",
-                "main_image": "shopify://shop_images/polish-cutout-clean.png",
-                "section_bg": "#FFFFFF"
-            },
             "blocks": {
                 "h_1": {
                     "type": "feature",
@@ -1067,7 +1060,14 @@
                 "h_3",
                 "h_4"
             ],
-            "disabled": true
+            "disabled": true,
+            "settings": {
+                "badge_text": "WHY IT'S BETTER",
+                "heading_main": "Explore The Polish.",
+                "heading_accent": "Feature by feature.",
+                "main_image": "shopify://shop_images/polish-cutout-clean.png",
+                "section_bg": "#FFFFFF"
+            }
         },
         "judgeme_reviews": {
             "type": "custom-liquid",
@@ -1130,23 +1130,23 @@
                 "u_6"
             ],
             "settings": {
+                "badge_text": "In the shower",
                 "heading": "See it in action",
                 "subheading": "Real routines. Real results.",
                 "section_bg": "#FAF7F2",
                 "padding_top": 36,
-                "padding_bottom": 36,
-                "badge_text": "In the shower"
+                "padding_bottom": 36
             }
         },
         "taurra_face_reviews": {
             "type": "taurra-face-reviews",
             "settings": {
+                "badge_text": "Real customers",
                 "heading": "What customers say",
                 "subheading": "4.8 average \u00b7 12 reviews",
                 "section_bg": "#FFFFFF",
                 "padding_top": 36,
-                "padding_bottom": 36,
-                "badge_text": "Real customers"
+                "padding_bottom": 36
             }
         },
         "taurra_orbit": {
@@ -1190,11 +1190,11 @@
             "settings": {
                 "kicker": "Built around the details",
                 "heading": "Four details, one calm routine",
+                "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/orbit_pdp_poster.jpg?v=1792251694",
                 "video_1080": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
                 "video_720": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
                 "padding_top": 60,
-                "padding_bottom": 60,
-                "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/orbit_pdp_poster.jpg?v=1792251694"
+                "padding_bottom": 60
             }
         },
         "ugc_marquee": {
@@ -1217,7 +1217,8 @@
                         "image": "shopify://shop_images/final-01-hero.png",
                         "caption": "The Polish \u2014 Pink",
                         "cta_label": "Shop Now",
-                        "cta_link": "/products/silicone-body-scrubber-taurra"
+                        "cta_link": "/products/silicone-body-scrubber-taurra",
+                        "video_url": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4"
                     }
                 },
                 "vs_2": {
