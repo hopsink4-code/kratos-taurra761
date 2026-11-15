@@ -1,0 +1,572 @@
+{%- comment -%}
+  Taurra Video Stories — horizontal carousel of portrait video cards.
+  Each card takes a Shopify-hosted video and/or a poster image; cards with
+  neither still render as a sandstone placeholder. Native scroll-snap track,
+  full-bleed, with a scroll-linked progress bar. Tokens per DESIGN.md
+  (Desert Rose): flat surfaces, no gradients, no shadows.
+  Prefix is tvid (tvs is taken by taurra-versus); scoped to .tvid--{{ section.id }}.
+{%- endcomment -%}
+
+{%- capture tvid_scope -%}.tvid--{{ section.id }}{%- endcapture -%}
+
+<style>
+  {{ tvid_scope }} {
+    --tvid-ink: var(--dr-ink, #1F1410);
+    --tvid-rose: var(--dr-rose, #D97B5A);
+    --tvid-sand: var(--dr-sand, #F5E6D8);
+    --tvid-surface: var(--dr-surface, #FBF1E5);
+    --tvid-serif: var(--dr-display, 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif);
+    --tvid-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tvid-ease: var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1));
+    /* DESIGN.md: label on rose is ink (5.95:1); white measures ~3:1 and fails AA */
+    --tvid-cta-text: var(--tvid-ink);
+    /* matches the .page-width gutter so card 1 lines up with the content container */
+    --tvid-gutter: max(1.5rem, calc((100% - var(--page-width)) / 2 + 1.5rem));
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    {%- if section.settings.background == 'custom-solid' %}
+      background-color: {{ section.settings.background_solid }};
+    {%- else %}
+      background-color: rgb(var(--color-background));
+    {%- endif %}
+  }
+
+  {{ tvid_scope }} .tvid__head {
+    margin: 0 0 30px;
+    text-align: center;
+  }
+  {{ tvid_scope }} .tvid__heading {
+    margin: 0;
+    font-family: var(--tvid-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    color: var(--tvid-ink);
+  }
+  {{ tvid_scope }} .tvid__hl {
+    color: var(--tvid-rose);
+  }
+  {{ tvid_scope }} .tvid__sub {
+    margin: 12px 0 0;
+    font-family: var(--tvid-sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(31, 20, 16, 0.7);
+  }
+
+  {{ tvid_scope }} .tvid__track {
+    display: flex;
+    gap: 15px;
+    padding: 0 var(--tvid-gutter);
+    scroll-padding: 0 var(--tvid-gutter);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  {{ tvid_scope }} .tvid__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  {{ tvid_scope }} .tvid__card {
+    position: relative;
+    flex: 0 0 78vw;
+    min-width: 0;
+    aspect-ratio: 3 / 4;
+    border: 1px solid rgba(31, 20, 16, 0.12);
+    border-radius: 18px;
+    background-color: var(--tvid-sand);
+    overflow: hidden;
+    scroll-snap-align: start;
+  }
+  {{ tvid_scope }} .tvid__media {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  {{ tvid_scope }} .tvid__chip {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    padding: 6px 9px;
+    border-radius: 6px;
+    background-color: var(--tvid-sand);
+    color: var(--tvid-ink);
+    font-family: var(--tvid-sans);
+    font-weight: 700;
+    font-size: 11px;
+    line-height: 1.2;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  /* sand chip on a sand card would vanish */
+  {{ tvid_scope }} .tvid__card--empty .tvid__chip {
+    background-color: var(--tvid-surface);
+  }
+
+  {{ tvid_scope }} .tvid__play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--tvid-ink);
+    color: #fff;
+    transition: transform 150ms var(--tvid-ease), opacity 150ms var(--tvid-ease), visibility 150ms;
+  }
+  {{ tvid_scope }} button.tvid__play {
+    cursor: pointer;
+  }
+  {{ tvid_scope }} .tvid__play svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    margin-left: 3px;
+  }
+
+  {{ tvid_scope }} .tvid__cta {
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    max-width: calc(100% - 36px);
+    padding: 12px 24px;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--tvid-rose);
+    color: var(--tvid-cta-text);
+    font-family: var(--tvid-sans);
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    transition: filter 200ms var(--tvid-ease), transform 150ms var(--tvid-ease), opacity 150ms var(--tvid-ease), visibility 150ms;
+  }
+  {{ tvid_scope }} .tvid__cta:active {
+    transform: translateX(-50%) scale(0.97);
+  }
+
+  {{ tvid_scope }} .tvid__track:focus-visible,
+  {{ tvid_scope }} .tvid__play:focus-visible,
+  {{ tvid_scope }} .tvid__cta:focus-visible {
+    outline: 2px solid var(--tvid-ink);
+    outline-offset: 3px;
+  }
+  {{ tvid_scope }} .tvid__track:focus-visible {
+    outline-offset: -3px;
+  }
+
+  @media (hover: hover) {
+    {{ tvid_scope }} .tvid__card:hover .tvid__play {
+      transform: scale(1.06);
+    }
+    {{ tvid_scope }} .tvid__cta:hover {
+      filter: brightness(1.05);
+    }
+  }
+
+  /* once a video has started, the poster controls step aside for the native ones */
+  {{ tvid_scope }} .tvid__card.is-started .tvid__play,
+  {{ tvid_scope }} .tvid__card.is-started .tvid__cta {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  {{ tvid_scope }} .tvid__progress {
+    width: 180px;
+    max-width: calc(100% - 3rem);
+    height: 3px;
+    margin: 24px auto 0;
+    border-radius: 3px;
+    background-color: rgba(31, 20, 16, 0.15);
+    overflow: hidden;
+  }
+  {{ tvid_scope }} .tvid__bar {
+    display: block;
+    height: 100%;
+    background-color: var(--tvid-rose);
+    transform: scaleX(0.33);
+    transform-origin: 0 50%;
+  }
+
+  /* reveal classes are added by JS only, so cards stay visible without it */
+  {{ tvid_scope }}.tvid--reveal .tvid__card {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  {{ tvid_scope }}.tvid--reveal.is-in .tvid__card {
+    opacity: 1;
+    transform: none;
+    transition: opacity 400ms var(--tvid-ease), transform 400ms var(--tvid-ease);
+    transition-delay: calc(var(--tvid-i, 0) * 60ms);
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tvid_scope }} {
+      --tvid-gutter: max(5rem, calc((100% - var(--page-width)) / 2 + 5rem));
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    {{ tvid_scope }} .tvid__head {
+      margin-bottom: 36px;
+    }
+    {{ tvid_scope }} .tvid__card {
+      flex-basis: min(31vw, 360px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ tvid_scope }} .tvid__play,
+    {{ tvid_scope }} .tvid__cta {
+      transition: none;
+    }
+  }
+</style>
+
+<div class="tvid tvid--{{ section.id }}{% unless section.settings.background == 'custom-solid' %} color-{{ section.settings.background }}{% endunless %}">
+  {%- if section.settings.heading_main != blank or section.settings.heading_highlight != blank or section.settings.subheading != blank -%}
+    <div class="page-width tvid__head">
+      {%- if section.settings.heading_main != blank or section.settings.heading_highlight != blank -%}
+        <h2 class="tvid__heading">
+          {{- section.settings.heading_main | escape -}}
+          {%- if section.settings.heading_highlight != blank %} <span class="tvid__hl">{{ section.settings.heading_highlight | escape }}</span>{% endif -%}
+        </h2>
+      {%- endif -%}
+      {%- if section.settings.subheading != blank -%}
+        <p class="tvid__sub">{{ section.settings.subheading | escape }}</p>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="tvid__track" role="region" aria-label="{{ section.settings.heading_main | default: 'Customer videos' | escape }}" tabindex="0">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign tvid_label = block.settings.caption | default: 'Customer video' | escape
+        assign tvid_src = ''
+        if block.settings.video != blank
+          for tvid_source in block.settings.video.sources
+            if tvid_source.format == 'mp4' and tvid_source.width >= 720
+              assign tvid_src = tvid_source.url
+            endif
+          endfor
+          if tvid_src == ''
+            for tvid_source in block.settings.video.sources
+              if tvid_source.format == 'mp4' and tvid_src == ''
+                assign tvid_src = tvid_source.url
+              endif
+            endfor
+          endif
+        endif
+        assign tvid_poster = block.settings.image | default: block.settings.video.preview_image
+      -%}
+      <div
+        class="tvid__card{% if tvid_src == '' and block.settings.image == blank %} tvid__card--empty{% endif %}"
+        style="--tvid-i: {{ forloop.index0 }};"
+        {{ block.shopify_attributes }}
+      >
+        {%- if tvid_src != '' -%}
+          <video
+            class="tvid__media"
+            src="{{ tvid_src }}"
+            controls
+            playsinline
+            muted
+            preload="metadata"
+            aria-label="{{ tvid_label }}"
+            {% if tvid_poster != blank %}poster="{{ tvid_poster | image_url: width: 720 }}"{% endif %}
+            data-tvid-video
+          ></video>
+        {%- elsif block.settings.image != blank -%}
+          {%- assign tvid_img_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio | round -%}
+          {{
+            block.settings.image
+            | image_url: width: 900
+            | image_tag:
+              loading: 'lazy',
+              width: block.settings.image.width,
+              height: tvid_img_height,
+              class: 'tvid__media',
+              widths: '300, 450, 600, 900',
+              sizes: '(min-width: 750px) min(31vw, 360px), 78vw',
+              alt: tvid_label
+          }}
+        {%- endif -%}
+
+        {%- if block.settings.caption != blank -%}
+          <span class="tvid__chip">{{ block.settings.caption | escape }}</span>
+        {%- endif -%}
+
+        {%- if tvid_src != '' -%}
+          <button type="button" class="tvid__play" aria-label="Play video: {{ tvid_label }}" data-tvid-play>
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
+          </button>
+        {%- else -%}
+          {%- comment -%} No video yet: the glyph is decorative, so the card never opens a broken player. {%- endcomment -%}
+          <span class="tvid__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
+          </span>
+        {%- endif -%}
+
+        {%- if block.settings.cta_link != blank and block.settings.cta_label != blank -%}
+          <a class="tvid__cta" href="{{ block.settings.cta_link }}">{{ block.settings.cta_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+
+  <div class="tvid__progress" aria-hidden="true"><span class="tvid__bar"></span></div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('.tvid--{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('.tvid__track');
+    var progress = root.querySelector('.tvid__progress');
+    var bar = root.querySelector('.tvid__bar');
+    var videos = root.querySelectorAll('[data-tvid-video]');
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hasIO = 'IntersectionObserver' in window;
+
+    function sync() {
+      var scrollable = track.scrollWidth - track.clientWidth > 1;
+      progress.hidden = !scrollable;
+      if (scrollable) {
+        bar.style.transform = 'scaleX(' + Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth) + ')';
+      }
+    }
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+
+    if (hasIO && !reduced) {
+      root.classList.add('tvid--reveal');
+      var revealer = new IntersectionObserver(
+        function (entries) {
+          if (!entries[0].isIntersecting) return;
+          root.classList.add('is-in');
+          revealer.disconnect();
+        },
+        { threshold: 0.15 }
+      );
+      revealer.observe(track);
+    }
+
+    function safePlay(video) {
+      var attempt = video.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(function () {});
+    }
+
+    Array.prototype.forEach.call(videos, function (video) {
+      var card = video.closest('.tvid__card');
+      // Any touch of the native controls hands the card to the viewer for good.
+      ['pointerdown', 'keydown', 'volumechange', 'seeking'].forEach(function (type) {
+        video.addEventListener(type, function () { video.tvidUser = true; });
+      });
+      video.addEventListener('play', function () { card.classList.add('is-started'); });
+      card.querySelector('[data-tvid-play]').addEventListener('click', function () { safePlay(video); });
+    });
+
+    if (!videos.length || !hasIO || reduced) return;
+    var player = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.target.tvidUser) return;
+          if (entry.intersectionRatio >= 0.6) {
+            safePlay(entry.target);
+          } else {
+            entry.target.pause();
+          }
+        });
+      },
+      { threshold: [0, 0.6] }
+    );
+    Array.prototype.forEach.call(videos, function (video) { player.observe(video); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Video stories",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "5K+ happy customers."
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading highlight",
+      "info": "Continues the heading on the same line, in dusty rose.",
+      "default": "Watch it in real hands."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Sub-heading",
+      "default": "Tap play to watch real customers use The Polish."
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "select",
+      "id": "background",
+      "label": "Background",
+      "options": [
+        {
+          "value": "background-1",
+          "label": "Background 1"
+        },
+        {
+          "value": "background-2",
+          "label": "Background 2"
+        },
+        {
+          "value": "accent-1",
+          "label": "Accent 1"
+        },
+        {
+          "value": "accent-2",
+          "label": "Accent 2"
+        },
+        {
+          "value": "inverse",
+          "label": "Inverse"
+        },
+        {
+          "value": "custom-solid",
+          "label": "Custom solid"
+        }
+      ],
+      "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "background_solid",
+      "label": "Custom background",
+      "default": "#F5E6D8",
+      "visible_if": "{{ section.settings.background == 'custom-solid' }}"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 3,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 3,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 60
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video_card",
+      "name": "Video card",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "Shopify-hosted video. Plays muted when the card scrolls into view."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Poster image",
+          "info": "Shown before the video plays, or on its own when no video is set."
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption label"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Button label",
+          "default": "Shop Now"
+        },
+        {
+          "type": "url",
+          "id": "cta_link",
+          "label": "Button link",
+          "info": "Leave empty to hide the button."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video stories",
+      "blocks": [
+        {
+          "type": "video_card"
+        },
+        {
+          "type": "video_card"
+        },
+        {
+          "type": "video_card"
+        },
+        {
+          "type": "video_card"
+        },
+        {
+          "type": "video_card"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

@@ -1138,6 +1138,67 @@
         "badge_text": "In the shower"
       }
     },
+    "taurra_video_stories": {
+      "type": "taurra-video-stories",
+      "blocks": {
+        "vs_1": {
+          "type": "video_card",
+          "settings": {
+            "image": "shopify://shop_images/final-01-hero.png",
+            "caption": "The Polish — Pink",
+            "cta_label": "Shop Now",
+            "cta_link": "/products/silicone-body-scrubber-taurra"
+          }
+        },
+        "vs_2": {
+          "type": "video_card",
+          "settings": {
+            "image": "shopify://shop_images/final-08-lifestyle.png",
+            "caption": "In real showers",
+            "cta_label": "Shop Now"
+          }
+        },
+        "vs_3": {
+          "type": "video_card",
+          "settings": {
+            "image": "shopify://shop_images/hf_s2.png",
+            "caption": "Grip even when wet",
+            "cta_label": "Shop Now"
+          }
+        },
+        "vs_4": {
+          "type": "video_card",
+          "settings": {
+            "image": "shopify://shop_images/hf_s4.png",
+            "caption": "Rinses in seconds",
+            "cta_label": "Shop Now"
+          }
+        },
+        "vs_5": {
+          "type": "video_card",
+          "settings": {
+            "image": "shopify://shop_images/hf_s5.png",
+            "caption": "Built for daily use",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "vs_1",
+        "vs_2",
+        "vs_3",
+        "vs_4",
+        "vs_5"
+      ],
+      "settings": {
+        "heading_main": "5K+ happy customers.",
+        "heading_highlight": "Watch it in real hands.",
+        "subheading": "Tap play to watch real customers use The Polish.",
+        "background": "background-1",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
     "taurra_face_reviews": {
       "type": "taurra-face-reviews",
       "settings": {
@@ -1218,6 +1279,7 @@
     "taurra_orbit",
     "taurra_face_reviews",
     "taurra_ugc_gallery",
+    "taurra_video_stories",
     "taurra_ritual",
     "taurra_versus",
     "taurra_moneyback",
