@@ -1,1289 +1,1289 @@
 {
-  "sections": {
-    "taurra_statsbar": {
-      "type": "icon-bar",
-      "blocks": {
-        "stat_1": {
-          "type": "column",
-          "settings": {
-            "icon": "water_drop",
-            "title": "Anti-Mold",
-            "text": "<p>Non-porous silicone</p>"
-          }
-        },
-        "stat_2": {
-          "type": "column",
-          "settings": {
-            "icon": "timer",
-            "title": "30 Sec",
-            "text": "<p>To rinse clean</p>"
-          }
-        },
-        "stat_3": {
-          "type": "column",
-          "settings": {
-            "icon": "all_inclusive",
-            "title": "Years",
-            "text": "<p>Of use, one scrubber</p>"
-          }
-        },
-        "stat_4": {
-          "type": "column",
-          "settings": {
-            "icon": "local_shipping",
-            "title": "1-3 Days",
-            "text": "<p>Processing, ships free</p>"
-          }
-        }
-      },
-      "block_order": [
-        "stat_1",
-        "stat_2",
-        "stat_3",
-        "stat_4"
-      ],
-      "settings": {
-        "display_id": false,
-        "visibility": "always-display",
-        "title": "",
-        "title_highlight_1": "none",
-        "heading_size": "h1",
-        "color_scheme": "custom",
-        "pattern_bg": "none",
-        "padding_top": 24,
-        "padding_bottom": 24,
-        "custom_colors_background": "#FFFFFF",
-        "custom_colors_text": "#26241F",
-        "cards_color_scheme": "custom",
-        "custom_cards_colors_background": "#FFFFFF",
-        "custom_cards_colors_text": "#26241F"
-      }
-    },
-    "main": {
-      "type": "main-product",
-      "blocks": {
-        "Gallery": {
-          "type": "main-product_gallery",
-          "static": true,
-          "settings": {},
-          "blocks": {
-            "media-gallery": {
-              "type": "main-product_media-gallery",
-              "settings": {}
+    "sections": {
+        "taurra_statsbar": {
+            "type": "icon-bar",
+            "blocks": {
+                "stat_1": {
+                    "type": "column",
+                    "settings": {
+                        "icon": "water_drop",
+                        "title": "Anti-Mold",
+                        "text": "<p>Non-porous silicone</p>"
+                    }
+                },
+                "stat_2": {
+                    "type": "column",
+                    "settings": {
+                        "icon": "timer",
+                        "title": "30 Sec",
+                        "text": "<p>To rinse clean</p>"
+                    }
+                },
+                "stat_3": {
+                    "type": "column",
+                    "settings": {
+                        "icon": "all_inclusive",
+                        "title": "Years",
+                        "text": "<p>Of use, one scrubber</p>"
+                    }
+                },
+                "stat_4": {
+                    "type": "column",
+                    "settings": {
+                        "icon": "local_shipping",
+                        "title": "1-3 Days",
+                        "text": "<p>Processing, ships free</p>"
+                    }
+                }
             },
-            "bestseller": {
-              "type": "bestseller-badge",
-              "settings": {
+            "block_order": [
+                "stat_1",
+                "stat_2",
+                "stat_3",
+                "stat_4"
+            ],
+            "settings": {
+                "display_id": false,
                 "visibility": "always-display",
-                "alignment": "flex-start",
-                "border_thickness": 0,
-                "bg_type": "color",
-                "bg_color": "#DFF3E3",
-                "corner_radius": 20,
-                "rank_text": "",
-                "line1_text": "BEST SELLER",
-                "line1_size": 13,
-                "line1_color": "#1E7A3C",
-                "line2_text": "",
-                "margin_top": 9,
-                "margin_bottom": 3
-              }
-            },
-            "happy_customers": {
-              "type": "bestseller-badge",
-              "settings": {
-                "visibility": "always-display",
-                "alignment": "flex-start",
-                "border_thickness": 0,
-                "bg_type": "color",
-                "bg_color": "#F7EFE0",
-                "corner_radius": 20,
-                "rank_text": "",
-                "line1_text": "5,000+ Happy Customers",
-                "line1_size": 13,
-                "line1_color": "#8A6A45",
-                "line2_text": "",
-                "margin_top": 3,
-                "margin_bottom": 9
-              }
+                "title": "",
+                "title_highlight_1": "none",
+                "heading_size": "h1",
+                "color_scheme": "custom",
+                "pattern_bg": "none",
+                "padding_top": 24,
+                "padding_bottom": 24,
+                "custom_colors_background": "#FFFFFF",
+                "custom_colors_text": "#26241F",
+                "cards_color_scheme": "custom",
+                "custom_cards_colors_background": "#FFFFFF",
+                "custom_cards_colors_text": "#26241F"
             }
-          },
-          "block_order": [
-            "media-gallery",
-            "bestseller",
-            "happy_customers"
-          ]
         },
-        "Details": {
-          "type": "main-product_details",
-          "static": true,
-          "settings": {},
-          "blocks": {
-            "a6eb81db-40e4-43e0-972f-32db010a4a56": {
-              "type": "rating-stars",
-              "settings": {
-                "visibility": "always-display",
-                "rating": 5,
-                "star_color": "#E5A84B",
-                "bg_stars_style": "full",
-                "bg_star_color": "#ececec",
-                "label": "4.8/5 — 12 reviews",
-                "size": 16,
-                "scroll_id": "",
-                "alignment": "flex-start",
-                "margin_top": 0,
-                "margin_bottom": 9
-              },
-              "blocks": {}
+        "main": {
+            "type": "main-product",
+            "blocks": {
+                "Gallery": {
+                    "type": "main-product_gallery",
+                    "static": true,
+                    "settings": {},
+                    "blocks": {
+                        "media-gallery": {
+                            "type": "main-product_media-gallery",
+                            "settings": {}
+                        },
+                        "bestseller": {
+                            "type": "bestseller-badge",
+                            "settings": {
+                                "visibility": "always-display",
+                                "alignment": "flex-start",
+                                "border_thickness": 0,
+                                "bg_type": "color",
+                                "bg_color": "#DFF3E3",
+                                "corner_radius": 20,
+                                "rank_text": "",
+                                "line1_text": "BEST SELLER",
+                                "line1_size": 13,
+                                "line1_color": "#1E7A3C",
+                                "line2_text": "",
+                                "margin_top": 9,
+                                "margin_bottom": 3
+                            }
+                        },
+                        "happy_customers": {
+                            "type": "bestseller-badge",
+                            "settings": {
+                                "visibility": "always-display",
+                                "alignment": "flex-start",
+                                "border_thickness": 0,
+                                "bg_type": "color",
+                                "bg_color": "#F7EFE0",
+                                "corner_radius": 20,
+                                "rank_text": "",
+                                "line1_text": "5,000+ Happy Customers",
+                                "line1_size": 13,
+                                "line1_color": "#8A6A45",
+                                "line2_text": "",
+                                "margin_top": 3,
+                                "margin_bottom": 9
+                            }
+                        }
+                    },
+                    "block_order": [
+                        "media-gallery",
+                        "bestseller",
+                        "happy_customers"
+                    ]
+                },
+                "Details": {
+                    "type": "main-product_details",
+                    "static": true,
+                    "settings": {},
+                    "blocks": {
+                        "a6eb81db-40e4-43e0-972f-32db010a4a56": {
+                            "type": "rating-stars",
+                            "settings": {
+                                "visibility": "always-display",
+                                "rating": 5,
+                                "star_color": "#E5A84B",
+                                "bg_stars_style": "full",
+                                "bg_star_color": "#ececec",
+                                "label": "4.8/5 \u2014 12 reviews",
+                                "size": 16,
+                                "scroll_id": "",
+                                "alignment": "flex-start",
+                                "margin_top": 0,
+                                "margin_bottom": 9
+                            },
+                            "blocks": {}
+                        },
+                        "title": {
+                            "type": "product_title",
+                            "settings": {
+                                "uppercase_title": false,
+                                "desktop_size": 39,
+                                "alignment": "left",
+                                "mobile_size": 28,
+                                "mobile_alignment": "mobile-left",
+                                "margin_top": 0,
+                                "margin_bottom": 0
+                            },
+                            "blocks": {}
+                        },
+                        "buy_bullets": {
+                            "type": "custom-liquid",
+                            "settings": {
+                                "custom_liquid": "{% render 'taurra-buy-bullets' %}"
+                            }
+                        },
+                        "benefit_grid": {
+                            "type": "custom-liquid",
+                            "settings": {
+                                "custom_liquid": "{% render 'taurra-benefit-grid' %}"
+                            },
+                            "blocks": {},
+                            "disabled": true
+                        },
+                        "price": {
+                            "type": "product_price",
+                            "settings": {
+                                "price_layout": "price-first",
+                                "price_color": "accent-1",
+                                "compare_price_color": "text",
+                                "regular_price_size": 25,
+                                "sale_price_size": 20,
+                                "compare_price_size": 16,
+                                "displayed_badge": "sale",
+                                "sale_badge_color": "accent-2",
+                                "custom_badge_text": "[icon_1] SPECIAL OFFER",
+                                "icon_scale": 140,
+                                "icon_1": "redeem",
+                                "filled_icon_1": false,
+                                "icon_2": "check_circle",
+                                "filled_icon_2": false,
+                                "margin_top": 9,
+                                "margin_bottom": 15
+                            },
+                            "blocks": {}
+                        },
+                        "5fcc0428-e768-4cb7-bea3-eb0274198dd1": {
+                            "type": "product_product-variant-picker-block",
+                            "settings": {
+                                "picker_types": "swatches, dropdown, dropdown",
+                                "skip_unavailable": false,
+                                "custom_labels": "[name]",
+                                "append": "option_1_label_container",
+                                "swatches_size": "medium",
+                                "swatches_custom_colors": "enabled",
+                                "swatches_custom_colors_list": "#000000, #6D388B, #0000FF, #FFCC00",
+                                "full_width_dropdowns": false,
+                                "breaks_style": "normal",
+                                "breaks_headline": "BUNDLE & SAVE",
+                                "breaks_prices_layout": "price-first-vertical",
+                                "breaks_display_selected_indicator": true,
+                                "breaks_border_radius": 10,
+                                "breaks_border_width": 2,
+                                "breaks_color_scheme": "accent-1",
+                                "breaks_vertical_items_align": "flex-start",
+                                "breaks_badges": "[empty], Most popular, [empty]",
+                                "breaks_badge_style": "1",
+                                "breaks_badge_color": "accent-1",
+                                "breaks_displayed_images": "variant_images",
+                                "breaks_custom_images": "",
+                                "breaks_image_width": 70,
+                                "breaks_space_images": true,
+                                "breaks_vertical_images_position": "top",
+                                "breaks_labels": "[name], [name], [name]",
+                                "breaks_benefits": "[empty], Free Shipping, Free Shipping",
+                                "breaks_benefit_position": "top",
+                                "breaks_benefit_style": "outlined",
+                                "breaks_benefit_color": "accent-1",
+                                "breaks_captions": "Variant 1 caption, Variant 2 caption, Variant 3 caption",
+                                "breaks_price_texts": "[price], [price], [price]",
+                                "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
+                                "margin_top": 15,
+                                "margin_bottom": 15
+                            },
+                            "blocks": {}
+                        },
+                        "quantity_selector_4KXChJ": {
+                            "type": "product_quantity-selector",
+                            "settings": {
+                                "full_width_classic": false,
+                                "enable_quantity_discounts": false,
+                                "headline": "BUNDLE & SAVE",
+                                "style": "normal",
+                                "preselected": "option_1",
+                                "update_pdp_prices": true,
+                                "prices_layout": "price-first-vertical",
+                                "display_selected_indicator": true,
+                                "border_radius": 10,
+                                "border_width": 2,
+                                "colors": "theme",
+                                "color_scheme": "accent-1",
+                                "accent_color": "accent-1",
+                                "non_selected_border_style": "solid",
+                                "non_selected_border_color": "#d9d9d9",
+                                "non_selected_background_type": "color",
+                                "non_selected_background_color": "#fbfbfb",
+                                "non_selected_background_gradient": "linear-gradient(#ffffff, #f5f5f5)",
+                                "non_selected_text_color": "#565656",
+                                "non_selected_accent_color": "#a16ac0",
+                                "non_selected_badge_text_color": "#ffffff",
+                                "non_selected_badge_bg_color": "#a16ac0",
+                                "non_selected_benefit_text_color": "#a16ac0",
+                                "non_selected_benefit_bg_color": "#ffffff",
+                                "non_selected_benefit_border_color": "#a16ac0",
+                                "selected_border_style": "solid",
+                                "selected_border_color": "#6d388b",
+                                "selected_background_type": "color",
+                                "selected_background_color": "#f2eaf6",
+                                "selected_background_gradient": "linear-gradient(#FBF4FF, #E6D5F1)",
+                                "selected_text_color": "#121212",
+                                "selected_accent_color": "#6d388b",
+                                "selected_badge_text_color": "#ffffff",
+                                "selected_badge_bg_color": "#6d388b",
+                                "selected_benefit_text_color": "#6d388b",
+                                "selected_benefit_bg_color": "#ffffff",
+                                "selected_benefit_border_color": "#6d388b",
+                                "upsells_primary_style_bg_color": "#6d388b",
+                                "upsells_primary_style_text_color": "#ffffff",
+                                "upsells_primary_style_badge_bg": "#121212",
+                                "upsells_primary_style_badge_text_color": "#ffffff",
+                                "upsells_secondary_style_bg_color": "#e6dcf0",
+                                "upsells_secondary_style_text_color": "#121212",
+                                "upsells_secondary_style_badge_bg": "#6d388b",
+                                "upsells_secondary_style_badge_text_color": "#ffffff",
+                                "selected_upsells_primary_style_bg_color": "#6d388b",
+                                "selected_upsells_primary_style_text_color": "#ffffff",
+                                "selected_upsells_primary_style_badge_bg": "#121212",
+                                "selected_upsells_primary_style_badge_text_color": "#ffffff",
+                                "selected_upsells_secondary_style_bg_color": "#e6dcf0",
+                                "selected_upsells_secondary_style_text_color": "#121212",
+                                "selected_upsells_secondary_style_badge_bg": "#6d388b",
+                                "selected_upsells_secondary_style_badge_text_color": "#ffffff",
+                                "enable_variant_selectors": true,
+                                "pickers_label": "",
+                                "enable_variant_selectors_on_quantity_of_1": false,
+                                "update_prices": true,
+                                "pickers_number_text": "<strong>#[index]</strong>",
+                                "show_selected_variant_images": false,
+                                "variant_images_position": "middle",
+                                "skip_unavailable": false,
+                                "full_width_pickers": false,
+                                "hide_pickers_overlay": true,
+                                "indicator_top": true,
+                                "scroll_media_gallery": true,
+                                "image_width": 70,
+                                "vertical_items_align": "flex-start",
+                                "space_images": true,
+                                "vertical_images_position": "top",
+                                "hide_upsells_on_non_selected": true,
+                                "upsells_primary_style_badge_color_scheme": "inverse",
+                                "upsells_secondary_style_badge_color_scheme": "accent-1",
+                                "upsells_image_size": 27,
+                                "upsells_text_size": 11,
+                                "upsells_badge_radius": 45,
+                                "upsell_1_product": "",
+                                "upsell_1_min_offer": "2",
+                                "upsell_1_type": "checkbox_preselected",
+                                "upsell_1_design": "primary",
+                                "upsell_1_badge_position": "left",
+                                "upsell_1_text_left": "Add [title]",
+                                "upsell_1_text_right": "<strong>[price]</strong>",
+                                "upsell_1_badge_text": "",
+                                "upsell_2_product": "",
+                                "upsell_2_min_offer": "2",
+                                "upsell_2_type": "checkbox_preselected",
+                                "upsell_2_design": "primary",
+                                "upsell_2_badge_position": "left",
+                                "upsell_2_text_left": "Add [title]",
+                                "upsell_2_text_right": "<strong>[price]</strong>",
+                                "upsell_2_badge_text": "",
+                                "upsell_3_product": "",
+                                "upsell_3_min_offer": "2",
+                                "upsell_3_type": "checkbox_preselected",
+                                "upsell_3_design": "primary",
+                                "upsell_3_badge_position": "left",
+                                "upsell_3_text_left": "Add [title]",
+                                "upsell_3_text_right": "<strong>[price]</strong>",
+                                "upsell_3_badge_text": "",
+                                "option_1_quantity": 1,
+                                "option_1_percentage_off_text": "0",
+                                "option_1_fixed_amount_off": "0",
+                                "option_1_compare_price": "compare_price",
+                                "option_1_badge": "",
+                                "option_1_label": "<strong>Buy [quantity]</strong>",
+                                "option_1_benefit": "",
+                                "option_1_caption": "You save [amount_saved]",
+                                "option_1_price_text": "<em><strong>[price]</strong></em>",
+                                "option_1_compare_price_text": "[compare_price]",
+                                "option_1_badge_style": "1",
+                                "option_1_badge_color": "accent-1",
+                                "option_1_benefit_position": "top",
+                                "option_1_benefit_style": "outlined",
+                                "option_1_benefit_radius": 45,
+                                "option_1_benefit_color": "accent-1",
+                                "option_2_quantity": 2,
+                                "option_2_percentage_off_text": "0",
+                                "option_2_fixed_amount_off": "0",
+                                "option_2_compare_price": "compare_price",
+                                "option_2_badge": "",
+                                "option_2_label": "<strong>Buy [quantity]</strong>",
+                                "option_2_benefit": "",
+                                "option_2_caption": "You save [amount_saved]",
+                                "option_2_price_text": "<em><strong>[price]</strong></em>",
+                                "option_2_compare_price_text": "[compare_price]",
+                                "option_2_badge_style": "1",
+                                "option_2_badge_color": "accent-1",
+                                "option_2_benefit_position": "top",
+                                "option_2_benefit_style": "outlined",
+                                "option_2_benefit_radius": 45,
+                                "option_2_benefit_color": "accent-1",
+                                "option_3_quantity": 3,
+                                "option_3_percentage_off_text": "0",
+                                "option_3_fixed_amount_off": "0",
+                                "option_3_compare_price": "compare_price",
+                                "option_3_badge": "",
+                                "option_3_label": "<strong>Buy [quantity]</strong>",
+                                "option_3_benefit": "",
+                                "option_3_caption": "You save [amount_saved]",
+                                "option_3_price_text": "<em><strong>[price]</strong></em>",
+                                "option_3_compare_price_text": "[compare_price]",
+                                "option_3_badge_style": "1",
+                                "option_3_badge_color": "accent-1",
+                                "option_3_benefit_position": "top",
+                                "option_3_benefit_style": "outlined",
+                                "option_3_benefit_radius": 45,
+                                "option_3_benefit_color": "accent-1",
+                                "option_4_quantity": 4,
+                                "option_4_percentage_off_text": "0",
+                                "option_4_fixed_amount_off": "0",
+                                "option_4_compare_price": "compare_price",
+                                "option_4_badge": "",
+                                "option_4_label": "<strong>Buy [quantity]</strong>",
+                                "option_4_benefit": "",
+                                "option_4_caption": "You save [amount_saved]",
+                                "option_4_price_text": "<em><strong>[price]</strong></em>",
+                                "option_4_compare_price_text": "[compare_price]",
+                                "option_4_badge_style": "1",
+                                "option_4_badge_color": "accent-1",
+                                "option_4_benefit_position": "top",
+                                "option_4_benefit_style": "outlined",
+                                "option_4_benefit_radius": 45,
+                                "option_4_benefit_color": "accent-1",
+                                "margin_top": 15,
+                                "margin_bottom": 15
+                            },
+                            "blocks": {}
+                        },
+                        "buy_buttons": {
+                            "type": "product_buy-buttons",
+                            "settings": {
+                                "show_dynamic_checkout": false,
+                                "skip_cart": false,
+                                "atc_append": "left",
+                                "atc_append_heights": "stretch-quantity",
+                                "uppercase_text": true,
+                                "icon_scale": 120,
+                                "icon_spacing": 10,
+                                "atc_custom_label": "",
+                                "display_price": false,
+                                "price_position": "left",
+                                "price_separator": "\u2022",
+                                "enable_custom_color": false,
+                                "custom_color": "#53af01",
+                                "custom_text_color": "#ffffff",
+                                "enable_secondary_btn": true,
+                                "secondary_btn_label": "Buy It Now",
+                                "secondary_btn_enable_custom_color": false,
+                                "secondary_btn_custom_color": "#dd1d1d",
+                                "margin_top": 24,
+                                "margin_bottom": 24
+                            },
+                            "blocks": {}
+                        },
+                        "benefit_grid_mobile": {
+                            "type": "custom-liquid",
+                            "settings": {
+                                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid', uid: 'm' %}</div>"
+                            },
+                            "blocks": {},
+                            "disabled": true
+                        },
+                        "taurra_duo": {
+                            "type": "custom-liquid",
+                            "settings": {
+                                "custom_liquid": "{% render 'taurra-duo-bundle' %}"
+                            },
+                            "disabled": true
+                        },
+                        "e0a0b690-50df-4ca4-acfd-ce2980696cce": {
+                            "type": "product_shipping-checkpoints",
+                            "settings": {
+                                "visibility": "always-display",
+                                "top_text_1": "<strong>[start_date]</strong>",
+                                "bottom_text_1": "Ordered",
+                                "icon_1": "add_shopping_cart",
+                                "filled_icon_1": false,
+                                "min_days_1": 0,
+                                "max_days_1": 0,
+                                "top_text_2": "<strong>[start_date] - [end_date]</strong>",
+                                "bottom_text_2": "Order Ready",
+                                "icon_2": "local_shipping",
+                                "filled_icon_2": false,
+                                "min_days_2": 1,
+                                "max_days_2": 2,
+                                "top_text_3": "<strong>[start_date] - [end_date]</strong>",
+                                "bottom_text_3": "Delivered",
+                                "icon_3": "redeem",
+                                "filled_icon_3": false,
+                                "min_days_3": 10,
+                                "max_days_3": 12,
+                                "top_text_4": "",
+                                "bottom_text_4": "",
+                                "icon_4": "",
+                                "filled_icon_4": false,
+                                "date_format": "mm_dd",
+                                "days_labels": "Mon, Tue, Wed, Thu, Fri, Sat, Sun",
+                                "months_labels": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
+                                "days_to_skip": "",
+                                "dates_to_skip": "",
+                                "color_scheme": "inverse",
+                                "margin_top": 24,
+                                "margin_bottom": 24
+                            },
+                            "blocks": {}
+                        },
+                        "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5": {
+                            "type": "product_sticky-atc",
+                            "settings": {
+                                "display_when": "after_scroll",
+                                "color_scheme": "background-1",
+                                "function": "add_to_cart",
+                                "button_label": "Add to cart",
+                                "enable_custom_btn_color": false,
+                                "custom_btn_color": "#dd1d1d",
+                                "star_color": "#E5A84B",
+                                "stars_label": "(xxxx Reviews)",
+                                "picker_type": "combined",
+                                "desktop_show_image": true,
+                                "desktop_show_title": true,
+                                "desktop_rating_stars": false,
+                                "desktop_show_price": true,
+                                "desktop_show_sale_badge": true,
+                                "desktop_variant_picker": true,
+                                "desktop_full_button_width": false,
+                                "desktop_show_price_in_button": false,
+                                "desktop_transparent_bg": false,
+                                "mobile_show_image": true,
+                                "mobile_show_title": false,
+                                "mobile_rating_stars": false,
+                                "mobile_show_price": true,
+                                "mobile_show_sale_badge": false,
+                                "mobile_variant_picker": false,
+                                "mobile_full_button_width": false,
+                                "mobile_show_price_in_button": false,
+                                "mobile_transparent_bg": false,
+                                "show_quantity": true
+                            },
+                            "blocks": {}
+                        },
+                        "description": {
+                            "type": "product_description",
+                            "settings": {
+                                "margin_top": 24,
+                                "margin_bottom": 24
+                            },
+                            "blocks": {},
+                            "disabled": true
+                        },
+                        "acc_details": {
+                            "type": "collapsible-row",
+                            "settings": {
+                                "visibility": "always-display",
+                                "open": false,
+                                "heading": "Product Details",
+                                "heading_size": "medium",
+                                "icon": "inventory_2",
+                                "filled_icon": false,
+                                "collapse_icon": "plus_minus",
+                                "collapse_icon_style": "circle-outline",
+                                "collapse_icon_radius": 50,
+                                "animation_speed": 0.3,
+                                "border_type": "bottom",
+                                "border_thickness": 1,
+                                "border_style": "solid",
+                                "corner_radius": 0,
+                                "heading_padding_vertical": 16,
+                                "heading_padding_horizontal": 0,
+                                "content_padding_vertical": 12,
+                                "content_padding_horizontal": 0,
+                                "closed_state_border": "#EDE6DA",
+                                "closed_state_header_bg": "#FAF7F2",
+                                "closed_state_header_text": "#26241F",
+                                "content": "<p>Gentle exfoliation that actually stays clean. The Polish is a soft silicone body scrubber that lifts away dry skin without the bacteria problem of a loofah.</p><ul><li><strong>Gentle on skin, tough on dryness</strong> &mdash; soft silicone bristles polish without scratching</li><li><strong>Anti-mold by design</strong> &mdash; silicone doesn&#39;t trap moisture or bacteria the way loofahs do</li><li><strong>Rinses clean in seconds</strong> &mdash; no scrubbing the scrubber</li><li><strong>Hangs to dry</strong> &mdash; built-in hook for the shower wall</li><li><strong>Works with any wash</strong> &mdash; body wash, soap, or exfoliating scrubs</li></ul><p><strong>Material:</strong> soft-touch silicone</p><p><strong>Dimensions:</strong> oval, palm-sized with built-in hanging hook</p><p><strong>Care:</strong> rinse and hang after use. Dishwasher safe for deep cleans.</p><p><strong>Colors:</strong> Black, Gray, Pink</p><p><strong>Skin-friendly:</strong> Gentle enough for sensitive skin, eczema, keratosis pilaris and bacne.</p>"
+                            },
+                            "blocks": {}
+                        },
+                        "acc_howto": {
+                            "type": "collapsible-row",
+                            "settings": {
+                                "visibility": "always-display",
+                                "open": false,
+                                "heading": "How To Use?",
+                                "heading_size": "medium",
+                                "icon": "help_outline",
+                                "filled_icon": false,
+                                "collapse_icon": "plus_minus",
+                                "collapse_icon_style": "circle-outline",
+                                "collapse_icon_radius": 50,
+                                "animation_speed": 0.3,
+                                "border_type": "bottom",
+                                "border_thickness": 1,
+                                "border_style": "solid",
+                                "corner_radius": 0,
+                                "heading_padding_vertical": 16,
+                                "heading_padding_horizontal": 0,
+                                "content_padding_vertical": 12,
+                                "content_padding_horizontal": 0,
+                                "closed_state_border": "#EDE6DA",
+                                "closed_state_header_bg": "#FAF7F2",
+                                "closed_state_header_text": "#26241F",
+                                "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions \u2014 the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
+                            },
+                            "blocks": {}
+                        },
+                        "acc_material": {
+                            "type": "collapsible-row",
+                            "settings": {
+                                "visibility": "always-display",
+                                "open": false,
+                                "heading": "Material & Care",
+                                "heading_size": "medium",
+                                "icon": "eco",
+                                "filled_icon": false,
+                                "collapse_icon": "plus_minus",
+                                "collapse_icon_style": "circle-outline",
+                                "collapse_icon_radius": 50,
+                                "animation_speed": 0.3,
+                                "border_type": "bottom",
+                                "border_thickness": 1,
+                                "border_style": "solid",
+                                "corner_radius": 0,
+                                "heading_padding_vertical": 16,
+                                "heading_padding_horizontal": 0,
+                                "content_padding_vertical": 12,
+                                "content_padding_horizontal": 0,
+                                "closed_state_border": "#EDE6DA",
+                                "closed_state_header_bg": "#FAF7F2",
+                                "closed_state_header_text": "#26241F",
+                                "content": "<p>100% premium silicone \u2014 non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
+                            },
+                            "blocks": {}
+                        },
+                        "acc_shipping": {
+                            "type": "collapsible-row",
+                            "settings": {
+                                "visibility": "always-display",
+                                "open": false,
+                                "heading": "Shipping & Delivery",
+                                "heading_size": "medium",
+                                "icon": "local_shipping",
+                                "filled_icon": false,
+                                "collapse_icon": "plus_minus",
+                                "collapse_icon_style": "circle-outline",
+                                "collapse_icon_radius": 50,
+                                "animation_speed": 0.3,
+                                "border_type": "bottom",
+                                "border_thickness": 1,
+                                "border_style": "solid",
+                                "corner_radius": 0,
+                                "heading_padding_vertical": 16,
+                                "heading_padding_horizontal": 0,
+                                "content_padding_vertical": 12,
+                                "content_padding_horizontal": 0,
+                                "closed_state_border": "#EDE6DA",
+                                "closed_state_header_bg": "#FAF7F2",
+                                "closed_state_header_text": "#26241F",
+                                "content": "<p>Every piece is quality-inspected before it ships.</p><p>Processing takes 1-3 business days, and transit is 8-15 business days to the US (10-20 to Canada). A tracking number lands in your email the moment your order leaves the warehouse.</p><p>Free shipping on every order.</p>"
+                            },
+                            "blocks": {}
+                        },
+                        "taurra_buybox": {
+                            "type": "custom-liquid",
+                            "settings": {
+                                "custom_liquid": "{% render 'taurra-buybox', product: product %}"
+                            }
+                        }
+                    },
+                    "block_order": [
+                        "a6eb81db-40e4-43e0-972f-32db010a4a56",
+                        "title",
+                        "buy_bullets",
+                        "taurra_buybox",
+                        "benefit_grid",
+                        "price",
+                        "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
+                        "quantity_selector_4KXChJ",
+                        "buy_buttons",
+                        "benefit_grid_mobile",
+                        "taurra_duo",
+                        "e0a0b690-50df-4ca4-acfd-ce2980696cce",
+                        "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
+                        "description",
+                        "acc_details",
+                        "acc_howto",
+                        "acc_material",
+                        "acc_shipping"
+                    ]
+                }
             },
-            "title": {
-              "type": "product_title",
-              "settings": {
-                "uppercase_title": false,
-                "desktop_size": 39,
-                "alignment": "left",
-                "mobile_size": 28,
-                "mobile_alignment": "mobile-left",
-                "margin_top": 0,
-                "margin_bottom": 0
-              },
-              "blocks": {}
-            },
-            "buy_bullets": {
-              "type": "custom-liquid",
-              "settings": {
-                "custom_liquid": "{% render 'taurra-buy-bullets' %}"
-              }
-            },
-            "benefit_grid": {
-              "type": "custom-liquid",
-              "settings": {
-                "custom_liquid": "{% render 'taurra-benefit-grid' %}"
-              },
-              "blocks": {},
-              "disabled": true
-            },
-            "price": {
-              "type": "product_price",
-              "settings": {
-                "price_layout": "price-first",
-                "price_color": "accent-1",
-                "compare_price_color": "text",
-                "regular_price_size": 25,
-                "sale_price_size": 20,
-                "compare_price_size": 16,
-                "displayed_badge": "sale",
-                "sale_badge_color": "accent-2",
-                "custom_badge_text": "[icon_1] SPECIAL OFFER",
-                "icon_scale": 140,
-                "icon_1": "redeem",
-                "filled_icon_1": false,
-                "icon_2": "check_circle",
-                "filled_icon_2": false,
-                "margin_top": 9,
-                "margin_bottom": 15
-              },
-              "blocks": {}
-            },
-            "5fcc0428-e768-4cb7-bea3-eb0274198dd1": {
-              "type": "product_product-variant-picker-block",
-              "settings": {
-                "picker_types": "swatches, dropdown, dropdown",
-                "skip_unavailable": false,
-                "custom_labels": "[name]",
-                "append": "option_1_label_container",
-                "swatches_size": "medium",
-                "swatches_custom_colors": "enabled",
-                "swatches_custom_colors_list": "#000000, #6D388B, #0000FF, #FFCC00",
-                "full_width_dropdowns": false,
-                "breaks_style": "normal",
-                "breaks_headline": "BUNDLE & SAVE",
-                "breaks_prices_layout": "price-first-vertical",
-                "breaks_display_selected_indicator": true,
-                "breaks_border_radius": 10,
-                "breaks_border_width": 2,
-                "breaks_color_scheme": "accent-1",
-                "breaks_vertical_items_align": "flex-start",
-                "breaks_badges": "[empty], Most popular, [empty]",
-                "breaks_badge_style": "1",
-                "breaks_badge_color": "accent-1",
-                "breaks_displayed_images": "variant_images",
-                "breaks_custom_images": "",
-                "breaks_image_width": 70,
-                "breaks_space_images": true,
-                "breaks_vertical_images_position": "top",
-                "breaks_labels": "[name], [name], [name]",
-                "breaks_benefits": "[empty], Free Shipping, Free Shipping",
-                "breaks_benefit_position": "top",
-                "breaks_benefit_style": "outlined",
-                "breaks_benefit_color": "accent-1",
-                "breaks_captions": "Variant 1 caption, Variant 2 caption, Variant 3 caption",
-                "breaks_price_texts": "[price], [price], [price]",
-                "breaks_compare_price_texts": "[compare_price], [compare_price], [compare_price]",
-                "margin_top": 15,
-                "margin_bottom": 15
-              },
-              "blocks": {}
-            },
-            "quantity_selector_4KXChJ": {
-              "type": "product_quantity-selector",
-              "settings": {
-                "full_width_classic": false,
-                "enable_quantity_discounts": false,
-                "headline": "BUNDLE & SAVE",
-                "style": "normal",
-                "preselected": "option_1",
-                "update_pdp_prices": true,
-                "prices_layout": "price-first-vertical",
-                "display_selected_indicator": true,
-                "border_radius": 10,
-                "border_width": 2,
-                "colors": "theme",
-                "color_scheme": "accent-1",
-                "accent_color": "accent-1",
-                "non_selected_border_style": "solid",
-                "non_selected_border_color": "#d9d9d9",
-                "non_selected_background_type": "color",
-                "non_selected_background_color": "#fbfbfb",
-                "non_selected_background_gradient": "linear-gradient(#ffffff, #f5f5f5)",
-                "non_selected_text_color": "#565656",
-                "non_selected_accent_color": "#a16ac0",
-                "non_selected_badge_text_color": "#ffffff",
-                "non_selected_badge_bg_color": "#a16ac0",
-                "non_selected_benefit_text_color": "#a16ac0",
-                "non_selected_benefit_bg_color": "#ffffff",
-                "non_selected_benefit_border_color": "#a16ac0",
-                "selected_border_style": "solid",
-                "selected_border_color": "#6d388b",
-                "selected_background_type": "color",
-                "selected_background_color": "#f2eaf6",
-                "selected_background_gradient": "linear-gradient(#FBF4FF, #E6D5F1)",
-                "selected_text_color": "#121212",
-                "selected_accent_color": "#6d388b",
-                "selected_badge_text_color": "#ffffff",
-                "selected_badge_bg_color": "#6d388b",
-                "selected_benefit_text_color": "#6d388b",
-                "selected_benefit_bg_color": "#ffffff",
-                "selected_benefit_border_color": "#6d388b",
-                "upsells_primary_style_bg_color": "#6d388b",
-                "upsells_primary_style_text_color": "#ffffff",
-                "upsells_primary_style_badge_bg": "#121212",
-                "upsells_primary_style_badge_text_color": "#ffffff",
-                "upsells_secondary_style_bg_color": "#e6dcf0",
-                "upsells_secondary_style_text_color": "#121212",
-                "upsells_secondary_style_badge_bg": "#6d388b",
-                "upsells_secondary_style_badge_text_color": "#ffffff",
-                "selected_upsells_primary_style_bg_color": "#6d388b",
-                "selected_upsells_primary_style_text_color": "#ffffff",
-                "selected_upsells_primary_style_badge_bg": "#121212",
-                "selected_upsells_primary_style_badge_text_color": "#ffffff",
-                "selected_upsells_secondary_style_bg_color": "#e6dcf0",
-                "selected_upsells_secondary_style_text_color": "#121212",
-                "selected_upsells_secondary_style_badge_bg": "#6d388b",
-                "selected_upsells_secondary_style_badge_text_color": "#ffffff",
-                "enable_variant_selectors": true,
-                "pickers_label": "",
-                "enable_variant_selectors_on_quantity_of_1": false,
-                "update_prices": true,
-                "pickers_number_text": "<strong>#[index]</strong>",
-                "show_selected_variant_images": false,
-                "variant_images_position": "middle",
-                "skip_unavailable": false,
-                "full_width_pickers": false,
-                "hide_pickers_overlay": true,
-                "indicator_top": true,
-                "scroll_media_gallery": true,
-                "image_width": 70,
-                "vertical_items_align": "flex-start",
-                "space_images": true,
-                "vertical_images_position": "top",
-                "hide_upsells_on_non_selected": true,
-                "upsells_primary_style_badge_color_scheme": "inverse",
-                "upsells_secondary_style_badge_color_scheme": "accent-1",
-                "upsells_image_size": 27,
-                "upsells_text_size": 11,
-                "upsells_badge_radius": 45,
-                "upsell_1_product": "",
-                "upsell_1_min_offer": "2",
-                "upsell_1_type": "checkbox_preselected",
-                "upsell_1_design": "primary",
-                "upsell_1_badge_position": "left",
-                "upsell_1_text_left": "Add [title]",
-                "upsell_1_text_right": "<strong>[price]</strong>",
-                "upsell_1_badge_text": "",
-                "upsell_2_product": "",
-                "upsell_2_min_offer": "2",
-                "upsell_2_type": "checkbox_preselected",
-                "upsell_2_design": "primary",
-                "upsell_2_badge_position": "left",
-                "upsell_2_text_left": "Add [title]",
-                "upsell_2_text_right": "<strong>[price]</strong>",
-                "upsell_2_badge_text": "",
-                "upsell_3_product": "",
-                "upsell_3_min_offer": "2",
-                "upsell_3_type": "checkbox_preselected",
-                "upsell_3_design": "primary",
-                "upsell_3_badge_position": "left",
-                "upsell_3_text_left": "Add [title]",
-                "upsell_3_text_right": "<strong>[price]</strong>",
-                "upsell_3_badge_text": "",
-                "option_1_quantity": 1,
-                "option_1_percentage_off_text": "0",
-                "option_1_fixed_amount_off": "0",
-                "option_1_compare_price": "compare_price",
-                "option_1_badge": "",
-                "option_1_label": "<strong>Buy [quantity]</strong>",
-                "option_1_benefit": "",
-                "option_1_caption": "You save [amount_saved]",
-                "option_1_price_text": "<em><strong>[price]</strong></em>",
-                "option_1_compare_price_text": "[compare_price]",
-                "option_1_badge_style": "1",
-                "option_1_badge_color": "accent-1",
-                "option_1_benefit_position": "top",
-                "option_1_benefit_style": "outlined",
-                "option_1_benefit_radius": 45,
-                "option_1_benefit_color": "accent-1",
-                "option_2_quantity": 2,
-                "option_2_percentage_off_text": "0",
-                "option_2_fixed_amount_off": "0",
-                "option_2_compare_price": "compare_price",
-                "option_2_badge": "",
-                "option_2_label": "<strong>Buy [quantity]</strong>",
-                "option_2_benefit": "",
-                "option_2_caption": "You save [amount_saved]",
-                "option_2_price_text": "<em><strong>[price]</strong></em>",
-                "option_2_compare_price_text": "[compare_price]",
-                "option_2_badge_style": "1",
-                "option_2_badge_color": "accent-1",
-                "option_2_benefit_position": "top",
-                "option_2_benefit_style": "outlined",
-                "option_2_benefit_radius": 45,
-                "option_2_benefit_color": "accent-1",
-                "option_3_quantity": 3,
-                "option_3_percentage_off_text": "0",
-                "option_3_fixed_amount_off": "0",
-                "option_3_compare_price": "compare_price",
-                "option_3_badge": "",
-                "option_3_label": "<strong>Buy [quantity]</strong>",
-                "option_3_benefit": "",
-                "option_3_caption": "You save [amount_saved]",
-                "option_3_price_text": "<em><strong>[price]</strong></em>",
-                "option_3_compare_price_text": "[compare_price]",
-                "option_3_badge_style": "1",
-                "option_3_badge_color": "accent-1",
-                "option_3_benefit_position": "top",
-                "option_3_benefit_style": "outlined",
-                "option_3_benefit_radius": 45,
-                "option_3_benefit_color": "accent-1",
-                "option_4_quantity": 4,
-                "option_4_percentage_off_text": "0",
-                "option_4_fixed_amount_off": "0",
-                "option_4_compare_price": "compare_price",
-                "option_4_badge": "",
-                "option_4_label": "<strong>Buy [quantity]</strong>",
-                "option_4_benefit": "",
-                "option_4_caption": "You save [amount_saved]",
-                "option_4_price_text": "<em><strong>[price]</strong></em>",
-                "option_4_compare_price_text": "[compare_price]",
-                "option_4_badge_style": "1",
-                "option_4_badge_color": "accent-1",
-                "option_4_benefit_position": "top",
-                "option_4_benefit_style": "outlined",
-                "option_4_benefit_radius": 45,
-                "option_4_benefit_color": "accent-1",
-                "margin_top": 15,
-                "margin_bottom": 15
-              },
-              "blocks": {}
-            },
-            "buy_buttons": {
-              "type": "product_buy-buttons",
-              "settings": {
-                "show_dynamic_checkout": false,
-                "skip_cart": false,
-                "atc_append": "left",
-                "atc_append_heights": "stretch-quantity",
-                "uppercase_text": true,
-                "icon_scale": 120,
-                "icon_spacing": 10,
-                "atc_custom_label": "",
-                "display_price": false,
-                "price_position": "left",
-                "price_separator": "•",
-                "enable_custom_color": false,
-                "custom_color": "#53af01",
-                "custom_text_color": "#ffffff",
-                "enable_secondary_btn": true,
-                "secondary_btn_label": "Buy It Now",
-                "secondary_btn_enable_custom_color": false,
-                "secondary_btn_custom_color": "#dd1d1d",
-                "margin_top": 24,
-                "margin_bottom": 24
-              },
-              "blocks": {}
-            },
-            "benefit_grid_mobile": {
-              "type": "custom-liquid",
-              "settings": {
-                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid', uid: 'm' %}</div>"
-              },
-              "blocks": {},
-              "disabled": true
-            },
-            "taurra_duo": {
-              "type": "custom-liquid",
-              "settings": {
-                "custom_liquid": "{% render 'taurra-duo-bundle' %}"
-              },
-              "disabled": true
-            },
-            "e0a0b690-50df-4ca4-acfd-ce2980696cce": {
-              "type": "product_shipping-checkpoints",
-              "settings": {
-                "visibility": "always-display",
-                "top_text_1": "<strong>[start_date]</strong>",
-                "bottom_text_1": "Ordered",
-                "icon_1": "add_shopping_cart",
-                "filled_icon_1": false,
-                "min_days_1": 0,
-                "max_days_1": 0,
-                "top_text_2": "<strong>[start_date] - [end_date]</strong>",
-                "bottom_text_2": "Order Ready",
-                "icon_2": "local_shipping",
-                "filled_icon_2": false,
-                "min_days_2": 1,
-                "max_days_2": 2,
-                "top_text_3": "<strong>[start_date] - [end_date]</strong>",
-                "bottom_text_3": "Delivered",
-                "icon_3": "redeem",
-                "filled_icon_3": false,
-                "min_days_3": 10,
-                "max_days_3": 12,
-                "top_text_4": "",
-                "bottom_text_4": "",
-                "icon_4": "",
-                "filled_icon_4": false,
-                "date_format": "mm_dd",
-                "days_labels": "Mon, Tue, Wed, Thu, Fri, Sat, Sun",
-                "months_labels": "Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec",
-                "days_to_skip": "",
-                "dates_to_skip": "",
-                "color_scheme": "inverse",
-                "margin_top": 24,
-                "margin_bottom": 24
-              },
-              "blocks": {}
-            },
-            "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5": {
-              "type": "product_sticky-atc",
-              "settings": {
-                "display_when": "after_scroll",
+            "custom_css": [],
+            "settings": {
+                "display_id": false,
+                "enable_sticky_info": true,
                 "color_scheme": "background-1",
-                "function": "add_to_cart",
-                "button_label": "Add to cart",
-                "enable_custom_btn_color": false,
-                "custom_btn_color": "#dd1d1d",
-                "star_color": "#E5A84B",
-                "stars_label": "(xxxx Reviews)",
-                "picker_type": "combined",
-                "desktop_show_image": true,
-                "desktop_show_title": true,
-                "desktop_rating_stars": false,
-                "desktop_show_price": true,
-                "desktop_show_sale_badge": true,
-                "desktop_variant_picker": true,
-                "desktop_full_button_width": false,
-                "desktop_show_price_in_button": false,
-                "desktop_transparent_bg": false,
-                "mobile_show_image": true,
-                "mobile_show_title": false,
-                "mobile_rating_stars": false,
-                "mobile_show_price": true,
-                "mobile_show_sale_badge": false,
-                "mobile_variant_picker": false,
-                "mobile_full_button_width": false,
-                "mobile_show_price_in_button": false,
-                "mobile_transparent_bg": false,
-                "show_quantity": true
-              },
-              "blocks": {}
-            },
-            "description": {
-              "type": "product_description",
-              "settings": {
-                "margin_top": 24,
-                "margin_bottom": 24
-              },
-              "blocks": {},
-              "disabled": true
-            },
-            "acc_details": {
-              "type": "collapsible-row",
-              "settings": {
-                "visibility": "always-display",
-                "open": false,
-                "heading": "Product Details",
-                "heading_size": "medium",
-                "icon": "inventory_2",
-                "filled_icon": false,
-                "collapse_icon": "plus_minus",
-                "collapse_icon_style": "circle-outline",
-                "collapse_icon_radius": 50,
-                "animation_speed": 0.3,
-                "border_type": "bottom",
-                "border_thickness": 1,
-                "border_style": "solid",
-                "corner_radius": 0,
-                "heading_padding_vertical": 16,
-                "heading_padding_horizontal": 0,
-                "content_padding_vertical": 12,
-                "content_padding_horizontal": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
-                "content": "<p>Gentle exfoliation that actually stays clean. The Polish is a soft silicone body scrubber that lifts away dry skin without the bacteria problem of a loofah.</p><ul><li><strong>Gentle on skin, tough on dryness</strong> &mdash; soft silicone bristles polish without scratching</li><li><strong>Anti-mold by design</strong> &mdash; silicone doesn&#39;t trap moisture or bacteria the way loofahs do</li><li><strong>Rinses clean in seconds</strong> &mdash; no scrubbing the scrubber</li><li><strong>Hangs to dry</strong> &mdash; built-in hook for the shower wall</li><li><strong>Works with any wash</strong> &mdash; body wash, soap, or exfoliating scrubs</li></ul><p><strong>Material:</strong> soft-touch silicone</p><p><strong>Dimensions:</strong> oval, palm-sized with built-in hanging hook</p><p><strong>Care:</strong> rinse and hang after use. Dishwasher safe for deep cleans.</p><p><strong>Colors:</strong> Black, Gray, Pink</p><p><strong>Skin-friendly:</strong> Gentle enough for sensitive skin, eczema, keratosis pilaris and bacne.</p>"
-              },
-              "blocks": {}
-            },
-            "acc_howto": {
-              "type": "collapsible-row",
-              "settings": {
-                "visibility": "always-display",
-                "open": false,
-                "heading": "How To Use?",
-                "heading_size": "medium",
-                "icon": "help_outline",
-                "filled_icon": false,
-                "collapse_icon": "plus_minus",
-                "collapse_icon_style": "circle-outline",
-                "collapse_icon_radius": 50,
-                "animation_speed": 0.3,
-                "border_type": "bottom",
-                "border_thickness": 1,
-                "border_style": "solid",
-                "corner_radius": 0,
-                "heading_padding_vertical": 16,
-                "heading_padding_horizontal": 0,
-                "content_padding_vertical": 12,
-                "content_padding_horizontal": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
-                "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions — the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
-              },
-              "blocks": {}
-            },
-            "acc_material": {
-              "type": "collapsible-row",
-              "settings": {
-                "visibility": "always-display",
-                "open": false,
-                "heading": "Material & Care",
-                "heading_size": "medium",
-                "icon": "eco",
-                "filled_icon": false,
-                "collapse_icon": "plus_minus",
-                "collapse_icon_style": "circle-outline",
-                "collapse_icon_radius": 50,
-                "animation_speed": 0.3,
-                "border_type": "bottom",
-                "border_thickness": 1,
-                "border_style": "solid",
-                "corner_radius": 0,
-                "heading_padding_vertical": 16,
-                "heading_padding_horizontal": 0,
-                "content_padding_vertical": 12,
-                "content_padding_horizontal": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
-                "content": "<p>100% premium silicone — non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
-              },
-              "blocks": {}
-            },
-            "acc_shipping": {
-              "type": "collapsible-row",
-              "settings": {
-                "visibility": "always-display",
-                "open": false,
-                "heading": "Shipping & Delivery",
-                "heading_size": "medium",
-                "icon": "local_shipping",
-                "filled_icon": false,
-                "collapse_icon": "plus_minus",
-                "collapse_icon_style": "circle-outline",
-                "collapse_icon_radius": 50,
-                "animation_speed": 0.3,
-                "border_type": "bottom",
-                "border_thickness": 1,
-                "border_style": "solid",
-                "corner_radius": 0,
-                "heading_padding_vertical": 16,
-                "heading_padding_horizontal": 0,
-                "content_padding_vertical": 12,
-                "content_padding_horizontal": 0,
-                "closed_state_border": "#EDE6DA",
-                "closed_state_header_bg": "#FAF7F2",
-                "closed_state_header_text": "#26241F",
-                "content": "<p>Every piece is quality-inspected before it ships.</p><p>Processing takes 1-3 business days, and transit is 8-15 business days to the US (10-20 to Canada). A tracking number lands in your email the moment your order leaves the warehouse.</p><p>Free shipping on every order.</p>"
-              },
-              "blocks": {}
-            },
-            "taurra_buybox": {
-              "type": "custom-liquid",
-              "settings": {
-                "custom_liquid": "{% render 'taurra-buybox', product: product %}"
-              }
+                "pattern_bg": "none",
+                "pattern_color": "#6d388b",
+                "pattern_size": 20,
+                "pattern_thickness": 2,
+                "pattern_angle": 45,
+                "pattern_opacity_mode": "low",
+                "pattern_opacity_low": 7,
+                "pattern_opacity_normal": 80,
+                "display_variant_image_first": false,
+                "disable_prepend": true,
+                "hide_variants": false,
+                "variant_image_filtering": "none",
+                "thumbnails_ratio": "square",
+                "arrows_color_scheme": "inverse",
+                "transparent_arrows": false,
+                "dots_color_scheme": "inverse",
+                "video_player": "play_btn",
+                "enable_video_looping": false,
+                "autoplay_videos_pause_btn": false,
+                "video_sound_btn": false,
+                "video_timeline": false,
+                "play_btn_color_scheme": "accent-1",
+                "sound_btn_color_scheme": "inverse",
+                "timeline_color": "accent-1",
+                "media_size": "large",
+                "media_position": "left",
+                "gallery_layout": "thumbnail_slider",
+                "desktop_thumbnails_position": "left",
+                "desktop_thumbnails_count": 5,
+                "desktop_vertical_thumbnails_width": 16,
+                "desktop_vertical_thumbnails_hide_arrows": false,
+                "constrain_to_viewport": true,
+                "media_fit": "contain",
+                "desktop_arrows_position": "hidden",
+                "mobile_media_corner_radius": 0,
+                "mobile_spacing_pixels": 0,
+                "mobile_arrows_position": "sides",
+                "mobile_pagination": "numeric",
+                "mobile_thumbnails_position": "hidden",
+                "mobile_thumbnails_count": 5,
+                "mobile_vertical_thumbnails_width": 22,
+                "mobile_vertical_thumbnails_hide_arrows": true,
+                "mobile_scroll_padding_percentage": 0,
+                "mobile_scroll_padding_pixels": 0,
+                "enable_mobile_outher_spacing": false,
+                "mobile_slides_container_width": 100,
+                "mobile_slides_inner_width": 100,
+                "trust_badge_position": "top-right",
+                "mobile_padding_top": 0,
+                "mobile_padding_bottom": 16,
+                "desktop_padding_top": 36,
+                "desktop_padding_bottom": 36
             }
-          },
-          "block_order": [
-            "a6eb81db-40e4-43e0-972f-32db010a4a56",
-            "title",
-            "buy_bullets",
-            "taurra_buybox",
-            "benefit_grid",
-            "price",
-            "5fcc0428-e768-4cb7-bea3-eb0274198dd1",
-            "quantity_selector_4KXChJ",
-            "buy_buttons",
-            "benefit_grid_mobile",
-            "taurra_duo",
-            "e0a0b690-50df-4ca4-acfd-ce2980696cce",
-            "e7a28cbe-03cb-4c9d-a2c4-0e3e76ffb3e5",
-            "description",
-            "acc_details",
-            "acc_howto",
-            "acc_material",
-            "acc_shipping"
-          ]
+        },
+        "related-products": {
+            "type": "related-products",
+            "disabled": true,
+            "settings": {
+                "display_id": false,
+                "title": "You may also like",
+                "title_highlight_1": "solid-color",
+                "title_highlight_1_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+                "title_highlight_1_bg-color": "#f9efff",
+                "title_highlight_1_color": "#6d388b",
+                "highlighted-1_border_radius": 8,
+                "highlighted-1_border_width": 0,
+                "highlighted-1_border": "solid",
+                "highlighted-1_border_color": "#6d388b",
+                "highlighted-1_padding-block": 0.3,
+                "highlighted-1_padding-inline": 0.3,
+                "title_highlight_1_underline-thickness": 2,
+                "title_highlight_1_underline-color": "#6d388b",
+                "title_highlight_1_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+                "title_highlight_1_underline-color-position": 25,
+                "title_highlight_1_handwritten-color": "#6d388b",
+                "title_highlight_1_handwritten-stroke-width": 3,
+                "title_highlight_1_handwritten-position": 60,
+                "title_highlight_2": "none",
+                "title_highlight_2_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+                "title_highlight_2_bg-color": "#f9efff",
+                "title_highlight_2_color": "#6d388b",
+                "highlighted-2_border_radius": 8,
+                "highlighted-2_border_width": 0,
+                "highlighted-2_border": "solid",
+                "highlighted-2_border_color": "#6d388b",
+                "highlighted-2_padding-block": 0.3,
+                "highlighted-2_padding-inline": 0.3,
+                "title_highlight_2_underline-thickness": 2,
+                "title_highlight_2_underline-color": "#6d388b",
+                "title_highlight_2_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+                "title_highlight_2_underline-color-position": 25,
+                "title_highlight_2_handwritten-color": "#6d388b",
+                "title_highlight_2_handwritten-stroke-width": 3,
+                "title_highlight_2_handwritten-position": 60,
+                "heading_size": "h2",
+                "custom_desktop_size": 39,
+                "custom_mobile_size": 28,
+                "products_to_show": 4,
+                "stretch_cards": false,
+                "columns_desktop": 4,
+                "color_scheme": "background-1",
+                "image_ratio": "adapt",
+                "show_secondary_image": false,
+                "show_vendor": false,
+                "show_rating": false,
+                "enable_quick_add": false,
+                "button_funcionality": "add-to-cart",
+                "button_label": "Go to product",
+                "columns_mobile": "2",
+                "padding_top": 36,
+                "padding_bottom": 24
+            }
+        },
+        "taurra_versus": {
+            "type": "taurra-versus",
+            "blocks": {
+                "comp_1": {
+                    "type": "competitor",
+                    "settings": {
+                        "label": "Loofah",
+                        "image": "shopify://shop_images/cmp-cut-loofah.png"
+                    }
+                },
+                "comp_2": {
+                    "type": "competitor",
+                    "settings": {
+                        "label": "Plastic Pouf",
+                        "image": "shopify://shop_images/cmp-cut-pouf.png"
+                    }
+                },
+                "comp_3": {
+                    "type": "competitor",
+                    "settings": {
+                        "label": "Washcloth",
+                        "image": "shopify://shop_images/cmp-cut-washcloth.png"
+                    }
+                },
+                "row_1": {
+                    "type": "row",
+                    "settings": {
+                        "label": "Anti-mold by design",
+                        "us_text": "Non-porous silicone. Rinse it, hang it, done.",
+                        "c1_type": "cross",
+                        "c1_text": "Traps bacteria, stays damp",
+                        "c2_type": "cross",
+                        "c2_text": "Traps bacteria, stays damp",
+                        "c3_type": "cross",
+                        "c3_text": "Traps bacteria, stays damp"
+                    }
+                },
+                "row_2": {
+                    "type": "row",
+                    "settings": {
+                        "label": "Rinses clean in seconds",
+                        "us_text": "Nothing gets in, nothing grows.",
+                        "c1_type": "cross",
+                        "c1_text": "Holds water and soap scum",
+                        "c2_type": "cross",
+                        "c2_text": "Holds water and soap scum",
+                        "c3_type": "cross",
+                        "c3_text": "Holds water and soap scum"
+                    }
+                },
+                "row_3": {
+                    "type": "row",
+                    "settings": {
+                        "label": "Hangs to dry with built-in hook",
+                        "us_text": "Tag-hole hangs anywhere.",
+                        "c1_type": "partial",
+                        "c1_text": "Lies wet on the shelf",
+                        "c2_type": "cross",
+                        "c2_text": "Lies wet on the shelf",
+                        "c3_type": "cross",
+                        "c3_text": "Lies wet on the shelf"
+                    }
+                },
+                "row_4": {
+                    "type": "row",
+                    "settings": {
+                        "label": "Gentle on sensitive skin",
+                        "us_text": "Soft bristles, no scratching.",
+                        "c1_type": "partial",
+                        "c1_text": "Can be rough",
+                        "c2_type": "check",
+                        "c2_text": "Soft but sheds",
+                        "c3_type": "cross",
+                        "c3_text": "Rubs skin raw"
+                    }
+                },
+                "row_5": {
+                    "type": "row",
+                    "settings": {
+                        "label": "Lasts for years",
+                        "us_text": "One Polish. Years of showers.",
+                        "c1_type": "partial",
+                        "c1_text": "Months, not years",
+                        "c2_type": "cross",
+                        "c2_text": "Replace every month",
+                        "c3_type": "cross",
+                        "c3_text": "Replace every month"
+                    }
+                },
+                "row_6": {
+                    "type": "row",
+                    "settings": {
+                        "label": "Works with any wash",
+                        "us_text": "Any soap, less of it.",
+                        "c1_type": "check",
+                        "c1_text": "Any wash",
+                        "c2_type": "cross",
+                        "c2_text": "Needs its own soap",
+                        "c3_type": "cross",
+                        "c3_text": "Needs its own soap"
+                    }
+                },
+                "row_7": {
+                    "type": "row",
+                    "settings": {
+                        "label": "No microplastic shedding",
+                        "us_text": "Pure silicone. Zero shedding.",
+                        "c1_type": "cross",
+                        "c1_text": "Sheds into waterways",
+                        "c2_type": "cross",
+                        "c2_text": "Sheds into waterways",
+                        "c3_type": "check",
+                        "c3_text": "No shedding"
+                    }
+                }
+            },
+            "block_order": [
+                "comp_1",
+                "comp_2",
+                "comp_3",
+                "row_1",
+                "row_2",
+                "row_3",
+                "row_4",
+                "row_5",
+                "row_6",
+                "row_7"
+            ],
+            "settings": {
+                "us_image": "shopify://shop_images/cmp-cut-polish.png",
+                "padding_top": 36,
+                "padding_bottom": 36
+            }
+        },
+        "taurra_ritual": {
+            "type": "taurra-ritual",
+            "blocks": {
+                "step_1": {
+                    "type": "step",
+                    "settings": {
+                        "image": "shopify://shop_images/final-08-lifestyle.png",
+                        "step_number": "01",
+                        "title": "Wet",
+                        "text": "Get the Polish wet and add your favorite body wash."
+                    }
+                },
+                "step_2": {
+                    "type": "step",
+                    "settings": {
+                        "image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
+                        "step_number": "02",
+                        "title": "Glide",
+                        "text": "Scrub in gentle circular motions. The bristles do the work."
+                    }
+                },
+                "step_3": {
+                    "type": "step",
+                    "settings": {
+                        "image": "shopify://shop_images/final-05-gunkfree.png",
+                        "step_number": "03",
+                        "title": "Rinse",
+                        "text": "Rinse clean in seconds and hang it by the hook."
+                    }
+                },
+                "tip_1": {
+                    "type": "tip",
+                    "settings": {
+                        "icon": "water_drop",
+                        "title": "Lather before you scrub",
+                        "text": "Work up suds on wet skin first."
+                    }
+                },
+                "tip_2": {
+                    "type": "tip",
+                    "settings": {
+                        "icon": "cleaning_services",
+                        "title": "Pressure is optional",
+                        "text": "The bristles do the work; light circles beat hard scrubbing."
+                    }
+                },
+                "tip_3": {
+                    "type": "tip",
+                    "settings": {
+                        "icon": "dry",
+                        "title": "Rinse and hang",
+                        "text": "A 5-second rinse and the hook keep it fresh between showers."
+                    }
+                }
+            },
+            "block_order": [
+                "step_1",
+                "step_2",
+                "step_3",
+                "tip_1",
+                "tip_2",
+                "tip_3"
+            ],
+            "settings": {
+                "badge_text": "THE RITUAL",
+                "heading_main": "Three steps.",
+                "heading_accent": "Every shower.",
+                "section_bg": "#FFFFFF",
+                "padding_top": 36,
+                "padding_bottom": 36,
+                "tips_heading": "Small habits,",
+                "tips_accent": "better results"
+            }
+        },
+        "taurra_problem": {
+            "type": "taurra-problem",
+            "settings": {
+                "label": "THE PROBLEM",
+                "heading": "Your loofah is alive.",
+                "text": "Loofah fibers hold onto water long after you step out. The Polish is non-porous silicone, so nothing soaks in. Rinse it, hang it, done.",
+                "stat_1_value": "0",
+                "stat_1_text": "pores to soak up water",
+                "stat_2_value": "100%",
+                "stat_2_text": "premium silicone, BPA-free",
+                "stat_3_value": "60S",
+                "stat_3_text": "to rinse The Polish clean",
+                "padding_top": 48,
+                "padding_bottom": 48
+            }
+        },
+        "taurra_moneyback": {
+            "type": "taurra-moneyback",
+            "settings": {
+                "badge_days": "30 DAYS",
+                "headline": "Cleaner Skin In 30 Days Or Your Money Back",
+                "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right \u2014 no questions asked.",
+                "button_label": "SHOP NOW",
+                "button_link": "/products/silicone-body-scrubber-taurra",
+                "card_bg": "#FBF1EA",
+                "section_bg": "#FFFFFF",
+                "padding_top": 36,
+                "padding_bottom": 36
+            }
+        },
+        "taurra_hotspot": {
+            "type": "taurra-hotspot",
+            "settings": {
+                "badge_text": "WHY IT'S BETTER",
+                "heading_main": "Explore The Polish.",
+                "heading_accent": "Feature by feature.",
+                "main_image": "shopify://shop_images/polish-cutout-clean.png",
+                "section_bg": "#FFFFFF"
+            },
+            "blocks": {
+                "h_1": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Hanging Hook",
+                        "description": "Rinse clean, hang to dry. Never sits in a wet puddle.",
+                        "hotspot_x": 50,
+                        "hotspot_y": 8
+                    }
+                },
+                "h_2": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Center Grip Pad",
+                        "description": "Soft-touch grip stays secure even with soapy hands.",
+                        "hotspot_x": 37,
+                        "hotspot_y": 50
+                    }
+                },
+                "h_3": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Textured Chevron Pattern",
+                        "description": "Raised V-pattern bristles exfoliate without irritation.",
+                        "hotspot_x": 68,
+                        "hotspot_y": 74
+                    }
+                },
+                "h_4": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Medical-Grade Silicone",
+                        "description": "Body-safe, hygienic, and gentle on skin.",
+                        "hotspot_x": 9,
+                        "hotspot_y": 33
+                    }
+                }
+            },
+            "block_order": [
+                "h_1",
+                "h_2",
+                "h_3",
+                "h_4"
+            ],
+            "disabled": true
+        },
+        "judgeme_reviews": {
+            "type": "custom-liquid",
+            "settings": {
+                "custom_liquid": "{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}"
+            }
+        },
+        "taurra_ugc_gallery": {
+            "type": "taurra-ugc-gallery",
+            "blocks": {
+                "u_1": {
+                    "type": "ugc-item",
+                    "settings": {
+                        "media_type": "video",
+                        "caption": "Morning routine"
+                    }
+                },
+                "u_2": {
+                    "type": "ugc-item",
+                    "settings": {
+                        "media_type": "video",
+                        "caption": "Post-workout"
+                    }
+                },
+                "u_3": {
+                    "type": "ugc-item",
+                    "settings": {
+                        "media_type": "video",
+                        "caption": "Evening reset"
+                    }
+                },
+                "u_4": {
+                    "type": "ugc-item",
+                    "settings": {
+                        "media_type": "video",
+                        "caption": "Travel ready"
+                    }
+                },
+                "u_5": {
+                    "type": "ugc-item",
+                    "settings": {
+                        "media_type": "video",
+                        "caption": "Sensitive skin"
+                    }
+                },
+                "u_6": {
+                    "type": "ugc-item",
+                    "settings": {
+                        "media_type": "video",
+                        "caption": "Full body care"
+                    }
+                }
+            },
+            "block_order": [
+                "u_1",
+                "u_2",
+                "u_3",
+                "u_4",
+                "u_5",
+                "u_6"
+            ],
+            "settings": {
+                "heading": "See it in action",
+                "subheading": "Real routines. Real results.",
+                "section_bg": "#FAF7F2",
+                "padding_top": 36,
+                "padding_bottom": 36,
+                "badge_text": "In the shower"
+            }
+        },
+        "taurra_face_reviews": {
+            "type": "taurra-face-reviews",
+            "settings": {
+                "heading": "What customers say",
+                "subheading": "4.8 average \u00b7 12 reviews",
+                "section_bg": "#FFFFFF",
+                "padding_top": 36,
+                "padding_bottom": 36,
+                "badge_text": "Real customers"
+            }
+        },
+        "taurra_orbit": {
+            "type": "taurra-orbit",
+            "blocks": {
+                "f1": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Hanging hook",
+                        "text": "Rinse clean, hang to dry. Never sits in a wet puddle."
+                    }
+                },
+                "f2": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Center grip pad",
+                        "text": "Soft-touch grip stays secure even with soapy hands."
+                    }
+                },
+                "f3": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Textured chevron pattern",
+                        "text": "Raised V-pattern bristles exfoliate without irritation."
+                    }
+                },
+                "f4": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Silicone body",
+                        "text": "Non-porous silicone, so nothing gets in and nothing grows. Rinse it, hang it, done."
+                    }
+                }
+            },
+            "block_order": [
+                "f1",
+                "f2",
+                "f3",
+                "f4"
+            ],
+            "settings": {
+                "kicker": "Built around the details",
+                "heading": "Four details, one calm routine",
+                "video_1080": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
+                "video_720": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
+                "padding_top": 60,
+                "padding_bottom": 60,
+                "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/orbit_pdp_poster.jpg?v=1792251694"
+            }
+        },
+        "ugc_marquee": {
+            "type": "ugc-marquee",
+            "settings": {
+                "heading": "In the shower, every day",
+                "image_urls": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-01-bralette-arm.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-02-towel-shoulder.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-03-closeup-suds.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-04-bikini-chest.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-05-green-tile-hand.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-06-outdoor-shower.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-07-wooden-shelf.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-08-marble-vanity.jpg?v=1793023938",
+                "image_alt": "Taurra Polish silicone body scrubber in use \u2014 lifestyle photo",
+                "loop_seconds": 70,
+                "padding_top": 48,
+                "padding_bottom": 48
+            }
+        },
+        "taurra_video_stories": {
+            "type": "taurra-video-stories",
+            "blocks": {
+                "vs_1": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/final-01-hero.png",
+                        "caption": "The Polish \u2014 Pink",
+                        "cta_label": "Shop Now",
+                        "cta_link": "/products/silicone-body-scrubber-taurra"
+                    }
+                },
+                "vs_2": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/final-08-lifestyle.png",
+                        "caption": "In real showers",
+                        "cta_label": "Shop Now"
+                    }
+                },
+                "vs_3": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s2.png",
+                        "caption": "Grip even when wet",
+                        "cta_label": "Shop Now"
+                    }
+                },
+                "vs_4": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s4.png",
+                        "caption": "Rinses in seconds",
+                        "cta_label": "Shop Now"
+                    }
+                },
+                "vs_5": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s5.png",
+                        "caption": "Built for daily use",
+                        "cta_label": "Shop Now"
+                    }
+                }
+            },
+            "block_order": [
+                "vs_1",
+                "vs_2",
+                "vs_3",
+                "vs_4",
+                "vs_5"
+            ],
+            "settings": {
+                "heading_main": "5K+ happy customers.",
+                "heading_highlight": "Watch it in real hands.",
+                "subheading": "Tap play to watch real customers use The Polish.",
+                "background": "background-1",
+                "padding_top": 60,
+                "padding_bottom": 60
+            }
         }
-      },
-      "custom_css": [],
-      "settings": {
-        "display_id": false,
-        "enable_sticky_info": true,
-        "color_scheme": "background-1",
-        "pattern_bg": "none",
-        "pattern_color": "#6d388b",
-        "pattern_size": 20,
-        "pattern_thickness": 2,
-        "pattern_angle": 45,
-        "pattern_opacity_mode": "low",
-        "pattern_opacity_low": 7,
-        "pattern_opacity_normal": 80,
-        "display_variant_image_first": false,
-        "disable_prepend": true,
-        "hide_variants": false,
-        "variant_image_filtering": "none",
-        "thumbnails_ratio": "square",
-        "arrows_color_scheme": "inverse",
-        "transparent_arrows": false,
-        "dots_color_scheme": "inverse",
-        "video_player": "play_btn",
-        "enable_video_looping": false,
-        "autoplay_videos_pause_btn": false,
-        "video_sound_btn": false,
-        "video_timeline": false,
-        "play_btn_color_scheme": "accent-1",
-        "sound_btn_color_scheme": "inverse",
-        "timeline_color": "accent-1",
-        "media_size": "large",
-        "media_position": "left",
-        "gallery_layout": "thumbnail_slider",
-        "desktop_thumbnails_position": "left",
-        "desktop_thumbnails_count": 5,
-        "desktop_vertical_thumbnails_width": 16,
-        "desktop_vertical_thumbnails_hide_arrows": false,
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "desktop_arrows_position": "hidden",
-        "mobile_media_corner_radius": 0,
-        "mobile_spacing_pixels": 0,
-        "mobile_arrows_position": "sides",
-        "mobile_pagination": "numeric",
-        "mobile_thumbnails_position": "hidden",
-        "mobile_thumbnails_count": 5,
-        "mobile_vertical_thumbnails_width": 22,
-        "mobile_vertical_thumbnails_hide_arrows": true,
-        "mobile_scroll_padding_percentage": 0,
-        "mobile_scroll_padding_pixels": 0,
-        "enable_mobile_outher_spacing": false,
-        "mobile_slides_container_width": 100,
-        "mobile_slides_inner_width": 100,
-        "trust_badge_position": "top-right",
-        "mobile_padding_top": 0,
-        "mobile_padding_bottom": 16,
-        "desktop_padding_top": 36,
-        "desktop_padding_bottom": 36
-      }
     },
-    "related-products": {
-      "type": "related-products",
-      "disabled": true,
-      "settings": {
-        "display_id": false,
-        "title": "You may also like",
-        "title_highlight_1": "solid-color",
-        "title_highlight_1_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_1_bg-color": "#f9efff",
-        "title_highlight_1_color": "#6d388b",
-        "highlighted-1_border_radius": 8,
-        "highlighted-1_border_width": 0,
-        "highlighted-1_border": "solid",
-        "highlighted-1_border_color": "#6d388b",
-        "highlighted-1_padding-block": 0.3,
-        "highlighted-1_padding-inline": 0.3,
-        "title_highlight_1_underline-thickness": 2,
-        "title_highlight_1_underline-color": "#6d388b",
-        "title_highlight_1_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_1_underline-color-position": 25,
-        "title_highlight_1_handwritten-color": "#6d388b",
-        "title_highlight_1_handwritten-stroke-width": 3,
-        "title_highlight_1_handwritten-position": 60,
-        "title_highlight_2": "none",
-        "title_highlight_2_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_2_bg-color": "#f9efff",
-        "title_highlight_2_color": "#6d388b",
-        "highlighted-2_border_radius": 8,
-        "highlighted-2_border_width": 0,
-        "highlighted-2_border": "solid",
-        "highlighted-2_border_color": "#6d388b",
-        "highlighted-2_padding-block": 0.3,
-        "highlighted-2_padding-inline": 0.3,
-        "title_highlight_2_underline-thickness": 2,
-        "title_highlight_2_underline-color": "#6d388b",
-        "title_highlight_2_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
-        "title_highlight_2_underline-color-position": 25,
-        "title_highlight_2_handwritten-color": "#6d388b",
-        "title_highlight_2_handwritten-stroke-width": 3,
-        "title_highlight_2_handwritten-position": 60,
-        "heading_size": "h2",
-        "custom_desktop_size": 39,
-        "custom_mobile_size": 28,
-        "products_to_show": 4,
-        "stretch_cards": false,
-        "columns_desktop": 4,
-        "color_scheme": "background-1",
-        "image_ratio": "adapt",
-        "show_secondary_image": false,
-        "show_vendor": false,
-        "show_rating": false,
-        "enable_quick_add": false,
-        "button_funcionality": "add-to-cart",
-        "button_label": "Go to product",
-        "columns_mobile": "2",
-        "padding_top": 36,
-        "padding_bottom": 24
-      }
-    },
-    "taurra_versus": {
-      "type": "taurra-versus",
-      "blocks": {
-        "comp_1": {
-          "type": "competitor",
-          "settings": {
-            "label": "Loofah",
-            "image": "shopify://shop_images/cmp-cut-loofah.png"
-          }
-        },
-        "comp_2": {
-          "type": "competitor",
-          "settings": {
-            "label": "Plastic Pouf",
-            "image": "shopify://shop_images/cmp-cut-pouf.png"
-          }
-        },
-        "comp_3": {
-          "type": "competitor",
-          "settings": {
-            "label": "Washcloth",
-            "image": "shopify://shop_images/cmp-cut-washcloth.png"
-          }
-        },
-        "row_1": {
-          "type": "row",
-          "settings": {
-            "label": "Anti-mold by design",
-            "us_text": "Non-porous silicone. Rinse it, hang it, done.",
-            "c1_type": "cross",
-            "c1_text": "Traps bacteria, stays damp",
-            "c2_type": "cross",
-            "c2_text": "Traps bacteria, stays damp",
-            "c3_type": "cross",
-            "c3_text": "Traps bacteria, stays damp"
-          }
-        },
-        "row_2": {
-          "type": "row",
-          "settings": {
-            "label": "Rinses clean in seconds",
-            "us_text": "Nothing gets in, nothing grows.",
-            "c1_type": "cross",
-            "c1_text": "Holds water and soap scum",
-            "c2_type": "cross",
-            "c2_text": "Holds water and soap scum",
-            "c3_type": "cross",
-            "c3_text": "Holds water and soap scum"
-          }
-        },
-        "row_3": {
-          "type": "row",
-          "settings": {
-            "label": "Hangs to dry with built-in hook",
-            "us_text": "Tag-hole hangs anywhere.",
-            "c1_type": "partial",
-            "c1_text": "Lies wet on the shelf",
-            "c2_type": "cross",
-            "c2_text": "Lies wet on the shelf",
-            "c3_type": "cross",
-            "c3_text": "Lies wet on the shelf"
-          }
-        },
-        "row_4": {
-          "type": "row",
-          "settings": {
-            "label": "Gentle on sensitive skin",
-            "us_text": "Soft bristles, no scratching.",
-            "c1_type": "partial",
-            "c1_text": "Can be rough",
-            "c2_type": "check",
-            "c2_text": "Soft but sheds",
-            "c3_type": "cross",
-            "c3_text": "Rubs skin raw"
-          }
-        },
-        "row_5": {
-          "type": "row",
-          "settings": {
-            "label": "Lasts for years",
-            "us_text": "One Polish. Years of showers.",
-            "c1_type": "partial",
-            "c1_text": "Months, not years",
-            "c2_type": "cross",
-            "c2_text": "Replace every month",
-            "c3_type": "cross",
-            "c3_text": "Replace every month"
-          }
-        },
-        "row_6": {
-          "type": "row",
-          "settings": {
-            "label": "Works with any wash",
-            "us_text": "Any soap, less of it.",
-            "c1_type": "check",
-            "c1_text": "Any wash",
-            "c2_type": "cross",
-            "c2_text": "Needs its own soap",
-            "c3_type": "cross",
-            "c3_text": "Needs its own soap"
-          }
-        },
-        "row_7": {
-          "type": "row",
-          "settings": {
-            "label": "No microplastic shedding",
-            "us_text": "Pure silicone. Zero shedding.",
-            "c1_type": "cross",
-            "c1_text": "Sheds into waterways",
-            "c2_type": "cross",
-            "c2_text": "Sheds into waterways",
-            "c3_type": "check",
-            "c3_text": "No shedding"
-          }
-        }
-      },
-      "block_order": [
-        "comp_1",
-        "comp_2",
-        "comp_3",
-        "row_1",
-        "row_2",
-        "row_3",
-        "row_4",
-        "row_5",
-        "row_6",
-        "row_7"
-      ],
-      "settings": {
-        "us_image": "shopify://shop_images/cmp-cut-polish.png",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "taurra_ritual": {
-      "type": "taurra-ritual",
-      "blocks": {
-        "step_1": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/final-08-lifestyle.png",
-            "step_number": "01",
-            "title": "Wet",
-            "text": "Get the Polish wet and add your favorite body wash."
-          }
-        },
-        "step_2": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
-            "step_number": "02",
-            "title": "Glide",
-            "text": "Scrub in gentle circular motions. The bristles do the work."
-          }
-        },
-        "step_3": {
-          "type": "step",
-          "settings": {
-            "image": "shopify://shop_images/final-05-gunkfree.png",
-            "step_number": "03",
-            "title": "Rinse",
-            "text": "Rinse clean in seconds and hang it by the hook."
-          }
-        },
-        "tip_1": {
-          "type": "tip",
-          "settings": {
-            "icon": "water_drop",
-            "title": "Lather before you scrub",
-            "text": "Work up suds on wet skin first."
-          }
-        },
-        "tip_2": {
-          "type": "tip",
-          "settings": {
-            "icon": "cleaning_services",
-            "title": "Pressure is optional",
-            "text": "The bristles do the work; light circles beat hard scrubbing."
-          }
-        },
-        "tip_3": {
-          "type": "tip",
-          "settings": {
-            "icon": "dry",
-            "title": "Rinse and hang",
-            "text": "A 5-second rinse and the hook keep it fresh between showers."
-          }
-        }
-      },
-      "block_order": [
-        "step_1",
-        "step_2",
-        "step_3",
-        "tip_1",
-        "tip_2",
-        "tip_3"
-      ],
-      "settings": {
-        "badge_text": "THE RITUAL",
-        "heading_main": "Three steps.",
-        "heading_accent": "Every shower.",
-        "section_bg": "#FFFFFF",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "tips_heading": "Small habits,",
-        "tips_accent": "better results"
-      }
-    },
-    "taurra_problem": {
-      "type": "taurra-problem",
-      "settings": {
-        "label": "THE PROBLEM",
-        "heading": "Your loofah is alive.",
-        "text": "Loofah fibers hold onto water long after you step out. The Polish is non-porous silicone, so nothing soaks in. Rinse it, hang it, done.",
-        "stat_1_value": "0",
-        "stat_1_text": "pores to soak up water",
-        "stat_2_value": "100%",
-        "stat_2_text": "premium silicone, BPA-free",
-        "stat_3_value": "60S",
-        "stat_3_text": "to rinse The Polish clean",
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    },
-    "taurra_moneyback": {
-      "type": "taurra-moneyback",
-      "settings": {
-        "badge_days": "30 DAYS",
-        "headline": "Cleaner Skin In 30 Days Or Your Money Back",
-        "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right — no questions asked.",
-        "button_label": "SHOP NOW",
-        "button_link": "/products/silicone-body-scrubber-taurra",
-        "card_bg": "#FBF1EA",
-        "section_bg": "#FFFFFF",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "taurra_hotspot": {
-      "type": "taurra-hotspot",
-      "settings": {
-        "badge_text": "WHY IT'S BETTER",
-        "heading_main": "Explore The Polish.",
-        "heading_accent": "Feature by feature.",
-        "main_image": "shopify://shop_images/polish-cutout-clean.png",
-        "section_bg": "#FFFFFF"
-      },
-      "blocks": {
-        "h_1": {
-          "type": "feature",
-          "settings": {
-            "title": "Hanging Hook",
-            "description": "Rinse clean, hang to dry. Never sits in a wet puddle.",
-            "hotspot_x": 50,
-            "hotspot_y": 8
-          }
-        },
-        "h_2": {
-          "type": "feature",
-          "settings": {
-            "title": "Center Grip Pad",
-            "description": "Soft-touch grip stays secure even with soapy hands.",
-            "hotspot_x": 37,
-            "hotspot_y": 50
-          }
-        },
-        "h_3": {
-          "type": "feature",
-          "settings": {
-            "title": "Textured Chevron Pattern",
-            "description": "Raised V-pattern bristles exfoliate without irritation.",
-            "hotspot_x": 68,
-            "hotspot_y": 74
-          }
-        },
-        "h_4": {
-          "type": "feature",
-          "settings": {
-            "title": "Medical-Grade Silicone",
-            "description": "Body-safe, hygienic, and gentle on skin.",
-            "hotspot_x": 9,
-            "hotspot_y": 33
-          }
-        }
-      },
-      "block_order": [
-        "h_1",
-        "h_2",
-        "h_3",
-        "h_4"
-      ],
-      "disabled": true
-    },
-    "judgeme_reviews": {
-      "type": "custom-liquid",
-      "settings": {
-        "custom_liquid": "{% assign has_legacy = false %}{% if product.metafields.judgeme.widget.size > 20 %}{% assign has_legacy = true %}{% endif %}<div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}"
-      }
-    },
-    "taurra_ugc_gallery": {
-      "type": "taurra-ugc-gallery",
-      "blocks": {
-        "u_1": {
-          "type": "ugc-item",
-          "settings": {
-            "media_type": "video",
-            "caption": "Morning routine"
-          }
-        },
-        "u_2": {
-          "type": "ugc-item",
-          "settings": {
-            "media_type": "video",
-            "caption": "Post-workout"
-          }
-        },
-        "u_3": {
-          "type": "ugc-item",
-          "settings": {
-            "media_type": "video",
-            "caption": "Evening reset"
-          }
-        },
-        "u_4": {
-          "type": "ugc-item",
-          "settings": {
-            "media_type": "video",
-            "caption": "Travel ready"
-          }
-        },
-        "u_5": {
-          "type": "ugc-item",
-          "settings": {
-            "media_type": "video",
-            "caption": "Sensitive skin"
-          }
-        },
-        "u_6": {
-          "type": "ugc-item",
-          "settings": {
-            "media_type": "video",
-            "caption": "Full body care"
-          }
-        }
-      },
-      "block_order": [
-        "u_1",
-        "u_2",
-        "u_3",
-        "u_4",
-        "u_5",
-        "u_6"
-      ],
-      "settings": {
-        "heading": "See it in action",
-        "subheading": "Real routines. Real results.",
-        "section_bg": "#FAF7F2",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "badge_text": "In the shower"
-      }
-    },
-    "taurra_video_stories": {
-      "type": "taurra-video-stories",
-      "blocks": {
-        "vs_1": {
-          "type": "video_card",
-          "settings": {
-            "image": "shopify://shop_images/final-01-hero.png",
-            "caption": "The Polish — Pink",
-            "cta_label": "Shop Now",
-            "cta_link": "/products/silicone-body-scrubber-taurra"
-          }
-        },
-        "vs_2": {
-          "type": "video_card",
-          "settings": {
-            "image": "shopify://shop_images/final-08-lifestyle.png",
-            "caption": "In real showers",
-            "cta_label": "Shop Now"
-          }
-        },
-        "vs_3": {
-          "type": "video_card",
-          "settings": {
-            "image": "shopify://shop_images/hf_s2.png",
-            "caption": "Grip even when wet",
-            "cta_label": "Shop Now"
-          }
-        },
-        "vs_4": {
-          "type": "video_card",
-          "settings": {
-            "image": "shopify://shop_images/hf_s4.png",
-            "caption": "Rinses in seconds",
-            "cta_label": "Shop Now"
-          }
-        },
-        "vs_5": {
-          "type": "video_card",
-          "settings": {
-            "image": "shopify://shop_images/hf_s5.png",
-            "caption": "Built for daily use",
-            "cta_label": "Shop Now"
-          }
-        }
-      },
-      "block_order": [
-        "vs_1",
-        "vs_2",
-        "vs_3",
-        "vs_4",
-        "vs_5"
-      ],
-      "settings": {
-        "heading_main": "5K+ happy customers.",
-        "heading_highlight": "Watch it in real hands.",
-        "subheading": "Tap play to watch real customers use The Polish.",
-        "background": "background-1",
-        "padding_top": 60,
-        "padding_bottom": 60
-      }
-    },
-    "taurra_face_reviews": {
-      "type": "taurra-face-reviews",
-      "settings": {
-        "heading": "What customers say",
-        "subheading": "4.8 average · 12 reviews",
-        "section_bg": "#FFFFFF",
-        "padding_top": 36,
-        "padding_bottom": 36,
-        "badge_text": "Real customers"
-      }
-    },
-    "taurra_orbit": {
-      "type": "taurra-orbit",
-      "blocks": {
-        "f1": {
-          "type": "feature",
-          "settings": {
-            "title": "Hanging hook",
-            "text": "Rinse clean, hang to dry. Never sits in a wet puddle."
-          }
-        },
-        "f2": {
-          "type": "feature",
-          "settings": {
-            "title": "Center grip pad",
-            "text": "Soft-touch grip stays secure even with soapy hands."
-          }
-        },
-        "f3": {
-          "type": "feature",
-          "settings": {
-            "title": "Textured chevron pattern",
-            "text": "Raised V-pattern bristles exfoliate without irritation."
-          }
-        },
-        "f4": {
-          "type": "feature",
-          "settings": {
-            "title": "Silicone body",
-            "text": "Non-porous silicone, so nothing gets in and nothing grows. Rinse it, hang it, done."
-          }
-        }
-      },
-      "block_order": [
-        "f1",
-        "f2",
-        "f3",
-        "f4"
-      ],
-      "settings": {
-        "kicker": "Built around the details",
-        "heading": "Four details, one calm routine",
-        "video_1080": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
-        "video_720": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/orbit_pdp_poster.jpg?v=1792251694"
-      }
-    },
-    "ugc_marquee": {
-      "type": "ugc-marquee",
-      "settings": {
-        "heading": "In the shower, every day",
-        "image_urls": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-01-bralette-arm.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-02-towel-shoulder.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-03-closeup-suds.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-04-bikini-chest.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-05-green-tile-hand.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-06-outdoor-shower.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-07-wooden-shelf.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-08-marble-vanity.jpg?v=1793023938",
-        "image_alt": "Taurra Polish silicone body scrubber in use — lifestyle photo",
-        "loop_seconds": 70,
-        "padding_top": 48,
-        "padding_bottom": 48
-      }
-    }
-  },
-  "order": [
-    "main",
-    "ugc_marquee",
-    "taurra_problem",
-    "taurra_statsbar",
-    "taurra_hotspot",
-    "taurra_orbit",
-    "taurra_face_reviews",
-    "taurra_ugc_gallery",
-    "taurra_video_stories",
-    "taurra_ritual",
-    "taurra_versus",
-    "taurra_moneyback",
-    "judgeme_reviews",
-    "related-products"
-  ]
+    "order": [
+        "main",
+        "ugc_marquee",
+        "taurra_problem",
+        "taurra_statsbar",
+        "taurra_hotspot",
+        "taurra_orbit",
+        "taurra_face_reviews",
+        "taurra_ugc_gallery",
+        "taurra_video_stories",
+        "taurra_ritual",
+        "taurra_versus",
+        "taurra_moneyback",
+        "judgeme_reviews",
+        "related-products"
+    ]
 }
