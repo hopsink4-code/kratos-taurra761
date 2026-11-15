@@ -348,22 +348,8 @@
     {%- for block in section.blocks -%}
       {%- liquid
         assign tvid_label = block.settings.caption | default: 'Customer video' | escape
-        assign tvid_src = ''
-        if block.settings.video != blank
-          for tvid_source in block.settings.video.sources
-            if tvid_source.format == 'mp4' and tvid_source.width >= 720
-              assign tvid_src = tvid_source.url
-            endif
-          endfor
-          if tvid_src == ''
-            for tvid_source in block.settings.video.sources
-              if tvid_source.format == 'mp4' and tvid_src == ''
-                assign tvid_src = tvid_source.url
-              endif
-            endfor
-          endif
-        endif
-        assign tvid_poster = block.settings.image | default: block.settings.video.preview_image
+        assign tvid_src = block.settings.video_url | strip
+        assign tvid_poster = block.settings.image
       -%}
       <div
         class="tvid__card{% if tvid_src == '' and block.settings.image == blank %} tvid__card--empty{% endif %}{% if tvid_src != '' %} tvid__card--video is-muted{% endif %}"
@@ -373,7 +359,6 @@
         {%- if tvid_src != '' -%}
           <video
             class="tvid__media"
-            src="{{ tvid_src }}"
             playsinline
             muted
             loop
@@ -381,7 +366,9 @@
             aria-label="{{ tvid_label }}"
             {% if tvid_poster != blank %}poster="{{ tvid_poster | image_url: width: 720 }}"{% endif %}
             data-tvid-video
-          ></video>
+          >
+            <source src="{{ tvid_src | escape }}">
+          </video>
         {%- elsif block.settings.image != blank -%}
           {%- assign tvid_img_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio | round -%}
           {{
@@ -662,10 +649,10 @@
       "name": "Video card",
       "settings": [
         {
-          "type": "video",
-          "id": "video",
-          "label": "Video",
-          "info": "Shopify-hosted video. Plays muted when the card scrolls into view."
+          "type": "text",
+          "id": "video_url",
+          "label": "Video URL (mp4)",
+          "info": "Paste a Shopify Files CDN mp4 URL, e.g. https://cdn.shopify.com/videos/....mp4"
         },
         {
           "type": "image_picker",
