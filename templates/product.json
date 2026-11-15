@@ -1141,13 +1141,168 @@
         "taurra_face_reviews": {
             "type": "taurra-face-reviews",
             "settings": {
-                "badge_text": "Real customers",
-                "heading": "What customers say",
-                "subheading": "4.8 average \u00b7 12 reviews",
-                "section_bg": "#FFFFFF",
-                "padding_top": 36,
-                "padding_bottom": 36
-            }
+                "eyebrow": "What customers say",
+                "headline_quote": "Switched from a loofah and I'm never going back.",
+                "headline_highlight": "never going back",
+                "headline_attribution": "W.S \u00b7 five stars \u00b7 switched from a loofah",
+                "chip_prompt": "Pick your question. Read what customers said about it.",
+                "credibility_line": "All twelve reviews are here. Nothing filtered out, the three-star included.",
+                "expand_label": "Show all twelve",
+                "padding_top": 45,
+                "padding_bottom": 45
+            },
+            "blocks": {
+                "r1": {
+                    "type": "review",
+                    "settings": {
+                        "name": "W.S",
+                        "rating": 5,
+                        "title": "Never going back",
+                        "quote": "Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.",
+                        "topics": "loofah lather clean price",
+                        "date_shown": "Feb 2024",
+                        "photo": "shopify://shop_images/polish-review-photo-1.jpg"
+                    }
+                },
+                "r2": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Brad",
+                        "rating": 5,
+                        "title": "Firm but not scratchy",
+                        "quote": "Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.",
+                        "topics": "loofah skin last",
+                        "date_shown": "Sep 2026",
+                        "photo": "shopify://shop_images/polish-review-photo-3.jpg"
+                    }
+                },
+                "r9": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Sascha T.",
+                        "rating": 5,
+                        "title": "The quality is clearly better",
+                        "quote": "A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.",
+                        "topics": "loofah clean price",
+                        "date_shown": "Sep 2026"
+                    }
+                },
+                "r7": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Jack Harvey",
+                        "rating": 3,
+                        "title": "A bit limited with bar soap",
+                        "quote": "Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.",
+                        "topics": "loofah lather",
+                        "date_shown": "Aug 2026"
+                    }
+                },
+                "r3": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Mayco",
+                        "rating": 4,
+                        "title": "Gentle enough for daily use",
+                        "quote": "Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.",
+                        "topics": "skin clean",
+                        "date_shown": "Aug 2024",
+                        "photo": "shopify://shop_images/polish-review-photo-4.jpg"
+                    }
+                },
+                "r12": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Sophie",
+                        "rating": 5,
+                        "title": "A month of daily showers with zero wear",
+                        "quote": "5/5 durable product. Survived a month of daily showers with zero wear. The silicone is thick and the texture hasn't softened at all. Will buy again as a gift.",
+                        "topics": "last",
+                        "date_shown": "Aug 2026"
+                    }
+                },
+                "r4": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Amazon Customer",
+                        "rating": 5,
+                        "title": "A good lather with any body wash",
+                        "quote": "Makes for a noticeably better shower. The bristles create a good lather with any body wash and it's way more hygienic than a pouf. Easy to clean and it looks good hanging in the shower.",
+                        "topics": "loofah lather clean",
+                        "date_shown": "Sep 2026",
+                        "photo": "shopify://shop_images/polish-review-photo-2.jpg"
+                    }
+                },
+                "r10": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Rocky Tkalcic",
+                        "rating": 5,
+                        "title": "Smoother skin after the first week",
+                        "quote": "Noticeably smoother skin after the first week. The exfoliation level is spot on \u2014 enough to make a difference without being harsh. Excellent quality silicone.",
+                        "topics": "skin last",
+                        "date_shown": "Apr 2026"
+                    }
+                },
+                "r5": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Videogamefan",
+                        "rating": 5,
+                        "title": "Real but gentle",
+                        "quote": "Stop using your hands \u2014 buy this instead. Your body will thank you. The exfoliation is real but gentle, and it works with any body wash. Cleaning it takes five seconds. Should have bought one sooner.",
+                        "topics": "lather skin clean price",
+                        "date_shown": "Apr 2026"
+                    }
+                },
+                "r8": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Y. Edwards",
+                        "rating": 5,
+                        "title": "Simple as that",
+                        "quote": "Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.",
+                        "topics": "clean price",
+                        "date_shown": "Aug 2026"
+                    }
+                },
+                "r6": {
+                    "type": "review",
+                    "settings": {
+                        "name": "G. M.",
+                        "rating": 5,
+                        "title": "The hanging hook is smart",
+                        "quote": "A really nice and hygienic body scrubber. Non-porous silicone means no bacteria buildup like a regular loofah. It feels well made and the hanging hook is smart. Very happy with it.",
+                        "topics": "loofah clean last",
+                        "date_shown": "Mar 2023"
+                    }
+                },
+                "r11": {
+                    "type": "review",
+                    "settings": {
+                        "name": "Joshua",
+                        "rating": 5,
+                        "title": "Works exactly as described",
+                        "quote": "Good product. Feels well made and works exactly as described. Very happy with it.",
+                        "topics": "last",
+                        "date_shown": "Sep 2025"
+                    }
+                }
+            },
+            "block_order": [
+                "r1",
+                "r2",
+                "r9",
+                "r7",
+                "r3",
+                "r12",
+                "r4",
+                "r10",
+                "r5",
+                "r8",
+                "r6",
+                "r11"
+            ]
         },
         "taurra_orbit": {
             "type": "taurra-orbit",
@@ -1266,8 +1421,8 @@
                 "heading_highlight": "Watch it in real hands.",
                 "subheading": "Tap play to watch real customers use The Polish.",
                 "background": "background-1",
-                "padding_top": 60,
-                "padding_bottom": 60
+                "padding_top": 45,
+                "padding_bottom": 45
             }
         }
     },
