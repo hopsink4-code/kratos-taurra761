@@ -62,6 +62,11 @@
     display: block;
     color: var(--tvid-rose-text);
   }
+  /* beats the store-wide `#MainContent :is(h1,h2,h3) :is(span,em,strong)` ink !important lock; (1,1,0) > (1,0,3) */
+  #shopify-section-{{ section.id }} .tvid__hl,
+  #shopify-section-{{ section.id }} .tvid__stat {
+    color: var(--tvid-rose-text) !important;
+  }
   {{ tvid_scope }} .tvid__sub {
     margin: 12px 0 0;
     font-family: var(--tvid-sans);
