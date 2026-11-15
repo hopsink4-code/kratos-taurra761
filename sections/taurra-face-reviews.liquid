@@ -471,7 +471,8 @@
     align-items: center;
     justify-content: center;
     min-height: 45px;
-    margin: 18px 0 0;
+    width: fit-content;
+    margin: 18px auto 0;
     padding: 12px 24px;
     border: 1px solid var(--tcs-ink);
     border-radius: 10px;
@@ -485,7 +486,7 @@
     cursor: pointer;
   }
   {{ tcs_scope }}.tcs--js .tcs__write {
-    display: inline-flex;
+    display: flex; /* block-level so auto margins centre it */
   }
   {{ tcs_scope }} .tcs__write:focus-visible,
   {{ tcs_scope }} .tcs__close:focus-visible {
@@ -641,9 +642,6 @@
               </button>
             {%- endfor -%}
           </div>
-          {%- if section.settings.write_review_label != blank -%}
-            <a class="tcs__write" href="#tcs-form-{{ section.id }}" data-tcs-write>{{ section.settings.write_review_label | escape }}</a>
-          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -720,6 +718,10 @@
 
       {%- if tcs_count > 4 and section.settings.expand_label != blank -%}
         <button type="button" class="tcs__more{% if tcs_count <= 6 %} tcs__more--mobile{% endif %}" data-tcs-more>{{ section.settings.expand_label | escape }}</button>
+      {%- endif -%}
+
+      {%- if section.settings.write_review_label != blank -%}
+        <a class="tcs__write" href="#tcs-form-{{ section.id }}" data-tcs-write>{{ section.settings.write_review_label | escape }}</a>
       {%- endif -%}
     {%- endif -%}
 
