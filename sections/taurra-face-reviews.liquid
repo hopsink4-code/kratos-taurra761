@@ -464,6 +464,88 @@
     }
   }
 
+  /* ---- write a review: button + Judge.me form modal ---- */
+  {{ tcs_scope }} .tcs__write {
+    appearance: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    margin: 18px 0 0;
+    padding: 12px 24px;
+    border: 1px solid var(--tcs-ink);
+    border-radius: 10px;
+    background-color: var(--tcs-ink);
+    color: var(--tcs-bone);
+    font-family: var(--tcs-sans);
+    font-size: 14.4px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  {{ tcs_scope }}.tcs--js .tcs__write {
+    display: inline-flex;
+  }
+  {{ tcs_scope }} .tcs__write:focus-visible,
+  {{ tcs_scope }} .tcs__close:focus-visible {
+    outline: 2px solid var(--tcs-ink);
+    outline-offset: 3px;
+  }
+  {{ tcs_scope }} .tcs__form-host {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: rgba(31, 20, 16, 0.5);
+  }
+  {{ tcs_scope }} .tcs__form-panel {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    max-height: 100%;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--tcs-hair);
+    border-radius: 20px;
+    background-color: var(--tcs-surface);
+    color: var(--tcs-ink);
+  }
+  {{ tcs_scope }} .tcs__close {
+    appearance: none;
+    position: sticky;
+    top: 0;
+    display: block;
+    margin: 0 0 12px auto;
+    padding: 9px 12px;
+    border: 1px solid var(--tcs-hair);
+    border-radius: 10px;
+    background-color: var(--tcs-surface);
+    color: var(--tcs-ink);
+    font-family: var(--tcs-sans);
+    font-size: 14.4px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  /* form only: hide the review list and summary the widget renders alongside it */
+  #shopify-section-{{ section.id }} .tcs__form-panel .jdgm-rev-widg__body,
+  #shopify-section-{{ section.id }} .tcs__form-panel .jdgm-rev-widg__summary,
+  #shopify-section-{{ section.id }} .tcs__form-panel .jdgm-rev-widg__title {
+    display: none !important;
+  }
+  /* scroll mode: the widget sits at the end of the section, plain */
+  {{ tcs_scope }} .tcs__form-inline {
+    margin-top: 48px;
+  }
+  body.tcs-lock {
+    overflow: hidden;
+  }
+
   /* all motion lives here, so reduced-motion users get none */
   @media (prefers-reduced-motion: no-preference) {
     {{ tcs_scope }} .tcs__bar-fill,
@@ -559,6 +641,9 @@
               </button>
             {%- endfor -%}
           </div>
+          {%- if section.settings.write_review_label != blank -%}
+            <a class="tcs__write" href="#tcs-form-{{ section.id }}" data-tcs-write>{{ section.settings.write_review_label | escape }}</a>
+          {%- endif -%}
         </div>
       {%- endif -%}
     </div>
@@ -637,6 +722,24 @@
         <button type="button" class="tcs__more{% if tcs_count <= 6 %} tcs__more--mobile{% endif %}" data-tcs-more>{{ section.settings.expand_label | escape }}</button>
       {%- endif -%}
     {%- endif -%}
+
+    {%- comment -%} Judge.me widget lives here (markup identical to the judgeme_reviews block removed in 1152100). In modal mode this host is hidden until the button opens it. {%- endcomment -%}
+    {%- liquid
+      assign tcs_modal = false
+      if section.settings.form_mode != 'scroll'
+        assign tcs_modal = true
+      endif
+      assign tcs_has_legacy = false
+      if product.metafields.judgeme.widget.size > 20
+        assign tcs_has_legacy = true
+      endif
+    -%}
+    <div id="tcs-form-{{ section.id }}" class="{% if tcs_modal %}tcs__form-host{% else %}tcs__form-inline{% endif %}"{% if tcs_modal %} hidden role="dialog" aria-modal="true" aria-label="{{ section.settings.write_review_label | escape }}"{% endif %} data-tcs-host>
+      <div class="tcs__form-panel">
+        {%- if tcs_modal -%}<button type="button" class="tcs__close" data-tcs-close>Close</button>{%- endif -%}
+        <div style='clear:both'></div><div id='judgeme_product_reviews' class='jdgm-widget jdgm-review-widget' data-product-title='{{ product.title | escape }}' data-id='{{ product.id }}' data-product-id='{{ product.id }}' data-widget='review' data-auto-install='false' data-shop-reviews-count='{{ shop.metafields.judgeme.shop_reviews_count | default: 0 | escape }}' data-entry-point='review_widget.js' data-entry-key='review-widget/main.js'>{% if tcs_has_legacy %}<div class='jdgm-legacy-widget-content' style='display: none;'>{{ product.metafields.judgeme.widget }}</div>{% endif %}</div>{% if product.metafields.judgeme.review_widget_data %}<script>jdgm.data ||= {}; jdgm.data.reviewWidget ||= {}; jdgm.data.reviewWidget[{{ product.id }}] = {{ product.metafields.judgeme.review_widget_data }}</script>{% endif %}
+      </div>
+    </div>
   </div>
 </div>
 
@@ -686,6 +789,46 @@
         announce();
       }
     });
+
+    /* write a review: reveal the Judge.me widget; modal mode locks scroll, Escape / backdrop / Close dismiss */
+    var host = root.querySelector('[data-tcs-host]');
+    var writeBtn = root.querySelector('[data-tcs-write]');
+    if (host && writeBtn) {
+      var modal = host.hasAttribute('hidden');
+      var opener = null;
+      var closeModal = function () {
+        host.hidden = true;
+        document.body.classList.remove('tcs-lock');
+        document.removeEventListener('keydown', onKey);
+        if (opener) opener.focus();
+      };
+      var onKey = function (e) { if (e.key === 'Escape') closeModal(); };
+      writeBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = writeBtn;
+        if (!modal) { host.scrollIntoView(); }
+        else {
+          host.hidden = false;
+          document.body.classList.add('tcs-lock');
+          document.addEventListener('keydown', onKey);
+          host.querySelector('[data-tcs-close]').focus();
+        }
+        // shortcut: Judge.me documents no JS call to open the form; click its own write-a-review link once the widget has rendered. Replace if Judge.me publishes an API.
+        var tries = 0;
+        var t = setInterval(function () {
+          var link = host.querySelector('.jdgm-write-rev-link, .jdgm-btn--revform');
+          if (link || ++tries > 20) {
+            clearInterval(t);
+            if (link && !host.querySelector('.jdgm-form-wrapper:not([style*="display: none"])')) link.click();
+          }
+        }, 250);
+      });
+      if (modal) {
+        host.addEventListener('click', function (e) {
+          if (e.target === host || e.target.closest('[data-tcs-close]')) closeModal();
+        });
+      }
+    }
 
     /* entrance reveal, once (same observer pattern as taurra-versus) */
     var targets = root.querySelectorAll('.tcs__reveal');
@@ -754,6 +897,26 @@
       "id": "credibility_line",
       "label": "Credibility line",
       "default": "All twelve reviews are here. Nothing filtered out, the three-star included."
+    },
+    {
+      "type": "header",
+      "content": "Write a review"
+    },
+    {
+      "type": "text",
+      "id": "write_review_label",
+      "label": "Button label",
+      "default": "Write a review"
+    },
+    {
+      "type": "select",
+      "id": "form_mode",
+      "label": "Form mode",
+      "options": [
+        { "value": "inline-modal", "label": "Open as overlay" },
+        { "value": "scroll", "label": "Scroll to form" }
+      ],
+      "default": "inline-modal"
     },
     {
       "type": "text",
