@@ -77,9 +77,9 @@
 
   {{ tvid_scope }} .tvid__card {
     position: relative;
-    flex: 0 0 78vw;
+    flex: 0 0 62vw;
     min-width: 0;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 9 / 16;
     border: 1px solid rgba(31, 20, 16, 0.12);
     border-radius: 18px;
     background-color: var(--tvid-sand);
@@ -317,7 +317,7 @@
       margin-bottom: 36px;
     }
     {{ tvid_scope }} .tvid__card {
-      flex-basis: min(31vw, 360px);
+      flex-basis: min(22vw, 240px);
     }
   }
 
@@ -393,7 +393,7 @@
               height: tvid_img_height,
               class: 'tvid__media',
               widths: '300, 450, 600, 900',
-              sizes: '(min-width: 750px) min(31vw, 360px), 78vw',
+              sizes: '(min-width: 750px) min(22vw, 240px), 62vw',
               alt: tvid_label
           }}
         {%- endif -%}
