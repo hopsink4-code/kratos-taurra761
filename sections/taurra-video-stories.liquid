@@ -13,6 +13,9 @@
   {{ tvid_scope }} {
     --tvid-ink: var(--dr-ink, #1F1410);
     --tvid-rose: var(--dr-rose, #D97B5A);
+    /* headline rose: #D97B5A is 2.84:1 on #FAF7F2 and fails AA large text; #C86848 measures
+       3.55:1 there and stays >=3:1 on background-2 (3.06) and sand (3.11) */
+    --tvid-rose-text: #C86848;
     --tvid-sand: var(--dr-sand, #F5E6D8);
     --tvid-surface: var(--dr-surface, #FBF1E5);
     --tvid-serif: var(--dr-display, 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif);
@@ -35,21 +38,29 @@
   }
 
   {{ tvid_scope }} .tvid__head {
-    margin: 0 0 30px;
+    margin: 0 auto 27px; /* auto keeps .page-width centred past 1400px; +3px track top padding = 30 */
     text-align: center;
   }
   {{ tvid_scope }} .tvid__heading {
     margin: 0;
     font-family: var(--tvid-serif);
     font-weight: 400;
-    font-size: clamp(30px, 3.6vw, 44px);
-    line-height: 1.15;
+    font-size: clamp(30px, 8vw, 38px);
+    line-height: 1.1;
     letter-spacing: -0.015em;
     text-transform: none;
+    text-wrap: balance;
     color: var(--tvid-ink);
   }
+  /* the proof number is the loudest thing in the section */
+  {{ tvid_scope }} .tvid__stat {
+    font-size: 1.5em;
+    line-height: 1;
+    color: var(--tvid-rose-text);
+  }
   {{ tvid_scope }} .tvid__hl {
-    color: var(--tvid-rose);
+    display: block;
+    color: var(--tvid-rose-text);
   }
   {{ tvid_scope }} .tvid__sub {
     margin: 12px 0 0;
@@ -57,13 +68,14 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 1.65;
+    text-wrap: balance;
     color: rgba(31, 20, 16, 0.7);
   }
 
   {{ tvid_scope }} .tvid__track {
     display: flex;
     gap: 15px;
-    padding: 0 var(--tvid-gutter);
+    padding: 3px var(--tvid-gutter) 0; /* 3px top: room for the 2px hover lift */
     scroll-padding: 0 var(--tvid-gutter);
     overflow-x: auto;
     overflow-y: hidden;
@@ -85,6 +97,8 @@
     background-color: var(--tvid-sand);
     overflow: hidden;
     scroll-snap-align: start;
+    /* lift uses translate, not transform, so it never fights the reveal transform */
+    transition: translate 200ms var(--tvid-ease);
   }
   {{ tvid_scope }} .tvid__media {
     display: block;
@@ -104,9 +118,9 @@
     color: var(--tvid-ink);
     font-family: var(--tvid-sans);
     font-weight: 700;
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.2;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
@@ -132,7 +146,7 @@
     border-radius: 50%;
     background-color: var(--tvid-ink);
     color: #fff;
-    transition: transform 150ms var(--tvid-ease), opacity 150ms var(--tvid-ease), visibility 150ms;
+    transition: transform 200ms var(--tvid-ease), opacity 150ms var(--tvid-ease), visibility 150ms;
   }
   {{ tvid_scope }} button.tvid__play {
     cursor: pointer;
@@ -181,10 +195,15 @@
     outline-offset: -3px;
   }
 
-  @media (hover: hover) {
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    {{ tvid_scope }} .tvid__card:hover {
+      translate: 0 -2px;
+    }
     {{ tvid_scope }} .tvid__card:hover .tvid__play {
       transform: scale(1.06);
     }
+  }
+  @media (hover: hover) {
     {{ tvid_scope }} .tvid__cta:hover {
       filter: brightness(1.05);
     }
@@ -285,14 +304,26 @@
     margin: 24px auto 0;
     border-radius: 3px;
     background-color: rgba(31, 20, 16, 0.15);
-    overflow: hidden;
   }
   {{ tvid_scope }} .tvid__bar {
+    position: relative;
     display: block;
+    width: 33%;
+    min-width: 12px;
     height: 100%;
+    border-radius: 3px;
     background-color: var(--tvid-rose);
-    transform: scaleX(0.33);
-    transform-origin: 0 50%;
+  }
+  /* knob caps the fill edge */
+  {{ tvid_scope }} .tvid__bar::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 12px;
+    height: 7px;
+    border-radius: 7px;
+    background-color: var(--tvid-rose);
   }
 
   /* reveal classes are added by JS only, so cards stay visible without it */
@@ -303,8 +334,10 @@
   {{ tvid_scope }}.tvid--reveal.is-in .tvid__card {
     opacity: 1;
     transform: none;
-    transition: opacity 400ms var(--tvid-ease), transform 400ms var(--tvid-ease);
-    transition-delay: calc(var(--tvid-i, 0) * 60ms);
+    transition:
+      opacity 400ms var(--tvid-ease) calc(var(--tvid-i, 0) * 60ms),
+      transform 400ms var(--tvid-ease) calc(var(--tvid-i, 0) * 60ms),
+      translate 200ms var(--tvid-ease);
   }
 
   @media screen and (min-width: 750px) {
@@ -314,7 +347,10 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
     {{ tvid_scope }} .tvid__head {
-      margin-bottom: 36px;
+      margin-bottom: 33px;
+    }
+    {{ tvid_scope }} .tvid__heading {
+      font-size: clamp(38px, 4vw, 54px);
     }
     {{ tvid_scope }} .tvid__card {
       flex-basis: min(22vw, 240px);
@@ -322,6 +358,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    {{ tvid_scope }} .tvid__card,
     {{ tvid_scope }} .tvid__play,
     {{ tvid_scope }} .tvid__cta {
       transition: none;
@@ -329,12 +366,26 @@
   }
 </style>
 
+{%- liquid
+  # a leading number ("5K+") is pulled out as the oversized stat; other headings render as-is
+  assign tvid_main = section.settings.heading_main | strip
+  assign tvid_stat = tvid_main | split: ' ' | first
+  assign tvid_digit = tvid_stat | slice: 0
+  unless tvid_stat != blank and '0123456789' contains tvid_digit
+    assign tvid_stat = ''
+  endunless
+-%}
+
 <div class="tvid tvid--{{ section.id }}{% unless section.settings.background == 'custom-solid' %} color-{{ section.settings.background }}{% endunless %}">
   {%- if section.settings.heading_main != blank or section.settings.heading_highlight != blank or section.settings.subheading != blank -%}
     <div class="page-width tvid__head">
       {%- if section.settings.heading_main != blank or section.settings.heading_highlight != blank -%}
         <h2 class="tvid__heading">
-          {{- section.settings.heading_main | escape -}}
+          {%- if tvid_stat != blank -%}
+            <span class="tvid__stat">{{ tvid_stat | escape }}</span>{{ tvid_main | remove_first: tvid_stat | escape }}
+          {%- else -%}
+            {{- tvid_main | escape -}}
+          {%- endif -%}
           {%- if section.settings.heading_highlight != blank %} <span class="tvid__hl">{{ section.settings.heading_highlight | escape }}</span>{% endif -%}
         </h2>
       {%- endif -%}
@@ -441,7 +492,7 @@
       var scrollable = track.scrollWidth - track.clientWidth > 1;
       progress.hidden = !scrollable;
       if (scrollable) {
-        bar.style.transform = 'scaleX(' + Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth) + ')';
+        bar.style.width = Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth) * 100 + '%';
       }
     }
     track.addEventListener('scroll', sync, { passive: true });
@@ -560,13 +611,14 @@
       "type": "text",
       "id": "heading_main",
       "label": "Heading",
+      "info": "A leading number (e.g. 5K+) is enlarged in dusty rose.",
       "default": "5K+ happy customers."
     },
     {
       "type": "text",
       "id": "heading_highlight",
       "label": "Heading highlight",
-      "info": "Continues the heading on the same line, in dusty rose.",
+      "info": "Sits on its own line under the heading, in dusty rose.",
       "default": "Watch it in real hands."
     },
     {
