@@ -213,59 +213,15 @@
     }
   }
 
-  /* once a video has started, the poster glyph and CTA step aside for the custom strip */
+  /* once a video has started, the poster glyph and CTA step aside once playing */
   {{ tvid_scope }} .tvid__card.is-started .tvid__play,
   {{ tvid_scope }} .tvid__card.is-started .tvid__cta {
     opacity: 0;
     visibility: hidden;
   }
 
-  /* custom controls: flat ink strip, no gradient */
   {{ tvid_scope }} .tvid__card--video .tvid__media {
     cursor: pointer;
-  }
-  {{ tvid_scope }} .tvid__card--video .tvid__cta {
-    bottom: 62px; /* clears the 44px strip */
-  }
-  {{ tvid_scope }} .tvid__strip {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    height: 44px;
-    padding: 0 12px;
-    background-color: rgba(31, 20, 16, 0.65);
-  }
-  {{ tvid_scope }} .tvid__seek {
-    position: relative;
-    flex: 1 1 auto;
-    height: 44px;
-    cursor: pointer;
-  }
-  {{ tvid_scope }} .tvid__seek::before,
-  {{ tvid_scope }} .tvid__fill {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 50%;
-    height: 3px;
-    margin-top: -1px;
-    border-radius: 3px;
-  }
-  {{ tvid_scope }} .tvid__seek::before {
-    background-color: rgba(31, 20, 16, 0.25);
-  }
-  {{ tvid_scope }} .tvid__fill {
-    background-color: var(--tvid-rose);
-    transform: scaleX(0);
-    transform-origin: 0 50%;
-  }
-  {{ tvid_scope }} .tvid__seek:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -2px;
   }
 
   {{ tvid_scope }} .tvid__progress {
@@ -422,14 +378,6 @@
         {%- if block.settings.cta_link != blank and block.settings.cta_label != blank -%}
           <a class="tvid__cta" href="{{ block.settings.cta_link }}">{{ block.settings.cta_label | escape }}</a>
         {%- endif -%}
-
-        {%- if tvid_src != '' -%}
-          <div class="tvid__strip" data-tvid-strip>
-            <div class="tvid__seek" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-tvid-seek>
-              <span class="tvid__fill"></span>
-            </div>
-          </div>
-        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
@@ -479,20 +427,10 @@
 
     Array.prototype.forEach.call(videos, function (video) {
       var card = video.closest('.tvid__card');
-      var seek = card.querySelector('[data-tvid-seek]');
-      var fill = seek.firstElementChild;
 
       // Hides the poster button and CTA once real playback has begun.
       function syncPlay() {
         if (!video.paused) card.classList.add('is-started');
-      }
-      function syncTime() {
-        var r = video.duration ? Math.min(1, video.currentTime / video.duration) : 0;
-        fill.style.transform = 'scaleX(' + r + ')';
-        seek.setAttribute('aria-valuenow', Math.round(r * 100));
-      }
-      function seekTo(t) {
-        if (video.duration) video.currentTime = Math.max(0, Math.min(video.duration, t));
       }
       function togglePlay() {
         video.tvidUser = true; // viewer took over: autoplay observer stands down
@@ -501,23 +439,8 @@
 
       video.addEventListener('play', syncPlay);
       video.addEventListener('pause', syncPlay);
-      video.addEventListener('timeupdate', syncTime);
-      video.addEventListener('loadedmetadata', syncTime);
       video.addEventListener('click', togglePlay);
 
-      // Strip clicks must not bubble to anything that toggles playback.
-      card.querySelector('[data-tvid-strip]').addEventListener('click', function (e) { e.stopPropagation(); });
-      seek.addEventListener('click', function (e) {
-        video.tvidUser = true;
-        var box = seek.getBoundingClientRect();
-        seekTo(((e.clientX - box.left) / box.width) * video.duration);
-      });
-      seek.addEventListener('keydown', function (e) {
-        if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-        e.preventDefault();
-        video.tvidUser = true;
-        seekTo(video.currentTime + (e.key === 'ArrowRight' ? 5 : -5));
-      });
       card.querySelector('[data-tvid-play]').addEventListener('click', function () { safePlay(video); });
 
       syncPlay();
