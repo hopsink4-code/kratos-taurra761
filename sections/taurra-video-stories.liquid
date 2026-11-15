@@ -38,23 +38,23 @@
   }
 
   {{ tvid_scope }} .tvid__head {
-    margin: 0 auto 27px; /* auto keeps .page-width centred past 1400px; +3px track top padding = 30 */
+    margin: 0 auto 15px; /* auto keeps .page-width centred past 1400px; +3px track pad + sub leading = ~24 to cards */
     text-align: center;
   }
   {{ tvid_scope }} .tvid__heading {
     margin: 0;
     font-family: var(--tvid-serif);
     font-weight: 400;
-    font-size: clamp(30px, 8vw, 38px);
+    font-size: clamp(19px, 5.5vw, 22px);
     line-height: 1.1;
     letter-spacing: -0.015em;
     text-transform: none;
     text-wrap: balance;
     color: var(--tvid-ink);
   }
-  /* the proof number is the loudest thing in the section */
+  /* emphasized unit, but the line still reads as a title */
   {{ tvid_scope }} .tvid__stat {
-    font-size: 1.5em;
+    font-size: 1.25em;
     line-height: 1;
     color: var(--tvid-rose-text);
   }
@@ -71,7 +71,7 @@
     margin: 12px 0 0;
     font-family: var(--tvid-sans);
     font-weight: 400;
-    font-size: 16px;
+    font-size: 14.4px; /* 0.9 x 16px body; px because theme root is 62.5% (0.9rem would be 9px) */
     line-height: 1.65;
     text-wrap: balance;
     color: rgba(31, 20, 16, 0.7);
@@ -351,11 +351,8 @@
       padding-top: {{ section.settings.padding_top }}px;
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
-    {{ tvid_scope }} .tvid__head {
-      margin-bottom: 33px;
-    }
     {{ tvid_scope }} .tvid__heading {
-      font-size: clamp(38px, 4vw, 54px);
+      font-size: clamp(22px, 2vw, 28px);
     }
     {{ tvid_scope }} .tvid__card {
       flex-basis: min(22vw, 240px);
@@ -687,7 +684,7 @@
       "step": 3,
       "unit": "px",
       "label": "Top padding",
-      "default": 60
+      "default": 45
     },
     {
       "type": "range",
@@ -697,7 +694,7 @@
       "step": 3,
       "unit": "px",
       "label": "Bottom padding",
-      "default": 60
+      "default": 45
     }
   ],
   "blocks": [
