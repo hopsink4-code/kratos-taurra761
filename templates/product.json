@@ -1383,8 +1383,9 @@
                     "type": "video_card",
                     "settings": {
                         "image": "shopify://shop_images/hf_s2.png",
-                        "caption": "Grip even when wet",
-                        "cta_label": "Shop Now"
+                        "caption": "Part of the routine",
+                        "cta_label": "Shop Now",
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1.SD-480p-1.2Mbps-101482969.mp4"
                     }
                 },
                 "vs_4": {
