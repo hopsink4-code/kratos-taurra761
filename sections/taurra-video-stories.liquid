@@ -385,7 +385,7 @@
           }}
         {%- endif -%}
 
-        {%- if block.settings.caption != blank -%}
+        {%- if block.settings.caption != blank and block.settings.video_url == blank -%}
           <span class="tvid__chip">{{ block.settings.caption | escape }}</span>
         {%- endif -%}
 
