@@ -1,211 +1,409 @@
 {%- comment -%}
-  Taurra Face Reviews — "What customers say" review cards.
-  AEROVAULT-style: circular reviewer photo left, real quote right, info row
-  with name · Verified · gold stars. Renders live Judge.me reviews from the
-  product's judgeme.review_widget_data metafield when present (json_value),
-  falling back to six hardcoded cards that mirror the Judge.me content
-  (same names, quotes, ratings — do not edit one without the other).
-  Mobile is a scroll-snap carousel, desktop a centered 3-up grid, matching
-  the UGC gallery. Styles scoped to .tfr--{{ section.id }}.
+  Taurra Customer Reviews — "All twelve" (Proposal A, what_customers_say_research.md 4.1).
+  Review blocks are the single source of truth: count, average, star distribution and
+  chip counts are all computed from section.blocks, so the numbers cannot disagree with
+  the cards. Quote headline left, aggregate + clickable distribution right, worry chips,
+  then a grid of every review (collapsed to 6 desktop / 4 mobile, filter shows all matches).
+  Without JS all cards render and the chips stay hidden. block.settings.reply is stored
+  but deliberately not rendered in v1. Tokens per DESIGN.md (Desert Rose): flat, no gradients.
+  Prefix is tcs (the old tfr hooks in taurra-desert.css / taurra-motion.js no longer match).
 {%- endcomment -%}
 
 {%- liquid
-  assign tfr_bg = section.settings.section_bg
-  if tfr_bg == blank
-    assign tfr_bg = '#FAF7F2'
+  assign tcs_count = section.blocks.size
+  assign tcs_sum = 0
+  # the quote headline only renders while some review actually contains it
+  assign tcs_headline_ok = false
+  for block in section.blocks
+    assign tcs_sum = tcs_sum | plus: block.settings.rating
+    if section.settings.headline_quote != blank and block.settings.quote contains section.settings.headline_quote
+      assign tcs_headline_ok = true
+    endif
+  endfor
+
+  if tcs_count > 0
+    # integer half-up rounding to one decimal (57 / 12 = 4.75 -> 48 -> "4.8"); float `round: 1` is engine-dependent on .x5
+    assign tcs_count2 = tcs_count | times: 2
+    assign tcs_avg10 = tcs_sum | times: 20 | plus: tcs_count | divided_by: tcs_count2 | floor
+    assign tcs_avg_whole = tcs_avg10 | divided_by: 10 | floor
+    assign tcs_avg = tcs_avg10 | modulo: 10 | prepend: '.' | prepend: tcs_avg_whole
+    assign tcs_avg_stars = tcs_avg10 | plus: 5 | divided_by: 10 | floor
   endif
 
-  assign tfr_avatars = 'https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-reviewer-1.jpg?v=1792030731|https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-reviewer-2.jpg?v=1792030731|https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-reviewer-3.jpg?v=1792030730|https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-reviewer-4.jpg?v=1792030730|https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-reviewer-5.jpg?v=1792030731|https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-reviewer-6.jpg?v=1792030730' | split: '|'
+  assign tcs_topics = 'loofah|Leaving the loofah,lather|Does it lather,skin|Rough on skin,clean|Keeping it clean,price|Worth the price,last|Built to last' | split: ','
+  assign tcs_star_d = 'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'
 
-  comment
-    Live Judge.me data: json_value deserializes the json_string metafield.
-    Order = rating desc, then recency desc (stable sort on date, then rating,
-    then reverse). Blank metafield falls through to the hardcoded cards.
-  endcomment
-  assign tfr_data = product.metafields.judgeme.review_widget_data.json_value
-  if tfr_data == blank
-    assign tfr_data = product.metafields.judgeme.review_widget_data.value
-  endif
-  assign tfr_reviews = ''
-  if tfr_data != blank and tfr_data.reviews != blank
-    assign tfr_reviews = tfr_data.reviews | sort: 'created_at' | sort: 'rating' | reverse
-  endif
-
-  if tfr_data != blank and tfr_data.average_rating != blank
-    assign tfr_avg = tfr_data.average_rating | plus: 0 | round: 1
-    assign tfr_count = tfr_data.number_of_reviews
-    assign tfr_subline = tfr_avg | append: ' average · ' | append: tfr_count | append: ' reviews'
-  else
-    assign tfr_subline = section.settings.subheading
+  # the template may still hold the old colour value (e.g. "#FFFFFF") from the previous schema
+  assign tcs_bg = section.settings.section_bg | default: 'background-1'
+  if tcs_bg contains '#'
+    assign tcs_bg = 'background-1'
   endif
 -%}
 
-{%- capture tfr_scope -%}.tfr--{{ section.id }}{%- endcapture -%}
+{%- capture tcs_scope -%}.tcs--{{ section.id }}{%- endcapture -%}
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&display=swap');
-
-  {{ tfr_scope }} {
-    --tfr-bone: #faf7f2;
-    --tfr-clay: #b98b6f;
-    --tfr-gold: #e5a84b;
-    --tfr-onyx: #26241f;
-    --tfr-gap: 12px;
+  {{ tcs_scope }} {
+    --tcs-ink: var(--dr-ink, #1F1410);
+    --tcs-ink-78: rgba(31, 20, 16, 0.78);
+    --tcs-hair: rgba(31, 20, 16, 0.12);
+    --tcs-sand: var(--dr-sand, #F5E6D8);
+    --tcs-surface: var(--dr-surface, #FBF1E5);
+    --tcs-bone: #FAF7F2;
+    --tcs-gold: #E5A84B;
+    /* text-only rose from taurra-video-stories: #D97B5A fails AA large text on these grounds */
+    --tcs-rose-text: #C86848;
+    --tcs-serif: var(--dr-display, 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif);
+    --tcs-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tcs-ease: var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1));
     display: block;
-    background-color: {{ tfr_bg }};
     overflow: hidden;
     overflow: clip;
-  }
-
-  {{ tfr_scope }} .tfr__inner {
+    scroll-margin-top: 90px;
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    color: var(--tcs-ink);
+    font-family: var(--tcs-sans);
+    {%- if tcs_bg == 'custom-solid' %}
+      background-color: {{ section.settings.section_bg_solid }};
+    {%- else %}
+      background-color: rgb(var(--color-background));
+    {%- endif %}
+  }
+  {{ tcs_scope }} [hidden] {
+    display: none !important;
   }
 
-  @media screen and (min-width: 750px) {
-    {{ tfr_scope }} .tfr__inner {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
+  /* ---- header: quote headline + aggregate ---- */
+  {{ tcs_scope }} .tcs__top {
+    display: grid;
+    gap: 24px;
+  }
+  {{ tcs_scope }} .tcs__eyebrow {
+    margin: 0 0 12px;
+    font-size: 13.6px; /* px throughout: theme root is 62.5% */
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--tcs-ink-78);
+  }
+  {{ tcs_scope }} .tcs__headline {
+    margin: 0;
+    font-family: var(--tcs-serif);
+    font-weight: 400;
+    font-size: clamp(30px, 3.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    text-transform: none;
+    text-wrap: balance;
+    color: var(--tcs-ink);
+  }
+  /* beats the store-wide `#MainContent :is(h1,h2,h3) :is(span,em,strong)` ink !important lock; (1,1,0) > (1,0,2) */
+  #shopify-section-{{ section.id }} .tcs__hl {
+    color: #C86848 !important;
+  }
+  {{ tcs_scope }} .tcs__attr {
+    margin: 15px 0 0;
+    font-size: 14.4px;
+    line-height: 1.5;
+    color: var(--tcs-ink-78);
+  }
+
+  {{ tcs_scope }} .tcs__agg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 3px 12px;
+    margin: 0 0 9px;
+    line-height: 1.2;
+  }
+  {{ tcs_scope }} .tcs__avg {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    color: var(--tcs-ink);
+  }
+  {{ tcs_scope }} .tcs__agg-text {
+    flex-basis: 100%;
+    font-size: 14.4px;
+    color: var(--tcs-ink-78);
+  }
+  {{ tcs_scope }} .tcs__stars {
+    display: inline-flex;
+    gap: 2px;
+  }
+  {{ tcs_scope }} .tcs__star {
+    display: block;
+    width: 16px;
+    height: 16px;
+    fill: var(--tcs-gold);
+  }
+  {{ tcs_scope }} .tcs__star--dim {
+    fill: rgba(31, 20, 16, 0.15);
+  }
+  {{ tcs_scope }} .tcs__agg .tcs__star {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* ---- distribution: each row is a filter button ---- */
+  {{ tcs_scope }} .tcs__bar {
+    appearance: none;
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--tcs-ink-78);
+    font-family: var(--tcs-sans);
+    font-size: 14.4px;
+    font-weight: 400;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-align: left;
+  }
+  {{ tcs_scope }} .tcs__bar:not(:disabled) {
+    cursor: pointer;
+  }
+  {{ tcs_scope }} .tcs__bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  {{ tcs_scope }} .tcs__bar .tcs__star {
+    width: 13px;
+    height: 13px;
+  }
+  {{ tcs_scope }} .tcs__bar-track {
+    display: block;
+    height: 9px;
+    border-radius: 3px;
+    background-color: var(--tcs-sand);
+    overflow: hidden;
+  }
+  {{ tcs_scope }} .tcs__bar-fill {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background-color: var(--tcs-ink-78);
+  }
+  {{ tcs_scope }} .tcs__bar-count {
+    text-align: right;
+  }
+  {{ tcs_scope }} .tcs__bar[aria-pressed='true'] {
+    color: var(--tcs-ink);
+    font-weight: 600;
+  }
+  {{ tcs_scope }} .tcs__bar[aria-pressed='true'] .tcs__bar-fill {
+    background-color: var(--tcs-ink);
+  }
+  {{ tcs_scope }} .tcs__bar[aria-pressed='true'] .tcs__bar-track {
+    outline: 1px solid var(--tcs-ink);
+    outline-offset: 2px;
+  }
+  @media (pointer: coarse) {
+    {{ tcs_scope }} .tcs__bar {
+      min-height: 45px; /* COMPONENTS.md: touch targets >= 44px */
     }
   }
 
-  {{ tfr_scope }} .tfr__head {
-    margin: 0 0 24px;
-    text-align: center;
+  /* ---- chips (JS only) ---- */
+  {{ tcs_scope }} .tcs__filter {
+    display: none;
+    margin-top: 30px;
   }
-  {{ tfr_scope }} .tfr__badge {
-    display: inline-block;
+  {{ tcs_scope }}.tcs--js .tcs__filter {
+    display: block;
+  }
+  {{ tcs_scope }} .tcs__prompt {
     margin: 0 0 12px;
-    padding: 6px 15px;
-    border: 1px solid rgba(185, 139, 111, 0.35);
-    border-radius: 999px;
-    background-color: rgba(185, 139, 111, 0.09);
-    color: #b98b6f;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  {{ tfr_scope }} .tfr__heading {
-    margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 700;
-    font-size: clamp(28px, 3.2vw, 40px);
-    line-height: 1.16;
-    letter-spacing: -0.01em;
-    color: var(--tfr-onyx);
-  }
-  {{ tfr_scope }} .tfr__subheading {
-    margin: 9px 0 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 500;
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.5;
-    letter-spacing: 0.02em;
-    color: rgba(38, 36, 31, 0.6);
+    text-wrap: balance;
+    color: var(--tcs-ink);
   }
-
-  {{ tfr_scope }} .tfr__track {
+  {{ tcs_scope }} .tcs__chips {
+    position: relative; /* contains the visually-hidden spans; an unpositioned scroller lets them widen the page */
     display: flex;
-    gap: var(--tfr-gap);
+    gap: 9px;
     overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
+    padding: 3px 48px 3px 3px; /* 3px: room for the focus ring; 48px: last chip clears the edge fade */
+    margin: -3px;
     scrollbar-width: none;
-    -ms-overflow-style: none;
-    padding-bottom: 6px;
-    margin-bottom: -6px;
+    -webkit-overflow-scrolling: touch;
+    /* COMPONENTS.md edge fade mask, 48px; a mask, not a painted gradient */
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
   }
-  {{ tfr_scope }} .tfr__track::-webkit-scrollbar {
+  {{ tcs_scope }} .tcs__chips::-webkit-scrollbar {
     display: none;
   }
-  {{ tfr_scope }} .tfr__track:focus-visible {
-    outline: 2px solid var(--tfr-clay);
-    outline-offset: 3px;
-  }
-
-  {{ tfr_scope }} .tfr__card {
-    flex: 0 0 85%;
-    max-width: 85%;
+  {{ tcs_scope }} .tcs__chip {
+    appearance: none;
+    position: relative;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 45px;
     margin: 0;
-    scroll-snap-align: start;
-    display: flex;
-    align-items: flex-start;
+    padding: 9px 15px;
+    border: 1px solid rgba(31, 20, 16, 0.3);
+    border-radius: 10px;
+    background-color: transparent;
+    color: var(--tcs-ink);
+    font-family: var(--tcs-sans);
+    font-size: 14.4px;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  {{ tcs_scope }} .tcs__chip-n {
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    opacity: 0.78;
+  }
+  {{ tcs_scope }} .tcs__chip[aria-pressed='true'] {
+    border-color: var(--tcs-ink);
+    background-color: var(--tcs-ink);
+    color: var(--tcs-bone);
+  }
+
+  {{ tcs_scope }} .tcs__cred {
+    margin: 18px 0 0;
+    font-size: 14.4px;
+    line-height: 1.5;
+    color: var(--tcs-ink-78);
+  }
+
+  /* ---- grid ---- */
+  {{ tcs_scope }} .tcs__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
     gap: 18px;
-    padding: 24px 22px;
-    background-color: var(--tfr-bone);
-    border: 1px solid rgba(38, 36, 31, 0.14);
-    border-radius: 18px;
-    box-shadow: 0 10px 30px -18px rgba(38, 36, 31, 0.25);
+    margin-top: 24px;
   }
-
-  {{ tfr_scope }} .tfr__avatar {
-    width: 88px;
-    height: 88px;
-    flex: none;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid rgba(38, 36, 31, 0.12);
-  }
-
-  {{ tfr_scope }} .tfr__body {
-    min-width: 0;
+  {{ tcs_scope }} .tcs__card {
     display: flex;
     flex-direction: column;
     gap: 12px;
-  }
-
-  {{ tfr_scope }} .tfr__quote {
+    min-width: 0;
     margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 500;
-    font-size: 17px;
-    line-height: 1.55;
-    letter-spacing: 0.002em;
-    color: var(--tfr-onyx);
-    overflow-wrap: break-word;
+    padding: 24px;
+    border: 1px solid var(--tcs-hair);
+    border-radius: 20px;
+    background-color: var(--tcs-surface);
   }
-
-  {{ tfr_scope }} .tfr__info {
+  /* collapsed state exists only with JS, and never while a filter is active */
+  @media screen and (max-width: 749px) {
+    {{ tcs_scope }}.tcs--js .tcs__grid:not([data-expanded]):not([data-filtered]) .tcs__card:nth-child(n + 5) {
+      display: none;
+    }
+  }
+  {{ tcs_scope }} .tcs__meta {
     display: flex;
     align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    gap: 9px;
+    font-size: 14.4px;
+    line-height: 1.2;
+    color: var(--tcs-ink-78);
   }
-  {{ tfr_scope }} .tfr__name {
+  {{ tcs_scope }} .tcs__num {
     font-weight: 600;
-    font-size: 14px;
-    color: var(--tfr-onyx);
+    font-variant-numeric: tabular-nums;
+    color: var(--tcs-ink);
   }
-  {{ tfr_scope }} .tfr__sep {
-    color: rgba(38, 36, 31, 0.3);
-    font-size: 13px;
+  {{ tcs_scope }} .tcs__date {
+    margin-left: auto;
   }
-  {{ tfr_scope }} .tfr__verified {
-    font-weight: 500;
-    font-size: 13px;
-    color: rgba(38, 36, 31, 0.66);
+  {{ tcs_scope }} .tcs__title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--tcs-ink);
   }
-  {{ tfr_scope }} .tfr__stars {
-    display: inline-flex;
-    gap: 2px;
-    margin-left: 3px;
+  {{ tcs_scope }} .tcs__quote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--tcs-ink-78);
+    overflow-wrap: break-word;
   }
-  {{ tfr_scope }} .tfr__stars svg {
+  {{ tcs_scope }} .tcs__by {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14.4px;
+    line-height: 1.3;
+    color: var(--tcs-ink-78);
+  }
+  {{ tcs_scope }} .tcs__name {
+    font-weight: 600;
+    color: var(--tcs-ink);
+  }
+  {{ tcs_scope }} .tcs__photo {
+    flex: none;
     display: block;
-    width: 15px;
-    height: 15px;
+    width: 64px;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--tcs-sand);
   }
-  {{ tfr_scope }} .tfr__stars .tfr__star--dim {
-    opacity: 0.18;
+  {{ tcs_scope }} .tcs__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  {{ tfr_scope }} .tfr__vh {
+  {{ tcs_scope }} .tcs__more {
+    appearance: none;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 45px;
+    margin: 24px auto 0;
+    padding: 12px 24px;
+    border: 1px solid #9E7B6E;
+    border-radius: 10px;
+    background-color: var(--tcs-surface);
+    color: var(--tcs-ink);
+    font-family: var(--tcs-sans);
+    font-size: 14.4px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+  }
+  {{ tcs_scope }}.tcs--js .tcs__more {
+    display: flex;
+  }
+
+  {{ tcs_scope }} .tcs__bar:focus-visible,
+  {{ tcs_scope }} .tcs__chip:focus-visible,
+  {{ tcs_scope }} .tcs__more:focus-visible,
+  {{ tcs_scope }} .tcs__photo:focus-visible,
+  {{ tcs_scope }} .tcs__card:focus-visible {
+    outline: 2px solid var(--tcs-ink);
+    outline-offset: 2px;
+  }
+
+  {{ tcs_scope }} .tcs__vh {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -217,169 +415,299 @@
     white-space: nowrap;
     border: 0;
   }
+  {{ tcs_scope }} .tcs__inner {
+    position: relative; /* anchors the live region */
+  }
 
-  @media screen and (min-width: 750px) {
-    {{ tfr_scope }} .tfr__head {
-      margin-bottom: 30px;
+  @media (hover: hover) {
+    {{ tcs_scope }} .tcs__bar:not(:disabled):hover .tcs__bar-fill {
+      background-color: var(--tcs-ink);
     }
-    {{ tfr_scope }} .tfr__track {
-      --tfr-gap: 24px;
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 380px));
-      justify-content: center;
-      overflow-x: visible;
-    }
-    {{ tfr_scope }} .tfr__card {
-      flex: initial;
-      max-width: none;
-    }
-    {{ tfr_scope }} .tfr__avatar {
-      width: 72px;
-      height: 72px;
+    {{ tcs_scope }} .tcs__chip:not([aria-pressed='true']):hover,
+    {{ tcs_scope }} .tcs__more:hover {
+      background-color: var(--tcs-sand);
     }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    {{ tfr_scope }} .tfr__track {
-      scroll-behavior: auto;
+  @media screen and (min-width: 750px) {
+    {{ tcs_scope }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+    {{ tcs_scope }} .tcs__chips {
+      flex-wrap: wrap;
+      overflow: visible;
+      padding: 0;
+      margin: 0;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+    {{ tcs_scope }} .tcs__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    {{ tcs_scope }}.tcs--js .tcs__grid:not([data-expanded]):not([data-filtered]) .tcs__card:nth-child(n + 7) {
+      display: none;
+    }
+    {{ tcs_scope }}.tcs--js .tcs__more--mobile {
+      display: none;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    {{ tcs_scope }} .tcs__top {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      align-items: start;
+      gap: 48px;
+    }
+    {{ tcs_scope }} .tcs__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* all motion lives here, so reduced-motion users get none */
+  @media (prefers-reduced-motion: no-preference) {
+    {{ tcs_scope }} .tcs__bar-fill,
+    {{ tcs_scope }} .tcs__chip,
+    {{ tcs_scope }} .tcs__more {
+      transition: background-color 150ms var(--tcs-ease), color 150ms var(--tcs-ease), border-color 150ms var(--tcs-ease);
+    }
+    /* lift uses translate, not transform, so it never fights the reveal transform */
+    {{ tcs_scope }} .tcs__card {
+      transition: translate 250ms var(--tcs-ease), box-shadow 250ms var(--tcs-ease);
+    }
+    {{ tcs_scope }}.tcs--js .tcs__reveal {
+      opacity: 0;
+      transform: translateY(12px);
+      transition:
+        opacity 400ms var(--tcs-ease) calc(var(--tcs-i, 0) * 70ms),
+        transform 400ms var(--tcs-ease) calc(var(--tcs-i, 0) * 70ms),
+        translate 250ms var(--tcs-ease),
+        box-shadow 250ms var(--tcs-ease);
+    }
+    {{ tcs_scope }}.tcs--js .tcs__reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+    {{ tcs_scope }} .tcs__grid.is-fading {
+      animation: tcs-fade-{{ section.id }} 250ms var(--tcs-ease);
+    }
+    @keyframes tcs-fade-{{ section.id }} {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    {{ tcs_scope }} .tcs__card:hover {
+      translate: 0 -4px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); /* COMPONENTS.md card hover */
     }
   }
 </style>
 
-<div class="tfr tfr--{{ section.id }}">
-  <div class="page-width tfr__inner">
-    <div class="tfr__head">
-      {%- if section.settings.badge_text != blank -%}
-        <span class="tfr__badge">{{ section.settings.badge_text | escape }}</span>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2 class="tfr__heading">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
-      {%- if tfr_subline != blank -%}
-        <p class="tfr__subheading">{{ tfr_subline | escape }}</p>
+<div id="reviews" class="tcs tcs--{{ section.id }}{% unless tcs_bg == 'custom-solid' %} color-{{ tcs_bg }}{% endunless %}">
+  <div class="page-width tcs__inner">
+    <div class="tcs__top">
+      <div class="tcs__head tcs__reveal">
+        {%- if tcs_headline_ok -%}
+          {%- liquid
+            assign tcs_quote = section.settings.headline_quote | escape
+            assign tcs_hl = section.settings.headline_highlight | escape
+            if tcs_hl != blank and tcs_quote contains tcs_hl
+              assign tcs_hl_span = tcs_hl | prepend: '<span class="tcs__hl">' | append: '</span>'
+              assign tcs_quote = tcs_quote | replace_first: tcs_hl, tcs_hl_span
+            endif
+          -%}
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="tcs__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="tcs__headline">&ldquo;{{ tcs_quote }}&rdquo;</h2>
+          {%- if section.settings.headline_attribution != blank -%}
+            <p class="tcs__attr">{{ section.settings.headline_attribution | escape }}</p>
+          {%- endif -%}
+        {%- else -%}
+          {%- comment -%} Headline is not a customer's words (or no reviews yet): plain heading instead. {%- endcomment -%}
+          <h2 class="tcs__headline">{{ section.settings.eyebrow | default: 'What customers say' | escape }}</h2>
+        {%- endif -%}
+      </div>
+
+      {%- if tcs_count > 0 -%}
+        <div class="tcs__panel tcs__reveal" style="--tcs-i: 1;">
+          <p class="tcs__agg">
+            <span class="tcs__avg">{{ tcs_avg }}</span>
+            <span class="tcs__stars" aria-hidden="true">
+              {%- for tcs_s in (1..5) -%}
+                <svg class="tcs__star{% if tcs_s > tcs_avg_stars %} tcs__star--dim{% endif %}" viewBox="0 0 24 24" focusable="false"><path d="{{ tcs_star_d }}"/></svg>
+              {%- endfor -%}
+            </span>
+            <span class="tcs__agg-text">out of 5 · {{ tcs_count }} {% if tcs_count == 1 %}review{% else %}reviews{% endif %}</span>
+          </p>
+          <div class="tcs__dist" role="group" aria-label="Filter reviews by star rating">
+            {%- for tcs_s in (1..5) reversed -%}
+              {%- liquid
+                assign tcs_n = 0
+                for block in section.blocks
+                  if block.settings.rating == tcs_s
+                    assign tcs_n = tcs_n | plus: 1
+                  endif
+                endfor
+              -%}
+              {%- comment -%} Rendered disabled; the script enables rows that have reviews. Zero rows stay visible and inert. {%- endcomment -%}
+              <button type="button" class="tcs__bar" disabled aria-pressed="false" aria-label="{{ tcs_s }} star: {{ tcs_n }} {% if tcs_n == 1 %}review{% else %}reviews{% endif %}"{% if tcs_n > 0 %} data-tcs-rating="{{ tcs_s }}"{% endif %}>
+                <span class="tcs__bar-label">{{ tcs_s }}<svg class="tcs__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="{{ tcs_star_d }}"/></svg></span>
+                <span class="tcs__bar-track"><span class="tcs__bar-fill" style="width: {{ tcs_n | times: 100 | divided_by: tcs_count | floor }}%;"></span></span>
+                <span class="tcs__bar-count">{{ tcs_n }}</span>
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
       {%- endif -%}
     </div>
 
-    <div class="tfr__track" role="region" aria-label="{{ section.settings.heading | default: 'Customer reviews' | escape }}" tabindex="0">
-      {%- if tfr_reviews != '' -%}
-        {%- for tfr_review in tfr_reviews limit: 6 -%}
-          {%- liquid
-            assign tfr_index0 = forloop.index0
-            assign tfr_avatar = tfr_avatars[tfr_index0]
-          -%}
-          <article class="tfr__card">
-            <img class="tfr__avatar" src="{{ tfr_avatar }}" alt="" width="88" height="88" loading="lazy">
-            <div class="tfr__body">
-              <p class="tfr__quote">&ldquo;{{ tfr_review.body | escape }}&rdquo;</p>
-              <div class="tfr__info">
-                <span class="tfr__name">{{ tfr_review.author_name | escape }}</span>
-                {%- if tfr_review.verified_type == 'verified_buyer' -%}
-                  <span class="tfr__sep" aria-hidden="true">·</span>
-                  <span class="tfr__verified">Verified</span>
-                {%- endif -%}
-                <span class="tfr__stars" aria-label="{{ tfr_review.rating }} out of 5 stars">
-                  {%- for tfr_star in (1..5) -%}
-                    <svg viewBox="0 0 24 24" class="{% if tfr_star > tfr_review.rating %}tfr__star--dim{% endif %}" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
-                  {%- endfor -%}
-                </span>
-              </div>
+    {%- if tcs_count > 0 -%}
+      <div class="tcs__filter tcs__reveal">
+        {%- if section.settings.chip_prompt != blank -%}
+          <p class="tcs__prompt">{{ section.settings.chip_prompt | escape }}</p>
+        {%- endif -%}
+        <div class="tcs__chips" role="group" aria-label="Filter reviews by question">
+          <button type="button" class="tcs__chip" aria-pressed="true" data-tcs-topic="all">All <span class="tcs__chip-n">{{ tcs_count }}</span><span class="tcs__vh"> reviews</span></button>
+          {%- for tcs_topic in tcs_topics -%}
+            {%- liquid
+              assign tcs_pair = tcs_topic | split: '|'
+              assign tcs_n = 0
+              for block in section.blocks
+                assign tcs_keys = block.settings.topics | split: ' '
+                if tcs_keys contains tcs_pair[0]
+                  assign tcs_n = tcs_n | plus: 1
+                endif
+              endfor
+            -%}
+            {%- if tcs_n > 0 -%}
+              <button type="button" class="tcs__chip" aria-pressed="false" data-tcs-topic="{{ tcs_pair[0] }}">{{ tcs_pair[1] }} <span class="tcs__chip-n">{{ tcs_n }}</span><span class="tcs__vh"> reviews</span></button>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      {%- if section.settings.credibility_line != blank -%}
+        <p class="tcs__cred">{{ section.settings.credibility_line | escape }}</p>
+      {%- endif -%}
+      <p class="tcs__vh" role="status" data-tcs-status></p>
+
+      <div class="tcs__grid" data-tcs-grid>
+        {%- for block in section.blocks -%}
+          <article
+            class="tcs__card tcs__reveal"
+            style="--tcs-i: {{ forloop.index0 | modulo: 3 }};"
+            data-tcs-rating="{{ block.settings.rating }}"
+            data-tcs-topics="{{ block.settings.topics | escape }}"
+            {{ block.shopify_attributes }}
+          >
+            <div class="tcs__meta">
+              <span class="tcs__stars" aria-hidden="true">
+                {%- for tcs_s in (1..5) -%}
+                  <svg class="tcs__star{% if tcs_s > block.settings.rating %} tcs__star--dim{% endif %}" viewBox="0 0 24 24" focusable="false"><path d="{{ tcs_star_d }}"/></svg>
+                {%- endfor -%}
+              </span>
+              <span class="tcs__num">{{ block.settings.rating }}<span class="tcs__vh"> out of 5 stars</span></span>
+              {%- if block.settings.date_shown != blank -%}
+                <span class="tcs__date">{{ block.settings.date_shown | escape }}</span>
+              {%- endif -%}
+            </div>
+            {%- if block.settings.title != blank -%}
+              <p class="tcs__title">{{ block.settings.title | escape }}</p>
+            {%- endif -%}
+            <blockquote class="tcs__quote">&ldquo;{{ block.settings.quote | escape }}&rdquo;</blockquote>
+            <div class="tcs__by">
+              {%- if block.settings.photo != blank -%}
+                {%- assign tcs_alt = 'Customer photo from ' | append: block.settings.name -%}
+                <a class="tcs__photo" href="{{ block.settings.photo | image_url: width: 1600 }}" target="_blank" rel="noopener">
+                  {{- block.settings.photo | image_url: width: 192 | image_tag: loading: 'lazy', width: 64, height: 64, alt: tcs_alt -}}
+                </a>
+              {%- endif -%}
+              <span class="tcs__name">{{ block.settings.name | escape }}</span>
+              {%- if block.settings.verified -%}
+                <span>Verified buyer</span>
+              {%- endif -%}
             </div>
           </article>
         {%- endfor -%}
-      {%- else -%}
-        {%- comment -%} Hardcoded fallback — mirrors Judge.me content (first 6 by rating then recency, 2026-10-15). Kept in sync manually. {%- endcomment -%}
-        <article class="tfr__card">
-          <img class="tfr__avatar" src="{{ tfr_avatars[0] }}" alt="" width="88" height="88" loading="lazy">
-          <div class="tfr__body">
-            <p class="tfr__quote">&ldquo;Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.&rdquo;</p>
-            <div class="tfr__info">
-              <span class="tfr__name">Brad</span>
-              <span class="tfr__sep" aria-hidden="true">·</span>
-              <span class="tfr__verified">Verified</span>
-              <span class="tfr__stars" aria-label="5 out of 5 stars">
-                {%- for tfr_star in (1..5) -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </span>
-            </div>
-          </div>
-        </article>
-        <article class="tfr__card">
-          <img class="tfr__avatar" src="{{ tfr_avatars[1] }}" alt="" width="88" height="88" loading="lazy">
-          <div class="tfr__body">
-            <p class="tfr__quote">&ldquo;Makes for a noticeably better shower. The bristles create a good lather with any body wash and it's way more hygienic than a pouf. Easy to clean and it looks good hanging in the shower.&rdquo;</p>
-            <div class="tfr__info">
-              <span class="tfr__name">Amazon Customer</span>
-              <span class="tfr__sep" aria-hidden="true">·</span>
-              <span class="tfr__verified">Verified</span>
-              <span class="tfr__stars" aria-label="5 out of 5 stars">
-                {%- for tfr_star in (1..5) -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </span>
-            </div>
-          </div>
-        </article>
-        <article class="tfr__card">
-          <img class="tfr__avatar" src="{{ tfr_avatars[2] }}" alt="" width="88" height="88" loading="lazy">
-          <div class="tfr__body">
-            <p class="tfr__quote">&ldquo;A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.&rdquo;</p>
-            <div class="tfr__info">
-              <span class="tfr__name">Sascha T.</span>
-              <span class="tfr__sep" aria-hidden="true">·</span>
-              <span class="tfr__verified">Verified</span>
-              <span class="tfr__stars" aria-label="5 out of 5 stars">
-                {%- for tfr_star in (1..5) -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </span>
-            </div>
-          </div>
-        </article>
-        <article class="tfr__card">
-          <img class="tfr__avatar" src="{{ tfr_avatars[3] }}" alt="" width="88" height="88" loading="lazy">
-          <div class="tfr__body">
-            <p class="tfr__quote">&ldquo;Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.&rdquo;</p>
-            <div class="tfr__info">
-              <span class="tfr__name">Y. Edwards</span>
-              <span class="tfr__sep" aria-hidden="true">·</span>
-              <span class="tfr__verified">Verified</span>
-              <span class="tfr__stars" aria-label="5 out of 5 stars">
-                {%- for tfr_star in (1..5) -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </span>
-            </div>
-          </div>
-        </article>
-        <article class="tfr__card">
-          <img class="tfr__avatar" src="{{ tfr_avatars[4] }}" alt="" width="88" height="88" loading="lazy">
-          <div class="tfr__body">
-            <p class="tfr__quote">&ldquo;5/5 durable product. Survived a month of daily showers with zero wear. The silicone is thick and the texture hasn't softened at all. Will buy again as a gift.&rdquo;</p>
-            <div class="tfr__info">
-              <span class="tfr__name">Sophie</span>
-              <span class="tfr__sep" aria-hidden="true">·</span>
-              <span class="tfr__verified">Verified</span>
-              <span class="tfr__stars" aria-label="5 out of 5 stars">
-                {%- for tfr_star in (1..5) -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </span>
-            </div>
-          </div>
-        </article>
-        <article class="tfr__card">
-          <img class="tfr__avatar" src="{{ tfr_avatars[5] }}" alt="" width="88" height="88" loading="lazy">
-          <div class="tfr__body">
-            <p class="tfr__quote">&ldquo;Noticeably smoother skin after the first week. The exfoliation level is spot on &mdash; enough to make a difference without being harsh. Excellent quality silicone.&rdquo;</p>
-            <div class="tfr__info">
-              <span class="tfr__name">Rocky Tkalcic</span>
-              <span class="tfr__sep" aria-hidden="true">·</span>
-              <span class="tfr__verified">Verified</span>
-              <span class="tfr__stars" aria-label="5 out of 5 stars">
-                {%- for tfr_star in (1..5) -%}<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#E5A84B" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>{%- endfor -%}
-              </span>
-            </div>
-          </div>
-        </article>
+      </div>
+
+      {%- if tcs_count > 4 and section.settings.expand_label != blank -%}
+        <button type="button" class="tcs__more{% if tcs_count <= 6 %} tcs__more--mobile{% endif %}" data-tcs-more>{{ section.settings.expand_label | escape }}</button>
       {%- endif -%}
-    </div>
+    {%- endif -%}
   </div>
 </div>
 
+<script>
+  (function () {
+    var root = document.querySelector('.tcs--{{ section.id }}');
+    var grid = root && root.querySelector('[data-tcs-grid]');
+    if (!grid) return;
+    root.classList.add('tcs--js');
+    var cards = Array.prototype.slice.call(grid.children);
+    var filters = Array.prototype.slice.call(root.querySelectorAll('[data-tcs-topic], [data-tcs-rating]'));
+    var allChip = root.querySelector('[data-tcs-topic="all"]');
+    var more = root.querySelector('[data-tcs-more]');
+    var status = root.querySelector('[data-tcs-status]');
+    filters.forEach(function (f) { f.disabled = false; });
+
+    function announce() {
+      var shown = cards.filter(function (c) { return c.offsetParent !== null; }).length;
+      status.textContent = 'Showing ' + shown + ' of ' + cards.length;
+    }
+
+    root.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-tcs-topic], [data-tcs-rating]');
+      if (btn) {
+        // chips and bars are one exclusive group; pressing the active one again returns to All
+        if (btn.getAttribute('aria-pressed') === 'true') btn = allChip;
+        var topic = btn.getAttribute('data-tcs-topic');
+        var rating = btn.getAttribute('data-tcs-rating');
+        var all = topic === 'all';
+        filters.forEach(function (f) { f.setAttribute('aria-pressed', f === btn ? 'true' : 'false'); });
+        cards.forEach(function (c) {
+          c.hidden = !(all || (rating
+            ? c.getAttribute('data-tcs-rating') === rating
+            : c.getAttribute('data-tcs-topics').split(' ').indexOf(topic) > -1));
+        });
+        grid.toggleAttribute('data-filtered', !all);
+        if (more) more.hidden = !all || grid.hasAttribute('data-expanded');
+        grid.classList.remove('is-fading');
+        void grid.offsetWidth; // restart the 250ms fade
+        grid.classList.add('is-fading');
+        announce();
+      } else if (more && e.target.closest('[data-tcs-more]')) {
+        var next = cards.filter(function (c) { return c.offsetParent === null; })[0];
+        grid.setAttribute('data-expanded', '');
+        more.hidden = true;
+        if (next) { next.tabIndex = -1; next.focus({ preventScroll: true }); } // keep keyboard focus where the new cards start
+        announce();
+      }
+    });
+
+    /* entrance reveal, once (same observer pattern as taurra-versus) */
+    var targets = root.querySelectorAll('.tcs__reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < targets.length; j++) targets[j].classList.add('in');
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        for (var k = 0; k < entries.length; k++) {
+          if (entries[k].isIntersecting) {
+            io.unobserve(entries[k].target);
+            entries[k].target.classList.add('in');
+          }
+        }
+      }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+      for (var m = 0; m < targets.length; m++) io.observe(targets[m]);
+    }
+  })();
+</script>
+
 {% schema %}
 {
-  "name": "Face Reviews",
+  "name": "Customer reviews",
   "settings": [
     {
       "type": "header",
@@ -387,32 +715,82 @@
     },
     {
       "type": "text",
-      "id": "badge_text",
-      "label": "Eyebrow badge",
-      "info": "Small clay pill above the heading. Leave empty to hide."
-    },
-    {
-      "type": "text",
-      "id": "heading",
-      "label": "Heading",
+      "id": "eyebrow",
+      "label": "Eyebrow",
       "default": "What customers say"
     },
     {
       "type": "text",
-      "id": "subheading",
-      "label": "Sub-heading",
-      "default": "4.8 average · 12 reviews",
-      "info": "Only used when the live Judge.me aggregate is unavailable. Review cards always render from Judge.me data when the metafield is present."
+      "id": "headline_quote",
+      "label": "Headline quote",
+      "info": "Must appear word for word in one of the reviews below. If it does not, the eyebrow is shown as a plain heading instead.",
+      "default": "Switched from a loofah and I'm never going back."
+    },
+    {
+      "type": "text",
+      "id": "headline_highlight",
+      "label": "Headline highlight",
+      "info": "A phrase from the headline quote, shown in dusty rose.",
+      "default": "never going back"
+    },
+    {
+      "type": "text",
+      "id": "headline_attribution",
+      "label": "Headline attribution",
+      "default": "W.S · five stars · switched from a loofah"
+    },
+    {
+      "type": "header",
+      "content": "Filters"
+    },
+    {
+      "type": "text",
+      "id": "chip_prompt",
+      "label": "Chip prompt",
+      "default": "Pick your question. Read what customers said about it."
+    },
+    {
+      "type": "text",
+      "id": "credibility_line",
+      "label": "Credibility line",
+      "default": "All twelve reviews are here. Nothing filtered out, the three-star included."
+    },
+    {
+      "type": "text",
+      "id": "expand_label",
+      "label": "Expand button label",
+      "default": "Show all twelve"
     },
     {
       "type": "header",
       "content": "Style"
     },
     {
-      "type": "color",
+      "type": "select",
       "id": "section_bg",
-      "label": "Section background",
-      "default": "#FAF7F2"
+      "label": "Background",
+      "options": [
+        {
+          "value": "background-1",
+          "label": "Background 1"
+        },
+        {
+          "value": "background-2",
+          "label": "Background 2"
+        },
+        {
+          "value": "custom-solid",
+          "label": "Custom solid"
+        }
+      ],
+      "default": "background-1"
+    },
+    {
+      "type": "color",
+      "id": "section_bg_solid",
+      "label": "Custom background",
+      "default": "#FAF7F2",
+      "visible_if": "{{ section.settings.section_bg == 'custom-solid' }}"
     },
     {
       "type": "header",
@@ -422,30 +800,87 @@
       "type": "range",
       "id": "padding_top",
       "min": 0,
-      "max": 99,
+      "max": 120,
       "step": 3,
       "unit": "px",
       "label": "Top padding",
-      "default": 36
+      "default": 45
     },
     {
       "type": "range",
       "id": "padding_bottom",
       "min": 0,
-      "max": 99,
+      "max": 120,
       "step": 3,
       "unit": "px",
       "label": "Bottom padding",
-      "default": 36
+      "default": 45
     }
   ],
-  "presets": [
+  "blocks": [
     {
-      "name": "Face Reviews"
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Reviewer name"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Rating",
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "A fragment taken word for word from the review."
+        },
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "Review",
+          "info": "The full review body. Never shortened on the page."
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Customer photo",
+          "info": "A photo of the product from the customer. Not a portrait."
+        },
+        {
+          "type": "text",
+          "id": "date_shown",
+          "label": "Date shown",
+          "info": "For example: Sep 2026"
+        },
+        {
+          "type": "text",
+          "id": "topics",
+          "label": "Topics",
+          "info": "Space-separated keys: loofah lather skin clean price last"
+        },
+        {
+          "type": "textarea",
+          "id": "reply",
+          "label": "Reply",
+          "info": "Stored only. Not shown on the page yet."
+        },
+        {
+          "type": "checkbox",
+          "id": "verified",
+          "label": "Verified buyer",
+          "info": "Shows a Verified buyer label. Turn on only for reviews confirmed as real orders.",
+          "default": false
+        }
+      ]
     }
-  ],
-  "disabled_on": {
-    "groups": ["header", "footer"]
-  }
+  ]
 }
 {% endschema %}
