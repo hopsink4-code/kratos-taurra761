@@ -1393,6 +1393,7 @@
                     "settings": {
                         "image": "shopify://shop_images/hf_s4.png",
                         "caption": "Why she switched",
+                        "playback_speed": "0.7",
                         "cta_label": "Shop Now",
                         "video_url": "https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4"
                     }
@@ -1402,6 +1403,7 @@
                     "settings": {
                         "image": "shopify://shop_images/hf_s5.png",
                         "caption": "Built for daily use",
+                        "playback_speed": "0.7",
                         "cta_label": "Shop Now",
                         "video_url": "https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4"
                     }
