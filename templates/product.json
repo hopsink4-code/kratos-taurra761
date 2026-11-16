@@ -1354,6 +1354,26 @@
                         "has_audio": true,
                         "video_url": "https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4"
                     }
+                },
+                "vs_7": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s5.png",
+                        "caption": "Why she left the loofah behind",
+                        "cta_label": "Shop Now",
+                        "has_audio": true,
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/feaa5c68ca9743548d216fb52b6957cc/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4"
+                    }
+                },
+                "vs_8": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s5.png",
+                        "caption": "One material, nothing to hide",
+                        "cta_label": "Shop Now",
+                        "has_audio": true,
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/7f174996e9c24ba49ce2db605a8e7bec/7f174996e9c24ba49ce2db605a8e7bec.SD-480p-1.5Mbps-101577018.mp4"
+                    }
                 }
             },
             "block_order": [
@@ -1362,7 +1382,9 @@
                 "vs_3",
                 "vs_4",
                 "vs_5",
-                "vs_6"
+                "vs_6",
+                "vs_7",
+                "vs_8"
             ],
             "settings": {
                 "heading_main": "5K+ happy customers.",
