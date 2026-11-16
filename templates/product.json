@@ -1344,6 +1344,15 @@
                         "cta_label": "Shop Now",
                         "video_url": "https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4"
                     }
+                },
+                "vs_6": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s5.png",
+                        "caption": "Fully soaped up, still doesn't slip",
+                        "cta_label": "Shop Now",
+                        "has_audio": true
+                    }
                 }
             },
             "block_order": [
@@ -1351,7 +1360,8 @@
                 "vs_2",
                 "vs_3",
                 "vs_4",
-                "vs_5"
+                "vs_5",
+                "vs_6"
             ],
             "settings": {
                 "heading_main": "5K+ happy customers.",

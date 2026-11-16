@@ -189,8 +189,39 @@
     transform: translateX(-50%) scale(0.97);
   }
 
+  /* opt-in unmute toggle, only rendered on cards flagged has_audio */
+  {{ tvid_scope }} .tvid__sound {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(31, 20, 16, 0.65);
+    color: #fff;
+    cursor: pointer;
+  }
+  {{ tvid_scope }} .tvid__sound svg {
+    width: 18px;
+    height: 18px;
+  }
+  {{ tvid_scope }} .tvid__i-vol,
+  {{ tvid_scope }} .tvid__sound.is-unmuted .tvid__i-mute {
+    display: none;
+  }
+  {{ tvid_scope }} .tvid__sound.is-unmuted .tvid__i-vol {
+    display: block;
+  }
+
   {{ tvid_scope }} .tvid__track:focus-visible,
   {{ tvid_scope }} .tvid__play:focus-visible,
+  {{ tvid_scope }} .tvid__sound:focus-visible,
   {{ tvid_scope }} .tvid__cta:focus-visible {
     outline: 2px solid var(--tvid-ink);
     outline-offset: 3px;
@@ -379,6 +410,13 @@
         {%- if block.settings.cta_link != blank and block.settings.cta_label != blank -%}
           <a class="tvid__cta" href="{{ block.settings.cta_link }}">{{ block.settings.cta_label | escape }}</a>
         {%- endif -%}
+
+        {%- if block.settings.has_audio and tvid_src != '' -%}
+          <button type="button" class="tvid__sound" aria-label="Unmute" aria-pressed="false" data-tvid-sound>
+            <svg class="tvid__i-mute" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6m0-6l-5 6"/></svg>
+            <svg class="tvid__i-vol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+          </button>
+        {%- endif -%}
       </div>
     {%- endfor -%}
   </div>
@@ -451,6 +489,17 @@
       video.addEventListener('click', togglePlay);
 
       card.querySelector('[data-tvid-play]').addEventListener('click', function () { safePlay(video); });
+
+      var sound = card.querySelector('[data-tvid-sound]');
+      if (sound) {
+        sound.addEventListener('click', function (e) {
+          e.stopPropagation(); // don't also trigger tap-to-pause
+          video.muted = !video.muted;
+          sound.classList.toggle('is-unmuted', !video.muted);
+          sound.setAttribute('aria-pressed', String(!video.muted));
+          sound.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+        });
+      }
 
       syncPlay();
     });
@@ -616,6 +665,13 @@
             { "value": "0.6", "label": "Much slower" }
           ],
           "default": "1.0"
+        },
+        {
+          "type": "checkbox",
+          "id": "has_audio",
+          "label": "Has audio (show unmute button)",
+          "info": "Video still autoplays muted; viewers tap the speaker icon to hear it.",
+          "default": false
         }
       ]
     }
