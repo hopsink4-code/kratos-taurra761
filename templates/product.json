@@ -1402,7 +1402,8 @@
                     "settings": {
                         "image": "shopify://shop_images/hf_s5.png",
                         "caption": "Built for daily use",
-                        "cta_label": "Shop Now"
+                        "cta_label": "Shop Now",
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4"
                     }
                 }
             },
