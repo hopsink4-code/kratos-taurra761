@@ -1351,7 +1351,8 @@
                         "image": "shopify://shop_images/hf_s5.png",
                         "caption": "Fully soaped up, still doesn't slip",
                         "cta_label": "Shop Now",
-                        "has_audio": true
+                        "has_audio": true,
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4"
                     }
                 }
             },
