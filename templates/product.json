@@ -1392,8 +1392,9 @@
                     "type": "video_card",
                     "settings": {
                         "image": "shopify://shop_images/hf_s4.png",
-                        "caption": "Rinses in seconds",
-                        "cta_label": "Shop Now"
+                        "caption": "Why she switched",
+                        "cta_label": "Shop Now",
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4"
                     }
                 },
                 "vs_5": {
