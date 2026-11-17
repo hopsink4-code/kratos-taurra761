@@ -1283,6 +1283,10 @@
                 "padding_bottom": 60
             }
         },
+        "taurra_before_after": {
+            "type": "taurra-before-after",
+            "settings": {}
+        },
         "taurra_orbit_skinreset": {
             "type": "taurra-orbit",
             "blocks": {
@@ -1473,6 +1477,7 @@
         "taurra_hotspot",
         "taurra_orbit",
         "taurra_orbit_skinreset",
+        "taurra_before_after",
         "taurra_ritual",
         "taurra_versus",
         "taurra_moneyback",
