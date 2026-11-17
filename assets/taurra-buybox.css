@@ -2,7 +2,7 @@
    control radius. No container: the page sand shows through; structure is hairline rules and whitespace only.
    Order: rating, title, bullets, message match + quick bullets, benefit icons, price row, price framing,
    Choose your set (rows), Color, Add to cart, guarantee, free shipping.
-   No overflow:hidden on the set rows or any ancestor so the MOST POPULAR tag never clips.
+   No overflow:hidden on the set rows or any ancestor so the BEST VALUE tag never clips.
    Motion: 150-250ms, transform/opacity only; prefers-reduced-motion is fully static. */
 
 .tbb,
@@ -51,7 +51,7 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 .tbb__price-was { font-size: 16px; line-height: 1.2; color: var(--tbb-ink78); }
 .tbb__price-save {
   align-self: center; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; line-height: 1;
-  background: var(--tbb-ink); color: var(--tbb-surface); padding: 6px 9px; border-radius: 6px;
+  background: var(--tbb-ink); color: var(--tbb-surface); padding: 6px 9px; border-radius: 4px;
 }
 .tbb__price [hidden] { display: none; }
 
@@ -120,29 +120,33 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
 }
 .tbb__swatch-dot {
   position: relative; display: block; width: 32px; height: 32px; border-radius: 50%;
-  background: #9E7B6E; box-shadow: inset 0 0 0 1px rgba(31, 20, 16, 0.15);
+  background: #9E7B6E; box-shadow: inset 0 0 0 1px rgba(31, 20, 16, 0.45);
 }
 .tbb__swatch-dot--black { background: #1A1714; }
 .tbb__swatch-dot--gray, .tbb__swatch-dot--grey { background: #9C9C9C; }
 .tbb__swatch-dot--pink { background: #ECA3B5; }
 .tbb__swatch-dot::after {
-  content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid var(--tbb-ink);
+  content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--tbb-ink);
   opacity: 0; transform: scale(0.8); transition: transform 200ms var(--tbb-ease), opacity 200ms var(--tbb-ease); pointer-events: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .tbb__swatch:hover .tbb__swatch-dot::after { opacity: 0.4; transform: scale(1); }
 }
 .tbb__radio:checked + .tbb__swatch-dot::after { opacity: 1; transform: scale(1); }
-.tbb__radio:focus-visible + .tbb__swatch-dot::after { opacity: 1; transform: scale(1); outline: 2px solid var(--tbb-ink); outline-offset: 2px; }
+.tbb__radio:focus-visible:not(:checked) + .tbb__swatch-dot { outline: 2px solid var(--tbb-ink); outline-offset: 3px; }
+.tbb__radio:checked:focus-visible + .tbb__swatch-dot::after { opacity: 1; transform: scale(1); outline: 2px solid var(--tbb-ink); outline-offset: 2px; }
 .tbb__swatch:has(.tbb__radio:disabled) { cursor: not-allowed; }
 .tbb__swatch:has(.tbb__radio:disabled) .tbb__swatch-dot { opacity: 0.35; }
+/* second, non-colour cue for sold out (WCAG 1.4.1): hairline diagonal strike, full ink, on the label so the dot opacity does not fade it */
+.tbb__swatch:has(.tbb__radio:disabled)::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 38px; height: 1.5px;
+  background: var(--tbb-ink); transform: translate(-50%, -50%) rotate(-45deg); pointer-events: none;
+}
 
 .tbb__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .tbb__cell { border: 1px solid var(--tbb-hair); border-radius: 10px; padding: 12px 9px 12px 15px; background: var(--tbb-sand); min-width: 0; }
 .tbb__cell-lbl { font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tbb-ink78); margin-bottom: 3px; }
 .tbb__cell .tbb__sw { margin: 0 0 0 -9px; flex-wrap: nowrap; }
-.tbb__cell .tbb__swatch-dot { width: 28px; height: 28px; }
-.tbb__cell .tbb__swatch-dot::after { inset: -5px; }
 .tbb__cell-name { font-size: 14.4px; margin-top: 0; }
 .tbb__summary { display: flex; align-items: center; gap: 9px; margin-top: 15px; font-size: 15px; }
 .tbb__mini { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(31, 20, 16, 0.15); flex: none; }
@@ -197,7 +201,6 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   font-size: 13px; line-height: 1.4; color: var(--tbb-ink78); text-align: center;
 }
 .tbb__guarantee svg { flex: none; width: 16px; height: 16px; color: var(--tbb-ink78); }
-.tbb__ship { margin: 6px 0 0; font-size: 13.5px; color: var(--tbb-ink78); text-align: center; }
 
 /* ---------- express checkout (wallet) + payment icons ---------- */
 .tbb__wallet { margin-top: 9px; min-height: 48px; }

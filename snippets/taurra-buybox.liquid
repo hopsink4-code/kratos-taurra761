@@ -64,10 +64,10 @@
         </span>
       </label>
       <label class="tbb__opt tbb__opt--two" data-tbb-opt="two">
-        {%- if tbb_discount_live -%}<span class="tbb__tag">MOST POPULAR</span>{%- endif -%}
+        {%- if tbb_discount_live -%}<span class="tbb__tag">BEST VALUE</span>{%- endif -%}
         <input class="tbb__radio" type="radio" name="tbb-set-{{ section.id }}" value="two">
         <span class="tbb__dot" aria-hidden="true"></span>
-        <span class="tbb__opt-text"><b>Two scrubbers</b><span>{% if tbb_discount_live %}Second one 50% off{% else %}Pick each color{% endif %}</span></span>
+        <span class="tbb__opt-text"><b>Two scrubbers</b><span{% if tbb_discount_live %} data-tbb-two-sub{% endif %}>{% if tbb_discount_live %}Second one 50% off · {{ tbb_two_price | divided_by: 2 | money }} each{% else %}Pick each color{% endif %}</span></span>
         <span class="tbb__opt-price">
           <b data-tbb-two-price>{{ tbb_two_price | money }}</b>
           {%- if tbb_discount_live -%}<s>{{ tbb_two_compare | money }}</s>{%- endif -%}
@@ -141,9 +141,8 @@
     <p class="tbb__error" role="alert" data-tbb-error hidden></p>
     <p class="tbb__guarantee">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2.2 2.2L15.5 9.5"/></svg>
-      <span>30-Day Money-Back Guarantee — Try It, Love It or Return It.</span>
+      <span>30-day money-back guarantee · Free shipping</span>
     </p>
-    <p class="tbb__ship">Free shipping on every order</p>
     {%- if shop.enabled_payment_types.size > 0 -%}
       <ul class="tbb__pay list-payment" role="list" aria-label="Accepted payment methods">
         {%- for type in shop.enabled_payment_types -%}
@@ -293,7 +292,11 @@
         if (one) one.textContent = money(p);
         if (tw) {
           var q = byId[state.c[1]].price, hi = Math.max(p, q), lo = Math.min(p, q);
-          tw.textContent = money(data.discountLive ? hi + lo - Math.floor(lo / 2) : p + q);
+          var tot = data.discountLive ? hi + lo - Math.floor(lo / 2) : p + q;
+          tw.textContent = money(tot);
+          // per-unit, rounded down like the Liquid divided_by (never overstated)
+          var sub = $('[data-tbb-two-sub]');
+          if (sub) sub.textContent = 'Second one 50% off · ' + money(Math.floor(tot / 2)) + ' each';
         }
       }
 
