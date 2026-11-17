@@ -15,10 +15,12 @@
   if tba_b != blank and tba_a != blank
     assign tba_ready = true
   endif
-  assign tba_show = tba_ready
-  if request.design_mode
-    assign tba_show = true
-  endif
+  comment
+    Nadil (2026-11-17): publish now with placeholders visible, even though real photos
+    aren't in yet — no ads running, so an in-progress section on the live store is fine.
+    Was: assign tba_show = tba_ready (hidden on live until both photos were set).
+  endcomment
+  assign tba_show = true
 -%}
 
 {%- unless tba_show -%}
@@ -301,7 +303,7 @@
   }
 </style>
 
-<section class="tba tba--{{ section.id }}" data-tba-root>
+<section class="tba tba--{{ section.id }}" data-tba-root data-tba-ready="{{ tba_ready }}">
   <p class="tba__band tba__reveal" style="--i: 0">
     {%- for part in tba_band -%}
       {%- unless forloop.first -%}<span class="tba__sep" aria-hidden="true"> · </span>{%- endunless -%}
