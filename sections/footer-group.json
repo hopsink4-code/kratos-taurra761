@@ -80,7 +80,7 @@
         "show_social": false,
         "enable_country_selector": false,
         "enable_language_selector": true,
-        "payment_enable": true,
+        "payment_enable": false,
         "enabled_payment_types": "",
         "show_policy": false,
         "branding_text": "Powered by <a href=\"https://shrinesolutions.com/\" target=\"_blank\" title=\"https://shrinesolutions.com/\">Shrine</a>",
