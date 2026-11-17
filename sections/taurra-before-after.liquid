@@ -2,8 +2,11 @@
   Taurra Before After — "The dated pair" (before_after_research.md 8.1). STRUCTURE-ONLY build:
   the two photos and the customer quote are supplied later through the theme editor, no code change.
   One customer's own pair, a record line built only from clauses that are true, an optional quote.
-  Texture / buildup framing only (never a skin-condition claim). Rose is deliberately absent:
-  the underline is taupe (3.12-3.41:1), the CTA is the Secondary button (the PDP sticky ATC is the rose action).
+  Texture / buildup framing only (never a skin-condition claim). Headline treatment matches the
+  two other live PDP sections (taurra-video-stories .tvid__hl, taurra-face-reviews .tcs__hl):
+  the highlighted word is colored #C86848 (the already-live, already-measured text rose — 3.11-3.80:1
+  passes 3:1 on every ground used here; see accent_word_research.md), not underlined. CTA stays the
+  Secondary button (the PDP sticky ATC is the rose action) so only one rose element is on screen.
   Without both photos the section renders nothing on the live storefront (placeholders show only in the theme editor).
   Tokens per DESIGN.md / COMPONENTS.md (Desert Rose): flat, no gradients. Classes scoped .tba--{{ section.id }}.
 {%- endcomment -%}
@@ -159,16 +162,11 @@
     text-wrap: balance;
     color: var(--tba-ink);
   }
-  .tba--{{ section.id }} .tba__hl { --i: 2; position: relative; display: inline-block; line-height: 1; } /* underline stagger slot, after the heading */
-  .tba--{{ section.id }} .tba__hl::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 100%;
-    bottom: -0.08em;
-    height: max(2px, 0.07em);
-    background: var(--tba-taupe);
-    transform-origin: left center;
+  .tba--{{ section.id }} .tba__hl { --i: 2; }
+  /* beats the store-wide #MainContent :is(h1,h2,h3) :is(span,em,strong) ink !important lock,
+     same specificity trick as taurra-face-reviews .tcs__hl */
+  #shopify-section-{{ section.id }} .tba .tba__hl {
+    color: #C86848 !important;
   }
 
   /* ---- photo pair: side by side at every width ---- */
@@ -293,13 +291,7 @@
       transition: opacity 400ms var(--tba-ease), transform 400ms var(--tba-ease);
       transition-delay: calc(var(--i, 0) * 70ms);
     }
-    .tba--{{ section.id }}.tba--anim .tba__hl::after {
-      transform: scaleX(0);
-      transition: transform 400ms var(--tba-ease);
-      transition-delay: calc(var(--i, 0) * 70ms);
-    }
     .tba--{{ section.id }}.tba--anim.in .tba__reveal { opacity: 1; transform: none; }
-    .tba--{{ section.id }}.tba--anim.in .tba__hl::after { transform: scaleX(1); }
   }
 </style>
 
