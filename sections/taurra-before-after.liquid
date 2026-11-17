@@ -174,7 +174,8 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    margin: 32px 0 0;
+    max-width: 616px;
+    margin: 32px auto 0;
   }
   @media (min-width: 750px) {
     .tba--{{ section.id }} .tba__pair { gap: 16px; }
@@ -185,7 +186,7 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: 20px;
   }
@@ -325,7 +326,7 @@
         -%}
         <figure class="tba__photo tba__reveal" style="--i: {{ tba_idx }}">
           {%- if tba_img != blank -%}
-            {{ tba_img | image_url: width: 1000 | image_tag: width: 472, height: 590, class: 'tba__img', loading: 'lazy', sizes: '(min-width: 1000px) 472px, calc(50vw - 20px)', widths: '360, 472, 720, 944, 1000', alt: tba_alt }}
+            {{ tba_img | image_url: width: 800 | image_tag: width: 300, height: 400, class: 'tba__img', loading: 'lazy', sizes: '(min-width: 750px) 300px, calc(50vw - 20px)', widths: '240, 300, 450, 600, 800', alt: tba_alt }}
           {%- else -%}
             <div class="tba__ph">Add {{ side }} photo</div>
           {%- endif -%}
