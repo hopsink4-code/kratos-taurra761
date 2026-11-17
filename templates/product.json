@@ -1383,6 +1383,15 @@
                         "cta_label": "Shop Now",
                         "video_url": "https://cdn.shopify.com/videos/c/vp/542268e406ac420b9016a75b783efd81/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4"
                     }
+                },
+                "vs_10": {
+                    "type": "video_card",
+                    "settings": {
+                        "image": "shopify://shop_images/hf_s5.png",
+                        "caption": "Bathroom routine, upgraded",
+                        "cta_label": "Shop Now",
+                        "video_url": "https://cdn.shopify.com/videos/c/vp/c54bdd824938410e874909592fce877f/c54bdd824938410e874909592fce877f.SD-480p-1.5Mbps-101636312.mp4"
+                    }
                 }
             },
             "block_order": [
@@ -1394,7 +1403,8 @@
                 "vs_6",
                 "vs_7",
                 "vs_8",
-                "vs_9"
+                "vs_9",
+                "vs_10"
             ],
             "settings": {
                 "heading_main": "5K+ happy customers.",
