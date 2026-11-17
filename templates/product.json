@@ -1235,54 +1235,6 @@
                 "r11"
             ]
         },
-        "taurra_orbit": {
-            "type": "taurra-orbit",
-            "blocks": {
-                "f1": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "Hanging hook",
-                        "text": "Rinse clean, hang to dry. Never sits in a wet puddle."
-                    }
-                },
-                "f2": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "Center grip pad",
-                        "text": "Soft-touch grip stays secure even with soapy hands."
-                    }
-                },
-                "f3": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "Textured chevron pattern",
-                        "text": "Raised V-pattern bristles exfoliate without irritation."
-                    }
-                },
-                "f4": {
-                    "type": "feature",
-                    "settings": {
-                        "title": "Silicone body",
-                        "text": "Non-porous silicone, so nothing gets in and nothing grows. Rinse it, hang it, done."
-                    }
-                }
-            },
-            "block_order": [
-                "f1",
-                "f2",
-                "f3",
-                "f4"
-            ],
-            "settings": {
-                "kicker": "Built around the details",
-                "heading": "Four details, one calm routine",
-                "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/orbit_pdp_poster.jpg?v=1792251694",
-                "video_1080": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
-                "video_720": "https://cdn.shopify.com/videos/c/o/v/04693d05588d466d86a25e3ceeb22e93.mp4",
-                "padding_top": 60,
-                "padding_bottom": 60
-            }
-        },
         "taurra_before_after": {
             "type": "taurra-before-after",
             "settings": {}
@@ -1476,7 +1428,6 @@
         "taurra_problem",
         "taurra_statsbar",
         "taurra_hotspot",
-        "taurra_orbit",
         "taurra_orbit_skinreset",
         "taurra_before_after",
         "taurra_ritual",
