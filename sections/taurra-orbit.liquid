@@ -6,11 +6,22 @@
   loop each). The feature list never touches playback. The clip autoplays only while in view; under reduced motion it
   stays on the poster with item 1 active. No overlay dots on the video.
   Classes are prefixed with the section id so instances cannot clash.
+  Optional `highlight` setting colors one heading word #C86848 (text-rose),
+  same phrase-gating pattern + color as taurra-video-stories/taurra-face-reviews
+  (Nadil request, 2026-11-17: same treatment on the skin-reset instance's heading).
+  Blank by default so other taurra-orbit instances are unaffected.
 {%- endcomment -%}
 
 {%- liquid
   assign tor_pt = section.settings.padding_top
   assign tor_pb = section.settings.padding_bottom
+  # ---- heading: color the highlighted word only when it literally appears ----
+  assign tor_h = section.settings.heading | escape
+  assign tor_hl = section.settings.highlight | escape
+  if tor_hl != blank and tor_h contains tor_hl
+    assign tor_hl_span = tor_hl | prepend: '<span class="tor-hl">' | append: '</span>'
+    assign tor_h = tor_h | replace_first: tor_hl, tor_hl_span
+  endif
 -%}
 {%- capture tor_p -%}tor--{{ section.id }}{%- endcapture -%}
 
@@ -20,6 +31,11 @@
   .{{ tor_p }}-head { text-align: center; max-width: 640px; margin: 0 auto 36px; }
   .{{ tor_p }}-kicker { margin: 0 0 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(31, 20, 16, 0.78); }
   .{{ tor_p }}-heading { margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.12; font-weight: 400; color: var(--dr-ink, #1F1410); }
+  /* beats the store-wide #MainContent :is(h1,h2,h3) :is(span,em,strong) ink !important lock,
+     same specificity trick + color as taurra-video-stories .tvid__hl / taurra-face-reviews .tcs__hl */
+  #shopify-section-{{ section.id }} .{{ tor_p }}-heading .tor-hl {
+    color: #C86848 !important;
+  }
   .{{ tor_p }}-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
   .{{ tor_p }}-stage { position: relative; border: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4)); border-radius: 20px; overflow: hidden; background: var(--dr-card, #FBF1E5); aspect-ratio: 1 / 1; width: 100%; }
   .{{ tor_p }}-video { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -62,7 +78,7 @@
   <div class="{{ tor_p }}-wrap">
     <div class="{{ tor_p }}-head {{ tor_p }}-reveal">
       {%- if section.settings.kicker != blank -%}<p class="{{ tor_p }}-kicker">{{ section.settings.kicker | escape }}</p>{%- endif -%}
-      {%- if section.settings.heading != blank -%}<h2 class="{{ tor_p }}-heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="{{ tor_p }}-heading">{{ tor_h }}</h2>{%- endif -%}
     </div>
     <div class="{{ tor_p }}-grid">
       <div class="{{ tor_p }}-stage {{ tor_p }}-reveal">
@@ -176,6 +192,7 @@
   "settings": [
     { "type": "text", "id": "kicker", "label": "Kicker", "default": "Built around the details" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Four details, one calm routine" },
+    { "type": "text", "id": "highlight", "label": "Highlighted word", "info": "Colored like taurra-video-stories / taurra-face-reviews. Must appear exactly in the heading, or nothing is colored." },
     { "type": "text", "id": "poster", "label": "Poster image URL (also the reduced-motion fallback)" },
     { "type": "text", "id": "video_1080", "label": "Video URL, desktop (mp4)" },
     { "type": "text", "id": "video_720", "label": "Video URL, mobile (mp4)" },
