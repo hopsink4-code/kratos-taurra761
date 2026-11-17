@@ -1283,6 +1283,54 @@
                 "padding_bottom": 60
             }
         },
+        "taurra_orbit_skinreset": {
+            "type": "taurra-orbit",
+            "blocks": {
+                "sr1": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Lifts away the old",
+                        "text": "Surface buildup and dead skin, cleared in seconds."
+                    }
+                },
+                "sr2": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Reveals what's underneath",
+                        "text": "Smoother, fresher skin under every pass."
+                    }
+                },
+                "sr3": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Gentle, not abrasive",
+                        "text": "Soft silicone bristles do the work, not pressure."
+                    }
+                },
+                "sr4": {
+                    "type": "feature",
+                    "settings": {
+                        "title": "Every shower, reset",
+                        "text": "Part of the daily routine, not a once-a-week treatment."
+                    }
+                }
+            },
+            "block_order": [
+                "sr1",
+                "sr2",
+                "sr3",
+                "sr4"
+            ],
+            "settings": {
+                "kicker": "How it works",
+                "heading": "A reset for your skin, every time",
+                "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/polish-skinreset-poster.jpg?v=1794925262",
+                "video_1080": "https://cdn.shopify.com/videos/c/vp/af25c6e1f853486199434e6ead7f673a/af25c6e1f853486199434e6ead7f673a.HD-1080p-7.2Mbps-101704024.mp4",
+                "video_720": "https://cdn.shopify.com/videos/c/vp/af25c6e1f853486199434e6ead7f673a/af25c6e1f853486199434e6ead7f673a.HD-720p-4.5Mbps-101704024.mp4",
+                "padding_top": 60,
+                "padding_bottom": 60
+            }
+        },
         "ugc_marquee": {
             "type": "ugc-marquee",
             "settings": {
@@ -1424,6 +1472,7 @@
         "taurra_statsbar",
         "taurra_hotspot",
         "taurra_orbit",
+        "taurra_orbit_skinreset",
         "taurra_ritual",
         "taurra_versus",
         "taurra_moneyback",
