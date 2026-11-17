@@ -1417,8 +1417,8 @@
         }
     },
     "order": [
-        "taurra_video_stories",
         "main",
+        "taurra_video_stories",
         "ugc_marquee",
         "taurra_problem",
         "taurra_statsbar",
