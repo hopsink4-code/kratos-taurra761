@@ -1417,13 +1417,13 @@
         }
     },
     "order": [
+        "taurra_video_stories",
         "main",
         "ugc_marquee",
         "taurra_problem",
         "taurra_statsbar",
         "taurra_hotspot",
         "taurra_orbit",
-        "taurra_video_stories",
         "taurra_ritual",
         "taurra_versus",
         "taurra_moneyback",
