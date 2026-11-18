@@ -1245,29 +1245,29 @@
                 "sr1": {
                     "type": "feature",
                     "settings": {
-                        "title": "Lifts away the old",
-                        "text": "Surface buildup and dead skin, cleared in seconds."
+                        "title": "Silicone",
+                        "text": "One non-porous material throughout, so nothing soaks in."
                     }
                 },
                 "sr2": {
                     "type": "feature",
                     "settings": {
-                        "title": "Reveals what's underneath",
-                        "text": "Smoother, fresher skin under every pass."
+                        "title": "Bristles",
+                        "text": "Soft silicone bristles lift loose, dry skin from the surface."
                     }
                 },
                 "sr3": {
                     "type": "feature",
                     "settings": {
-                        "title": "Gentle, not abrasive",
-                        "text": "Soft silicone bristles do the work, not pressure."
+                        "title": "Grip",
+                        "text": "A center grip pad stays secure, even in soapy hands."
                     }
                 },
                 "sr4": {
                     "type": "feature",
                     "settings": {
-                        "title": "Every shower, reset",
-                        "text": "Part of the daily routine, not a once-a-week treatment."
+                        "title": "Touch",
+                        "text": "Made for light, gentle circles rather than hard scrubbing."
                     }
                 }
             },
