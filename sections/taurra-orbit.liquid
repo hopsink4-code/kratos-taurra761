@@ -5,7 +5,11 @@
   two callout lists side by side below; <750px: video, then callouts as icon-beside-text rows.
   Fewer than 2 blocks: no flank grid, video centered (480px cap), callout centered beneath.
   Callouts are static (not interactive, not synced to playback). Each has an optional
-  image_picker icon (40px, no container); blank shows an inline placeholder mark.
+  image_picker icon (40px, no container); blank shows a title-matched animated ink icon
+  (Silicone/Bristles/Grip/Touch, see skinreset_icon_design.md), falling back to a neutral
+  placeholder mark for any other title. Icon micro-loops are an approved exception to
+  COMPONENTS.md's "static icons" rule for THIS section (Nadil, 2026-11-17) — gated behind
+  prefers-reduced-motion, ink-only, no accent color.
   The clip autoplays only while in view; under reduced motion it stays on the poster.
   Spec: skinreset_sidebenefits_research.md sections 7-9.
   Classes are prefixed with the section id so instances cannot clash.
@@ -83,9 +87,41 @@
     .{{ tor_p }}-anim .{{ tor_p }}-reveal { opacity: 0; transform: translateY(12px); transition: opacity 400ms cubic-bezier(0.165, 0.84, 0.44, 1), transform 400ms cubic-bezier(0.165, 0.84, 0.44, 1); }
     .{{ tor_p }}-anim .{{ tor_p }}-reveal.in { opacity: 1; transform: none; }
   }
+
+  /* ---- icon micro-loops (approved exception to COMPONENTS.md's "static icons" rule for this
+     section, Nadil 2026-11-17 — see skinreset_icon_design.md). Ink-only, no accent color, every
+     loop starts/ends at rest, gated behind prefers-reduced-motion: no-preference. ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .tor-ic-silicone-drop { transform-origin: 12px 17px; animation: tor-ic-silicone 1.6s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    @keyframes tor-ic-silicone { to { transform: scale(1.05, 0.92); } }
+
+    .tor-ic-bristle { animation: tor-ic-bristles 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    .tor-ic-bristle:nth-child(1) { transform-origin: 6px 15.5px; }
+    .tor-ic-bristle:nth-child(2) { transform-origin: 10px 15.5px; animation-delay: 0.25s; }
+    .tor-ic-bristle:nth-child(3) { transform-origin: 14px 15.5px; animation-delay: 0.5s; }
+    .tor-ic-bristle:nth-child(4) { transform-origin: 18px 15.5px; animation-delay: 0.75s; }
+    @keyframes tor-ic-bristles { to { transform: rotate(7deg); } }
+
+    .tor-ic-grip-finger { transform-origin: 12px 11.5px; animation: tor-ic-grip 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    .tor-ic-grip-finger:nth-child(2) { animation-delay: 0.07s; }
+    .tor-ic-grip-finger:nth-child(3) { animation-delay: 0.14s; }
+    .tor-ic-grip-finger:nth-child(4) { animation-delay: 0.21s; }
+    @keyframes tor-ic-grip { to { transform: scaleY(0.88); } }
+
+    .tor-ic-touch-sway { transform-origin: 12px -6px; animation: tor-ic-touch 2s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate; }
+    @keyframes tor-ic-touch { to { transform: rotate(4deg); } }
+  }
 </style>
 
 {%- capture tor_ph -%}<svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>{%- endcapture -%}
+
+{%- capture tor_ic_silicone -%}<svg class="tor-ic-silicone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="tor-ic-silicone-drop" d="M12 2.5c2.2 2.7 5.5 5.7 5.5 9a5.5 5.5 0 0 1-11 0c0-3.3 3.3-6.3 5.5-9z"/><path d="M4.5 20.5h15"/></svg>{%- endcapture -%}
+
+{%- capture tor_ic_bristles -%}<svg class="tor-ic-bristles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="tor-ic-bristle" d="M6 15.5v-11"/><path class="tor-ic-bristle" d="M10 15.5v-11"/><path class="tor-ic-bristle" d="M14 15.5v-11"/><path class="tor-ic-bristle" d="M18 15.5v-11"/><rect x="3" y="15.5" width="18" height="5" rx="2.5"/></svg>{%- endcapture -%}
+
+{%- capture tor_ic_grip -%}<svg class="tor-ic-grip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path class="tor-ic-grip-finger" d="M3 11.5V9a1.75 1.75 0 0 1 3.5 0v2.5"/><path class="tor-ic-grip-finger" d="M6.5 11.5V6A1.75 1.75 0 0 1 10 6v5.5"/><path class="tor-ic-grip-finger" d="M10 11.5v-7a1.75 1.75 0 0 1 3.5 0v7"/><path class="tor-ic-grip-finger" d="M13.5 11.5V6A1.75 1.75 0 0 1 17 6v5.5"/><path d="M17 11.5V15l3.1-1.8a1.6 1.6 0 0 1 1.6 2.77C19.6 17.2 17.5 21.5 12.5 21.5H10a7 7 0 0 1-7-7v-3"/></svg>{%- endcapture -%}
+
+{%- capture tor_ic_touch -%}<svg class="tor-ic-touch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><g class="tor-ic-touch-sway"><g transform="rotate(45 12 12)"><path d="M12 17.5l5.5-6v-3c0-4-2-8-5.5-10C8.5.5 6.5 4.5 6.5 8l3.1 2.6L7 12.4z"/><path d="M12 5v19"/></g></g></svg>{%- endcapture -%}
 
 <section class="{{ tor_p }}" data-tor-root>
   <div class="{{ tor_p }}-wrap">
@@ -109,12 +145,27 @@
       {%- if section.blocks.size > 0 -%}
         <div class="{{ tor_p }}-col {{ tor_p }}-col-l">
           {%- for block in section.blocks limit: tor_left -%}
+            {%- liquid
+              assign tor_key = block.settings.title | strip | downcase
+              case tor_key
+                when 'silicone'
+                  assign tor_icon_html = tor_ic_silicone
+                when 'bristles', 'picots'
+                  assign tor_icon_html = tor_ic_bristles
+                when 'grip', 'prise'
+                  assign tor_icon_html = tor_ic_grip
+                when 'touch', 'toucher'
+                  assign tor_icon_html = tor_ic_touch
+                else
+                  assign tor_icon_html = tor_ph
+              endcase
+            -%}
             <div class="{{ tor_p }}-benefit {{ tor_p }}-reveal" style="transition-delay: {{ forloop.index0 | times: 70 }}ms" {{ block.shopify_attributes }}>
               <span class="{{ tor_p }}-icon" aria-hidden="true">
                 {%- if block.settings.icon != blank -%}
                   <img src="{{ block.settings.icon | image_url: width: 120 }}" width="40" height="40" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
                 {%- else -%}
-                  {{ tor_ph }}
+                  {{ tor_icon_html }}
                 {%- endif -%}
               </span>
               <h3 class="{{ tor_p }}-benefit-heading">{{ block.settings.title | escape }}</h3>
@@ -126,12 +177,27 @@
       {%- if section.blocks.size > 1 -%}
         <div class="{{ tor_p }}-col {{ tor_p }}-col-r">
           {%- for block in section.blocks offset: tor_left -%}
+            {%- liquid
+              assign tor_key = block.settings.title | strip | downcase
+              case tor_key
+                when 'silicone'
+                  assign tor_icon_html = tor_ic_silicone
+                when 'bristles', 'picots'
+                  assign tor_icon_html = tor_ic_bristles
+                when 'grip', 'prise'
+                  assign tor_icon_html = tor_ic_grip
+                when 'touch', 'toucher'
+                  assign tor_icon_html = tor_ic_touch
+                else
+                  assign tor_icon_html = tor_ph
+              endcase
+            -%}
             <div class="{{ tor_p }}-benefit {{ tor_p }}-reveal" style="transition-delay: {{ forloop.index0 | plus: tor_left | times: 70 }}ms" {{ block.shopify_attributes }}>
               <span class="{{ tor_p }}-icon" aria-hidden="true">
                 {%- if block.settings.icon != blank -%}
                   <img src="{{ block.settings.icon | image_url: width: 120 }}" width="40" height="40" alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;">
                 {%- else -%}
-                  {{ tor_ph }}
+                  {{ tor_icon_html }}
                 {%- endif -%}
               </span>
               <h3 class="{{ tor_p }}-benefit-heading">{{ block.settings.title | escape }}</h3>
