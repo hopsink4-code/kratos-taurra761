@@ -50,11 +50,12 @@
 - Review cards: avatar 88px circle; verified badge as small check-icon + "| Verified"
 - Benefit/hotspot cards: line-art icon 40px ink; hover: icon strokes draw? NO — keep
   static icons (bold thick line-art per Nadil), hover only card lift
-  - EXCEPTION (Nadil, 2026-11-17): `taurra_orbit_skinreset` benefit icons (Silicone/
-    Bristles/Grip/Touch) run a subtle, always-on ambient micro-loop (2-4s each, never
-    linear, ink-only, no accent color, gated behind prefers-reduced-motion). Approved
-    while the site design is still being iterated — not yet a store-wide rule change.
-    Design file: skinreset_icon_design.md.
+  - EXCEPTION (Nadil, 2026-11-17, superseded same day): `taurra_orbit_skinreset` benefit
+    icons were briefly an animated ink-SVG set, then replaced with a RASTER matte
+    illustration set (icons_v2/, 64px, richer multi-tone Desert Rose palette incl.
+    illustration-accent #F2BFA6 — see DESIGN.md) per Nadil's explicit "make them high
+    quality... more colors" request. Static (no per-part animation) — the "static icons"
+    rule above holds for this section again. Pipeline + prompts: skinreset_icon_pipeline_v2.md.
 
 ## 6. HEADER / NAV
 - Active page: onyx pill w/ bone text (existing); hover: pill at 8% ink (200ms)

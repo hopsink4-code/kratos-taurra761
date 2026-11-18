@@ -9,6 +9,11 @@ colors:
   neutral: "#F5E6D8"
   surface: "#FBF1E5"
   on-primary: "#1F1410"
+  # Illustration-only supporting tone (approved 2026-11-17, Nadil). Tint of Desert Rose
+  # used ONLY for small highlight/secondary-detail shapes inside generated matte icon
+  # illustrations (icons_v2 set, kit/icon_pipeline). Never a button/link/text/background
+  # color — the single-accent-for-UI rule (#D97B5A) is unchanged outside illustration work.
+  illustration-accent: "#F2BFA6"
 typography:
   display:
     fontFamily: Libre Caslon Display
