@@ -1,4 +1,30 @@
-{% render 'rating-stars-block', block: block, margins: true, block_attributes: true %}
+{%- if block.settings.taurra_avatars -%}
+  <style>
+    .trust-avatars { display: flex; align-items: center; gap: 10px; }
+    .trust-avatars__stack { display: flex; flex: 0 0 auto; }
+    .trust-avatars__img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1.5px solid var(--dr-surface, #FBF1E5); background: var(--dr-surface, #FBF1E5); position: relative; }
+    .trust-avatars__img + .trust-avatars__img { margin-left: -10px; }
+    .trust-avatars__img:nth-child(2) { z-index: 2; }
+    .trust-avatars__img:nth-child(3) { z-index: 3; }
+    .trust-avatars > .rating-stars { width: auto !important; min-width: 0; margin-left: 0 !important; margin-right: 0 !important; }
+    @media (max-width: 749px) {
+      .trust-avatars { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .trust-avatars__img { width: 26px; height: 26px; }
+      .trust-avatars__img + .trust-avatars__img { margin-left: -9px; }
+      .trust-avatars__stack { margin-bottom: 0 !important; }
+    }
+  </style>
+  <div class="trust-avatars">
+    <div class="trust-avatars__stack" style="margin-top: {{ block.settings.margin_top | divided_by: 10.0 }}rem; margin-bottom: {{ block.settings.margin_bottom | divided_by: 10.0 }}rem;">
+      <img class="trust-avatars__img" src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-review-avatar-1.png?v=1795013224" alt="" width="30" height="30" loading="lazy">
+      <img class="trust-avatars__img" src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-review-avatar-2.png?v=1795013224" alt="" width="30" height="30" loading="lazy">
+      <img class="trust-avatars__img" src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-review-avatar-3.png?v=1795013224" alt="" width="30" height="30" loading="lazy">
+    </div>
+    {% render 'rating-stars-block', block: block, margins: true, block_attributes: true %}
+  </div>
+{%- else -%}
+  {% render 'rating-stars-block', block: block, margins: true, block_attributes: true %}
+{%- endif -%}
 
 {% schema %}
 {
@@ -24,6 +50,12 @@
       ],
       "label": "Display on",
       "default": "always-display"
+    },
+    {
+      "type": "checkbox",
+      "id": "taurra_avatars",
+      "label": "Show avatar stack beside stars",
+      "default": false
     },
     {
       "type": "range",

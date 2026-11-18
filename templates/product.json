@@ -123,6 +123,7 @@
                             "type": "rating-stars",
                             "settings": {
                                 "visibility": "always-display",
+                                "taurra_avatars": true,
                                 "rating": 5,
                                 "star_color": "#E5A84B",
                                 "bg_stars_style": "full",
