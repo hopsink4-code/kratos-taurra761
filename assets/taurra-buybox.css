@@ -77,11 +77,11 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   background: var(--tbb-sand);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  box-shadow: 0 14px 34px rgba(31, 20, 16, 0.16);
+  box-shadow: 0 20px 48px rgba(31, 20, 16, 0.26), 0 4px 10px rgba(31, 20, 16, 0.12);
   transition: transform 250ms var(--tbb-ease), box-shadow 250ms var(--tbb-ease);
 }
 @media (hover: hover) {
-  .tbb__opt:hover { transform: translateY(-4px); box-shadow: 0 20px 44px rgba(31, 20, 16, 0.22); }
+  .tbb__opt:hover { transform: translateY(-5px); box-shadow: 0 28px 60px rgba(31, 20, 16, 0.32), 0 6px 14px rgba(31, 20, 16, 0.16); }
 }
 @media (prefers-reduced-motion: reduce) {
   .tbb__opt { transition: none; }
