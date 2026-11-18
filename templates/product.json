@@ -1419,7 +1419,17 @@
     },
     "taurra_before_after": {
       "type": "taurra-before-after",
-      "settings": {}
+      "settings": {
+        "before_image": "shopify://shop_images/taurra-tba-before.jpg",
+        "after_image": "shopify://shop_images/taurra-tba-after.jpg",
+        "before_label": "Before",
+        "after_label": "After",
+        "before_alt": "A customer's skin before using The Polish.",
+        "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
+        "unretouched_confirmed": false,
+        "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined",
+        "rating": 0
+      }
     }
   },
   "order": [
