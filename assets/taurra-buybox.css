@@ -77,6 +77,15 @@ html.tbb-on .main-product__info-container > div:has(> product-form[data-main="tr
   background: var(--tbb-sand);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  transition: transform 250ms var(--tbb-ease), box-shadow 250ms var(--tbb-ease);
+}
+@media (hover: hover) {
+  .tbb__opt:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbb__opt { transition: none; }
+  .tbb__opt:hover { transform: none; }
 }
 .tbb__opt::after {
   content: ""; position: absolute; inset: -1px; border-radius: 10px;
