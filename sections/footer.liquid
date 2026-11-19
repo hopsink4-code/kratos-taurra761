@@ -77,8 +77,12 @@
   /* tagline + social (left zone) */
   .tft__brand { margin-top: 48px; }
   /* closing wordmark band */
-  .tft__close { margin-top: 72px; padding: 48px 0 40px; background-color: var(--tft-ink); color: var(--tft-sand); }
-  .tft__closein { display: flex; flex-direction: column; align-items: center; }
+  .tft__close { position: relative; overflow: hidden; margin-top: 72px; padding: 72px 0 36px; background-color: var(--tft-ink); color: var(--tft-sand); }
+  .tft__closein { position: relative; z-index: 1; }
+  .tft__ghost { position: absolute; bottom: -8%; left: 50%; transform: translateX(-50%); z-index: 0; width: clamp(560px, 62vw, 1100px); background-color: var(--tft-sand); opacity: 0.1; pointer-events: none; }
+  .tft__ctop { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; gap: 40px; flex-wrap: wrap; }
+  .tft__wm--small { width: 220px; }
+  .tft__cstate { margin: 0; max-width: 420px; text-align: right; font: 400 17px/1.6 var(--tft-body); color: var(--tft-sand72); }
   .tft__wm { display: block; width: 640px; max-width: 100%; background-color: var(--tft-sand); }
   .tft__brand p { margin-top: 18px; max-width: 300px; color: var(--tft-ink78); font-weight: 700; }
   .tft__brand .tft__addr { margin-top: 9px; font-size: 13px; font-weight: 700; }
@@ -114,9 +118,9 @@
   .tft__promise li + li { border-left: 1px solid var(--tft-hair); }
 
   /* legal line */
-  .tft__legal { margin-top: 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--tft-sand); }
+  .tft__legal { position: relative; z-index: 1; margin-top: 200px; padding-top: 24px; border-top: 1px solid rgba(245, 230, 216, 0.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--tft-sand); }
   .tft__legal a { color: var(--tft-sand); }
-  .tft__pol { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; }
+  .tft__pol { display: flex; flex-wrap: wrap; gap: 6px 24px; }
   .tft__pol a { display: inline-flex; align-items: center; min-height: 44px; }
   .tft__lang { position: relative; }
   .tft__lang .localization-form__select,
@@ -143,6 +147,7 @@
     .tft__top { grid-template-columns: 1fr; row-gap: 48px; }
     .tft__nl { max-width: 560px; }
     .tft__wm { width: 480px; }
+    .tft__wm--small { width: 220px; }
     .tft__nlh { font-size: 46px; }
     .tft__promise { grid-template-columns: 1fr 1fr; }
     .tft__promise li:nth-child(3) { border-left: 0; }
@@ -155,7 +160,11 @@
     .tft__disp { font-size: 32px; }
     .tft__brand { margin-top: 36px; }
     .tft__wm { width: 320px; }
-    .tft__close { margin-top: 48px; padding: 36px 0 30px; }
+    .tft__wm--small { width: 200px; }
+    .tft__ctop { flex-direction: column; gap: 24px; }
+    .tft__cstate { text-align: left; }
+    .tft__ghost { width: clamp(320px, 120vw, 560px); }
+    .tft__close { margin-top: 48px; padding: 48px 0 30px; }
     .tft__nlh { font-size: 40px; }
     .tft__top { row-gap: 36px; }
     .tft__cols { grid-template-columns: 1fr; row-gap: 36px; }
@@ -165,12 +174,12 @@
     .tft__grp li a { display: flex; align-items: center; min-height: 44px; }
     .tft__promise { margin-top: 48px; }
     .tft__promise li { font-size: 18px; padding: 18px 12px; min-height: 84px; }
-    .tft__legal { gap: 6px; }
+    .tft__legal { gap: 6px; margin-top: 120px; }
     .tft__lang { margin-top: 6px; }
   }
 
   @media screen and (max-width: 359px) {
-    .tft__wm { width: 260px; }
+    .tft__wm, .tft__wm--small { width: 200px; }
     .tft__ic { width: 36px; height: 36px; }
   }
 {%- endstyle -%}
@@ -298,11 +307,20 @@
   </div>
 
   <div class="tft__close">
+    {%- if settings.logo != blank -%}
+      {%- assign wm_url = settings.logo | image_url: width: 1200 -%}
+      <span
+        class="tft__ghost"
+        aria-hidden="true"
+        style="aspect-ratio: {{ settings.logo.aspect_ratio }}; -webkit-mask: url('{{ wm_url }}') center / contain no-repeat; mask: url('{{ wm_url }}') center / contain no-repeat;"
+      ></span>
+    {%- endif -%}
     <div class="tft__wrap tft__closein">
+     <div class="tft__ctop">
       {%- if settings.logo != blank -%}
         {%- assign wm_url = settings.logo | image_url: width: 1200 -%}
         <span
-          class="tft__wm"
+          class="tft__wm tft__wm--small"
           role="img"
           aria-label="{{ shop.name | escape }}"
           style="aspect-ratio: {{ settings.logo.aspect_ratio }}; -webkit-mask: url('{{ wm_url }}') center / contain no-repeat; mask: url('{{ wm_url }}') center / contain no-repeat;"
@@ -310,6 +328,8 @@
       {%- else -%}
         <span class="tft__disp">{{ shop.name }}</span>
       {%- endif -%}
+      <p class="tft__cstate">Premium silicone essentials, built for the modern bathroom. No drills, no damage, no lost deposit — designed in Calgary, Alberta.</p>
+     </div>
 
     <div class="tft__legal">
       <p>&copy; {{ 'now' | date: '%Y' }} Taurra</p>
