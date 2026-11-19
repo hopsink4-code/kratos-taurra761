@@ -41,48 +41,52 @@
   }
   .tft__lnk:hover { background-size: 100% 1.5px; }
 
-  /* newsletter card */
-  .tft__nl {
-    background: var(--tft-ink);
-    color: var(--tft-sand);
-    border-radius: 20px;
-    padding: 48px;
-    display: grid;
-    grid-template-columns: 5fr 6fr;
-    column-gap: 72px;
-    align-items: center;
-  }
-  .tft__disp { font-family: var(--tft-display); font-weight: 400; font-size: 44px; line-height: 1.1; letter-spacing: -0.015em; }
-  .tft__lede { margin-top: 12px; text-wrap: balance; color: var(--tft-sand72); }
-  .tft__form { display: flex; gap: 12px; align-items: flex-end; }
+  /* two-zone area */
+  .tft__top { display: grid; grid-template-columns: 2fr 3fr; column-gap: 72px; align-items: start; }
+  .tft__disp { font-family: var(--tft-display); font-weight: 400; font-size: 36px; line-height: 1.1; letter-spacing: -0.015em; }
+
+  /* newsletter (left zone) */
+  .tft__nl { max-width: 460px; }
+  .tft__form { margin-top: 18px; display: flex; gap: 12px; align-items: flex-end; }
   .tft__field { flex: 1; min-width: 0; display: block; }
   .tft__input {
     width: 100%; height: 48px; background: transparent; border: 0; border-bottom: 1px solid var(--tft-taupe);
     border-radius: 0; font: 400 16px/1 var(--tft-body); color: inherit; padding: 0 3px; outline: none;
     transition: border-color 0.2s; box-shadow: none;
   }
-  .tft__input::placeholder { color: var(--tft-sand72); opacity: 1; }
+  .tft__input::placeholder { color: var(--tft-ink78); opacity: 1; }
   .tft__input:focus { border-bottom-color: var(--tft-rose); }
   .tft__btn {
-    flex: none; height: 48px; padding: 0 30px; border: 0; border-radius: 10px; background: var(--tft-rose);
-    color: var(--tft-ink); font: 600 16px/1 var(--tft-body); cursor: pointer;
+    flex: none; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 50%; background: var(--tft-rose);
+    color: var(--tft-ink); cursor: pointer; display: flex; align-items: center; justify-content: center;
     transition: filter 0.2s, transform 0.15s;
   }
+  .tft__btn svg { width: 18px; height: auto; }
   .tft__btn:hover { filter: brightness(1.05); }
   .tft__btn:active { transform: scale(0.97); }
-  .tft__consent { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--tft-sand72); }
-  .tft__consent a { color: var(--tft-sand); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+  .tft__consent { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--tft-ink78); }
+  .tft__consent a { color: var(--tft-ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .tft__msg { margin-top: 12px; font-size: 13px; line-height: 1.5; display: flex; gap: 6px; align-items: center; }
   .tft__msg svg { width: 16px; height: 16px; flex: none; }
   .tft__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* main row */
-  .tft__main { margin-top: 72px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 24px; }
-  .tft__brand { grid-column: 1 / span 4; }
-  .tft__wm { display: block; width: 168px; max-width: 100%; background-color: var(--tft-ink); }
+  /* big logo + social */
+  .tft__brand { margin-top: 48px; }
+  .tft__wm { display: block; width: 360px; max-width: 100%; background-color: var(--tft-ink); }
   .tft__brand p { margin-top: 18px; max-width: 300px; color: var(--tft-ink78); }
   .tft__brand .tft__addr { margin-top: 9px; font-size: 13px; }
-  .tft__grp { grid-column: span 2; }
+  .tft__follow { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .tft__follow a { display: block; }
+  .tft__ic {
+    flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
+    border: 1px solid var(--tft-taupe); border-radius: 50%; transition: background-color 0.2s, color 0.2s;
+  }
+  .tft__ic svg { width: 20px; height: 20px; }
+  .tft__follow a:hover .tft__ic { background: var(--tft-ink); color: var(--tft-sand); border-color: var(--tft-ink); }
+
+  /* link columns (right zone) */
+  .tft__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
+  .tft__grp + .tft__grp { margin-top: 36px; }
   .tft__label {
     font: 500 0.72rem/1.2 var(--tft-body); letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--tft-ink78); padding-bottom: 12px; border-bottom: 1px solid var(--tft-hair);
@@ -90,15 +94,6 @@
   .tft__grp li { margin-top: 12px; }
   .tft__grp li:first-of-type { margin-top: 18px; }
   .tft__grp li a { display: inline-block; line-height: 24px; }
-  .tft__follow li { margin-top: 6px; }
-  .tft__follow li:first-of-type { margin-top: 12px; }
-  .tft__follow li a { display: flex; align-items: center; gap: 12px; min-height: 44px; line-height: 24px; }
-  .tft__ic {
-    flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px;
-    border: 1px solid var(--tft-taupe); border-radius: 50%; transition: background-color 0.2s, color 0.2s;
-  }
-  .tft__ic svg { width: 20px; height: 20px; }
-  .tft__follow a:hover .tft__ic { background: var(--tft-ink); color: var(--tft-sand); border-color: var(--tft-ink); }
 
   /* promise row */
   .tft__promise {
@@ -135,10 +130,9 @@
   }
 
   @media screen and (max-width: 989px) {
-    .tft__nl { display: block; padding: 36px; }
-    .tft__form-wrap { margin-top: 24px; }
-    .tft__brand { grid-column: 1 / -1; margin-bottom: 48px; }
-    .tft__grp { grid-column: span 3; }
+    .tft__top { grid-template-columns: 1fr; row-gap: 48px; }
+    .tft__nl { max-width: 560px; }
+    .tft__wm { width: 300px; }
     .tft__promise { grid-template-columns: 1fr 1fr; }
     .tft__promise li:nth-child(3) { border-left: 0; }
     .tft__promise li:nth-child(n+3) { border-top: 1px solid var(--tft-hair); }
@@ -147,18 +141,15 @@
   @media screen and (max-width: 749px) {
     .tft { padding: 48px 0 30px; }
     .tft__wrap { padding: 0 24px; }
-    .tft__disp { font-size: 36px; }
-    .tft__nl { padding: 36px 24px; }
-    .tft__form { flex-direction: column; align-items: stretch; gap: 12px; }
-    .tft__btn { width: 100%; }
-    .tft__main { margin-top: 48px; row-gap: 36px; }
-    .tft__brand { margin-bottom: 0; }
-    .tft__grp { grid-column: span 6; }
+    .tft__disp { font-size: 32px; }
+    .tft__brand { margin-top: 36px; }
+    .tft__wm { width: 240px; }
+    .tft__top { row-gap: 36px; }
+    .tft__cols { grid-template-columns: 1fr; row-gap: 36px; }
+    .tft__grp + .tft__grp { margin-top: 36px; }
     .tft__grp li { margin-top: 0; }
     .tft__grp li:first-of-type { margin-top: 6px; }
     .tft__grp li a { display: flex; align-items: center; min-height: 44px; }
-    .tft__follow li, .tft__follow li:first-of-type { margin-top: 6px; }
-    .tft__follow li:first-of-type { margin-top: 12px; }
     .tft__promise { margin-top: 48px; }
     .tft__promise li { font-size: 18px; padding: 18px 12px; min-height: 84px; }
     .tft__legal { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 72px; }
@@ -166,7 +157,7 @@
   }
 
   @media screen and (max-width: 359px) {
-    .tft__follow li a { gap: 9px; }
+    .tft__wm { width: 200px; }
     .tft__ic { width: 36px; height: 36px; }
   }
 {%- endstyle -%}
@@ -186,111 +177,113 @@
 
 <footer class="tft" data-section-id="{{ section.id }}">
   <div class="tft__wrap">
-    <section class="tft__nl" aria-label="Newsletter">
-      <div>
-        <h2 class="tft__disp">Join the list</h2>
-        <p class="tft__lede">Get exclusive offers and updates. No spam.</p>
-      </div>
-      <div class="tft__form-wrap">
-        {%- form 'customer', id: 'ContactFooter', class: 'tft__form' -%}
-          <input type="hidden" name="contact[tags]" value="newsletter">
-          <label class="tft__field" for="NewsletterForm--{{ section.id }}">
-            <span class="tft__vh">{{ 'newsletter.label' | t }}</span>
-            <input
-              id="NewsletterForm--{{ section.id }}"
-              type="email"
-              name="contact[email]"
-              class="tft__input"
-              value="{{ form.email }}"
-              aria-required="true"
-              autocorrect="off"
-              autocapitalize="off"
-              autocomplete="email"
-              {% if form.errors %}
-                autofocus
-                aria-invalid="true"
-                aria-describedby="ContactFooter-error"
-              {% elsif form.posted_successfully? %}
-                aria-describedby="ContactFooter-success"
-              {% endif %}
-              placeholder="{{ 'newsletter.label' | t }}"
-              required
-            >
-          </label>
-          <button type="submit" class="tft__btn" name="commit" id="Subscribe">Sign up</button>
-        {%- endform -%}
-        {%- if form.errors -%}
-          <small class="tft__msg" id="ContactFooter-error">
-            {%- render 'icon-error' -%}
-            {{- form.errors.translated_fields.email | capitalize }}
-            {{ form.errors.messages.email -}}
-          </small>
-        {%- endif -%}
-        {%- if form.posted_successfully? -%}
-          <p class="tft__msg" id="ContactFooter-success" tabindex="-1" autofocus>
-            {%- render 'icon-success' -%}
-            {{- 'newsletter.success' | t -}}
-          </p>
-        {%- endif -%}
-        <p class="tft__consent">By signing up you agree to receive emails from Taurra. Unsubscribe at any time. <a href="{{ privacy_url }}">Privacy Policy</a></p>
-      </div>
-    </section>
+    <div class="tft__top">
+      <div class="tft__left">
+        <section class="tft__nl" aria-label="Newsletter">
+          <h2 class="tft__disp">Join the list</h2>
+          {%- form 'customer', id: 'ContactFooter', class: 'tft__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <label class="tft__field" for="NewsletterForm--{{ section.id }}">
+              <span class="tft__vh">{{ 'newsletter.label' | t }}</span>
+              <input
+                id="NewsletterForm--{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                class="tft__input"
+                value="{{ form.email }}"
+                aria-required="true"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                {% if form.errors %}
+                  autofocus
+                  aria-invalid="true"
+                  aria-describedby="ContactFooter-error"
+                {% elsif form.posted_successfully? %}
+                  aria-describedby="ContactFooter-success"
+                {% endif %}
+                placeholder="{{ 'newsletter.label' | t }}"
+                required
+              >
+            </label>
+            <button type="submit" class="tft__btn" name="commit" id="Subscribe" aria-label="Sign up">
+              {%- render 'icon-arrow' -%}
+            </button>
+          {%- endform -%}
+          {%- if form.errors -%}
+            <small class="tft__msg" id="ContactFooter-error">
+              {%- render 'icon-error' -%}
+              {{- form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email -}}
+            </small>
+          {%- endif -%}
+          {%- if form.posted_successfully? -%}
+            <p class="tft__msg" id="ContactFooter-success" tabindex="-1" autofocus>
+              {%- render 'icon-success' -%}
+              {{- 'newsletter.success' | t -}}
+            </p>
+          {%- endif -%}
+          <p class="tft__consent">By signing up you agree to receive emails from Taurra. Unsubscribe at any time. <a href="{{ privacy_url }}">Privacy Policy</a></p>
+        </section>
 
-    <div class="tft__main">
-      <div class="tft__brand">
-        {%- if settings.logo != blank -%}
-          {%- assign wm_url = settings.logo | image_url: width: 800 -%}
-          <span
-            class="tft__wm"
-            role="img"
-            aria-label="{{ shop.name | escape }}"
-            style="aspect-ratio: {{ settings.logo.aspect_ratio }}; -webkit-mask: url('{{ wm_url }}') center / contain no-repeat; mask: url('{{ wm_url }}') center / contain no-repeat;"
-          ></span>
-        {%- else -%}
-          <span class="tft__disp">{{ shop.name }}</span>
-        {%- endif -%}
-        <p>Premium silicone essentials, built for the modern bathroom.</p>
-        <p class="tft__addr">Calgary, Alberta, Canada</p>
-      </div>
-
-      <div class="tft__grp">
-        <h3 class="tft__label">Shop</h3>
-        <ul>
-          <li><a class="tft__lnk" href="{{ routes.root_url }}products/silicone-body-scrubber-taurra">The Polish</a></li>
-          <li><a class="tft__lnk" href="{{ routes.all_products_collection_url }}">Catalog</a></li>
-        </ul>
-      </div>
-      <div class="tft__grp">
-        <h3 class="tft__label">Help</h3>
-        <ul>
-          <li><a class="tft__lnk" href="{{ routes.root_url }}pages/shipping">Shipping</a></li>
-          <li><a class="tft__lnk" href="{{ routes.root_url }}pages/returns">Returns</a></li>
-          <li><a class="tft__lnk" href="{{ refund_url }}">Refund policy</a></li>
-        </ul>
-      </div>
-      <div class="tft__grp">
-        <h3 class="tft__label">Company</h3>
-        <ul>
-          <li><a class="tft__lnk" href="{{ routes.root_url }}pages/about-taurra">About Taurra</a></li>
-          <li><a class="tft__lnk" href="{{ routes.root_url }}pages/contact">Contact</a></li>
-        </ul>
-      </div>
-      {%- if has_social_icons -%}
-        <div class="tft__grp tft__follow">
-          <h3 class="tft__label">Follow</h3>
-          <ul>
-            {%- if social_instagram != blank -%}
-              <li><a href="{{ social_instagram }}"><span class="tft__ic">{% render 'icon-instagram' %}</span>Instagram</a></li>
-            {%- endif -%}
-            {%- if social_tiktok != blank -%}
-              <li><a href="{{ social_tiktok }}"><span class="tft__ic">{% render 'icon-tiktok' %}</span>TikTok</a></li>
-            {%- endif -%}
-            {%- if social_facebook != blank -%}
-              <li><a href="{{ social_facebook }}"><span class="tft__ic">{% render 'icon-facebook' %}</span>Facebook</a></li>
-            {%- endif -%}
-          </ul>
+        <div class="tft__brand">
+          {%- if settings.logo != blank -%}
+            {%- assign wm_url = settings.logo | image_url: width: 1200 -%}
+            <span
+              class="tft__wm"
+              role="img"
+              aria-label="{{ shop.name | escape }}"
+              style="aspect-ratio: {{ settings.logo.aspect_ratio }}; -webkit-mask: url('{{ wm_url }}') center / contain no-repeat; mask: url('{{ wm_url }}') center / contain no-repeat;"
+            ></span>
+          {%- else -%}
+            <span class="tft__disp">{{ shop.name }}</span>
+          {%- endif -%}
+          <p>Premium silicone essentials, built for the modern bathroom.</p>
+          <p class="tft__addr">Calgary, Alberta, Canada</p>
+          {%- if has_social_icons -%}
+            <div class="tft__follow">
+              {%- if social_instagram != blank -%}
+                <a href="{{ social_instagram }}"><span class="tft__ic">{% render 'icon-instagram' %}</span><span class="tft__vh">Instagram</span></a>
+              {%- endif -%}
+              {%- if social_tiktok != blank -%}
+                <a href="{{ social_tiktok }}"><span class="tft__ic">{% render 'icon-tiktok' %}</span><span class="tft__vh">TikTok</span></a>
+              {%- endif -%}
+              {%- if social_facebook != blank -%}
+                <a href="{{ social_facebook }}"><span class="tft__ic">{% render 'icon-facebook' %}</span><span class="tft__vh">Facebook</span></a>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
         </div>
-      {%- endif -%}
+      </div>
+
+      <div class="tft__cols">
+        <div class="tft__colwrap">
+          <div class="tft__grp">
+            <h3 class="tft__label">Shop</h3>
+            <ul>
+              <li><a class="tft__lnk" href="{{ routes.root_url }}products/silicone-body-scrubber-taurra">The Polish</a></li>
+              <li><a class="tft__lnk" href="{{ routes.all_products_collection_url }}">Catalog</a></li>
+            </ul>
+          </div>
+          <div class="tft__grp">
+            <h3 class="tft__label">Company</h3>
+            <ul>
+              <li><a class="tft__lnk" href="{{ routes.root_url }}pages/about-taurra">About Taurra</a></li>
+              <li><a class="tft__lnk" href="{{ routes.root_url }}pages/contact">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tft__colwrap">
+          <div class="tft__grp">
+            <h3 class="tft__label">Help</h3>
+            <ul>
+              <li><a class="tft__lnk" href="{{ routes.root_url }}pages/shipping">Shipping</a></li>
+              <li><a class="tft__lnk" href="{{ routes.root_url }}pages/returns">Returns</a></li>
+              <li><a class="tft__lnk" href="{{ refund_url }}">Refund policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
 
     <ul class="tft__promise" aria-label="What to expect">
