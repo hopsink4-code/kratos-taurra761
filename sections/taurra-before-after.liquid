@@ -1,29 +1,29 @@
 {%- comment -%}
   Taurra Before After — "The dated pair" (before_after_research.md 8.1). STRUCTURE-ONLY build:
   the two photos and the customer quote are supplied later through the theme editor, no code change.
-  One customer's own pair, a record line built only from clauses that are true, an optional quote.
+  Carousel of customer pairs (one block each), each with a record line built only from clauses that are true, an optional quote.
   Texture / buildup framing only (never a skin-condition claim). Headline treatment matches the
   two other live PDP sections (taurra-video-stories .tvid__hl, taurra-face-reviews .tcs__hl):
   the highlighted word is colored #C86848 (the already-live, already-measured text rose — 3.11-3.80:1
   passes 3:1 on every ground used here; see accent_word_research.md), not underlined. CTA stays the
   Secondary button (the PDP sticky ATC is the rose action) so only one rose element is on screen.
-  Without both photos the section renders nothing on the live storefront (placeholders show only in the theme editor).
+  A pair block without both photos is skipped; with no valid pair the section renders nothing on the live storefront (placeholders show only in the theme editor).
   Tokens per DESIGN.md / COMPONENTS.md (Desert Rose): flat, no gradients. Classes scoped .tba--{{ section.id }}.
 {%- endcomment -%}
 
 {%- liquid
-  assign tba_b = section.settings.before_image
-  assign tba_a = section.settings.after_image
-  assign tba_ready = false
-  if tba_b != blank and tba_a != blank
-    assign tba_ready = true
+  # A pair block counts only when BOTH photos are set. Blocks missing a photo render nothing on the live store.
+  assign tba_valid = 0
+  for block in section.blocks
+    if block.settings.before_image != blank and block.settings.after_image != blank
+      assign tba_valid = tba_valid | plus: 1
+    endif
+  endfor
+  # Section hides only when ZERO pairs are valid (editor still shows it so pairs can be added).
+  assign tba_show = false
+  if tba_valid > 0 or request.design_mode
+    assign tba_show = true
   endif
-  comment
-    Nadil (2026-11-17): publish now with placeholders visible, even though real photos
-    aren't in yet — no ads running, so an in-progress section on the live store is fine.
-    Was: assign tba_show = tba_ready (hidden on live until both photos were set).
-  endcomment
-  assign tba_show = true
 -%}
 
 {%- unless tba_show -%}
@@ -49,55 +49,6 @@
   # ---- band: split at the interpunct so it can break onto two lines on mobile ----
   assign tba_band = section.settings.band_text | escape | split: '·'
 
-  # ---- record line: array of the clauses that are true, joined at the end ----
-  assign tba_db = section.settings.date_before | strip | escape
-  assign tba_da = section.settings.date_after | strip | escape
-  assign tba_clauses = '' | split: '~|~'
-  if tba_db != blank and tba_da != blank
-    assign tba_c = 'One customer’s own photos, taken ' | append: tba_db | append: ' and ' | append: tba_da | append: '.'
-  elsif tba_db != blank
-    assign tba_c = 'One customer’s own photos, the before photo taken ' | append: tba_db | append: '.'
-  elsif tba_da != blank
-    assign tba_c = 'One customer’s own photos, the after photo taken ' | append: tba_da | append: '.'
-  else
-    assign tba_c = 'One customer’s own photos.'
-  endif
-  assign tba_one = tba_c | split: '~|~'
-  assign tba_clauses = tba_clauses | concat: tba_one
-  if section.settings.unretouched_confirmed
-    assign tba_one = 'Unretouched.' | split: '~|~'
-    assign tba_clauses = tba_clauses | concat: tba_one
-  endif
-  # honesty / variance disclaimer: hardcoded, always present
-  assign tba_one = 'Skin differs from person to person, and so will the result.' | split: '~|~'
-  assign tba_clauses = tba_clauses | concat: tba_one
-  assign tba_conn = section.settings.product_connection | strip | escape
-  if tba_conn != blank
-    assign tba_last = tba_conn | slice: -1
-    unless tba_last == '.'
-      assign tba_conn = tba_conn | append: '.'
-    endunless
-    assign tba_one = tba_conn | split: '~|~'
-    assign tba_clauses = tba_clauses | concat: tba_one
-  endif
-  assign tba_record = tba_clauses | join: ' '
-
-  # ---- quote + attribution (the whole block is skipped while the quote is blank) ----
-  assign tba_quote = section.settings.quote | strip | escape
-  assign tba_name = section.settings.first_name | strip | escape
-  assign tba_attr = ''
-  if tba_name != blank
-    assign tba_attr = tba_name
-    assign tba_init = section.settings.last_initial | strip | slice: 0, 1 | upcase | escape
-    if tba_init != blank
-      assign tba_attr = tba_attr | append: ' ' | append: tba_init | append: '.'
-    endif
-    assign tba_qd = section.settings.quote_date | strip | escape
-    if tba_qd != blank
-      assign tba_attr = tba_attr | append: ', ' | append: tba_qd
-    endif
-  endif
-  assign tba_rating = section.settings.rating | default: 0
   assign tba_star_d = 'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'
   assign tba_pair = 'before,after' | split: ','
 -%}
@@ -174,8 +125,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
-    max-width: 616px;
-    margin: 32px auto 0;
+    margin: 0;
   }
   @media (min-width: 750px) {
     .tba--{{ section.id }} .tba__pair { gap: 16px; }
@@ -284,6 +234,69 @@
   .tba--{{ section.id }} .tba__cta:active { transform: scale(0.97); }
   .tba--{{ section.id }} .tba__cta:focus-visible { outline: 2px solid var(--tba-ink); outline-offset: 3px; }
 
+  /* ---- carousel: native scroll-snap, manual only (pattern from taurra-testimonials-pro) ---- */
+  .tba--{{ section.id }} .tba__carousel { margin-top: 32px; }
+  .tba--{{ section.id }} .tba__track {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    text-align: center;
+  }
+  .tba--{{ section.id }} .tba__track::-webkit-scrollbar { display: none; }
+  .tba--{{ section.id }} .tba__track:focus-visible { outline: 2px solid var(--tba-ink); outline-offset: 3px; }
+  .tba--{{ section.id }} .tba__card {
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  @media (min-width: 750px) {
+    .tba--{{ section.id }} .tba__track { gap: 24px; }
+    /* ~1.25 cards visible: the next pair peeks in at the edge */
+    .tba--{{ section.id }} .tba__card { flex-basis: 80%; }
+  }
+  .tba--{{ section.id }} .tba__nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .tba--{{ section.id }} .tba__nav[hidden] { display: none; }
+  .tba--{{ section.id }} .tba__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--tba-taupe);
+    border-radius: 50%;
+    background: var(--tba-surface);
+    color: var(--tba-ink);
+    cursor: pointer;
+    transition: background-color 200ms var(--tba-ease), opacity 200ms var(--tba-ease);
+  }
+  .tba--{{ section.id }} .tba__arrow svg { display: block; width: 18px; height: 18px; }
+  .tba--{{ section.id }} .tba__arrow:hover:not(:disabled) { background: var(--tba-sand); }
+  .tba--{{ section.id }} .tba__arrow:disabled { opacity: 0.3; cursor: default; }
+  .tba--{{ section.id }} .tba__arrow:focus-visible { outline: 2px solid var(--tba-ink); outline-offset: 3px; }
+  .tba--{{ section.id }} .tba__count {
+    min-width: 56px;
+    font-size: 11.52px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--tba-ink-78);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tba--{{ section.id }} .tba__track { scroll-behavior: auto; }
+    .tba--{{ section.id }} .tba__arrow { transition: none; }
+  }
+
   /* ---- motion: transform/opacity only, JS-gated so no-JS renders the final state ---- */
   @media (prefers-reduced-motion: no-preference) {
     .tba--{{ section.id }}.tba--anim .tba__reveal {
@@ -295,8 +308,7 @@
     .tba--{{ section.id }}.tba--anim.in .tba__reveal { opacity: 1; transform: none; }
   }
 </style>
-
-<section class="tba tba--{{ section.id }}" data-tba-root data-tba-ready="{{ tba_ready }}">
+<section class="tba tba--{{ section.id }}" data-tba-root data-tba-ready="{{ tba_valid }}">
   <p class="tba__band tba__reveal" style="--i: 0">
     {%- for part in tba_band -%}
       {%- unless forloop.first -%}<span class="tba__sep" aria-hidden="true"> · </span>{%- endunless -%}
@@ -309,59 +321,135 @@
       <h2 class="tba__heading tba__reveal" style="--i: 1">{{ tba_h }}</h2>
     {%- endif -%}
 
-    <div class="tba__pair">
-      {%- for side in tba_pair -%}
-        {%- liquid
-          if side == 'before'
-            assign tba_img = tba_b
-            assign tba_chip = section.settings.before_label
-            assign tba_alt = section.settings.before_alt
-            assign tba_idx = 3
-          else
-            assign tba_img = tba_a
-            assign tba_chip = section.settings.after_label
-            assign tba_alt = section.settings.after_alt
-            assign tba_idx = 4
-          endif
-        -%}
-        <figure class="tba__photo tba__reveal" style="--i: {{ tba_idx }}">
-          {%- if tba_img != blank -%}
-            {{ tba_img | image_url: width: 800 | image_tag: width: 300, height: 400, class: 'tba__img', loading: 'lazy', sizes: '(min-width: 750px) 300px, calc(50vw - 20px)', widths: '240, 300, 450, 600, 800', alt: tba_alt }}
-          {%- else -%}
-            <div class="tba__ph">Add {{ side }} photo</div>
+    <div class="tba__carousel tba__reveal" style="--i: 2">
+      <div class="tba__track" data-tba-track tabindex="0" role="region" aria-label="Customer before and after photos">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign tba_b = block.settings.before_image
+            assign tba_a = block.settings.after_image
+            assign tba_ok = false
+            if tba_b != blank and tba_a != blank
+              assign tba_ok = true
+            endif
+
+            # ---- record line: array of the clauses that are true, joined at the end ----
+            assign tba_db = block.settings.date_before | strip | escape
+            assign tba_da = block.settings.date_after | strip | escape
+            assign tba_clauses = '' | split: '~|~'
+            if tba_db != blank and tba_da != blank
+              assign tba_c = 'One customer’s own photos, taken ' | append: tba_db | append: ' and ' | append: tba_da | append: '.'
+            elsif tba_db != blank
+              assign tba_c = 'One customer’s own photos, the before photo taken ' | append: tba_db | append: '.'
+            elsif tba_da != blank
+              assign tba_c = 'One customer’s own photos, the after photo taken ' | append: tba_da | append: '.'
+            else
+              assign tba_c = 'One customer’s own photos.'
+            endif
+            assign tba_one = tba_c | split: '~|~'
+            assign tba_clauses = tba_clauses | concat: tba_one
+            if block.settings.unretouched_confirmed
+              assign tba_one = 'Unretouched.' | split: '~|~'
+              assign tba_clauses = tba_clauses | concat: tba_one
+            endif
+            # honesty / variance disclaimer: hardcoded, always present
+            assign tba_one = 'Skin differs from person to person, and so will the result.' | split: '~|~'
+            assign tba_clauses = tba_clauses | concat: tba_one
+            assign tba_conn = block.settings.product_connection | strip | escape
+            if tba_conn != blank
+              assign tba_last = tba_conn | slice: -1
+              unless tba_last == '.'
+                assign tba_conn = tba_conn | append: '.'
+              endunless
+              assign tba_one = tba_conn | split: '~|~'
+              assign tba_clauses = tba_clauses | concat: tba_one
+            endif
+            assign tba_record = tba_clauses | join: ' '
+
+            # ---- quote + attribution (the whole block is skipped while the quote is blank) ----
+            assign tba_quote = block.settings.quote | strip | escape
+            assign tba_name = block.settings.first_name | strip | escape
+            assign tba_attr = ''
+            if tba_name != blank
+              assign tba_attr = tba_name
+              assign tba_init = block.settings.last_initial | strip | slice: 0, 1 | upcase | escape
+              if tba_init != blank
+                assign tba_attr = tba_attr | append: ' ' | append: tba_init | append: '.'
+              endif
+              assign tba_qd = block.settings.quote_date | strip | escape
+              if tba_qd != blank
+                assign tba_attr = tba_attr | append: ', ' | append: tba_qd
+              endif
+            endif
+            assign tba_rating = block.settings.rating | default: 0
+          -%}
+          {%- if tba_ok or request.design_mode -%}
+            <div class="tba__card" data-tba-card {{ block.shopify_attributes }}>
+              <div class="tba__pair">
+                {%- for side in tba_pair -%}
+                  {%- liquid
+                    if side == 'before'
+                      assign tba_img = tba_b
+                      assign tba_chip = block.settings.before_label
+                      assign tba_alt = block.settings.before_alt
+                    else
+                      assign tba_img = tba_a
+                      assign tba_chip = block.settings.after_label
+                      assign tba_alt = block.settings.after_alt
+                    endif
+                  -%}
+                  <figure class="tba__photo">
+                    {%- if tba_img != blank -%}
+                      {{ tba_img | image_url: width: 800 | image_tag: width: 300, height: 400, class: 'tba__img', loading: 'lazy', sizes: '(min-width: 750px) 300px, calc(50vw - 20px)', widths: '240, 300, 450, 600, 800', alt: tba_alt }}
+                    {%- else -%}
+                      <div class="tba__ph">Add {{ side }} photo</div>
+                    {%- endif -%}
+                    {%- if tba_chip != blank -%}<figcaption class="tba__chip">{{ tba_chip | escape }}</figcaption>{%- endif -%}
+                  </figure>
+                {%- endfor -%}
+              </div>
+
+              <p class="tba__record">{{ tba_record }}</p>
+
+              {%- if tba_quote != blank -%}
+                <figure class="tba__quote">
+                  <blockquote>
+                    <p class="tba__quote-text">&ldquo;{{ tba_quote }}&rdquo;</p>
+                  </blockquote>
+                  {%- if tba_attr != blank -%}
+                    <figcaption>
+                      <p class="tba__attr">&mdash; {{ tba_attr }}</p>
+                      {%- if tba_rating > 0 -%}
+                        <div class="tba__stars">
+                          {%- for n in (1..5) -%}
+                            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"{% if n > tba_rating %} class="is-off"{% endif %}><path d="{{ tba_star_d }}"/></svg>
+                          {%- endfor -%}
+                          <span class="tba__sr">Rated {{ tba_rating }} out of 5 by {{ tba_name }}</span>
+                        </div>
+                      {%- endif -%}
+                    </figcaption>
+                  {%- endif -%}
+                </figure>
+              {%- elsif request.design_mode -%}
+                <div class="tba__quote"><p class="tba__editor-note">[Customer quote goes here] (hidden on the live page until filled in)</p></div>
+              {%- endif -%}
+            </div>
           {%- endif -%}
-          {%- if tba_chip != blank -%}<figcaption class="tba__chip">{{ tba_chip | escape }}</figcaption>{%- endif -%}
-        </figure>
-      {%- endfor -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="tba__nav" data-tba-nav hidden>
+        <button type="button" class="tba__arrow" data-tba-prev aria-label="Previous photos">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="tba__count" data-tba-count aria-live="off"></span>
+        <button type="button" class="tba__arrow" data-tba-next aria-label="Next photos">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
     </div>
 
-    <p class="tba__record tba__reveal" style="--i: 5">{{ tba_record }}</p>
-
-    {%- if tba_quote != blank -%}
-      <figure class="tba__quote">
-        <blockquote class="tba__reveal" style="--i: 6">
-          <p class="tba__quote-text">&ldquo;{{ tba_quote }}&rdquo;</p>
-        </blockquote>
-        {%- if tba_attr != blank -%}
-          <figcaption class="tba__reveal" style="--i: 7">
-            <p class="tba__attr">&mdash; {{ tba_attr }}</p>
-            {%- if tba_rating > 0 -%}
-              <div class="tba__stars">
-                {%- for n in (1..5) -%}
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"{% if n > tba_rating %} class="is-off"{% endif %}><path d="{{ tba_star_d }}"/></svg>
-                {%- endfor -%}
-                <span class="tba__sr">Rated {{ tba_rating }} out of 5 by {{ tba_name }}</span>
-              </div>
-            {%- endif -%}
-          </figcaption>
-        {%- endif -%}
-      </figure>
-    {%- elsif request.design_mode -%}
-      <div class="tba__quote"><p class="tba__editor-note">[Customer quote goes here] (hidden on the live page until filled in)</p></div>
-    {%- endif -%}
-
     {%- if section.settings.cta_label != blank -%}
-      <div class="tba__cta-wrap tba__reveal" style="--i: 8">
+      <div class="tba__cta-wrap tba__reveal" style="--i: 3">
         {%- if section.settings.cta_link != blank -%}
           <a class="tba__cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label | escape }}</a>
         {%- else -%}
@@ -389,6 +477,39 @@
       });
     }
 
+    // manual-scroll carousel: arrows + "n / N" count only react to the user, nothing auto-advances
+    var track = root.querySelector('[data-tba-track]');
+    var nav = root.querySelector('[data-tba-nav]');
+    var prev = root.querySelector('[data-tba-prev]');
+    var next = root.querySelector('[data-tba-next]');
+    var count = root.querySelector('[data-tba-count]');
+    if (track && nav && prev && next && count) {
+      var cards = track.querySelectorAll('[data-tba-card]');
+      if (cards.length > 1) {
+        nav.hidden = false;
+        var step = function () {
+          var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+          return cards[0].offsetWidth + gap;
+        };
+        var update = function () {
+          var max = track.scrollWidth - track.clientWidth - 1;
+          var i = track.scrollLeft >= max ? cards.length - 1 : Math.round(track.scrollLeft / step());
+          prev.disabled = track.scrollLeft <= 1;
+          next.disabled = track.scrollLeft >= max;
+          count.textContent = (i + 1) + ' / ' + cards.length;
+        };
+        var go = function (d) {
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          track.scrollBy({ left: d * step(), behavior: reduce ? 'auto' : 'smooth' });
+        };
+        prev.addEventListener('click', function () { go(-1); });
+        next.addEventListener('click', function () { go(1); });
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+      }
+    }
+
     // one trigger for the whole section, at 'top 88%'; children stagger via --i in CSS
     root.classList.add('tba--anim');
     if (!('IntersectionObserver' in window)) { root.classList.add('in'); return; }
@@ -405,6 +526,7 @@
 {% schema %}
 {
   "name": "Taurra Before After",
+  "max_blocks": 10,
   "settings": [
     { "type": "header", "content": "Band" },
     { "type": "text", "id": "band_text", "label": "Band text", "default": "30-DAY MONEY-BACK GUARANTEE · FREE SHIPPING ON EVERY ORDER", "info": "Separate the two statements with a · so it breaks onto two lines on mobile. Only state offers that are true." },
@@ -412,29 +534,6 @@
     { "type": "header", "content": "Heading" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Feel the difference for yourself." },
     { "type": "text", "id": "highlight", "label": "Underlined word", "default": "Feel", "info": "Must appear exactly in the heading. If it does not, no underline is drawn." },
-
-    { "type": "header", "content": "Photos" },
-    { "type": "paragraph", "content": "Section stays hidden on the live store until both photos are added." },
-    { "type": "image_picker", "id": "before_image", "label": "Before photo", "info": "Texture and surface buildup only, never a skin-condition claim. Same light, distance and angle as the after photo. Portrait 4:5, about 1500px wide." },
-    { "type": "image_picker", "id": "after_image", "label": "After photo", "info": "Same crop as the before photo. Portrait 4:5, about 1500px wide." },
-    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before", "info": "Keep it generic. No day counts: documented dates go in the record line below." },
-    { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
-    { "type": "text", "id": "before_alt", "label": "Before photo alt text", "info": "Describe what is visible, e.g. \"[Name]'s forearm before using The Polish.\" Do not describe a skin condition: texture and buildup only." },
-    { "type": "text", "id": "after_alt", "label": "After photo alt text", "info": "Describe what is visible, e.g. \"The same forearm after using The Polish.\" Texture and buildup only." },
-
-    { "type": "header", "content": "Record line" },
-    { "type": "text", "id": "date_before", "label": "Date of the before photo", "info": "Only if documented, e.g. 12 September. Leave blank otherwise; never estimate." },
-    { "type": "text", "id": "date_after", "label": "Date of the after photo", "info": "Only if documented, e.g. 10 October 2026. Leave blank otherwise; never estimate." },
-    { "type": "checkbox", "id": "unretouched_confirmed", "label": "Photos confirmed unretouched", "default": false, "info": "Tick only once the customer or photographer has confirmed it." },
-    { "type": "text", "id": "product_connection", "label": "Connection disclosure", "info": "If the customer received the product free or is a friend or relative, say so here. It is added as its own sentence." },
-
-    { "type": "header", "content": "Quote" },
-    { "type": "paragraph", "content": "Hidden on the live store while blank." },
-    { "type": "textarea", "id": "quote", "label": "Customer quote", "info": "The customer's own words about feel or texture, about 25 words. No quotation marks, they are added. Do not invent or edit." },
-    { "type": "text", "id": "first_name", "label": "First name", "info": "Attribution is skipped while blank. No age, city or 'verified' wording." },
-    { "type": "text", "id": "last_initial", "label": "Last initial (optional)" },
-    { "type": "text", "id": "quote_date", "label": "Month and year (optional)", "info": "e.g. October 2026. Only if documented." },
-    { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 1, "default": 0, "info": "0 hides the stars. Only set it if this customer personally gave that rating." },
 
     { "type": "header", "content": "Button" },
     { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop The Polish" },
@@ -446,8 +545,38 @@
     { "type": "range", "id": "padding_top_mobile", "label": "Padding top, mobile", "min": 0, "max": 120, "step": 3, "unit": "px", "default": 48 },
     { "type": "range", "id": "padding_bottom_mobile", "label": "Padding bottom, mobile", "min": 0, "max": 120, "step": 3, "unit": "px", "default": 48 }
   ],
+  "blocks": [
+    {
+      "type": "pair",
+      "name": "Before / after pair",
+      "settings": [
+        { "type": "paragraph", "content": "A pair with a missing photo is skipped on the live store. The whole section hides only when no pair has both photos." },
+        { "type": "header", "content": "Photos" },
+        { "type": "image_picker", "id": "before_image", "label": "Before photo", "info": "Texture and surface buildup only, never a skin-condition claim. Same light, distance and angle as the after photo. Portrait 4:5, about 1500px wide." },
+        { "type": "image_picker", "id": "after_image", "label": "After photo", "info": "Same crop as the before photo. Portrait 4:5, about 1500px wide." },
+        { "type": "text", "id": "before_label", "label": "Before label", "default": "Before", "info": "Keep it generic. No day counts: documented dates go in the record line below." },
+        { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
+        { "type": "text", "id": "before_alt", "label": "Before photo alt text", "info": "Describe what is visible, e.g. \"[Name]'s forearm before using The Polish.\" Do not describe a skin condition: texture and buildup only." },
+        { "type": "text", "id": "after_alt", "label": "After photo alt text", "info": "Describe what is visible, e.g. \"The same forearm after using The Polish.\" Texture and buildup only." },
+
+        { "type": "header", "content": "Record line" },
+        { "type": "text", "id": "date_before", "label": "Date of the before photo", "info": "Only if documented, e.g. 12 September. Leave blank otherwise; never estimate." },
+        { "type": "text", "id": "date_after", "label": "Date of the after photo", "info": "Only if documented, e.g. 10 October 2026. Leave blank otherwise; never estimate." },
+        { "type": "checkbox", "id": "unretouched_confirmed", "label": "Photos confirmed unretouched", "default": false, "info": "Tick only once the customer or photographer has confirmed it." },
+        { "type": "text", "id": "product_connection", "label": "Connection disclosure", "info": "If the customer received the product free or is a friend or relative, say so here. It is added as its own sentence." },
+
+        { "type": "header", "content": "Quote" },
+        { "type": "paragraph", "content": "Hidden on the live store while blank." },
+        { "type": "textarea", "id": "quote", "label": "Customer quote", "info": "The customer's own words about feel or texture, about 25 words. No quotation marks, they are added. Do not invent or edit." },
+        { "type": "text", "id": "first_name", "label": "First name", "info": "Attribution is skipped while blank. No age, city or 'verified' wording." },
+        { "type": "text", "id": "last_initial", "label": "Last initial (optional)" },
+        { "type": "text", "id": "quote_date", "label": "Month and year (optional)", "info": "e.g. October 2026. Only if documented." },
+        { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 1, "default": 0, "info": "0 hides the stars. Only set it if this customer personally gave that rating." }
+      ]
+    }
+  ],
   "presets": [
-    { "name": "Taurra Before After" }
+    { "name": "Taurra Before After", "blocks": [ { "type": "pair" } ] }
   ],
   "disabled_on": { "groups": ["header", "footer"] }
 }
