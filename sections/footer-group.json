@@ -20,69 +20,10 @@
     },
     "footer": {
       "type": "footer",
-      "blocks": {
-        "footer_brand": {
-          "type": "text",
-          "settings": {
-            "heading": "Taurra",
-            "block_headings_font_size": 1,
-            "subtext": "<p>No-drill bathroom storage that holds 40 lbs and leaves zero trace. Built for renters, by engineers.<\/p>",
-            "width_desktop": 3,
-            "width_mobile": "2"
-          }
-        },
-        "footer_shop": {
-          "type": "link_list",
-          "settings": {
-            "heading": "Shop",
-            "block_headings_font_size": 1,
-            "menu": "main-menu",
-            "font_size": 14,
-            "menu_items_font": "body",
-            "width_desktop": 3,
-            "width_mobile": "2"
-          }
-        },
-        "footer_help": {
-          "type": "link_list",
-          "settings": {
-            "heading": "Help",
-            "block_headings_font_size": 1,
-            "menu": "footer",
-            "font_size": 14,
-            "menu_items_font": "body",
-            "width_desktop": 3,
-            "width_mobile": "2"
-          }
-        },
-        "footer_email": {
-          "type": "email_signup",
-          "settings": {
-            "heading": "Join the list",
-            "block_headings_font_size": 1,
-            "subtext": "<p>Get exclusive offers and updates. No spam.<\/p>",
-            "button_type": "solid",
-            "button_label": "Sign up",
-            "button_style_secondary": false,
-            "width_desktop": 3,
-            "width_mobile": "2"
-          }
-        }
-      },
-      "block_order": [
-        "footer_brand",
-        "footer_shop",
-        "footer_help",
-        "footer_email"
-      ],
+      "blocks": {},
+      "block_order": [],
       "settings": {
-        "color_scheme": "custom",
-        "custom_colors_background": "#26241F",
-        "custom_gradient_background": "",
-        "custom_colors_text": "#FAF7F2",
-        "custom_colors_solid_button_background": "#B98B6F",
-        "custom_colors_solid_button_text": "#FAF7F2",
-        "custom_colors_outline_button": "#B98B6F",
+        "color_scheme": "background-1",
         "enable_follow_on_shop": false,
         "show_social": true,
         "enable_country_selector": false,
@@ -92,8 +33,8 @@
         "show_policy": false,
         "branding_text": "",
         "margin_top": 0,
-        "padding_top": 48,
-        "padding_bottom": 24
+        "padding_top": 0,
+        "padding_bottom": 0
       }
     }
   },
