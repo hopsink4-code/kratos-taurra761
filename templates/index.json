@@ -90,7 +90,7 @@
         "heading_accent": "In three colors.",
         "price": "$24.99",
         "price_note": "Free shipping",
-        "cta_label": "Shop The Polish — $24.99",
+        "cta_label": "Shop The Polish \u2014 $24.99",
         "cta_link": "/products/silicone-body-scrubber-taurra",
         "section_bg": "#FAF7F2",
         "padding_top": 48,
@@ -129,7 +129,7 @@
         "badge_text": "VERIFIED REVIEWS",
         "heading_main": "What customers say.",
         "heading_accent": "Real showers. Real reviews.",
-        "reviews_label": "See all reviews →",
+        "reviews_label": "See all reviews \u2192",
         "reviews_link": "/products/silicone-body-scrubber-taurra",
         "stars_color": "#E5A84B",
         "section_bg": "#FFFFFF",
@@ -174,7 +174,7 @@
         "badge_text": "THE RITUAL",
         "heading_main": "Three steps.",
         "heading_accent": "Every shower.",
-        "cta_label": "See how it works →",
+        "cta_label": "See how it works \u2192",
         "cta_link": "/products/silicone-body-scrubber-taurra",
         "section_bg": "#F5EEE3",
         "padding_top": 36,
@@ -194,13 +194,13 @@
         "fp_text": {
           "type": "text",
           "settings": {
-            "text": "<p>A soft silicone body scrubber that lifts away dry skin and never collects bacteria. Gentle exfoliation, built-in hanging hook, and it rinses clean in seconds — everything a loofah isn't.</p>"
+            "text": "<p>A soft silicone body scrubber that lifts away dry skin and never collects bacteria. Gentle exfoliation, built-in hanging hook, and it rinses clean in seconds \u2014 everything a loofah isn't.</p>"
           }
         },
         "fp_btn": {
           "type": "button",
           "settings": {
-            "button_label": "Shop The Polish — $24.99",
+            "button_label": "Shop The Polish \u2014 $24.99",
             "button_link": "/products/silicone-body-scrubber-taurra",
             "button_style_secondary": false
           }
@@ -257,7 +257,7 @@
           "settings": {
             "icon": "timer",
             "title": "RINSES CLEAN IN SECONDS",
-            "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean — hang it on the built-in hook and it dries itself.</p>"
+            "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean \u2014 hang it on the built-in hook and it dries itself.</p>"
           }
         },
         "hr_4": {
@@ -265,7 +265,7 @@
           "settings": {
             "icon": "soap",
             "title": "WORKS WITH ANY WASH",
-            "text": "<p>Body wash, bar soap, exfoliating scrubs — The Polish lathers with whatever's already in your shower.</p>"
+            "text": "<p>Body wash, bar soap, exfoliating scrubs \u2014 The Polish lathers with whatever's already in your shower.</p>"
           }
         },
         "hr_5": {
@@ -273,7 +273,7 @@
           "settings": {
             "icon": "all_inclusive",
             "title": "OUTLASTS EVERY LOOFAH",
-            "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years — one Polish replaces dozens of loofahs.</p>"
+            "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years \u2014 one Polish replaces dozens of loofahs.</p>"
           }
         }
       },
@@ -312,14 +312,14 @@
           "type": "collapsible-row-content",
           "settings": {
             "heading": "Does it collect bacteria like a loofah?",
-            "row_content": "<p>No. The Polish is made of silicone — a non-porous material that doesn't trap moisture, dead skin, or bacteria the way loofah fibers do. Rinse it, hang it, and it stays clean.</p>"
+            "row_content": "<p>No. The Polish is made of silicone \u2014 a non-porous material that doesn't trap moisture, dead skin, or bacteria the way loofah fibers do. Rinse it, hang it, and it stays clean.</p>"
           }
         },
         "faq_2": {
           "type": "collapsible-row-content",
           "settings": {
             "heading": "Is it gentle enough for sensitive skin?",
-            "row_content": "<p>Yes — the silicone bristles are soft-touch and flex with pressure. They lift dry skin without scratching, gentle enough for daily use.</p>"
+            "row_content": "<p>Yes \u2014 the silicone bristles are soft-touch and flex with pressure. They lift dry skin without scratching, gentle enough for daily use.</p>"
           }
         },
         "faq_3": {
@@ -340,7 +340,7 @@
           "type": "collapsible-row-content",
           "settings": {
             "heading": "How long does it last?",
-            "row_content": "<p>Years — silicone is incredibly durable. One Polish replaces dozens of disposable loofahs and plastic poufs.</p>"
+            "row_content": "<p>Years \u2014 silicone is incredibly durable. One Polish replaces dozens of disposable loofahs and plastic poufs.</p>"
           }
         },
         "faq_6": {
@@ -401,11 +401,11 @@
             "heading_size": "h0",
             "heading_suffix": "",
             "text": "",
-            "pro_badge": "NOW ON SALE",
-            "pro_rating": "4.8/5 — 12 reviews",
+            "pro_badge": "",
+            "pro_rating": "4.8/5 \u2014 12 reviews",
             "pro_checks": "Anti-mold by design|Gentle exfoliation|Rinses in seconds",
             "pro_guarantee": "30-Day Money-Back Guarantee",
-            "button_label_1": "Shop The Polish — $24.99",
+            "button_label_1": "Shop The Polish \u2014 $24.99",
             "button_link_1": "/products/silicone-body-scrubber-taurra",
             "button_style_secondary_1": false,
             "button_label_2": "",
@@ -530,7 +530,7 @@
       "settings": {
         "badge_days": "30 DAYS",
         "headline": "Cleaner Skin In 30 Days Or Your Money Back",
-        "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right — no questions asked.",
+        "body": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right \u2014 no questions asked.",
         "button_label": "SHOP NOW",
         "button_link": "/products/silicone-body-scrubber-taurra",
         "card_bg": "#FBF1EA",
