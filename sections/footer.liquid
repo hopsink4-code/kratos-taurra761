@@ -20,7 +20,7 @@
     background: var(--tft-sand);
     color: var(--tft-ink);
     border-top: 1px solid var(--tft-hair);
-    padding: 72px 0 36px;
+    padding: 72px 0 0;
     font-family: var(--tft-body);
     font-size: 16px;
     line-height: 1.65;
@@ -77,8 +77,9 @@
   /* tagline + social (left zone) */
   .tft__brand { margin-top: 48px; }
   /* closing wordmark band */
-  .tft__close { margin-top: 72px; padding: 36px 0 24px; display: flex; justify-content: center; }
-  .tft__wm { display: block; width: 640px; max-width: 100%; background-color: var(--tft-ink); }
+  .tft__close { margin-top: 72px; padding: 48px 0 40px; background-color: var(--tft-ink); color: var(--tft-sand); }
+  .tft__closein { display: flex; flex-direction: column; align-items: center; }
+  .tft__wm { display: block; width: 640px; max-width: 100%; background-color: var(--tft-sand); }
   .tft__brand p { margin-top: 18px; max-width: 300px; color: var(--tft-ink78); }
   .tft__brand .tft__addr { margin-top: 9px; font-size: 13px; }
   .tft__follow { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -113,17 +114,20 @@
   .tft__promise li + li { border-left: 1px solid var(--tft-hair); }
 
   /* legal line */
-  .tft__legal { margin-top: 36px; display: flex; align-items: center; gap: 24px; font-size: 13px; line-height: 1.5; color: var(--tft-ink78); }
-  .tft__legal a { color: var(--tft-ink); }
-  .tft__pol { display: flex; flex-wrap: wrap; gap: 6px 24px; }
+  .tft__legal { margin-top: 36px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--tft-sand); }
+  .tft__legal a { color: var(--tft-sand); }
+  .tft__pol { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; }
   .tft__pol a { display: inline-flex; align-items: center; min-height: 44px; }
-  .tft__lang { margin-left: auto; position: relative; }
+  .tft__lang { position: relative; }
   .tft__lang .localization-form__select,
   .tft__lang .disclosure__button {
     display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 15px;
-    border: 1px solid var(--tft-taupe); border-radius: 10px; background: transparent; color: var(--tft-ink);
-    font: 400 13px/1 var(--tft-body); cursor: pointer; text-decoration: none;
+    border: 1px solid var(--tft-taupe); border-radius: 10px; background: transparent; color: var(--tft-sand);
+    font: 700 13px/1 var(--tft-body); cursor: pointer; text-decoration: none;
   }
+  /* open dropdown stays light-on-dark-band readable */
+  .tft__lang .disclosure__list-wrapper { background: var(--tft-sand); color: var(--tft-ink); }
+  .tft__lang .disclosure__link { color: var(--tft-ink); }
   .tft__lang .caption-large { font-size: 13px; }
   .tft__lang .disclosure__list-wrapper { bottom: 100%; top: auto; }
   .tft__lang .disclosure__link, .tft__lang .localization-selector { min-height: 44px; display: flex; align-items: center; }
@@ -146,12 +150,12 @@
   }
 
   @media screen and (max-width: 749px) {
-    .tft { padding: 48px 0 30px; }
+    .tft { padding: 48px 0 0; }
     .tft__wrap { padding: 0 24px; }
     .tft__disp { font-size: 32px; }
     .tft__brand { margin-top: 36px; }
     .tft__wm { width: 320px; }
-    .tft__close { margin-top: 48px; padding: 24px 0 12px; }
+    .tft__close { margin-top: 48px; padding: 36px 0 30px; }
     .tft__nlh { font-size: 40px; }
     .tft__top { row-gap: 36px; }
     .tft__cols { grid-template-columns: 1fr; row-gap: 36px; }
@@ -161,8 +165,8 @@
     .tft__grp li a { display: flex; align-items: center; min-height: 44px; }
     .tft__promise { margin-top: 48px; }
     .tft__promise li { font-size: 18px; padding: 18px 12px; min-height: 84px; }
-    .tft__legal { flex-direction: column; align-items: flex-start; gap: 6px; padding-right: 72px; }
-    .tft__lang { margin-left: 0; margin-top: 6px; }
+    .tft__legal { gap: 6px; }
+    .tft__lang { margin-top: 6px; }
   }
 
   @media screen and (max-width: 359px) {
@@ -291,6 +295,22 @@
       <li>We reply within 1 business day</li>
     </ul>
 
+  </div>
+
+  <div class="tft__close">
+    <div class="tft__wrap tft__closein">
+      {%- if settings.logo != blank -%}
+        {%- assign wm_url = settings.logo | image_url: width: 1200 -%}
+        <span
+          class="tft__wm"
+          role="img"
+          aria-label="{{ shop.name | escape }}"
+          style="aspect-ratio: {{ settings.logo.aspect_ratio }}; -webkit-mask: url('{{ wm_url }}') center / contain no-repeat; mask: url('{{ wm_url }}') center / contain no-repeat;"
+        ></span>
+      {%- else -%}
+        <span class="tft__disp">{{ shop.name }}</span>
+      {%- endif -%}
+
     <div class="tft__legal">
       <p>&copy; {{ 'now' | date: '%Y' }} Taurra</p>
       <ul class="tft__pol">
@@ -373,19 +393,6 @@
         {%- endif -%}
       </div>
     </div>
-
-    <div class="tft__close">
-      {%- if settings.logo != blank -%}
-        {%- assign wm_url = settings.logo | image_url: width: 1200 -%}
-        <span
-          class="tft__wm"
-          role="img"
-          aria-label="{{ shop.name | escape }}"
-          style="aspect-ratio: {{ settings.logo.aspect_ratio }}; -webkit-mask: url('{{ wm_url }}') center / contain no-repeat; mask: url('{{ wm_url }}') center / contain no-repeat;"
-        ></span>
-      {%- else -%}
-        <span class="tft__disp">{{ shop.name }}</span>
-      {%- endif -%}
     </div>
   </div>
 </footer>
