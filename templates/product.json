@@ -1419,17 +1419,81 @@
     },
     "taurra_before_after": {
       "type": "taurra-before-after",
-      "settings": {
-        "before_image": "shopify://shop_images/taurra-tba-before.jpg",
-        "after_image": "shopify://shop_images/taurra-tba-after.jpg",
-        "before_label": "Before",
-        "after_label": "After",
-        "before_alt": "A customer's skin before using The Polish.",
-        "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
-        "unretouched_confirmed": false,
-        "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined",
-        "rating": 0
-      }
+      "settings": {},
+      "blocks": {
+        "pair_1": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/taurra-tba-before.jpg",
+            "after_image": "shopify://shop_images/taurra-tba-after.jpg",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_alt": "A customer's skin before using The Polish.",
+            "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
+            "unretouched_confirmed": false,
+            "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined"
+          }
+        },
+        "pair_2": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/taurra-tba-woman_5-before.jpg",
+            "after_image": "shopify://shop_images/taurra-tba-woman_5-after.jpg",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_alt": "A customer's skin before using The Polish.",
+            "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
+            "unretouched_confirmed": false,
+            "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined"
+          }
+        },
+        "pair_3": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/taurra-tba-woman_6-before.jpg",
+            "after_image": "shopify://shop_images/taurra-tba-woman_6-after.jpg",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_alt": "A customer's skin before using The Polish.",
+            "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
+            "unretouched_confirmed": false,
+            "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined"
+          }
+        },
+        "pair_4": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/taurra-tba-woman_7-before.jpg",
+            "after_image": "shopify://shop_images/taurra-tba-woman_7-after.jpg",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_alt": "A customer's skin before using The Polish.",
+            "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
+            "unretouched_confirmed": false,
+            "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined"
+          }
+        },
+        "pair_5": {
+          "type": "pair",
+          "settings": {
+            "before_image": "shopify://shop_images/taurra-tba-woman_beach-before.jpg",
+            "after_image": "shopify://shop_images/taurra-tba-woman_beach-after.jpg",
+            "before_label": "Before",
+            "after_label": "After",
+            "before_alt": "A customer's skin before using The Polish.",
+            "after_alt": "The same customer's skin after using The Polish, visibly smoother.",
+            "unretouched_confirmed": false,
+            "product_connection": "The Polish is a silicone body and face scrubber: gentle daily exfoliation lifts dry, flaky skin and surface buildup, leaving skin feeling smoother and more refined"
+          }
+        }
+      },
+      "block_order": [
+        "pair_1",
+        "pair_2",
+        "pair_3",
+        "pair_4",
+        "pair_5"
+      ]
     }
   },
   "order": [
