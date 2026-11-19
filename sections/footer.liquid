@@ -59,7 +59,7 @@
     width: 100%; height: 60px; background: transparent; border: 0; border-radius: 0;
     font: 400 16px/1 var(--tft-body); color: var(--tft-ink); padding: 0 24px; outline: none; box-shadow: none;
   }
-  .tft__input::placeholder { color: var(--tft-ink78); opacity: 1; }
+  .tft__input::placeholder { color: var(--tft-ink78); opacity: 1; font-weight: 700; }
   .tft__btn {
     flex: none; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 50%; background: var(--tft-rose);
     color: var(--tft-ink); cursor: pointer; display: flex; align-items: center; justify-content: center;
@@ -68,7 +68,7 @@
   .tft__btn svg { width: 20px; height: auto; }
   .tft__btn:hover { filter: brightness(1.05); }
   .tft__btn:active { transform: scale(0.97); }
-  .tft__consent { margin-top: 12px; font-size: 13px; line-height: 1.5; color: var(--tft-ink78); }
+  .tft__consent { margin-top: 12px; font-size: 13px; line-height: 1.5; font-weight: 700; color: var(--tft-ink78); }
   .tft__consent a { color: var(--tft-ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
   .tft__msg { margin-top: 12px; font-size: 13px; line-height: 1.5; display: flex; gap: 6px; align-items: center; }
   .tft__msg svg { width: 16px; height: 16px; flex: none; }
@@ -80,8 +80,8 @@
   .tft__close { margin-top: 72px; padding: 48px 0 40px; background-color: var(--tft-ink); color: var(--tft-sand); }
   .tft__closein { display: flex; flex-direction: column; align-items: center; }
   .tft__wm { display: block; width: 640px; max-width: 100%; background-color: var(--tft-sand); }
-  .tft__brand p { margin-top: 18px; max-width: 300px; color: var(--tft-ink78); }
-  .tft__brand .tft__addr { margin-top: 9px; font-size: 13px; }
+  .tft__brand p { margin-top: 18px; max-width: 300px; color: var(--tft-ink78); font-weight: 700; }
+  .tft__brand .tft__addr { margin-top: 9px; font-size: 13px; font-weight: 700; }
   .tft__follow { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px; }
   .tft__follow a { display: block; }
   .tft__ic {
@@ -95,12 +95,12 @@
   .tft__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
   .tft__grp + .tft__grp { margin-top: 36px; }
   .tft__label {
-    font: 500 0.72rem/1.2 var(--tft-body); letter-spacing: 0.1em; text-transform: uppercase;
+    font: 700 0.72rem/1.2 var(--tft-body); letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--tft-ink78); padding-bottom: 12px; border-bottom: 1px solid var(--tft-hair);
   }
   .tft__grp li { margin-top: 12px; }
   .tft__grp li:first-of-type { margin-top: 18px; }
-  .tft__grp li a { display: inline-block; line-height: 24px; }
+  .tft__grp li a { display: inline-block; line-height: 24px; font-weight: 700; }
 
   /* promise row */
   .tft__promise {
@@ -108,7 +108,7 @@
     display: grid; grid-template-columns: repeat(4, 1fr);
   }
   .tft__promise li {
-    padding: 24px 18px; text-align: center; font-family: var(--tft-display); font-size: 20px; line-height: 1.25;
+    padding: 24px 18px; text-align: center; font-family: var(--tft-display); font-weight: 400; font-size: 20px; line-height: 1.25;
     text-wrap: balance; display: flex; align-items: center; justify-content: center;
   }
   .tft__promise li + li { border-left: 1px solid var(--tft-hair); }
