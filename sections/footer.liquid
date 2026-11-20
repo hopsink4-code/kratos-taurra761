@@ -42,10 +42,13 @@
   .tft__lnk:hover { background-size: 100% 1.5px; }
 
   /* two-zone area */
-  .tft__top { display: grid; grid-template-columns: 2fr 3fr; column-gap: 72px; align-items: start; }
+  .tft__top { display: grid; grid-template-columns: 2.1fr 1fr; column-gap: 72px; align-items: start; }
   .tft__disp { font-family: var(--tft-display); font-weight: 400; font-size: 36px; line-height: 1.1; letter-spacing: -0.015em; }
 
   /* newsletter (left zone) */
+  .tft__left { position: relative; }
+  .tft__left::after { content: ''; position: absolute; right: -36px; top: 4px; bottom: 4px; width: 1px; background: var(--tft-hair); }
+  .tft__eyebrow { margin: 0 0 18px; font: 700 11px/1.2 var(--tft-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tft-rose); }
   .tft__nl { max-width: 520px; }
   .tft__nlh { font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; }
   .tft__form {
@@ -75,7 +78,8 @@
   .tft__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   /* tagline + social (left zone) */
-  .tft__brand { margin-top: 48px; }
+  .tft__brand { margin-top: 48px; display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: end; }
+  .tft__brand .tft__follow { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   /* closing wordmark band */
   .tft__close { position: relative; overflow: hidden; margin-top: 72px; padding: 72px 0 36px; background-color: var(--tft-ink); color: var(--tft-sand); }
   .tft__closein { position: relative; z-index: 1; }
@@ -96,8 +100,7 @@
   .tft__follow a:hover .tft__ic { background: var(--tft-ink); color: var(--tft-sand); border-color: var(--tft-ink); }
 
   /* link columns (right zone) */
-  .tft__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; align-items: start; }
-  .tft__grp + .tft__grp { margin-top: 36px; }
+  .tft__cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; row-gap: 40px; align-items: start; }
   .tft__label {
     font: 700 0.72rem/1.2 var(--tft-body); letter-spacing: 0.1em; text-transform: uppercase;
     color: var(--tft-ink78); padding-bottom: 12px; border-bottom: 1px solid var(--tft-hair);
@@ -145,6 +148,7 @@
 
   @media screen and (max-width: 989px) {
     .tft__top { grid-template-columns: 1fr; row-gap: 48px; }
+    .tft__left::after { display: none; }
     .tft__nl { max-width: 560px; }
     .tft__wm { width: 480px; }
     .tft__wm--small { width: 220px; }
@@ -158,7 +162,8 @@
     .tft { padding: 48px 0 0; }
     .tft__wrap { padding: 0 24px; }
     .tft__disp { font-size: 32px; }
-    .tft__brand { margin-top: 36px; }
+    .tft__brand { margin-top: 36px; grid-template-columns: 1fr; }
+    .tft__brand .tft__follow { grid-column: 1; grid-row: auto; margin-top: 24px; }
     .tft__wm { width: 320px; }
     .tft__wm--small { width: 200px; }
     .tft__ctop { flex-direction: column; gap: 24px; }
@@ -168,7 +173,6 @@
     .tft__nlh { font-size: 40px; }
     .tft__top { row-gap: 36px; }
     .tft__cols { grid-template-columns: 1fr; row-gap: 36px; }
-    .tft__grp + .tft__grp { margin-top: 36px; }
     .tft__grp li { margin-top: 0; }
     .tft__grp li:first-of-type { margin-top: 6px; }
     .tft__grp li a { display: flex; align-items: center; min-height: 44px; }
@@ -202,6 +206,7 @@
     <div class="tft__top">
       <div class="tft__left">
         <section class="tft__nl" aria-label="Newsletter">
+          <p class="tft__eyebrow">Stay in the loop</p>
           <h2 class="tft__disp tft__nlh">Join the list</h2>
           {%- form 'customer', id: 'ContactFooter', class: 'tft__form' -%}
             <input type="hidden" name="contact[tags]" value="newsletter">
@@ -268,7 +273,6 @@
       </div>
 
       <div class="tft__cols">
-        <div class="tft__colwrap">
           <div class="tft__grp">
             <h3 class="tft__label">Shop</h3>
             <ul>
@@ -283,8 +287,6 @@
               <li><a class="tft__lnk" href="{{ routes.root_url }}pages/contact">Contact</a></li>
             </ul>
           </div>
-        </div>
-        <div class="tft__colwrap">
           <div class="tft__grp">
             <h3 class="tft__label">Help</h3>
             <ul>
@@ -293,7 +295,6 @@
               <li><a class="tft__lnk" href="{{ refund_url }}">Refund policy</a></li>
             </ul>
           </div>
-        </div>
       </div>
     </div>
 
