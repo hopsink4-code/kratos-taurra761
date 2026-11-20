@@ -1,30 +1,153 @@
 {%- comment -%}
-  Taurra Problem — emotional contrast band
-  Full-width onyx band with bone copy and clay stat chips: the moody
-  counterpoint between the Ritual and the Guarantee banner. All styles are
-  scoped to .tpr--{{ section.id }} so instances cannot clash.
+  Taurra Problem: loofah mechanism split (Desert Rose). Asymmetric head, cross-section band
+  with four offenders, and a tilted dark Polish card that breaks out of the band's bottom edge.
+  Inline bold/italic in settings use [b][/b] and [i][/i]. Styles scoped to .tpr--{{ section.id }}.
 {%- endcomment -%}
 
 {%- capture tpr_scope -%}.tpr--{{ section.id }}{%- endcapture -%}
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=DM+Serif+Display:ital@0;1&display=swap');
-
   {{ tpr_scope }} {
-    --tpr-clay: #b98b6f;
-    --tpr-onyx: #26241f;
-    --tpr-chip: #33302a;
-    --tpr-bone: #faf7f2;
-    background-color: var(--tpr-onyx);
-    color: var(--tpr-bone);
     display: block;
-    overflow: hidden;
-    overflow: clip;
+    overflow-x: clip;
+    background-color: var(--dr-surface, #FBF1E5);
+    color: var(--dr-ink, #1F1410);
+    font-family: Inter, sans-serif;
   }
-
   {{ tpr_scope }} .tpr__inner {
     padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
     padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  {{ tpr_scope }} .tpr__head-row {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 28px;
+    align-items: start;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  {{ tpr_scope }} .tpr__kicker-col { padding-top: 10px; }
+  {{ tpr_scope }} .tpr__kicker {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 2px solid var(--dr-rose, #D97B5A);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    color: var(--dr-taupe, #9E7B6E);
+    max-width: 150px;
+  }
+  {{ tpr_scope }} .tpr__heading {
+    margin: 0;
+    font-family: var(--dr-display, 'Libre Caslon Display', Georgia, serif);
+    font-weight: 400;
+    font-size: clamp(34px, 4.4vw, 52px);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    text-align: left;
+    color: var(--dr-ink, #1F1410);
+  }
+  {{ tpr_scope }} .tpr__text {
+    max-width: 480px;
+    margin: 14px 0 0;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: rgba(31, 20, 16, 0.72);
+  }
+  {{ tpr_scope }} .tpr__mech {
+    display: grid;
+    grid-template-columns: 0.82fr 1.18fr;
+    max-width: 1040px;
+    margin: 56px auto 0;
+    border: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4));
+    border-radius: 28px;
+    background-color: var(--dr-sand, #F5E6D8);
+  }
+  {{ tpr_scope }} .tpr__visual {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px 36px;
+    border-right: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4));
+  }
+  {{ tpr_scope }} .tpr__cutaway svg { display: block; width: 230px; height: 230px; }
+  {{ tpr_scope }} .tpr__caption {
+    max-width: 220px;
+    margin: 18px 0 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: center;
+    color: rgba(31, 20, 16, 0.6);
+  }
+  {{ tpr_scope }} .tpr__list { padding: 36px 36px 36px 40px; }
+  {{ tpr_scope }} .tpr__offender {
+    display: grid;
+    grid-template-columns: 54px 1fr;
+    gap: 16px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4));
+  }
+  {{ tpr_scope }} .tpr__offender:first-child { padding-top: 2px; }
+  {{ tpr_scope }} .tpr__offender:last-child { border-bottom: none; }
+  {{ tpr_scope }} .tpr__offender-icon svg { display: block; width: 54px; height: 54px; }
+  {{ tpr_scope }} .tpr__offender-name { margin: 0 0 4px; font-size: 14.5px; font-weight: 700; }
+  {{ tpr_scope }} .tpr__offender-note {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(31, 20, 16, 0.68);
+  }
+  {{ tpr_scope }} .tpr__offender-note b { color: var(--dr-ink, #1F1410); font-weight: 600; }
+
+  {%- comment -%} Intentional rule-break: the card overlaps the band's bottom edge and tilts {%- endcomment -%}
+  {{ tpr_scope }} .tpr__polish-break {
+    position: relative;
+    display: flex;
+    justify-content: flex-end;
+    max-width: 1040px;
+    margin: -34px auto 0;
+    padding: 0 36px;
+  }
+  {{ tpr_scope }} .tpr__polish-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 300px;
+    padding: 22px 26px 20px;
+    border-radius: 20px;
+    background-color: var(--dr-ink, #1F1410);
+    color: var(--dr-surface, #FBF1E5);
+    box-shadow: 0 18px 34px rgba(31, 20, 16, 0.22);
+    transform: rotate(-1.4deg);
+  }
+  {{ tpr_scope }} .tpr__polish-icon { flex: none; }
+  {{ tpr_scope }} .tpr__polish-icon svg { display: block; width: 58px; height: 58px; }
+  {{ tpr_scope }} .tpr__polish-name {
+    margin: 0 0 3px;
+    font-family: var(--dr-display, 'Libre Caslon Display', Georgia, serif);
+    font-size: 19px;
+    color: var(--dr-surface, #FBF1E5);
+  }
+  {{ tpr_scope }} .tpr__polish-copy {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.45;
+    color: rgba(251, 241, 229, 0.75);
+  }
+  {{ tpr_scope }} .tpr__polish-copy b { color: var(--dr-rose, #D97B5A); }
+  {{ tpr_scope }} .tpr__source {
+    max-width: 700px;
+    margin: 68px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4));
+    font-size: 11.5px;
+    line-height: 1.6;
+    text-align: center;
+    color: rgba(31, 20, 16, 0.5);
   }
 
   @media screen and (min-width: 750px) {
@@ -33,153 +156,83 @@
       padding-bottom: {{ section.settings.padding_bottom }}px;
     }
   }
-
-  {{ tpr_scope }} .tpr__head {
-    max-width: 700px;
-    margin: 0 auto;
-    text-align: center;
-  }
-  {{ tpr_scope }} .tpr__label {
-    display: inline-block;
-    margin: 0 0 15px;
-    padding: 6px 15px;
-    border: 1px solid rgba(185, 139, 111, 0.4);
-    border-radius: 999px;
-    background-color: rgba(185, 139, 111, 0.12);
-    color: var(--tpr-clay);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.16em;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-  {{ tpr_scope }} .tpr__heading {
-    margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-weight: 700;
-    font-size: clamp(30px, 3.4vw, 42px);
-    line-height: 1.12;
-    letter-spacing: -0.01em;
-    color: var(--tpr-bone);
-  }
-  {{ tpr_scope }} .tpr__text {
-    max-width: 640px;
-    margin: 15px auto 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 15.5px;
-    line-height: 1.65;
-    color: rgba(250, 247, 242, 0.75);
-  }
-
-  {{ tpr_scope }} .tpr__chips {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-    max-width: 940px;
-    margin: 30px auto 0;
-    padding: 0;
-    list-style: none;
-  }
-  {{ tpr_scope }} .tpr__chip {
-    display: flex;
-    align-items: baseline;
-    gap: 9px;
-    min-width: 0;
-    max-width: 100%;
-    margin: 0;
-    padding: 13px 21px;
-    background-color: var(--tpr-chip);
-    border-radius: 16px;
-  }
-  {{ tpr_scope }} .tpr__chip-value {
-    flex: none;
-    font-family: 'DM Serif Display', Georgia, serif;
-    font-weight: 400;
-    font-size: 24px;
-    line-height: 1;
-    color: var(--tpr-clay);
-  }
-  {{ tpr_scope }} .tpr__chip-text {
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    line-height: 1.45;
-    color: rgba(250, 247, 242, 0.72);
-  }
-
   @media screen and (max-width: 749px) {
-    {{ tpr_scope }} .tpr__heading {
-      font-size: clamp(27px, 7.2vw, 34px);
+    {{ tpr_scope }} .tpr__head-row { grid-template-columns: 1fr; gap: 14px; }
+    {{ tpr_scope }} .tpr__heading { font-size: clamp(27px, 7.4vw, 34px); }
+    {{ tpr_scope }} .tpr__mech { grid-template-columns: 1fr; margin-top: 36px; border-radius: 20px; }
+    {{ tpr_scope }} .tpr__visual {
+      padding: 30px 20px 26px;
+      border-right: none;
+      border-bottom: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4));
     }
-    {{ tpr_scope }} .tpr__text {
-      font-size: 14.5px;
-    }
-    {{ tpr_scope }} .tpr__chips {
-      gap: 9px;
-      margin-top: 24px;
-    }
-    {{ tpr_scope }} .tpr__chip {
-      padding: 12px 15px;
-      border-radius: 14px;
-    }
-    {{ tpr_scope }} .tpr__chip-value {
-      font-size: 21px;
-    }
-    {{ tpr_scope }} .tpr__chip-text {
-      font-size: 12.5px;
-    }
+    {{ tpr_scope }} .tpr__cutaway svg { width: 170px; height: 170px; }
+    {{ tpr_scope }} .tpr__list { padding: 24px 20px 28px; }
+    {{ tpr_scope }} .tpr__polish-break { margin-top: 20px; padding: 0; justify-content: center; }
+    {{ tpr_scope }} .tpr__polish-card { width: 100%; max-width: 340px; transform: none; }
   }
 </style>
 
 <div class="tpr tpr--{{ section.id }}">
   <div class="page-width tpr__inner">
-    <div class="tpr__head">
-      {%- if section.settings.label != blank -%}
-        <span class="tpr__label">{{ section.settings.label | escape }}</span>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2 class="tpr__heading">{{ section.settings.heading | escape }}</h2>
-      {%- endif -%}
-      {%- if section.settings.text != blank -%}
-        <p class="tpr__text">{{ section.settings.text | escape }}</p>
-      {%- endif -%}
+    <div class="tpr__head-row">
+      <div class="tpr__kicker-col">
+        {%- if section.settings.label != blank -%}<p class="tpr__kicker">{{ section.settings.label | escape }}</p>{%- endif -%}
+      </div>
+      <div>
+        {%- if section.settings.heading != blank -%}<h2 class="tpr__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.text != blank -%}<p class="tpr__text">{{ section.settings.text | escape | replace: '[i]', '<em>' | replace: '[/i]', '</em>' }}</p>{%- endif -%}
+      </div>
     </div>
 
-    {%- if section.settings.stat_1_value != blank or section.settings.stat_2_value != blank or section.settings.stat_3_value != blank -%}
-      <ul class="tpr__chips">
-        {%- if section.settings.stat_1_value != blank or section.settings.stat_1_text != blank -%}
-          <li class="tpr__chip">
-            {%- if section.settings.stat_1_value != blank -%}
-              <span class="tpr__chip-value">{{ section.settings.stat_1_value | escape }}</span>
-            {%- endif -%}
-            {%- if section.settings.stat_1_text != blank -%}
-              <span class="tpr__chip-text">{{ section.settings.stat_1_text | escape }}</span>
-            {%- endif -%}
-          </li>
-        {%- endif -%}
-        {%- if section.settings.stat_2_value != blank or section.settings.stat_2_text != blank -%}
-          <li class="tpr__chip">
-            {%- if section.settings.stat_2_value != blank -%}
-              <span class="tpr__chip-value">{{ section.settings.stat_2_value | escape }}</span>
-            {%- endif -%}
-            {%- if section.settings.stat_2_text != blank -%}
-              <span class="tpr__chip-text">{{ section.settings.stat_2_text | escape }}</span>
-            {%- endif -%}
-          </li>
-        {%- endif -%}
-        {%- if section.settings.stat_3_value != blank or section.settings.stat_3_text != blank -%}
-          <li class="tpr__chip">
-            {%- if section.settings.stat_3_value != blank -%}
-              <span class="tpr__chip-value">{{ section.settings.stat_3_value | escape }}</span>
-            {%- endif -%}
-            {%- if section.settings.stat_3_text != blank -%}
-              <span class="tpr__chip-text">{{ section.settings.stat_3_text | escape }}</span>
-            {%- endif -%}
-          </li>
-        {%- endif -%}
-      </ul>
+    <div class="tpr__mech">
+      <div class="tpr__visual">
+        <div class="tpr__cutaway">{% render 'taurra-animated-icon', name: 'fiber_cutaway' %}</div>
+        <p class="tpr__caption">{{ section.settings.cross_section_caption | escape }}</p>
+      </div>
+      <div class="tpr__list">
+        <div class="tpr__offender">
+          <div class="tpr__offender-icon">{% render 'taurra-animated-icon', name: 'loofah' %}</div>
+          <div>
+            <p class="tpr__offender-name">{{ section.settings.offender_1_name | escape }}</p>
+            <p class="tpr__offender-note">{{ section.settings.offender_1_note | escape | replace: '[b]', '<b>' | replace: '[/b]', '</b>' }}</p>
+          </div>
+        </div>
+        <div class="tpr__offender">
+          <div class="tpr__offender-icon">{% render 'taurra-animated-icon', name: 'mesh_pouf' %}</div>
+          <div>
+            <p class="tpr__offender-name">{{ section.settings.offender_2_name | escape }}</p>
+            <p class="tpr__offender-note">{{ section.settings.offender_2_note | escape | replace: '[b]', '<b>' | replace: '[/b]', '</b>' }}</p>
+          </div>
+        </div>
+        <div class="tpr__offender">
+          <div class="tpr__offender-icon">{% render 'taurra-animated-icon', name: 'washcloth' %}</div>
+          <div>
+            <p class="tpr__offender-name">{{ section.settings.offender_3_name | escape }}</p>
+            <p class="tpr__offender-note">{{ section.settings.offender_3_note | escape | replace: '[b]', '<b>' | replace: '[/b]', '</b>' }}</p>
+          </div>
+        </div>
+        <div class="tpr__offender">
+          <div class="tpr__offender-icon">{% render 'taurra-animated-icon', name: 'konjac' %}</div>
+          <div>
+            <p class="tpr__offender-name">{{ section.settings.offender_4_name | escape }}</p>
+            <p class="tpr__offender-note">{{ section.settings.offender_4_note | escape | replace: '[b]', '<b>' | replace: '[/b]', '</b>' }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tpr__polish-break">
+      <div class="tpr__polish-card">
+        <div class="tpr__polish-icon">{% render 'taurra-animated-icon', name: 'polish_pill' %}</div>
+        <div>
+          <p class="tpr__polish-name">{{ section.settings.polish_name | escape }}</p>
+          <p class="tpr__polish-copy">{{ section.settings.polish_copy | escape | replace: '[b]', '<b>' | replace: '[/b]', '</b>' }}</p>
+        </div>
+      </div>
+    </div>
+
+    {%- if section.settings.source_citation != blank -%}
+      <p class="tpr__source">{{ section.settings.source_citation | escape }}</p>
     {%- endif -%}
   </div>
 </div>
@@ -195,8 +248,8 @@
     {
       "type": "text",
       "id": "label",
-      "label": "Label",
-      "default": "THE PROBLEM"
+      "label": "Kicker label",
+      "default": "What's actually living in your bathroom"
     },
     {
       "type": "text",
@@ -208,47 +261,103 @@
       "type": "textarea",
       "id": "text",
       "label": "Text",
-      "default": "Loofahs trap moisture, dead skin, and bacteria in their fibers. In 24 hours a damp loofah can start growing mold. The Polish is non-porous silicone — nothing gets in, nothing grows. Rinse it, hang it, done."
+      "default": "A damp, fibrous surface is the easiest place for bacteria to set up shop. Dermatologists have cultured [i]E. coli[/i] and [i]Staph[/i] off loofahs straight out of the package. It isn't the material. It's the shape."
     },
     {
       "type": "header",
-      "content": "Stat chips"
+      "content": "Cross-section"
     },
     {
       "type": "text",
-      "id": "stat_1_value",
-      "label": "Stat 1 value",
-      "default": "72H"
+      "id": "cross_section_caption",
+      "label": "Cross-section caption",
+      "default": "A fiber network has nowhere for trapped moisture and skin cells to go. That trapped layer is where bacteria actually grow."
+    },
+    {
+      "type": "header",
+      "content": "Offender 1"
     },
     {
       "type": "text",
-      "id": "stat_1_text",
-      "label": "Stat 1 text",
-      "default": "first mold growth on a damp loofah"
+      "id": "offender_1_name",
+      "label": "Offender 1 name",
+      "default": "Natural loofah"
+    },
+    {
+      "type": "textarea",
+      "id": "offender_1_note",
+      "label": "Offender 1 note (wrap bold in [b][/b])",
+      "default": "The dried gourd fiber holds water [b]long after you rinse[/b]. A 1994 study found pathogenic bacteria growing in brand-new loofahs within hours of first contact with water."
+    },
+    {
+      "type": "header",
+      "content": "Offender 2"
     },
     {
       "type": "text",
-      "id": "stat_2_value",
-      "label": "Stat 2 value",
-      "default": "30X"
+      "id": "offender_2_name",
+      "label": "Offender 2 name",
+      "default": "Mesh pouf"
+    },
+    {
+      "type": "textarea",
+      "id": "offender_2_note",
+      "label": "Offender 2 note (wrap bold in [b][/b])",
+      "default": "Dozens of plastic mesh layers bunch around one tied center knot. That knot [b]never fully dries[/b] between showers, even if the outside feels dry to the touch."
+    },
+    {
+      "type": "header",
+      "content": "Offender 3"
     },
     {
       "type": "text",
-      "id": "stat_2_text",
-      "label": "Stat 2 text",
-      "default": "bacteria vs fresh silicone"
+      "id": "offender_3_name",
+      "label": "Offender 3 name",
+      "default": "Cotton washcloth"
+    },
+    {
+      "type": "textarea",
+      "id": "offender_3_note",
+      "label": "Offender 3 note (wrap bold in [b][/b])",
+      "default": "Lowest bacterial load of the group in testing, but only if it's [b]washed after every single use[/b]. Reused once before laundering, it reloads the same bacteria back onto skin."
+    },
+    {
+      "type": "header",
+      "content": "Offender 4"
     },
     {
       "type": "text",
-      "id": "stat_3_value",
-      "label": "Stat 3 value",
-      "default": "60S"
+      "id": "offender_4_name",
+      "label": "Offender 4 name",
+      "default": "Konjac sponge"
+    },
+    {
+      "type": "textarea",
+      "id": "offender_4_note",
+      "label": "Offender 4 note (wrap bold in [b][/b])",
+      "default": "Soft plant-fiber sponge. The manufacturer's own care instructions call for [b]weekly boiling[/b] just to keep bacteria at bay, a maintenance step most people skip."
+    },
+    {
+      "type": "header",
+      "content": "The Polish card"
     },
     {
       "type": "text",
-      "id": "stat_3_text",
-      "label": "Stat 3 text",
-      "default": "to rinse The Polish clean"
+      "id": "polish_name",
+      "label": "Polish name",
+      "default": "The Polish"
+    },
+    {
+      "type": "textarea",
+      "id": "polish_copy",
+      "label": "Polish copy (wrap bold in [b][/b])",
+      "default": "One piece of molded silicone. [b]No seams, no fibers, nowhere to hide.[/b] It dries in the time it takes to put the cap back on your body wash."
+    },
+    {
+      "type": "textarea",
+      "id": "source_citation",
+      "label": "Source citation",
+      "default": "Bottone et al., Journal of Clinical Microbiology (1994). Cleveland Clinic dermatology, 2024. Rossi et al., Revista do Instituto Adolfo Lutz (2020), 30-sponge comparative study. Lam et al., IDCases (2022), confirmed loofah-to-skin transmission case."
     },
     {
       "type": "header",
@@ -258,21 +367,21 @@
       "type": "range",
       "id": "padding_top",
       "min": 0,
-      "max": 100,
-      "step": 4,
+      "max": 102,
+      "step": 3,
       "unit": "px",
       "label": "Top padding",
-      "default": 48
+      "default": 63
     },
     {
       "type": "range",
       "id": "padding_bottom",
       "min": 0,
-      "max": 100,
-      "step": 4,
+      "max": 102,
+      "step": 3,
       "unit": "px",
       "label": "Bottom padding",
-      "default": 48
+      "default": 63
     }
   ],
   "presets": [
@@ -281,7 +390,10 @@
     }
   ],
   "disabled_on": {
-    "groups": ["header", "footer"]
+    "groups": [
+      "header",
+      "footer"
+    ]
   }
 }
 {% endschema %}
