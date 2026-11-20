@@ -1,51 +1,124 @@
 {% comment %}
-  Black Friday urgency card. Row 1: countdown to ONE fixed real moment (2026-11-27 23:59:59 America/Edmonton, UTC-7), no reset logic.
-  Row 2: static "98% sold" bar (intentionally not tied to inventory). Replaces taurra-benefit-grid on the PDP.
-  Renders twice (desktop + mobile blocks); data-tuw guard keeps one timer per instance.
+  Black Friday urgency card — Option A v2 (approved).
+  Top row: "Black Friday Sale" label + REAL countdown to 2026-11-27 23:59:59 America/Edmonton
+  (UTC-7), no reset logic, graceful "Sale ended" end-state.
+  Below: single unified progress bar, "98% SOLD" baked into the fill (intentionally static,
+  not tied to real inventory, per explicit direction). Fill grows in on scroll-into-view, then
+  has a continuous subtle pulse at its leading edge suggesting motion toward 100%.
+  Replaces taurra-benefit-grid in the PDP buy-box footer.
+  Renders once per page (buy-box only); data-tuw guard prevents double-init if duplicated.
 {% endcomment %}
 <style>
-  .tuw { font-family: Inter, system-ui, sans-serif; background: var(--dr-surface, #FBF1E5); border: 1px solid var(--dr-hair, rgba(158,123,110,.4)); border-radius: 20px; padding: 18px 21px; color: var(--dr-ink, #1F1410); box-sizing: border-box; max-width: 100%; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 24px; align-items: center; opacity: 0; transform: translateY(6px); transition: opacity .5s cubic-bezier(.165,.84,.44,1), transform .5s cubic-bezier(.165,.84,.44,1); }
-  .tuw.is-in { opacity: 1; transform: none; }
-  .tuw__rule { align-self: stretch; background: var(--dr-hair, rgba(158,123,110,.4)); }
-  .tuw__label { margin: 0 0 9px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dr-rose, #B98B6F); }
-  .tuw__units { display: flex; align-items: flex-start; gap: 6px; }
-  .tuw__unit { text-align: center; min-width: 0; }
-  .tuw__num { display: block; min-width: 42px; padding: 7px 6px; border-radius: 10px; background: var(--dr-sand, #F5E6D8); border: 1px solid var(--dr-hair, rgba(158,123,110,.4)); font-size: 20px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  .tuw__cap { display: block; margin-top: 4px; font-size: 11px; color: var(--dr-taupe, #9E7B6E); }
-  .tuw__sep { padding-top: 7px; font-size: 20px; font-weight: 700; color: var(--dr-taupe, #9E7B6E); }
-  .tuw__ended { margin: 0; font-size: 15px; font-weight: 600; color: var(--dr-taupe, #9E7B6E); }
-  .tuw__sold { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 9px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-  .tuw__track { height: 10px; border-radius: 999px; background: var(--dr-sand, #F5E6D8); border: 1px solid var(--dr-hair, rgba(158,123,110,.4)); box-shadow: inset 0 1px 2px rgba(31,20,16,.08); overflow: hidden; }
-  .tuw__fill { display: block; height: 100%; width: 98%; border-radius: 999px; background: var(--dr-rose, #B98B6F); box-shadow: 0 1px 2px rgba(31,20,16,.15); transform-origin: left; transition: transform .9s cubic-bezier(.165,.84,.44,1) .2s; }
-  .tuw:not(.is-in) .tuw__fill { transform: scaleX(0); }
-  .tuw__note { margin: 8px 0 0; font-size: 12px; color: var(--dr-taupe, #9E7B6E); }
-  @media (max-width: 749px) {
-    .tuw { grid-template-columns: 1fr; gap: 15px 0; padding: 18px; }
-    .tuw__rule { height: 1px; width: 100%; }
+  .tuw {
+    font-family: Inter, system-ui, sans-serif;
+    background: var(--dr-surface, #FBF1E5);
+    border: 1px solid var(--dr-hair, rgba(158,123,110,.4));
+    border-radius: 18px;
+    padding: 18px 20px;
+    color: var(--dr-ink, #1F1410);
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+  .tuw__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 0 0 14px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .tuw__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--dr-rose, #D97B5A);
+    white-space: nowrap;
+  }
+  .tuw__units {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--dr-ink, #1F1410);
+    white-space: nowrap;
+  }
+  .tuw__units span { color: var(--dr-taupe, #9E7B6E); font-weight: 400; margin-left: 2px; }
+  .tuw__ended {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--dr-taupe, #9E7B6E);
+  }
+  .tuw__bar {
+    position: relative;
+    height: 34px;
+    border-radius: 17px;
+    background: rgba(31,20,16,0.06);
+    overflow: hidden;
+    border: 1px solid var(--dr-hair, rgba(158,123,110,.4));
+  }
+  .tuw__fill {
+    position: absolute;
+    top: 0; left: 0; height: 100%;
+    width: 98%;
+    background: var(--dr-rose, #D97B5A);
+    border-radius: 17px 0 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 1.2s cubic-bezier(.165,.84,.44,1);
+  }
+  .tuw.is-in .tuw__fill { transform: scaleX(1); }
+  .tuw__fill::after {
+    content: "";
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 20px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35));
+    opacity: 0;
+  }
+  .tuw.is-in .tuw__fill::after {
+    animation: tuw-pulse 1.6s ease-in-out infinite;
+    animation-delay: 1.2s;
+  }
+  @keyframes tuw-pulse {
+    0%, 100% { opacity: 0.4; width: 20px; }
+    50% { opacity: 0.85; width: 34px; }
+  }
+  .tuw__fill span {
+    position: relative;
+    z-index: 1;
+    color: var(--dr-sand, #F5E6D8);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tuw__note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--dr-taupe, #9E7B6E);
+    text-align: center;
   }
   @media (prefers-reduced-motion: reduce) {
-    .tuw, .tuw__fill { transition: none; opacity: 1; transform: none; }
-    .tuw:not(.is-in) .tuw__fill { transform: none; }
+    .tuw__fill { transition: none; transform: scaleX(1); }
+    .tuw__fill::after { animation: none !important; opacity: 0; }
   }
 </style>
 <div class="tuw" role="group" aria-label="Black Friday sale">
-  <div class="tuw__time">
-    <p class="tuw__label">Black Friday sale</p>
-    <div class="tuw__units" data-tuw-live>
-      <div class="tuw__unit"><span class="tuw__num" data-tuw-h>--</span><span class="tuw__cap">Hours</span></div>
-      <span class="tuw__sep" aria-hidden="true">:</span>
-      <div class="tuw__unit"><span class="tuw__num" data-tuw-m>--</span><span class="tuw__cap">Min</span></div>
-      <span class="tuw__sep" aria-hidden="true">:</span>
-      <div class="tuw__unit"><span class="tuw__num" data-tuw-s>--</span><span class="tuw__cap">Sec</span></div>
+  <div class="tuw__top">
+    <span class="tuw__label">Black Friday Sale</span>
+    <div data-tuw-live>
+      <span class="tuw__units"><span data-tuw-h>--</span><span>h</span> <span data-tuw-m>--</span><span>m</span> <span data-tuw-s>--</span><span>s</span></span>
     </div>
     <p class="tuw__ended" data-tuw-end hidden>Sale ended</p>
   </div>
-  <div class="tuw__rule" aria-hidden="true"></div>
-  <div class="tuw__stock">
-    <p class="tuw__sold"><span>98% sold</span></p>
-    <div class="tuw__track" aria-hidden="true"><span class="tuw__fill"></span></div>
-    <p class="tuw__note">Selling out fast. Quantities are limited.</p>
+  <div class="tuw__bar" aria-hidden="true">
+    <div class="tuw__fill"><span>98% SOLD</span></div>
   </div>
+  <p class="tuw__note">Selling out fast — quantities are limited.</p>
 </div>
 <script>
   (function () {
