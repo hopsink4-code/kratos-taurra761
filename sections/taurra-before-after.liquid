@@ -46,9 +46,6 @@
     assign tba_h = tba_h | replace_first: tba_hl, tba_hl_span
   endif
 
-  # ---- band: split at the interpunct so it can break onto two lines on mobile ----
-  assign tba_band = section.settings.band_text | escape | split: '·'
-
   assign tba_star_d = 'M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 16.9 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z'
   assign tba_pair = 'before,after' | split: ','
 -%}
@@ -74,24 +71,6 @@
   }
   @media (min-width: 750px) {
     .tba--{{ section.id }} { --tba-pt: {{ section.settings.padding_top }}px; --tba-pb: {{ section.settings.padding_bottom }}px; }
-  }
-
-  /* ---- band: not a link, nothing rotates ---- */
-  .tba--{{ section.id }} .tba__band {
-    margin: 0;
-    padding: 16px;
-    background: var(--tba-ink);
-    color: var(--tba-surface);
-    font-size: 11.52px; /* px throughout: theme root is 62.5% */
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  .tba--{{ section.id }} .tba__band span { display: inline; }
-  @media (max-width: 749px) {
-    .tba--{{ section.id }} .tba__band span { display: block; }
-    .tba--{{ section.id }} .tba__band .tba__sep { display: none; }
   }
 
   .tba--{{ section.id }} .tba__inner {
@@ -309,13 +288,6 @@
   }
 </style>
 <section class="tba tba--{{ section.id }}" data-tba-root data-tba-ready="{{ tba_valid }}">
-  <p class="tba__band tba__reveal" style="--i: 0">
-    {%- for part in tba_band -%}
-      {%- unless forloop.first -%}<span class="tba__sep" aria-hidden="true"> · </span>{%- endunless -%}
-      <span>{{ part | strip }}</span>
-    {%- endfor -%}
-  </p>
-
   <div class="tba__inner">
     {%- if section.settings.heading != blank -%}
       <h2 class="tba__heading tba__reveal" style="--i: 1">{{ tba_h }}</h2>
