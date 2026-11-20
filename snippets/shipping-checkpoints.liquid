@@ -41,6 +41,10 @@
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
           {{ block.settings.icon_1_image | image_url: width: 500 | image_tag: loading: 'lazy' }}
         </div>
+      {% elsif block.settings.icon_1 == 'add_shopping_cart' %}
+        <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
+          <span class="taurra-icon-anim">{% render 'taurra-animated-icon', name: 'cart_plus' %}</span>
+        </div>
       {% elsif block.settings.icon_1 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
           {% render 'material-icon', mi_plain: true, icon: block.settings.icon_1, filled: block.settings.filled_icon_1 %}
@@ -72,6 +76,10 @@
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
           {{ block.settings.icon_2_image | image_url: width: 500 | image_tag: loading: 'lazy' }}
         </div>
+      {% elsif block.settings.icon_2 == 'local_shipping' %}
+        <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
+          <span class="taurra-icon-anim">{% render 'taurra-animated-icon', name: 'truck' %}</span>
+        </div>
       {% elsif block.settings.icon_2 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
           {% render 'material-icon', mi_plain: true, icon: block.settings.icon_2, filled: block.settings.filled_icon_2 %}
@@ -102,6 +110,10 @@
       {% if block.settings.icon_3_image != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
           {{ block.settings.icon_3_image | image_url: width: 500 | image_tag: loading: 'lazy' }}
+        </div>
+      {% elsif block.settings.icon_3 == 'redeem' %}
+        <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
+          <span class="taurra-icon-anim">{% render 'taurra-animated-icon', name: 'gift_box' %}</span>
         </div>
       {% elsif block.settings.icon_3 != blank %}
         <div class='shipping-checkpoint__icon flex-center color-{{ block.settings.color_scheme }}'>
