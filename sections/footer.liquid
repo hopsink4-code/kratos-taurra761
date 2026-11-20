@@ -120,9 +120,14 @@
   .tft__lang .localization-form__select,
   .tft__lang .disclosure__button {
     display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px;
-    border: 1px solid var(--tft-taupe); border-radius: 22px; background: transparent; color: var(--tft-sand);
+    border: 1.5px solid var(--tft-taupe); border-radius: 22px; background: transparent; color: var(--tft-sand);
     font: 700 13px/1 var(--tft-body); cursor: pointer; text-decoration: none;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
   }
+  .tft__lang .localization-form__select:hover,
+  .tft__lang .disclosure__button:hover { border-color: var(--tft-sand); background: rgba(245, 230, 216, 0.06); }
+  .tft__lang .localization-form__select:active,
+  .tft__lang .disclosure__button:active { transform: scale(0.96); }
   /* open dropdown stays light-on-dark-band readable */
   .tft__lang .disclosure__list-wrapper { background: var(--tft-sand); color: var(--tft-ink); }
   .tft__lang .disclosure__link { color: var(--tft-ink); }
@@ -134,7 +139,7 @@
   .tft__lang .visually-hidden { position: absolute; }
 
   @media (prefers-reduced-motion: reduce) {
-    .tft__lnk, .tft__btn, .tft__ic { transition: none; }
+    .tft__lnk, .tft__btn, .tft__ic, .tft__lang .disclosure__button, .tft__lang .localization-form__select { transition: none; }
   }
 
   @media screen and (max-width: 989px) {
