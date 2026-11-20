@@ -126,6 +126,9 @@
   .tft__pol { display: flex; flex-wrap: wrap; gap: 6px 24px; }
   .tft__pol a { display: inline-flex; align-items: center; min-height: 44px; }
   .tft__lang { position: relative; }
+  /* #FooterLanguageLabel is an <h2>; Shrine's default heading rule sets ink color,
+     which is invisible on this dark closing band. Override to sand. */
+  .tft__lang h2 { color: var(--tft-sand); }
   .tft__lang .localization-form__select,
   .tft__lang .disclosure__button {
     display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 15px;
