@@ -1,0 +1,80 @@
+{% comment %}
+  Black Friday urgency card. Row 1: countdown to ONE fixed real moment (2026-11-27 23:59:59 America/Edmonton, UTC-7), no reset logic.
+  Row 2: static "98% sold" bar (intentionally not tied to inventory). Replaces taurra-benefit-grid on the PDP.
+  Renders twice (desktop + mobile blocks); data-tuw guard keeps one timer per instance.
+{% endcomment %}
+<style>
+  .tuw { font-family: Inter, system-ui, sans-serif; background: var(--dr-surface, #FBF1E5); border: 1px solid var(--dr-hair, rgba(158,123,110,.4)); border-radius: 20px; padding: 18px 21px; color: var(--dr-ink, #1F1410); box-sizing: border-box; max-width: 100%; display: grid; grid-template-columns: 1fr 1px 1fr; gap: 0 24px; align-items: center; opacity: 0; transform: translateY(6px); transition: opacity .5s cubic-bezier(.165,.84,.44,1), transform .5s cubic-bezier(.165,.84,.44,1); }
+  .tuw.is-in { opacity: 1; transform: none; }
+  .tuw__rule { align-self: stretch; background: var(--dr-hair, rgba(158,123,110,.4)); }
+  .tuw__label { margin: 0 0 9px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--dr-rose, #B98B6F); }
+  .tuw__units { display: flex; align-items: flex-start; gap: 6px; }
+  .tuw__unit { text-align: center; min-width: 0; }
+  .tuw__num { display: block; min-width: 42px; padding: 7px 6px; border-radius: 10px; background: var(--dr-sand, #F5E6D8); border: 1px solid var(--dr-hair, rgba(158,123,110,.4)); font-size: 20px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .tuw__cap { display: block; margin-top: 4px; font-size: 11px; color: var(--dr-taupe, #9E7B6E); }
+  .tuw__sep { padding-top: 7px; font-size: 20px; font-weight: 700; color: var(--dr-taupe, #9E7B6E); }
+  .tuw__ended { margin: 0; font-size: 15px; font-weight: 600; color: var(--dr-taupe, #9E7B6E); }
+  .tuw__sold { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 9px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .tuw__track { height: 10px; border-radius: 999px; background: var(--dr-sand, #F5E6D8); border: 1px solid var(--dr-hair, rgba(158,123,110,.4)); box-shadow: inset 0 1px 2px rgba(31,20,16,.08); overflow: hidden; }
+  .tuw__fill { display: block; height: 100%; width: 98%; border-radius: 999px; background: var(--dr-rose, #B98B6F); box-shadow: 0 1px 2px rgba(31,20,16,.15); transform-origin: left; transition: transform .9s cubic-bezier(.165,.84,.44,1) .2s; }
+  .tuw:not(.is-in) .tuw__fill { transform: scaleX(0); }
+  .tuw__note { margin: 8px 0 0; font-size: 12px; color: var(--dr-taupe, #9E7B6E); }
+  @media (max-width: 749px) {
+    .tuw { grid-template-columns: 1fr; gap: 15px 0; padding: 18px; }
+    .tuw__rule { height: 1px; width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tuw, .tuw__fill { transition: none; opacity: 1; transform: none; }
+    .tuw:not(.is-in) .tuw__fill { transform: none; }
+  }
+</style>
+<div class="tuw" role="group" aria-label="Black Friday sale">
+  <div class="tuw__time">
+    <p class="tuw__label">Black Friday sale</p>
+    <div class="tuw__units" data-tuw-live>
+      <div class="tuw__unit"><span class="tuw__num" data-tuw-h>--</span><span class="tuw__cap">Hours</span></div>
+      <span class="tuw__sep" aria-hidden="true">:</span>
+      <div class="tuw__unit"><span class="tuw__num" data-tuw-m>--</span><span class="tuw__cap">Min</span></div>
+      <span class="tuw__sep" aria-hidden="true">:</span>
+      <div class="tuw__unit"><span class="tuw__num" data-tuw-s>--</span><span class="tuw__cap">Sec</span></div>
+    </div>
+    <p class="tuw__ended" data-tuw-end hidden>Sale ended</p>
+  </div>
+  <div class="tuw__rule" aria-hidden="true"></div>
+  <div class="tuw__stock">
+    <p class="tuw__sold"><span>98% sold</span></p>
+    <div class="tuw__track" aria-hidden="true"><span class="tuw__fill"></span></div>
+    <p class="tuw__note">Selling out fast. Quantities are limited.</p>
+  </div>
+</div>
+<script>
+  (function () {
+    // Fixed real deadline: 2026-11-27 23:59:59 America/Edmonton (UTC-7). Never reset or regenerated.
+    var END = new Date('2026-11-27T23:59:59-07:00').getTime();
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+    Array.prototype.forEach.call(document.querySelectorAll('.tuw:not([data-tuw])'), function (el) {
+      el.setAttribute('data-tuw', '');
+      var live = el.querySelector('[data-tuw-live]'), end = el.querySelector('[data-tuw-end]');
+      var h = el.querySelector('[data-tuw-h]'), m = el.querySelector('[data-tuw-m]'), s = el.querySelector('[data-tuw-s]');
+      var timer;
+      function tick() {
+        var diff = END - Date.now();
+        if (diff <= 0) { live.hidden = true; end.hidden = false; clearInterval(timer); return; }
+        var t = Math.floor(diff / 1000);
+        h.textContent = pad(Math.floor(t / 3600)); // hours may exceed 24: no day unit by spec
+        m.textContent = pad(Math.floor(t % 3600 / 60));
+        s.textContent = pad(t % 60);
+      }
+      tick();
+      if (END - Date.now() > 0) timer = setInterval(tick, 1000);
+      if (still || !('IntersectionObserver' in window)) { el.classList.add('is-in'); return; }
+      var io = new IntersectionObserver(function (e) {
+        if (!e[0].isIntersecting) return;
+        io.disconnect();
+        el.classList.add('is-in');
+      }, { threshold: 0.3 });
+      io.observe(el);
+    });
+  })();
+</script>

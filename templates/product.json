@@ -160,7 +160,7 @@
               "type": "custom-liquid",
               "disabled": true,
               "settings": {
-                "custom_liquid": "{% render 'taurra-benefit-grid' %}"
+                "custom_liquid": "{% render 'taurra-urgency-widget' %}"
               },
               "blocks": {}
             },
@@ -427,7 +427,7 @@
               "type": "custom-liquid",
               "disabled": true,
               "settings": {
-                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-benefit-grid', uid: 'm' %}</div>"
+                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-urgency-widget' %}</div>"
               },
               "blocks": {}
             },
