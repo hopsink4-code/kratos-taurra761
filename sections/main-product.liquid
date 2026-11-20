@@ -45,11 +45,13 @@
       width: {{ section.settings.badge_size_percentage }}%;
     }
 
-    /* PDP accordion headings: Inter 700 (Caslon Display has no bold cut) */
-    #Accordion-acc_details .accordion__title,
-    #Accordion-acc_howto .accordion__title,
-    #Accordion-acc_material .accordion__title,
-    #Accordion-acc_shipping .accordion__title {
+    /* PDP accordion headings: Inter 700 (Caslon Display has no bold cut).
+       Live block.id is prefixed with an encoded string (e.g. AZ2g..._acc_details),
+       not the literal schema key, so match on suffix. */
+    [id$="_acc_details"] .accordion__title,
+    [id$="_acc_howto"] .accordion__title,
+    [id$="_acc_material"] .accordion__title,
+    [id$="_acc_shipping"] .accordion__title {
       font-family: Inter, var(--font-body-family, sans-serif);
       font-weight: 700;
     }
