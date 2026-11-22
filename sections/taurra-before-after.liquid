@@ -294,7 +294,7 @@
     {%- endif -%}
 
     <div class="tba__carousel tba__reveal" style="--i: 2">
-      <div class="tba__track" data-tba-track tabindex="0" role="region" aria-label="Illustrative before and after photos">
+      <div class="tba__track" data-tba-track tabindex="0" role="region" aria-label="Customer before and after photos">
         {%- for block in section.blocks -%}
           {%- liquid
             assign tba_b = block.settings.before_image
@@ -305,17 +305,24 @@
             endif
 
             # ---- record line: array of the clauses that are true, joined at the end ----
-            # Illustrative-disclaimer fix (t_4fb2940b, copy from taurra-marketing t_37e25a9f):
-            # these 5 live pairs are AI-generated examples, not a real customer's own photos.
-            # Dates imply real provenance, so date_before/date_after are intentionally NOT
-            # read here anymore. Collapsed to one honest, hardcoded clause.
+            assign tba_db = block.settings.date_before | strip | escape
+            assign tba_da = block.settings.date_after | strip | escape
             assign tba_clauses = '' | split: '~|~'
-            assign tba_c = 'AI-generated example for illustration, not a customer’s own photos.'
+            if tba_db != blank and tba_da != blank
+              assign tba_c = 'One customer’s own photos, taken ' | append: tba_db | append: ' and ' | append: tba_da | append: '.'
+            elsif tba_db != blank
+              assign tba_c = 'One customer’s own photos, the before photo taken ' | append: tba_db | append: '.'
+            elsif tba_da != blank
+              assign tba_c = 'One customer’s own photos, the after photo taken ' | append: tba_da | append: '.'
+            else
+              assign tba_c = 'One customer’s own photos.'
+            endif
             assign tba_one = tba_c | split: '~|~'
             assign tba_clauses = tba_clauses | concat: tba_one
-            # "Unretouched." suppressed while imagery is illustrative — it reads as a
-            # real-photo guarantee, which is false for AI-generated images. Re-enable this
-            # clause (gated on a real-photos flag) when real customer photos are sourced.
+            if block.settings.unretouched_confirmed
+              assign tba_one = 'Unretouched.' | split: '~|~'
+              assign tba_clauses = tba_clauses | concat: tba_one
+            endif
             # honesty / variance disclaimer: hardcoded, always present
             assign tba_one = 'Skin differs from person to person, and so will the result.' | split: '~|~'
             assign tba_clauses = tba_clauses | concat: tba_one
@@ -515,29 +522,28 @@
       "type": "pair",
       "name": "Before / after pair",
       "settings": [
-        { "type": "paragraph", "content": "A pair with a missing photo is skipped on the live store. The whole section hides only when no pair has both photos. This pair is illustrative AI imagery: the record line always renders as 'AI-generated example for illustration' — never set dates, unretouched, quote or rating on these blocks." },
+        { "type": "paragraph", "content": "A pair with a missing photo is skipped on the live store. The whole section hides only when no pair has both photos." },
         { "type": "header", "content": "Photos" },
         { "type": "image_picker", "id": "before_image", "label": "Before photo", "info": "Texture and surface buildup only, never a skin-condition claim. Same light, distance and angle as the after photo. Portrait 4:5, about 1500px wide." },
         { "type": "image_picker", "id": "after_image", "label": "After photo", "info": "Same crop as the before photo. Portrait 4:5, about 1500px wide." },
         { "type": "text", "id": "before_label", "label": "Before label", "default": "Before", "info": "Keep it generic. No day counts: documented dates go in the record line below." },
         { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
-        { "type": "text", "id": "before_alt", "label": "Before photo alt text", "info": "On illustrative/AI imagery, describe it as an illustration, e.g. \"Illustration of a forearm before using The Polish.\" Never name a real customer unless the photo is a real, consented customer photo. Texture and buildup only, never a skin-condition claim." },
-        { "type": "text", "id": "after_alt", "label": "After photo alt text", "info": "On illustrative/AI imagery, describe it as an illustration, e.g. \"Illustration of the same forearm after using The Polish.\" Never name a real customer unless the photo is a real, consented customer photo. Texture and buildup only." },
+        { "type": "text", "id": "before_alt", "label": "Before photo alt text", "info": "Describe what is visible, e.g. \"[Name]'s forearm before using The Polish.\" Do not describe a skin condition: texture and buildup only." },
+        { "type": "text", "id": "after_alt", "label": "After photo alt text", "info": "Describe what is visible, e.g. \"The same forearm after using The Polish.\" Texture and buildup only." },
 
         { "type": "header", "content": "Record line" },
-        { "type": "paragraph", "content": "The record line currently renders a single honest, hardcoded 'AI-generated example for illustration' sentence for every block (all 5 live pairs are illustrative). Date, unretouched and connection fields below only apply once this block holds a real, consented customer photo." },
-        { "type": "text", "id": "date_before", "label": "Date of the before photo", "info": "Only for real customer photos. Leave blank on illustrative/AI imagery — never set a date on an AI-generated pair, it falsely implies real provenance." },
-        { "type": "text", "id": "date_after", "label": "Date of the after photo", "info": "Only for real customer photos. Leave blank on illustrative/AI imagery — never set a date on an AI-generated pair, it falsely implies real provenance." },
-        { "type": "checkbox", "id": "unretouched_confirmed", "label": "Photos confirmed unretouched", "default": false, "info": "Only for real customer photos, confirmed by the customer or photographer. Currently suppressed from the record line while all live pairs are illustrative AI imagery — do not tick on an AI-generated pair." },
+        { "type": "text", "id": "date_before", "label": "Date of the before photo", "info": "Only if documented, e.g. 12 September. Leave blank otherwise; never estimate." },
+        { "type": "text", "id": "date_after", "label": "Date of the after photo", "info": "Only if documented, e.g. 10 October 2026. Leave blank otherwise; never estimate." },
+        { "type": "checkbox", "id": "unretouched_confirmed", "label": "Photos confirmed unretouched", "default": false, "info": "Tick only once the customer or photographer has confirmed it." },
         { "type": "text", "id": "product_connection", "label": "Connection disclosure", "info": "If the customer received the product free or is a friend or relative, say so here. It is added as its own sentence." },
 
         { "type": "header", "content": "Quote" },
-        { "type": "paragraph", "content": "Hidden on the live store while blank. Never set a quote, name or rating on an illustrative/AI pair — no real quotes exist for AI-generated imagery. Do not invent any." },
-        { "type": "textarea", "id": "quote", "label": "Customer quote", "info": "Real customer photos only. The customer's own words about feel or texture, about 25 words. No quotation marks, they are added. Do not invent or edit." },
-        { "type": "text", "id": "first_name", "label": "First name", "info": "Real customer photos only. Attribution is skipped while blank. No age, city or 'verified' wording." },
+        { "type": "paragraph", "content": "Hidden on the live store while blank." },
+        { "type": "textarea", "id": "quote", "label": "Customer quote", "info": "The customer's own words about feel or texture, about 25 words. No quotation marks, they are added. Do not invent or edit." },
+        { "type": "text", "id": "first_name", "label": "First name", "info": "Attribution is skipped while blank. No age, city or 'verified' wording." },
         { "type": "text", "id": "last_initial", "label": "Last initial (optional)" },
         { "type": "text", "id": "quote_date", "label": "Month and year (optional)", "info": "e.g. October 2026. Only if documented." },
-        { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 1, "default": 0, "info": "0 hides the stars. Real customer photos only — only set it if this customer personally gave that rating." }
+        { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 1, "default": 0, "info": "0 hides the stars. Only set it if this customer personally gave that rating." }
       ]
     }
   ],

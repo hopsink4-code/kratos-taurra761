@@ -51,14 +51,6 @@
   .{{ tor_p }}-stage { position: relative; border: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4)); border-radius: 20px; overflow: hidden; background: var(--dr-card, #FBF1E5); aspect-ratio: 1 / 1; width: 100%; }
   .{{ tor_p }}-solo .{{ tor_p }}-stage { max-width: 480px; margin: 0 auto; }
   .{{ tor_p }}-video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .{{ tor_p }}-pp { position: absolute; bottom: 14px; right: 14px; width: 40px; height: 40px; padding: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4)); border-radius: 50%; background: rgba(251, 241, 229, 0.88); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); color: var(--dr-ink, #1F1410); cursor: pointer; }
-  .{{ tor_p }}-pp svg { display: block; width: 20px; height: 20px; }
-  .{{ tor_p }}-pp .{{ tor_p }}-pp-pause { display: none; }
-  .{{ tor_p }}-pp.is-playing .{{ tor_p }}-pp-pause { display: block; }
-  .{{ tor_p }}-pp.is-playing .{{ tor_p }}-pp-play { display: none; }
-  .{{ tor_p }}-pp:focus { outline: none; }
-  .{{ tor_p }}-pp:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--dr-card, #FBF1E5), 0 0 0 4px var(--dr-ink, #1F1410); }
-  @media (hover: hover) { .{{ tor_p }}-pp:hover { background: rgba(251, 241, 229, 1); } }
 
   .{{ tor_p }}-col { display: grid; grid-auto-rows: 1fr; align-items: center; justify-items: center; row-gap: 36px; }
   .{{ tor_p }}-solo .{{ tor_p }}-col { grid-auto-rows: auto; }
@@ -94,7 +86,6 @@
     .{{ tor_p }}-col-r { grid-column: 3; grid-row: 1; }
   }
   @media (prefers-reduced-motion: no-preference) {
-    .{{ tor_p }}-pp { transition: background-color 200ms ease-out; }
     .{{ tor_p }}-anim .{{ tor_p }}-reveal { opacity: 0; transform: translateY(12px); transition: opacity 400ms cubic-bezier(0.165, 0.84, 0.44, 1), transform 400ms cubic-bezier(0.165, 0.84, 0.44, 1); }
     .{{ tor_p }}-anim .{{ tor_p }}-reveal.in { opacity: 1; transform: none; }
     .{{ tor_p }}-ani { transform-box: fill-box; transform-origin: 50% 100%; }
@@ -152,7 +143,6 @@
             {%- if section.settings.video_720 != blank -%}<source src="{{ section.settings.video_720 }}" media="(max-width: 749px)" type="video/mp4">{%- endif -%}
             <source src="{{ section.settings.video_1080 }}" type="video/mp4">
           </video>
-          <button type="button" class="{{ tor_p }}-pp" data-tor-pp aria-label="Play video"><svg class="{{ tor_p }}-pp-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 5l12 7-12 7z"/></svg><svg class="{{ tor_p }}-pp-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5v14M15 5v14"/></svg></button>
         {%- elsif section.settings.poster != blank -%}
           <img class="{{ tor_p }}-video" src="{{ section.settings.poster }}" alt="{{ tor_vid_alt | escape }}" width="1080" height="1080" loading="lazy">
         {%- endif -%}
@@ -236,21 +226,6 @@
     var P = {{ tor_p | json }};
     var video = root.querySelector('[data-tor-video]');
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var userControlled = false;
-    var pp = root.querySelector('[data-tor-pp]');
-    if (video && pp) {
-      var sync = function () {
-        pp.classList.toggle('is-playing', !video.paused);
-        pp.setAttribute('aria-label', video.paused ? 'Play video' : 'Pause video');
-      };
-      video.addEventListener('play', sync);
-      video.addEventListener('pause', sync);
-      pp.addEventListener('click', function () {
-        userControlled = true;
-        if (video.paused) { var q = video.play(); if (q && q.catch) q.catch(function () {}); } else video.pause();
-      });
-      sync();
-    }
 
     if (video && !reduce && 'IntersectionObserver' in window) {
       var near = new IntersectionObserver(function (entries, o) {
@@ -261,7 +236,6 @@
       }, { rootMargin: '600px 0px' });
       near.observe(video);
       new IntersectionObserver(function (entries) {
-        if (userControlled) return;
         var e = entries[entries.length - 1];
         if (e.isIntersecting) {
           var p = video.play();
@@ -322,7 +296,7 @@
       "blocks": [
         { "type": "feature", "settings": { "title": "Silicone", "text": "One non-porous material throughout, so nothing soaks in." } },
         { "type": "feature", "settings": { "title": "Bristles", "text": "Soft silicone bristles lift loose, dry skin from the surface." } },
-        { "type": "feature", "settings": { "title": "Grip", "text": "A raised center grip pad gives soapy hands something solid to hold." } },
+        { "type": "feature", "settings": { "title": "Grip", "text": "A center grip pad stays secure, even in soapy hands." } },
         { "type": "feature", "settings": { "title": "Touch", "text": "Made for light, gentle circles rather than hard scrubbing." } }
       ]
     }

@@ -1,231 +1,477 @@
 {%- comment -%}
-  Taurra Review Spotlight — offer band + one real review (rebuilt in place from the old two-card teaser).
-  Colours come from the --dr-* tokens in assets/taurra-desert.css; type is Libre Caslon Display + Inter (already global).
-  Entrance: IntersectionObserver (same approach as taurra-versus.liquid), transform/opacity only, skipped for reduced motion.
-  Scoped to .tts--{{ section.id }}.
+  Taurra Testimonial Teaser — two-card homepage reviews band
+  Compact static version of the Taurra Testimonials Pro carousel: the same
+  card design (photo, verified check, quote, stars, name + initial avatar)
+  in a plain 2-up grid — no carousel, no script. A "See all reviews" text
+  link sits in the header. All styles are scoped to .ttt--{{ section.id }}
+  so instances cannot clash.
 {%- endcomment -%}
 
 {%- liquid
-  assign tts_heading = section.settings.heading | escape
-  assign tts_word = section.settings.heading_underline | escape
-  if tts_word != blank and tts_heading contains tts_word
-    assign tts_span = tts_word | prepend: '<span class="tts__u">' | append: '</span>'
-    assign tts_heading = tts_heading | replace_first: tts_word, tts_span
+  assign ttt_stars = section.settings.stars_color
+  if ttt_stars == blank
+    assign ttt_stars = '#E5A84B'
   endif
-  assign tts_link = section.settings.link_url
-  if tts_link == blank
-    assign tts_link = '/products/silicone-body-scrubber-taurra#reviews'
+
+  assign ttt_link = section.settings.reviews_link
+  if ttt_link == blank
+    assign ttt_link = '#'
   endif
 -%}
 
-{%- capture tts_scope -%}.tts--{{ section.id }}{%- endcapture -%}
+{%- capture ttt_scope -%}.ttt--{{ section.id }}{%- endcapture -%}
 
 <style>
-  {{ tts_scope }} {
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  {{ ttt_scope }} {
+    --ttt-clay: #b98b6f;
+    --ttt-onyx: #26241f;
+    --ttt-bone: #faf7f2;
+    --ttt-stars: {{ ttt_stars }};
+    background-color: {{ section.settings.section_bg }};
     display: block;
-    background-color: var(--dr-sand, #F5E6D8);
-    color: var(--dr-ink, #1F1410);
-    font-family: 'Inter', sans-serif;
     overflow: hidden;
     overflow: clip;
   }
-  {{ tts_scope }} .tts__band {
-    margin: 0;
-    padding: 16px 20px;
-    background-color: var(--dr-ink, #1F1410);
-    color: var(--dr-surface, #FBF1E5);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    line-height: 1.6;
-    text-align: center;
-    text-transform: uppercase;
+
+  {{ ttt_scope }} .ttt__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
   }
-  {{ tts_scope }} .tts__inner {
-    padding-top: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px;
-    padding-bottom: {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
-    text-align: center;
+
+  @media screen and (min-width: 750px) {
+    {{ ttt_scope }} .ttt__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
   }
-  {{ tts_scope }} .tts__heading {
-    margin: 0;
-    color: var(--dr-ink, #1F1410);
-    font-family: var(--dr-display, 'Libre Caslon Display', Georgia, serif);
-    font-weight: 400;
-    font-size: clamp(34px, 20px + 3.2vw, 56px);
-    line-height: 1.08;
-  }
-  {{ tts_scope }} .tts__u {
-    position: relative;
-    display: inline-block;
-  }
-  {{ tts_scope }} .tts__u::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -0.08em;
-    height: max(2px, 0.07em);
-    background-color: var(--dr-taupe, #9E7B6E);
-    transform-origin: left center;
-  }
-  {{ tts_scope }} .tts__quote {
-    max-width: 640px;
-    margin: 32px auto 0;
-    color: var(--dr-ink, #1F1410);
-    font-family: var(--dr-display, 'Libre Caslon Display', Georgia, serif);
-    font-style: normal;
-    font-weight: 400;
-    font-size: clamp(22px, 18px + 0.8vw, 28px);
-    line-height: 1.3;
-  }
-  {{ tts_scope }} .tts__name {
-    margin: 16px 0 0;
-    color: rgba(31, 20, 16, 0.78);
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-  }
-  {{ tts_scope }} .tts__stars {
+
+  {{ ttt_scope }} .ttt__head {
     display: flex;
-    justify-content: center;
-    gap: 3px;
-    margin: 16px 0 0;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 15px 24px;
+    margin: 0 0 27px;
   }
-  {{ tts_scope }} .tts__stars svg {
+  {{ ttt_scope }} .ttt__head-text {
+    min-width: 0;
+  }
+  {{ ttt_scope }} .ttt__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.09);
+    color: var(--ttt-clay);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  {{ ttt_scope }} .ttt__heading {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--ttt-onyx);
+  }
+  {{ ttt_scope }} .ttt__heading-accent {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--ttt-clay);
+  }
+
+  {{ ttt_scope }} .ttt__all {
+    display: inline-block;
+    margin: 0 0 3px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ttt-clay);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(185, 139, 111, 0.35);
+    padding-bottom: 2px;
+    transition: border-color 0.18s ease;
+  }
+  {{ ttt_scope }} .ttt__all:hover {
+    color: var(--ttt-clay);
+    border-color: var(--ttt-clay);
+  }
+  {{ ttt_scope }} .ttt__all:focus-visible {
+    outline: 2px solid var(--ttt-clay);
+    outline-offset: 3px;
+  }
+
+  {{ ttt_scope }} .ttt__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  {{ ttt_scope }} .ttt__card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid rgba(185, 139, 111, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px -14px rgba(38, 36, 31, 0.15);
+  }
+
+  {{ ttt_scope }} .ttt__photo {
+    margin: 0;
+  }
+  {{ ttt_scope }} .ttt__photo img,
+  {{ ttt_scope }} .ttt__photo svg {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 14px;
+  }
+
+  {{ ttt_scope }} .ttt__verified {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    color: rgba(38, 36, 31, 0.62);
+  }
+  {{ ttt_scope }} .ttt__verified svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: none;
+    color: var(--ttt-clay);
+  }
+
+  {{ ttt_scope }} .ttt__quote {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: rgba(38, 36, 31, 0.85);
+  }
+
+  {{ ttt_scope }} .ttt__stars {
+    display: flex;
+    gap: 3px;
+  }
+  {{ ttt_scope }} .ttt__star svg {
     display: block;
     width: 16px;
     height: 16px;
-    fill: var(--dr-ink, #1F1410);
   }
-  {{ tts_scope }} .tts__stars svg.tts__off { opacity: 0.25; }
-  {{ tts_scope }} .tts__ctx {
-    margin: 8px 0 0;
-    color: rgba(31, 20, 16, 0.78);
-    font-size: 16px;
-    line-height: 1.5;
+  {{ ttt_scope }} .ttt__star--on svg path {
+    fill: var(--ttt-stars);
   }
-  {{ tts_scope }} .tts__link {
-    position: relative;
-    display: inline-block;
-    margin-left: 4px;
-    color: var(--dr-ink, #1F1410);
-    text-decoration: none;
-    border-bottom: 1px solid var(--dr-hair, rgba(158, 123, 110, 0.4));
+  {{ ttt_scope }} .ttt__star--off svg path {
+    fill: #e5e5e5;
   }
-  {{ tts_scope }} .tts__link::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -1px;
-    height: 1.5px;
-    background-color: var(--dr-rose, #D97B5A);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 200ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1));
+
+  {{ ttt_scope }} .ttt__author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: auto 0 0;
   }
-  {{ tts_scope }} .tts__link:hover::after,
-  {{ tts_scope }} .tts__link:focus-visible::after { transform: scaleX(1); }
-  {{ tts_scope }} .tts__link:focus-visible { outline: 2px solid var(--dr-ink, #1F1410); outline-offset: 3px; }
-  {{ tts_scope }} .tts__vh {
+  {{ ttt_scope }} .ttt__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 33px;
+    height: 33px;
+    flex: none;
+    border-radius: 50%;
+    background-color: var(--ttt-clay);
+    color: var(--ttt-bone);
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  {{ ttt_scope }} .ttt__name {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(38, 36, 31, 0.9);
+  }
+
+  {{ ttt_scope }} .ttt__vh {
     position: absolute;
     width: 1px;
     height: 1px;
     margin: -1px;
     padding: 0;
     overflow: hidden;
+    clip: rect(0 0 0 0);
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
   }
 
   @media screen and (min-width: 750px) {
-    {{ tts_scope }} .tts__band { font-size: 12px; }
-    {{ tts_scope }} .tts__inner {
-      padding-top: {{ section.settings.padding_top }}px;
-      padding-bottom: {{ section.settings.padding_bottom }}px;
+    {{ ttt_scope }} .ttt__grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
   }
 
-  /* Entrance: only when JS has marked the section; no-JS and reduced-motion render final state. */
-  @media (prefers-reduced-motion: no-preference) {
-    {{ tts_scope }}.tts--js .tts__r {
-      opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 400ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1)), transform 400ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1));
-      transition-delay: calc(var(--i, 0) * 70ms);
+  @media screen and (max-width: 749px) {
+    {{ ttt_scope }} .ttt__head {
+      margin-bottom: 21px;
     }
-    {{ tts_scope }}.tts--js .tts__u::after {
-      transform: scaleX(0);
-      transition: transform 400ms var(--dr-ease, cubic-bezier(0.165, 0.84, 0.44, 1)) 140ms;
+    {{ ttt_scope }} .ttt__heading {
+      font-size: clamp(26px, 7vw, 34px);
     }
-    {{ tts_scope }}.tts--js.tts--in .tts__r { opacity: 1; transform: none; }
-    {{ tts_scope }}.tts--js.tts--in .tts__u::after { transform: scaleX(1); }
+    {{ ttt_scope }} .ttt__quote {
+      font-size: 14px;
+    }
   }
+
   @media (prefers-reduced-motion: reduce) {
-    {{ tts_scope }} .tts__link::after { transition: none; }
+    {{ ttt_scope }} .ttt__all {
+      transition: none;
+    }
   }
 </style>
 
-<div class="tts tts--{{ section.id }}" data-tts>
-  {%- if section.settings.band_text != blank -%}
-    <p class="tts__band tts__r" style="--i:0">{{ section.settings.band_text | escape }}</p>
-  {%- endif -%}
-  <div class="page-width tts__inner">
-    {%- if section.settings.heading != blank -%}
-      <h2 class="tts__heading tts__r" style="--i:1">{{ tts_heading }}</h2>
+<div class="ttt ttt--{{ section.id }}">
+  <div class="page-width ttt__inner">
+    {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank or section.settings.reviews_label != blank -%}
+      <div class="ttt__head">
+        <div class="ttt__head-text">
+          {%- if section.settings.badge_text != blank -%}
+            <span class="ttt__badge">{{ section.settings.badge_text | escape }}</span>
+          {%- endif -%}
+          <h2 class="ttt__heading">{% if section.settings.heading_main != blank %}<span class="ttt__heading-main">{{ section.settings.heading_main | escape }}</span> {% endif %}{% if section.settings.heading_accent != blank %}<span class="ttt__heading-accent">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h2>
+        </div>
+        {%- if section.settings.reviews_label != blank -%}
+          <a class="ttt__all" href="{{ ttt_link }}">{{ section.settings.reviews_label | escape }}</a>
+        {%- endif -%}
+      </div>
     {%- endif -%}
-    {%- if section.settings.quote != blank -%}
-      <blockquote class="tts__quote tts__r" style="--i:2">&ldquo;{{ section.settings.quote | escape }}&rdquo;</blockquote>
-    {%- endif -%}
-    {%- if section.settings.author_name != blank -%}
-      <p class="tts__name tts__r" style="--i:3">{{ section.settings.author_name | escape }}</p>
-      <div class="tts__stars tts__r" style="--i:4" aria-hidden="true">
-        {%- for tts_s in (1..5) -%}
-          <svg{% if tts_s > section.settings.stars %} class="tts__off"{% endif %} viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="ttt__grid">
+        {%- for block in section.blocks -%}
+          <figure class="ttt__card" {{ block.shopify_attributes }}>
+            <div class="ttt__photo">
+              {%- if block.settings.photo != blank -%}
+                {%- assign ttt_photo_height = block.settings.photo.width | divided_by: block.settings.photo.aspect_ratio -%}
+                {{
+                  block.settings.photo
+                  | image_url: width: 900
+                  | image_tag:
+                    loading: 'lazy',
+                    width: block.settings.photo.width,
+                    height: ttt_photo_height,
+                    class: 'ttt__img',
+                    widths: '400, 600, 900',
+                    sizes: '(min-width: 750px) 46vw, calc(100vw - 40px)'
+                }}
+              {%- else -%}
+                {{ 'lifestyle-2' | placeholder_svg_tag: 'ttt__img' }}
+              {%- endif -%}
+            </div>
+
+            {%- if block.settings.verified_badge -%}
+              <p class="ttt__verified">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>
+                <span>Verified customer</span>
+              </p>
+            {%- endif -%}
+
+            {%- if block.settings.review_text != blank -%}
+              <blockquote class="ttt__quote">{{ block.settings.review_text | escape }}</blockquote>
+            {%- endif -%}
+
+            <div class="ttt__stars" aria-hidden="true">
+              {%- for ttt_s in (1..5) -%}
+                {%- if ttt_s <= block.settings.stars -%}
+                  <span class="ttt__star ttt__star--on">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </span>
+                {%- else -%}
+                  <span class="ttt__star ttt__star--off">
+                    <svg viewBox="0 0 24 24" focusable="false"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                  </span>
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+            <span class="ttt__vh">Rated {{ block.settings.stars }} out of 5</span>
+
+            {%- if block.settings.author_name != blank -%}
+              <figcaption class="ttt__author">
+                <span class="ttt__avatar" aria-hidden="true">{{ block.settings.author_name | slice: 0, 1 | upcase }}</span>
+                <span class="ttt__name">{{ block.settings.author_name | escape }}</span>
+              </figcaption>
+            {%- endif -%}
+          </figure>
         {%- endfor -%}
       </div>
-      <span class="tts__vh">Rated {{ section.settings.stars }} out of 5 by {{ section.settings.author_name | escape }}</span>
-    {%- endif -%}
-    {%- if section.settings.context_text != blank -%}
-      <p class="tts__ctx tts__r" style="--i:5">{{ section.settings.context_text | escape }}{% if section.settings.link_label != blank %}<a class="tts__link" href="{{ tts_link }}">{{ section.settings.link_label | escape }}</a>{% endif %}</p>
     {%- endif -%}
   </div>
 </div>
 
-<script>
-  (function () {
-    var el = document.currentScript.previousElementSibling;
-    if (!el || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    el.classList.add('tts--js');
-    var io = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { el.classList.add('tts--in'); io.disconnect(); }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    io.observe(el);
-  })();
-</script>
-
 {% schema %}
 {
-  "name": "Taurra Review Spotlight",
+  "name": "Taurra Testimonial Teaser",
+  "max_blocks": 2,
   "settings": [
-    { "type": "header", "content": "Offer band" },
-    { "type": "text", "id": "band_text", "label": "Band text", "default": "30-day money-back guarantee · Free shipping on every order" },
-    { "type": "header", "content": "Heading" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Feel it for yourself." },
-    { "type": "text", "id": "heading_underline", "label": "Underlined word", "default": "Feel", "info": "Must appear in the heading exactly; otherwise no underline is drawn." },
-    { "type": "header", "content": "Review" },
-    { "type": "textarea", "id": "quote", "label": "Quote", "default": "Feels great, cleans easily, and the quality is obvious the moment you pick it up." },
-    { "type": "text", "id": "author_name", "label": "Attribution", "default": "Y. Edwards" },
-    { "type": "range", "id": "stars", "min": 1, "max": 5, "step": 1, "label": "Star rating", "default": 5 },
-    { "type": "text", "id": "context_text", "label": "Context line", "default": "One of twelve reviews." },
-    { "type": "text", "id": "link_label", "label": "Link label", "default": "Read them all" },
-    { "type": "url", "id": "link_url", "label": "Link", "info": "Empty = product page reviews section (#reviews)." },
-    { "type": "header", "content": "Section padding" },
-    { "type": "range", "id": "padding_top", "min": 0, "max": 120, "step": 3, "unit": "px", "label": "Top padding", "default": 96, "info": "Mobile shows half." },
-    { "type": "range", "id": "padding_bottom", "min": 0, "max": 120, "step": 3, "unit": "px", "label": "Bottom padding", "default": 96, "info": "Mobile shows half." }
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "VERIFIED REVIEWS"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "What customers say."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "Real showers. Real reviews.",
+      "info": "Shown after the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "text",
+      "id": "reviews_label",
+      "label": "See-all link label",
+      "default": "See all reviews →",
+      "info": "Text link shown in the header. Leave empty to hide."
+    },
+    {
+      "type": "url",
+      "id": "reviews_link",
+      "label": "See-all link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "stars_color",
+      "label": "Star color",
+      "default": "#E5A84B",
+      "info": "Empty stars use a fixed light gray."
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo",
+          "info": "Wire the Shopify Files review photos here after push."
+        },
+        {
+          "type": "textarea",
+          "id": "review_text",
+          "label": "Review",
+          "default": "Honestly I highly recommend this product. Works well and the texture feels great in the shower."
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author name",
+          "default": "Alina K."
+        },
+        {
+          "type": "range",
+          "id": "stars",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "label": "Star rating",
+          "default": 5
+        },
+        {
+          "type": "checkbox",
+          "id": "verified_badge",
+          "label": "Show verified line",
+          "default": true
+        }
+      ]
+    }
   ],
   "presets": [
-    { "name": "Taurra Review Spotlight" }
+    {
+      "name": "Taurra Testimonial Teaser",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_text": "Honestly I highly recommend this product. Works well and the texture feels great in the shower.",
+            "author_name": "Alina K.",
+            "stars": 5
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "review_text": "Very good scrubber. Comfortable to hold, easy to use, and it rinses clean in seconds.",
+            "author_name": "Marcus T.",
+            "stars": 5
+          }
+        }
+      ]
+    }
   ],
   "disabled_on": {
     "groups": ["header", "footer"]
