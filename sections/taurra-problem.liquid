@@ -39,6 +39,14 @@
     color: var(--dr-taupe, #9E7B6E);
     max-width: 150px;
   }
+  {{ tpr_scope }} .tpr__kicker-source {
+    margin: 14px 0 0;
+    padding-left: 12px;
+    max-width: 180px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: rgba(31, 20, 16, 0.68);
+  }
   {{ tpr_scope }} .tpr__heading {
     margin: 0;
     font-family: var(--dr-display, 'Libre Caslon Display', Georgia, serif);
@@ -177,6 +185,7 @@
     <div class="tpr__head-row">
       <div class="tpr__kicker-col">
         {%- if section.settings.label != blank -%}<p class="tpr__kicker">{{ section.settings.label | escape }}</p>{%- endif -%}
+        {%- if section.settings.source_citation != blank -%}<p class="tpr__kicker-source">{{ section.settings.source_citation | escape }}</p>{%- endif -%}
       </div>
       <div>
         {%- if section.settings.heading != blank -%}<h2 class="tpr__heading">{{ section.settings.heading | escape }}</h2>{%- endif -%}
@@ -231,9 +240,6 @@
       </div>
     </div>
 
-    {%- if section.settings.source_citation != blank -%}
-      <p class="tpr__source">{{ section.settings.source_citation | escape }}</p>
-    {%- endif -%}
   </div>
 </div>
 
@@ -249,7 +255,7 @@
       "type": "text",
       "id": "label",
       "label": "Kicker label",
-      "default": "What's actually living in your bathroom"
+      "default": "What the science says"
     },
     {
       "type": "text",
