@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BF Urgency — Option A: Unified Progress Bar</title>
+<style>
+  :root {
+    --dr-ink: #1F1410;
+    --dr-sand: #F5E6D8;
+    --dr-rose: #B98B6F;
+    --dr-taupe: #9E7B6E;
+    --dr-hair: rgba(158,123,110,.4);
+    --dr-surface: #FBF1E5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: #EFE4D4;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .frame { width: 380px; }
+  .tuw {
+    background: var(--dr-surface);
+    border: 1px solid var(--dr-hair);
+    border-radius: 18px;
+    padding: 20px;
+    color: var(--dr-ink);
+  }
+  .tuw__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+  .tuw__label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--dr-rose);
+  }
+  .tuw__countdown {
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--dr-ink);
+  }
+  .tuw__countdown span { color: var(--dr-taupe); font-weight: 400; margin-left: 2px; }
+  .tuw__bar {
+    position: relative;
+    height: 34px;
+    border-radius: 17px;
+    background: rgba(31,20,16,0.06);
+    overflow: hidden;
+    border: 1px solid var(--dr-hair);
+  }
+  .tuw__fill {
+    position: absolute;
+    top: 0; left: 0; height: 100%;
+    width: 98%;
+    background: var(--dr-rose);
+    border-radius: 17px 0 0 17px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+  }
+  .tuw__fill span {
+    color: var(--dr-sand);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tuw__note {
+    margin: 10px 0 0;
+    font-size: 12px;
+    color: var(--dr-taupe);
+    text-align: center;
+  }
+  .tuw__title {
+    text-align: center;
+    margin: 0 0 6px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--dr-taupe);
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <p class="tuw__title">Option A — Unified Progress Bar</p>
+  <div class="tuw">
+    <div class="tuw__top">
+      <span class="tuw__label">Black Friday Sale</span>
+      <span class="tuw__countdown">04<span>h</span> 12<span>m</span> 33<span>s</span></span>
+    </div>
+    <div class="tuw__bar">
+      <div class="tuw__fill"><span>98% SOLD</span></div>
+    </div>
+    <p class="tuw__note">Selling out fast — quantities are limited.</p>
+  </div>
+</div>
+</body>
+</html>

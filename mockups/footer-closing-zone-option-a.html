@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taurra footer closing zone — Option A: Signature band</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1F1410; --sand:#F5E6D8; --surface:#FBF1E5; --rose:#D97B5A; --taupe:#9E7B6E;
+  --ink78:rgba(31,20,16,.78); --sand72:rgba(245,230,216,.72); --sand40:rgba(245,230,216,.40); --sand16:rgba(245,230,216,.16);
+  --hair-light:rgba(158,123,110,.40);
+  --display:'Libre Caslon Display',Georgia,serif;
+  --body:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+body{font-family:var(--body);-webkit-font-smoothing:antialiased}
+
+/* label strip identifying this as a mockup, visually separate from the design */
+.tag{background:#222;color:#fff;font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:10px 0}
+.tag b{color:var(--rose)}
+
+/* ============ FOOTER (context above is the APPROVED, untouched part) ============ */
+.tft{background:var(--surface);color:var(--ink);font-size:16px;line-height:1.65}
+.tft .wrap{max-width:1296px;margin:0 auto;padding:0 48px}
+.tft .disp{font-family:var(--display);font-weight:400;letter-spacing:-.015em}
+.tft .label{font:500 .72rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--ink78);padding-bottom:12px;border-bottom:1px solid var(--hair-light)}
+.tft .lnk{background:linear-gradient(var(--rose),var(--rose)) 0 100%/0 1.5px no-repeat;transition:background-size .2s cubic-bezier(.25,1,.5,1);padding-bottom:1px}
+.tft .lnk:hover{background-size:100% 1.5px}
+.tft a:focus-visible,.tft button:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+
+.ctx-top{padding:72px 0 0}
+.top-grid{display:grid;grid-template-columns:2fr 3fr;column-gap:72px;align-items:start}
+.nl h2{font-size:52px;line-height:1.05;letter-spacing:-.02em}
+.nl-form{margin-top:24px;position:relative;display:flex;align-items:stretch;height:60px;overflow:hidden;border-radius:30px;background:rgba(31,20,16,.06);box-shadow:inset 0 0 0 1px var(--hair-light)}
+.nl-form input{flex:1;min-width:0;height:60px;background:transparent;border:0;font:400 16px/1 var(--body);color:var(--ink);padding:0 24px;outline:none}
+.nl-form input::placeholder{color:var(--ink78)}
+.nl-form button{flex:none;width:60px;height:60px;padding:0;border:0;border-radius:50%;background:var(--rose);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nl-form button svg{width:18px;height:18px}
+.consent{margin-top:12px;font-size:13px;color:var(--ink78)}
+.consent a{text-decoration:underline;text-underline-offset:3px}
+.brand-blurb{margin-top:48px;max-width:300px;color:var(--ink78)}
+.brand-blurb .addr{margin-top:9px;font-size:13px}
+
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;column-gap:36px;align-items:start}
+.grp li{margin-top:12px}
+.grp li:first-of-type{margin-top:18px}
+.grp li a{display:inline-block;line-height:24px}
+
+.promise{margin-top:72px;border:1px solid var(--taupe);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr)}
+.promise li{padding:24px 18px;text-align:center;font-family:var(--display);font-size:20px;line-height:1.25;display:flex;align-items:center;justify-content:center}
+.promise li+li{border-left:1px solid var(--hair-light)}
+
+/* ============ NEW CLOSING ZONE — Option A: logo + legal line share one dark band ============ */
+.close-a{background:var(--ink)}
+.wm-row{display:flex;justify-content:center;padding-top:72px}
+.wm{
+  display:block;width:880px;max-width:100%;
+  aspect-ratio:4.274;
+  background-color:var(--sand);
+  -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 23"><text x="50" y="18" font-family="Arial, sans-serif" font-weight="800" font-size="19" text-anchor="middle" letter-spacing="-1">taurra</text></svg>') center/contain no-repeat;
+  mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 23"><text x="50" y="18" font-family="Arial, sans-serif" font-weight="800" font-size="19" text-anchor="middle" letter-spacing="-1">taurra</text></svg>') center/contain no-repeat;
+}
+.hr{margin:48px 0 24px;height:1px;background:var(--sand16)}
+.legal-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-bottom:48px;
+  font:700 13px/1.5 var(--body);letter-spacing:.02em;color:var(--sand72)}
+.legal-row .copy{color:var(--sand72);font-weight:700}
+.pol{display:flex;gap:6px 24px;flex-wrap:wrap}
+.pol a{color:var(--sand);font-weight:700;display:inline-flex;align-items:center;min-height:44px;border-bottom:1px solid transparent;transition:border-color .2s}
+.pol a:hover{border-bottom-color:var(--sand)}
+.close-a a:focus-visible,.close-a button:focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:4px}
+.lang{margin-left:auto;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 15px;border:1px solid var(--sand40);border-radius:10px;color:var(--sand);font:700 13px/1 var(--body);cursor:pointer;background:transparent}
+.lang svg{width:9px;height:6px}
+
+@media (prefers-reduced-motion:reduce){.tft .lnk,.pol a{transition:none}}
+
+@media screen and (max-width:989px){
+  .top-grid{grid-template-columns:1fr;row-gap:48px}
+  .cols{grid-template-columns:1fr 1fr}
+  .promise{grid-template-columns:1fr 1fr}
+  .promise li:nth-child(3){border-left:0}
+  .promise li:nth-child(n+3){border-top:1px solid var(--hair-light)}
+  .wm{width:480px}
+}
+@media screen and (max-width:749px){
+  .tft .wrap{padding:0 24px}
+  .ctx-top{padding:48px 0 0}
+  .nl h2{font-size:40px}
+  .brand-blurb{margin-top:36px}
+  .cols{grid-template-columns:1fr;row-gap:36px}
+  .promise{margin-top:48px}
+  .promise li{font-size:18px;padding:18px 12px;min-height:84px}
+  .wm-row{padding-top:48px}
+  .wm{width:320px}
+  .hr{margin:36px 0 18px}
+  .legal-row{flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:36px}
+  .lang{margin-left:0;margin-top:6px}
+}
+@media screen and (max-width:359px){
+  .wm{width:260px}
+}
+</style>
+</head>
+<body>
+<div class="tag">Taurra footer closing zone — <b>Option A: Signature band</b> (logo + legal line share the dark ink band). Everything above the dark zone is the APPROVED, unchanged footer, shown for context only.</div>
+
+<footer class="tft">
+  <div class="wrap ctx-top">
+    <div class="top-grid">
+      <div>
+        <section class="nl">
+          <h2 class="disp">Join the list</h2>
+          <form class="nl-form" onsubmit="return false">
+            <input type="email" placeholder="Email" required>
+            <button type="submit" aria-label="Sign up">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </form>
+          <p class="consent">By signing up you agree to receive emails from Taurra. Unsubscribe at any time. <a href="#">Privacy Policy</a></p>
+        </section>
+        <div class="brand-blurb">
+          <p>Premium silicone essentials, built for the modern bathroom.</p>
+          <p class="addr">Calgary, Alberta, Canada</p>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="grp">
+          <h3 class="label">Shop</h3>
+          <ul><li><a class="lnk" href="#">The Polish</a></li><li><a class="lnk" href="#">Catalog</a></li></ul>
+        </div>
+        <div class="grp">
+          <h3 class="label">Company</h3>
+          <ul><li><a class="lnk" href="#">About Taurra</a></li><li><a class="lnk" href="#">Contact</a></li></ul>
+        </div>
+        <div class="grp">
+          <h3 class="label">Help</h3>
+          <ul><li><a class="lnk" href="#">Shipping</a></li><li><a class="lnk" href="#">Returns</a></li><li><a class="lnk" href="#">Refund policy</a></li></ul>
+        </div>
+      </div>
+    </div>
+    <ul class="promise" aria-label="What to expect">
+      <li>30-day money-back guarantee</li>
+      <li>Free shipping on every order</li>
+      <li>Quality-inspected before shipping</li>
+      <li>We reply within 1 business day</li>
+    </ul>
+  </div>
+
+  <div class="close-a">
+    <div class="wrap">
+      <div class="wm-row">
+        <span class="wm" role="img" aria-label="taurra"></span>
+      </div>
+      <div class="hr"></div>
+      <div class="legal-row">
+        <p class="copy">&copy; 2026 TAURRA</p>
+        <ul class="pol"><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li></ul>
+        <button class="lang">English <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l4 4 4-4"/></svg></button>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

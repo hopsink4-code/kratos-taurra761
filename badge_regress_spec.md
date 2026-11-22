@@ -1,0 +1,18 @@
+# TASK: Gallery badges show on every slide again (regression). Fix robustly. LIVE theme 193475608946.
+
+Symptom (verified live with Playwright at 390x844, 412x915, 360x740 and 1440): BEST SELLER and "5,000+ Happy Customers" badges are visible (opacity 1) on slide 1 and cover the headline of the first infographic slide. `.product__media-wrapper` has NO `data-badge-hidden` attribute at page load.
+Intended behaviour (commit 36fb680): badges visible ONLY when the active slide image src contains `final-01-hero` (slide 2), hidden on all other slides.
+
+Facts already established:
+- assets/taurra-motion.js is live with `initBadges()` (identical to local), loads with `defer`, no console errors, `init()` is called.
+- If I re-execute the same script by hand after load (fetch + eval), the attribute IS set and badges go to opacity 0. So the logic works, but at normal load it does not stick.
+- Likely cause: `initBadges()` runs once against the first `.product__media-wrapper` / `.product__media-list`; something afterwards re-renders or replaces the gallery (the new unified buy box in snippets/taurra-buybox.liquid selects a variant on load, which can trigger Shrine's variant-image re-render / section refresh), so the wrapper/list the listeners were attached to is gone and the new one never gets the attribute.
+- display_variant_image_first is false in templates/product.json (intentional: slide 1 is the infographic hf_s1).
+
+Fix (assets/taurra-motion.js, live read-modify-write; push ONLY the files you change; never push a stale local copy; never touch animations_type):
+1. Make initBadges re-query the wrapper/list on every sync instead of closing over stale nodes. Use event delegation: a capture-phase scroll listener on document (scroll does not bubble) filtered to `.product__media-list`, a MutationObserver on the nearest stable ancestor (e.g. `.product__media-wrapper`'s parent or `main`) watching childList/subtree + class attribute changes, a `pageshow`/`load` re-sync, and re-sync after Shopify section re-render events (`shopify:section:load`, and the theme's variant change event if any). Throttle with requestAnimationFrame.
+2. Keep the show-rule: visible only when the active slide's img src includes `final-01-hero`; on desktop (thumbnails) active slide is `.is-active`; on mobile use the scroll position of the horizontal slider as in the current code.
+3. Also set the attribute as early as possible: default to `data-badge-hidden="true"` in CSS (badges hidden unless wrapper has data-badge-hidden="false"), so there is no flash of badges over slide 1 before JS runs. Keep the 0.2s opacity transition and pointer-events none while hidden. Check assets/base.css rule `.product__media-wrapper[data-badge-hidden="true"] .bestseller-badge-block` and invert/default it safely (base.css has local drift: read the LIVE copy, patch minimally, push that file only).
+4. Badges must remain fully inside the image frame on slide 2 at 1440 (right edge 16px inside) and 360/390/412.
+
+Verify (real): Playwright with waitUntil:'commit' plus a 7-8s wait (networkidle/domcontentloaded time out because of the Orbit video). At 1440x804, 412x915, 390x844, 360x740: on first load the badges' computed opacity is 0 on slide 1; navigate to slide 2 (thumbnail click on desktop, swipe/next arrow on mobile) -> opacity 1 and inside the image; slide 3 -> 0. Then change colour swatch (Gray, then back to Black) and re-check slide 1 stays 0. scrollWidth equals viewport. Screenshot slide 1 at 390 and 1440 and confirm the headline "GENTLE ON SKIN. TOUGH ON GRIME." is fully visible. Commit with a clear message. Report concisely with measured values.

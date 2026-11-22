@@ -1,0 +1,140 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F5E6D8;--surface:#FBF1E5;--ink:#1F1410;--ink78:rgba(31,20,16,.78);--rose:#D97B5A;--hair:rgba(158,123,110,.40);--r:10px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EDDCCB;font-family:Inter,sans-serif;color:var(--ink);padding:36px;display:flex;gap:48px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.col{width:460px}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink78);margin-bottom:12px}
+.note{font-size:13px;line-height:1.5;color:var(--ink78);margin-top:12px}
+h1{font-family:'Libre Caslon Text',serif;font-weight:400;font-size:34px;line-height:1.12;margin:6px 0 12px}
+.stars{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--ink78)}
+.stars i{color:#E5A84B;letter-spacing:2px;font-style:normal}
+ul.b{list-style:none;display:grid;gap:9px;margin:0 0 18px}
+ul.b li{display:flex;gap:10px;font-size:15px;line-height:1.45}
+ul.b svg{flex:none;margin-top:3px}
+.price{display:flex;align-items:baseline;gap:12px}
+.price b{font-size:28px;font-weight:700}
+.price s{font-size:16px;color:var(--ink78)}
+.price em{align-self:center;font-style:normal;font-size:12px;font-weight:700;letter-spacing:.08em;background:var(--ink);color:var(--surface);padding:5px 9px;border-radius:6px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink78);margin:0 0 9px;display:flex;justify-content:space-between}
+.lbl span{letter-spacing:0;text-transform:none;font-weight:400}
+.sw{display:flex;gap:12px}
+.sw i{width:30px;height:30px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(31,20,16,.15)}
+.sw i.on{outline:2px solid var(--ink);outline-offset:3px}
+.opt{display:flex;align-items:center;gap:14px;padding:15px 16px;border:1px solid var(--hair);border-radius:var(--r);background:var(--surface);margin-bottom:9px;position:relative}
+.opt.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.opt .r{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink);flex:none;display:grid;place-items:center}
+.opt.on .r::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.opt .t{flex:1}.opt .t b{display:block;font-size:15px}.opt .t span{font-size:13px;color:var(--ink78)}
+.opt .p{text-align:right}.opt .p b{display:block;font-size:17px}.opt .p s{font-size:13px;color:var(--ink78)}
+.pop{position:absolute;top:-10px;right:16px;z-index:2;background:var(--ink);color:var(--surface);font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 9px;border-radius:6px}
+.atc{display:block;width:100%;height:56px;border:0;border-radius:var(--r);background:var(--rose);color:var(--ink);font:700 17px Inter;letter-spacing:.08em;text-transform:uppercase}
+.sec{display:block;width:100%;height:50px;margin-top:9px;border:1px solid var(--ink);border-radius:var(--r);background:transparent;color:var(--ink);font:700 14px Inter;letter-spacing:.08em;text-transform:uppercase}
+.ship{display:flex;align-items:center;gap:9px;font-size:13.5px;color:var(--ink78);margin-top:12px;justify-content:center}
+.icons{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center}
+.icons div{font-size:11.5px;line-height:1.25;color:var(--ink78)}
+.icons svg{display:block;margin:0 auto 6px}
+/* OPTION A: one card */
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:14px}
+.card .sec1{padding:24px 24px 6px}
+.card .sec2{padding:22px 24px 18px;border-top:1px solid var(--hair)}
+.card .sec3{padding:18px 24px 24px;border-top:1px solid var(--hair)}
+.card .foot{padding:18px 18px 16px;border-top:1px solid var(--hair);background:var(--sand);border-radius:0 0 13px 13px}
+.card .opt{background:var(--sand)}.card .opt.on{background:var(--surface)}
+/* OPTION B: open layout */
+.open{padding:0 4px}
+.open .row{padding:18px 0;border-top:1px solid var(--hair)}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.seg div{padding:14px 16px;text-align:center;font-size:14px}
+.seg div b{display:block;font-size:16px;margin-top:2px}
+.seg div.on{background:var(--ink);color:var(--surface)}
+</style></head><body>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="ck" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#1F1410" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic" viewBox="0 0 28 28"><circle cx="14" cy="14" r="10" fill="none" stroke="#1F1410" stroke-width="1.6"/><path d="M9 14.5l3.5 3.5L19 10.5" fill="none" stroke="#D97B5A" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<!-- ================= OPTION A ================= -->
+<div class="col">
+  <div class="tag">Option A &middot; one card (recommended)</div>
+  <div class="card">
+    <div class="sec1">
+      <div class="stars"><i>★★★★★</i> 4.8/5 &middot; 12 reviews</div>
+      <h1>The Polish | Silicone Body Scrubber</h1>
+      <ul class="b">
+        <li><svg width="16" height="16"><use href="#ck"/></svg>Gentle on skin, tough on grime. No scratching.</li>
+        <li><svg width="16" height="16"><use href="#ck"/></svg>Non-porous silicone: nothing gets in, nothing grows.</li>
+        <li><svg width="16" height="16"><use href="#ck"/></svg>Rinse it, hang it, done.</li>
+      </ul>
+    </div>
+    <div class="sec2">
+      <div class="lbl">Choose your set</div>
+      <div class="opt on"><div class="r"></div><div class="t"><b>The Polish</b><span>One scrubber</span></div><div class="p"><b>$24.99</b><s>$34.99</s></div></div>
+      <div class="opt" style="margin-top:16px"><span class="pop">MOST POPULAR</span><div class="r"></div><div class="t"><b>The Polish Duo</b><span>Second one 50% off</span></div><div class="p"><b>$37.49</b><s>$49.98</s></div></div>
+    </div>
+    <div class="sec2" style="padding-top:18px">
+      <div class="lbl">Color <span>Black</span></div>
+      <div class="sw"><i class="on" style="background:#262626"></i><i style="background:#A8A8A8"></i><i style="background:#E7A0A8"></i></div>
+    </div>
+    <div class="sec3">
+      <button class="atc">Add to cart &middot; $24.99</button>
+      <button class="sec">Buy it now</button>
+      <div class="ship">Free shipping on every order</div>
+    </div>
+    <div class="foot">
+      <div class="icons">
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Anti-Mold</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Non-Porous</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Rinses Clean</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Gentle Exfoliation</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Hangs to Dry</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Lasts Years</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Everything lives in one bordered card with hairline dividers. One radius (10px), one border, one spacing rhythm. The Duo stops being a separate block: it becomes the second choice in "Choose your set". Icons become a quiet footer strip (placeholders here; the real ones are the animated set).</p>
+</div>
+
+<!-- ================= OPTION B ================= -->
+<div class="col">
+  <div class="tag">Option B &middot; open, no card</div>
+  <div class="open">
+    <div class="stars"><i>★★★★★</i> 4.8/5 &middot; 12 reviews</div>
+    <h1>The Polish | Silicone Body Scrubber</h1>
+    <ul class="b">
+      <li><svg width="16" height="16"><use href="#ck"/></svg>Gentle on skin, tough on grime. No scratching.</li>
+      <li><svg width="16" height="16"><use href="#ck"/></svg>Non-porous silicone: nothing gets in, nothing grows.</li>
+      <li><svg width="16" height="16"><use href="#ck"/></svg>Rinse it, hang it, done.</li>
+    </ul>
+    <div class="price"><b>$24.99</b><s>$34.99</s><em>SAVE 28%</em></div>
+    <div class="row" style="margin-top:18px">
+      <div class="lbl">Set</div>
+      <div class="seg"><div class="on">One<b>$24.99</b></div><div>Duo &middot; 2nd 50% off<b>$37.49</b></div></div>
+    </div>
+    <div class="row">
+      <div class="lbl">Color <span>Black</span></div>
+      <div class="sw"><i class="on" style="background:#262626"></i><i style="background:#A8A8A8"></i><i style="background:#E7A0A8"></i></div>
+    </div>
+    <div class="row">
+      <button class="atc">Add to cart</button>
+      <button class="sec">Buy it now</button>
+      <div class="ship">Free shipping on every order</div>
+    </div>
+    <div class="row">
+      <div class="icons">
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Anti-Mold</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Non-Porous</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Rinses Clean</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Gentle Exfoliation</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Hangs to Dry</div>
+        <div><svg width="28" height="28"><use href="#ic"/></svg>Lasts Years</div>
+      </div>
+    </div>
+  </div>
+  <p class="note">No container. Structure comes only from hairline rules and whitespace, and the Duo becomes a two-way toggle. It's lighter and more editorial, but with less visual weight around the buy button.</p>
+</div>
+</body></html>

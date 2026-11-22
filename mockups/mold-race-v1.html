@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mold Race — mockup v1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#F5E6D8; --surface:#FBF1E5; --taupe:#9E7B6E; --ink:#1F1410; --accent:#D97B5A;
+  --cycle:7s;
+  --fall:cubic-bezier(.55,.05,.9,.4);
+  --out-quart:cubic-bezier(.25,1,.5,1);
+}
+*{box-sizing:border-box;margin:0}
+body{background:var(--sand);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.race{max-width:1440px;margin:0 auto;padding:96px 48px}
+.head{text-align:center;margin-bottom:56px}
+.kicker{font-size:.85rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+h2{font-family:"Libre Caslon Display",Georgia,serif;font-weight:400;font-size:clamp(2rem,4vw,3.5rem);line-height:1.1;margin-top:16px}
+.stage{display:grid;grid-template-columns:1fr 1px 1fr;gap:0 48px;align-items:stretch;max-width:1120px;margin:0 auto}
+.divider{background:var(--taupe);opacity:.5}
+.panel{background:var(--surface);border:1px solid var(--taupe);border-radius:4px;padding:24px 24px 20px;display:flex;flex-direction:column;align-items:center}
+.panel svg{width:100%;height:auto;max-width:480px;display:block;overflow:hidden}
+.cap{position:relative;height:1.4em;width:100%;text-align:center;margin-top:8px;font-size:.95rem;color:var(--taupe)}
+.cap span{position:absolute;inset:0}
+.label{margin-top:12px;font-size:.95rem;font-weight:500;color:var(--ink);text-align:center}
+
+/* shared droplet base */
+.drop{fill:var(--taupe);fill-opacity:.55;stroke:var(--taupe);stroke-width:1.2;transform-box:fill-box;transform-origin:50% 100%;opacity:0;will-change:transform,opacity}
+.drop.rose{fill:var(--accent);fill-opacity:.7;stroke:var(--accent)}
+.left .drop{animation:absorb var(--cycle) infinite}
+.right .drop{animation:roll var(--cycle) infinite}
+.d1{animation-delay:.4s!important}.d2{animation-delay:1.2s!important}.d3{animation-delay:2s!important}
+
+/* 1% = 70ms. fall .6s ease-in, squash, then absorb / bead+roll */
+@keyframes absorb{
+  0%{transform:translateY(-170px) scale(1,1);opacity:0;animation-timing-function:var(--fall)}
+  1.5%{opacity:1}
+  8.5%{transform:translateY(0) scale(1,1);opacity:1}
+  10%{transform:translateY(0) scale(1.18,.85);opacity:1;animation-timing-function:var(--out-quart)}
+  15%{transform:translateY(2px) scale(0,0);opacity:0}
+  100%{transform:translateY(2px) scale(0,0);opacity:0}
+}
+@keyframes roll{
+  0%{transform:translate(0,-170px) scale(1,1);opacity:0;animation-timing-function:var(--fall)}
+  1.5%{opacity:1}
+  8.5%{transform:translate(0,0) scale(1,1);opacity:1}
+  10%{transform:translate(0,0) scale(1.18,.85);opacity:1;animation-timing-function:var(--out-quart)}
+  12%{transform:translate(0,0) scale(1,1);opacity:1;animation-timing-function:var(--out-quart)}
+  22%{transform:translate(120px,70px) scale(.9,.9);opacity:1}
+  25%{transform:translate(135px,80px) scale(.8,.8);opacity:0}
+  100%{transform:translate(135px,80px) scale(.8,.8);opacity:0}
+}
+
+/* left: loofah darkens, damp patch, captions */
+.soak{opacity:0;animation:soak var(--cycle) infinite}
+.patch{opacity:0;animation:patch var(--cycle) infinite}
+@keyframes soak{
+  0%,18%{opacity:0}
+  50%,92%{opacity:.28}
+  100%{opacity:0;animation-timing-function:var(--out-quart)}
+}
+@keyframes patch{
+  0%,34%{opacity:0}
+  70%,92%{opacity:.5}
+  100%{opacity:0}
+}
+.day1{animation:day1 var(--cycle) infinite}
+.day3{opacity:0;animation:day3 var(--cycle) infinite}
+@keyframes day1{0%{opacity:0}6%,40%{opacity:1}50%,100%{opacity:0}}
+@keyframes day3{0%,48%{opacity:0}58%,92%{opacity:1}100%{opacity:0}}
+.every{opacity:0;animation:every var(--cycle) infinite}
+@keyframes every{0%,30%{opacity:0}40%,92%{opacity:1}100%{opacity:0}}
+
+/* desktop: pause on hover */
+@media (hover:hover) and (pointer:fine){
+  .race:hover *{animation-play-state:paused!important}
+}
+
+/* mobile: stack */
+@media (max-width:749px){
+  .race{padding:64px 20px}
+  .head{margin-bottom:36px}
+  .stage{grid-template-columns:1fr;gap:24px 0}
+  .divider{width:100%;height:1px}
+}
+
+/* reduced motion: static end-state */
+@media (prefers-reduced-motion:reduce){
+  .race *{animation:none!important}
+  .drop{opacity:0}
+  .soak{opacity:.28}.patch{opacity:.5}
+  .day1{opacity:0}.day3{opacity:1}.every{opacity:1}
+}
+</style>
+</head>
+<body>
+<section class="race" aria-labelledby="mr-h">
+  <div class="head">
+    <p class="kicker">Why it's better</p>
+    <h2 id="mr-h">Water rolls off. Nothing stays.</h2>
+  </div>
+
+  <div class="stage">
+    <!-- LEFT -->
+    <figure class="panel left" role="img" aria-label="Water droplets soak into a loofah and darken it">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <defs>
+          <clipPath id="loofahClip"><path id="loofahShape" d="M120 150 C120 110 160 96 200 96 C250 96 292 112 296 160 L302 262 C304 306 262 332 204 332 C146 332 106 308 106 262 Z"/></clipPath>
+        </defs>
+        <!-- loofah body -->
+        <path d="M120 150 C120 110 160 96 200 96 C250 96 292 112 296 160 L302 262 C304 306 262 332 204 332 C146 332 106 308 106 262 Z" fill="#F5E6D8" stroke="#1F1410" stroke-width="2.5" stroke-linejoin="round"/>
+        <g clip-path="url(#loofahClip)" fill="none" stroke="#9E7B6E" stroke-width="1.6" stroke-linecap="round">
+          <path d="M112 140 C150 168 180 124 214 156 S272 130 304 164"/>
+          <path d="M108 182 C146 212 178 164 214 198 S274 172 306 206"/>
+          <path d="M106 226 C144 256 180 208 216 242 S276 216 308 250"/>
+          <path d="M106 270 C146 298 182 252 216 284 S276 262 308 292"/>
+          <path d="M150 100 C140 160 168 220 150 330"/>
+          <path d="M208 96 C198 170 226 230 208 332"/>
+          <path d="M262 100 C252 170 280 240 262 326"/>
+        </g>
+        <!-- shading -->
+        <g clip-path="url(#loofahClip)">
+          <path d="M228 96 L310 96 L310 340 L222 340 C262 290 250 160 228 96Z" fill="#9E7B6E" opacity=".22"/>
+          <!-- soak: whole body darkens -->
+          <rect class="soak" x="100" y="90" width="210" height="250" fill="#9E7B6E"/>
+          <!-- damp patch -->
+          <ellipse class="patch" cx="190" cy="236" rx="62" ry="48" fill="#1F1410"/>
+        </g>
+        <path d="M120 150 C120 110 160 96 200 96 C250 96 292 112 296 160 L302 262 C304 306 262 332 204 332 C146 332 106 308 106 262 Z" fill="none" stroke="#1F1410" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- droplets -->
+        <circle class="drop d1" cx="170" cy="150" r="9"/>
+        <circle class="drop d2" cx="222" cy="190" r="9"/>
+        <circle class="drop d3" cx="196" cy="236" r="9"/>
+      </svg>
+      <div class="cap"><span class="day1">Day 1</span><span class="day3">Day 3</span></div>
+      <p class="label">Your loofah</p>
+    </figure>
+
+    <div class="divider" aria-hidden="true"></div>
+
+    <!-- RIGHT -->
+    <figure class="panel right" role="img" aria-label="Water droplets bead and roll off The Polish">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <image href="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/polish-cutout-clean.png" x="40" y="60" width="320" height="300" preserveAspectRatio="xMidYMid meet"/>
+        <circle class="drop d1" cx="160" cy="170" r="9"/>
+        <circle class="drop d2 rose" cx="215" cy="205" r="9"/>
+        <circle class="drop d3" cx="185" cy="245" r="9"/>
+      </svg>
+      <div class="cap"><span class="every">Every time</span></div>
+      <p class="label">The Polish</p>
+    </figure>
+  </div>
+</section>
+</body>
+</html>

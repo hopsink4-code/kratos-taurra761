@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#F5E6D8;--surface:#FBF1E5;--ink:#1F1410;--ink78:rgba(31,20,16,.78);--hair:rgba(158,123,110,.40)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#F5E6D8;font-family:Inter,sans-serif;color:var(--ink);padding:28px;width:1000px}
+.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink78);margin:34px 0 10px}
+.gal{width:845px;height:150px;background:#E9D5C3;border-radius:14px;display:grid;place-items:center;font-size:13px;color:var(--ink78)}
+.wrap{width:845px;margin-top:15px}
+.note{font-size:13px;color:var(--ink78);margin-top:9px;line-height:1.5;width:845px}
+/* NOW */
+.now{height:96px;border:1px solid var(--hair);border-radius:20px;background:var(--surface);display:grid;place-items:center}
+.now img{width:200px}
+/* 1 quiet line */
+.o1{display:flex;align-items:center;gap:18px}
+.o1 hr{flex:1;border:0;border-top:1px solid var(--hair)}
+.o1 img{width:210px;display:block}
+/* 2 compact left pill */
+.o2{display:inline-flex;align-items:center;padding:10px 20px;border:1px solid var(--hair);border-radius:10px;background:var(--surface)}
+.o2 img{width:190px;display:block}
+/* 3 two-up trust strip */
+.o3{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.o3>div{padding:18px 12px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:13.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.o3>div+div{border-left:1px solid var(--hair)}
+.o3 img{width:170px;display:block}
+.o3 svg{flex:none}
+</style></head><body>
+<div class="tag">Now</div>
+<div class="gal">gallery above</div>
+<div class="wrap"><div class="now"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png" alt=""></div></div>
+<p class="note">845px wide bar, 200px logo floating in the middle, full border and 20px corners: reads as an empty placeholder.</p>
+
+<div class="tag">Option 1 &middot; quiet rule (recommended)</div>
+<div class="gal">gallery above</div>
+<div class="wrap"><div class="o1"><hr><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png" alt=""><hr></div></div>
+<p class="note">No box. The logo sits centred on a hairline, like a seal on a rule. It is a quiet closing mark under the images and costs about 60px of height instead of 96px.</p>
+
+<div class="tag">Option 2 &middot; compact card, left aligned</div>
+<div class="gal">gallery above</div>
+<div class="wrap"><div class="o2"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png" alt=""></div></div>
+<p class="note">Same card, but it shrinks to fit the logo and lines up with the left edge of the gallery. No more 845px empty bar.</p>
+
+<div class="tag">Option 3 &middot; trust strip (only with real facts)</div>
+<div class="gal">gallery above</div>
+<div class="wrap"><div class="o3">
+  <div><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/derm-choice-logo-transparent.png" alt=""></div>
+  <div>Free shipping</div>
+  <div>30-day returns</div>
+</div></div>
+<p class="note">The badge shares a row with two facts we already state on the site (free shipping, 30-day returns). It feels intentional because it is one of three. It only works if we are happy to repeat those two lines here.</p>
+</body></html>

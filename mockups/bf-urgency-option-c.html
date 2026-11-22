@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BF Urgency — Option C: Dark Badge Block</title>
+<style>
+  :root {
+    --dr-ink: #1F1410;
+    --dr-sand: #F5E6D8;
+    --dr-rose: #B98B6F;
+    --dr-taupe: #9E7B6E;
+    --dr-hair: rgba(245,230,216,.18);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: #EFE4D4;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .frame { width: 380px; }
+  .tuw {
+    background: var(--dr-ink);
+    border-radius: 18px;
+    padding: 20px;
+    color: var(--dr-sand);
+  }
+  .tuw__eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--dr-rose);
+    margin: 0 0 10px;
+  }
+  .tuw__units {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tuw__unit {
+    flex: 1;
+    text-align: center;
+    background: rgba(245,230,216,0.08);
+    border: 1px solid var(--dr-hair);
+    border-radius: 10px;
+    padding: 8px 4px;
+  }
+  .tuw__num {
+    display: block;
+    font-size: 19px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--dr-sand);
+    line-height: 1.1;
+  }
+  .tuw__cap {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--dr-taupe);
+  }
+  .tuw__divider {
+    height: 1px;
+    background: var(--dr-hair);
+    margin: 0 0 16px;
+  }
+  .tuw__stock {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .tuw__stocktext {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+  .tuw__stockpct {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--dr-rose);
+  }
+  .tuw__track {
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(245,230,216,0.1);
+    overflow: hidden;
+  }
+  .tuw__track span {
+    display: block;
+    height: 100%;
+    width: 98%;
+    background: var(--dr-rose);
+    border-radius: 999px;
+  }
+  .tuw__title {
+    text-align: center;
+    margin: 0 0 6px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #9E7B6E;
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <p class="tuw__title">Option C — Dark Badge Block</p>
+  <div class="tuw">
+    <p class="tuw__eyebrow">Black Friday Sale Ends In</p>
+    <div class="tuw__units">
+      <div class="tuw__unit"><span class="tuw__num">04</span><span class="tuw__cap">Hours</span></div>
+      <div class="tuw__unit"><span class="tuw__num">12</span><span class="tuw__cap">Min</span></div>
+      <div class="tuw__unit"><span class="tuw__num">33</span><span class="tuw__cap">Sec</span></div>
+    </div>
+    <div class="tuw__divider"></div>
+    <div class="tuw__stock">
+      <span class="tuw__stocktext">Almost gone</span>
+      <span class="tuw__stockpct">98% sold</span>
+    </div>
+    <div class="tuw__track"><span></span></div>
+  </div>
+</div>
+</body>
+</html>

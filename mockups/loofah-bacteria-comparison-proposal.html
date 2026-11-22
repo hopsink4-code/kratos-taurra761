@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taurra — Loofah bacteria comparison mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;500;600;700&display=swap');
+  :root {
+    --sand: #F5E6D8;
+    --surface: #FBF1E5;
+    --taupe: #9E7B6E;
+    --rose: #D97B5A;
+    --terracotta: #C86848;
+    --ink: #1F1410;
+    --hair: rgba(158,123,110,.4);
+    --display: 'Libre Caslon Display', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#ddd; font-family: Inter, sans-serif; color: var(--ink); }
+  .mock-label { background:var(--ink); color:var(--surface); font-size:13px; font-weight:600; padding:10px 24px; letter-spacing:.04em; }
+  .frame { max-width: 1180px; margin: 0 auto 60px; background: var(--surface); }
+  .section { padding: 56px 32px; }
+  .eyebrow { display:inline-block; margin:0 0 14px; padding:6px 16px; border:1px solid var(--hair); border-radius:999px; background:rgba(158,123,110,.1); color:var(--taupe); font-size:11px; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+  .head { max-width:720px; margin:0 auto; text-align:center; }
+  h2.heading { font-family:var(--display); font-weight:400; font-size:clamp(30px,3.6vw,46px); line-height:1.1; margin:0; letter-spacing:-.01em; }
+  p.sub { max-width:600px; margin:16px auto 0; font-size:15.5px; line-height:1.65; color:rgba(31,20,16,.75); }
+
+  /* ===== OPTION A: full comparison row ===== */
+  .cmp-row { display:grid; grid-template-columns: repeat(5,1fr); gap:14px; max-width:1040px; margin:44px auto 0; }
+  .cmp-card { background:var(--sand); border:1px solid var(--hair); border-radius:20px; padding:20px 14px 18px; text-align:center; position:relative; }
+  .cmp-card.winner { background:var(--surface); border:2px solid var(--rose); }
+  .cmp-icon { width:76px; height:76px; margin:0 auto 14px; }
+  .cmp-name { font-size:13.5px; font-weight:700; margin:0 0 6px; }
+  .cmp-note { font-size:11.5px; line-height:1.4; color:rgba(31,20,16,.65); margin:0; }
+  .cmp-card.winner .cmp-name { color: var(--terracotta); }
+  .cmp-tag { position:absolute; top:-11px; left:50%; transform:translateX(-50%); background:var(--rose); color:var(--surface); font-size:9.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 11px; border-radius:999px; white-space:nowrap; }
+  .foot-note { max-width:680px; margin:36px auto 0; text-align:center; font-size:12px; line-height:1.6; color:rgba(31,20,16,.55); border-top:1px solid var(--hair); padding-top:18px; }
+  .foot-note a { color: var(--taupe); }
+
+  /* ===== OPTION B: 2-column mechanism split ===== */
+  .split-row { display:grid; grid-template-columns: 1fr 1fr; gap:0; max-width:980px; margin:44px auto 0; border:1px solid var(--hair); border-radius:24px; overflow:hidden; }
+  .split-col { padding:36px 30px; text-align:center; }
+  .split-col.bad { background: var(--sand); border-right: 1px solid var(--hair); }
+  .split-col.good { background: var(--surface); }
+  .split-icon-row { display:flex; justify-content:center; gap:14px; margin-bottom:18px; }
+  .mini-icon { width:46px; height:46px; opacity:.55; }
+  .split-icon { width:120px; height:120px; margin: 0 auto 18px; }
+  .split-kicker { font-size:11.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color: var(--taupe); margin:0 0 10px; }
+  .split-col.good .split-kicker { color: var(--terracotta); }
+  .split-title { font-family: var(--display); font-size: 24px; font-weight:400; margin:0 0 14px; }
+  .split-list { list-style:none; margin:0; padding:0; text-align:left; display:inline-block; }
+  .split-list li { font-size:14px; line-height:1.5; padding:7px 0 7px 26px; position:relative; border-bottom:1px dashed var(--hair); }
+  .split-list li:last-child { border-bottom:none; }
+  .split-list li::before { position:absolute; left:0; top:7px; font-weight:700; }
+  .split-col.bad li::before { content:"✕"; color: var(--ink); opacity:.4; }
+  .split-col.good li::before { content:"✓"; color: var(--rose); }
+  .split-cite { margin-top:20px; font-size:11px; color:rgba(31,20,16,.5); }
+
+  @media screen and (max-width: 749px) {
+    .section { padding: 36px 18px; }
+    h2.heading { font-size: clamp(26px, 7vw, 32px); }
+    p.sub { font-size: 14px; }
+    .cmp-row { grid-template-columns: repeat(2, 1fr); gap: 10px; max-width: 100%; }
+    .cmp-card { padding: 16px 10px 14px; }
+    .cmp-icon { width: 56px; height: 56px; margin-bottom: 10px; }
+    .cmp-name { font-size: 12.5px; }
+    .cmp-note { font-size: 10.5px; }
+    .cmp-card.winner { grid-column: span 2; }
+    .split-row { grid-template-columns: 1fr; max-width: 100%; border-radius: 18px; }
+    .split-col.bad { border-right: none; border-bottom: 1px solid var(--hair); }
+    .split-col { padding: 26px 18px; }
+    .split-icon { width: 90px; height: 90px; }
+    .mini-icon { width: 36px; height: 36px; }
+    .split-title { font-size: 20px; }
+    .split-list li { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-label">OPTION A — full comparison row (5 scrubber types, matte icons, stays on-brand)</div>
+<div class="frame">
+  <div class="section">
+    <div class="head">
+      <span class="eyebrow">THE PROBLEM</span>
+      <h2 class="heading">Your loofah is alive.</h2>
+      <p class="sub">Dermatologists have cultured <em>E. coli</em>, <em>Pseudomonas</em>, and <em>Staph</em> straight off loofahs, mesh poufs, and washcloths — even ones fresh out of the package. The reason isn't the material. It's the shape.</p>
+    </div>
+
+    <div class="cmp-row">
+      <div class="cmp-card">
+        <svg class="cmp-icon" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="78" fill="#EAD9C4" stroke="#1F1410" stroke-width="10"/>
+          <g stroke="#9E7B6E" stroke-width="5" stroke-linecap="round" opacity=".7">
+            <path d="M50 60 Q100 90 60 140"/><path d="M80 45 Q130 80 90 155"/><path d="M110 45 Q160 85 125 150"/><path d="M135 60 Q150 100 115 140"/><path d="M65 95 Q110 110 150 90"/>
+          </g>
+          <circle cx="66" cy="72" r="7" fill="#1F1410"/><circle cx="118" cy="62" r="6" fill="#1F1410"/><circle cx="95" cy="118" r="7" fill="#1F1410"/><circle cx="135" cy="105" r="5" fill="#1F1410"/><circle cx="70" cy="130" r="5" fill="#1F1410"/>
+        </svg>
+        <p class="cmp-name">Loofah</p>
+        <p class="cmp-note">Fiber mesh traps skin cells + water in every crevice</p>
+      </div>
+      <div class="cmp-card">
+        <svg class="cmp-icon" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="78" fill="#EAD9C4" stroke="#1F1410" stroke-width="10"/>
+          <g stroke="#9E7B6E" stroke-width="4" opacity=".65">
+            <path d="M40 70 L160 70 M40 90 L160 90 M40 110 L160 110 M40 130 L160 130"/>
+            <path d="M60 50 L60 150 M90 50 L90 150 M120 50 L120 150 M150 50 L150 150"/>
+          </g>
+          <circle cx="60" cy="90" r="6" fill="#1F1410"/><circle cx="120" cy="110" r="6" fill="#1F1410"/><circle cx="90" cy="130" r="5" fill="#1F1410"/><circle cx="150" cy="70" r="5" fill="#1F1410"/>
+        </svg>
+        <p class="cmp-name">Mesh pouf</p>
+        <p class="cmp-note">Dense knotted core never fully dries between showers</p>
+      </div>
+      <div class="cmp-card">
+        <svg class="cmp-icon" viewBox="0 0 200 200" fill="none">
+          <rect x="30" y="50" width="140" height="100" rx="16" fill="#EAD9C4" stroke="#1F1410" stroke-width="10"/>
+          <g stroke="#9E7B6E" stroke-width="4" opacity=".6">
+            <path d="M30 70 L170 70 M30 90 L170 90 M30 110 L170 110 M30 130 L170 130"/>
+          </g>
+          <circle cx="55" cy="80" r="6" fill="#1F1410"/><circle cx="130" cy="100" r="6" fill="#1F1410"/><circle cx="90" cy="120" r="5" fill="#1F1410"/>
+        </svg>
+        <p class="cmp-name">Washcloth</p>
+        <p class="cmp-note">Woven fibers reload bacteria if reused before a full wash</p>
+      </div>
+      <div class="cmp-card">
+        <svg class="cmp-icon" viewBox="0 0 200 200" fill="none">
+          <path d="M100 30C140 30 165 65 165 105C165 150 135 175 100 175C65 175 35 150 35 105C35 65 60 30 100 30Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="10" stroke-linejoin="round"/>
+          <g fill="#9E7B6E" opacity=".55">
+            <circle cx="75" cy="80" r="5"/><circle cx="95" cy="65" r="4"/><circle cx="118" cy="82" r="5"/><circle cx="130" cy="110" r="4"/><circle cx="105" cy="130" r="5"/><circle cx="75" cy="120" r="4"/>
+          </g>
+          <circle cx="86" cy="95" r="6" fill="#1F1410"/><circle cx="118" cy="118" r="5" fill="#1F1410"/>
+        </svg>
+        <p class="cmp-name">Konjac sponge</p>
+        <p class="cmp-note">Soft spongy fiber — needs weekly boiling to stay sanitary</p>
+      </div>
+      <div class="cmp-card winner">
+        <span class="cmp-tag">The Polish</span>
+        <svg class="cmp-icon" viewBox="0 0 200 200" fill="none">
+          <path d="M60 50C60 38 70 30 100 30C130 30 140 38 140 50V120C140 150 122 168 100 168C78 168 60 150 60 120Z" fill="#D97B5A" stroke="#1F1410" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M72 150C68 162 60 170 60 170" stroke="#1F1410" stroke-width="7" stroke-linecap="round" opacity=".25"/>
+          <circle cx="58" cy="178" r="5" fill="#9E7B6E" opacity=".6"/>
+          <circle cx="78" cy="186" r="4" fill="#9E7B6E" opacity=".45"/>
+          <circle cx="130" cy="182" r="5" fill="#9E7B6E" opacity=".6"/>
+        </svg>
+        <p class="cmp-name">The Polish</p>
+        <p class="cmp-note">Non-porous silicone — nothing to trap, nothing to hold. Rinses fully clean.</p>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      Sources: Bottone et al., <em>Journal of Clinical Microbiology</em> 1994 (loofah bacterial growth) · Cleveland Clinic dermatology · Rossi et al., <em>Rev Inst Adolfo Lutz</em> 2020 (30-sponge comparative study) · Lam et al., <em>IDCases</em> 2022 (confirmed loofah-to-skin infection case).
+    </div>
+  </div>
+</div>
+
+<div class="mock-label">OPTION B — mechanism split: porous vs. non-porous (fewer elements, bigger icons, bolder "why" statement)</div>
+<div class="frame">
+  <div class="section">
+    <div class="head">
+      <span class="eyebrow">THE PROBLEM</span>
+      <h2 class="heading">Your loofah is alive.</h2>
+      <p class="sub">It's not the material. It's the shape. Any tool with pores and crevices traps the two things bacteria need to grow — and holds onto them long after you've rinsed off.</p>
+    </div>
+
+    <div class="split-row">
+      <div class="split-col bad">
+        <div class="split-icon-row">
+          <svg class="mini-icon" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="78" fill="#EAD9C4" stroke="#1F1410" stroke-width="10"/><g stroke="#9E7B6E" stroke-width="5" stroke-linecap="round" opacity=".7"><path d="M50 60 Q100 90 60 140"/><path d="M80 45 Q130 80 90 155"/><path d="M110 45 Q160 85 125 150"/></g><circle cx="66" cy="72" r="7" fill="#1F1410"/><circle cx="118" cy="62" r="6" fill="#1F1410"/></svg>
+          <svg class="mini-icon" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="78" fill="#EAD9C4" stroke="#1F1410" stroke-width="10"/><g stroke="#9E7B6E" stroke-width="4" opacity=".65"><path d="M40 70 L160 70 M40 90 L160 90 M40 110 L160 110"/><path d="M60 50 L60 150 M90 50 L90 150 M120 50 L120 150"/></g><circle cx="60" cy="90" r="6" fill="#1F1410"/></svg>
+          <svg class="mini-icon" viewBox="0 0 200 200" fill="none"><rect x="30" y="50" width="140" height="100" rx="16" fill="#EAD9C4" stroke="#1F1410" stroke-width="10"/><g stroke="#9E7B6E" stroke-width="4" opacity=".6"><path d="M30 70 L170 70 M30 90 L170 90 M30 110 L170 110"/></g><circle cx="55" cy="80" r="6" fill="#1F1410"/></svg>
+        </div>
+        <svg class="split-icon" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="78" fill="#EAD9C4" stroke="#1F1410" stroke-width="12"/>
+          <g stroke="#9E7B6E" stroke-width="6" stroke-linecap="round" opacity=".7">
+            <path d="M50 60 Q100 90 60 140"/><path d="M80 45 Q130 80 90 155"/><path d="M110 45 Q160 85 125 150"/><path d="M135 60 Q150 100 115 140"/><path d="M65 95 Q110 110 150 90"/>
+          </g>
+          <circle cx="66" cy="72" r="9" fill="#1F1410"/><circle cx="118" cy="62" r="8" fill="#1F1410"/><circle cx="95" cy="118" r="9" fill="#1F1410"/><circle cx="135" cy="105" r="7" fill="#1F1410"/><circle cx="70" cy="130" r="7" fill="#1F1410"/>
+        </svg>
+        <p class="split-kicker">Loofahs · mesh poufs · washcloths · konjac</p>
+        <p class="split-title">Porous, so it holds on</p>
+        <ul class="split-list">
+          <li>Fibers trap dead skin and soap scum</li>
+          <li>Crevices stay damp between showers</li>
+          <li><em>E. coli, Pseudomonas, Staph</em> cultured from normal use</li>
+          <li>Biofilm forms — rinsing alone won't clear it</li>
+        </ul>
+      </div>
+      <div class="split-col good">
+        <div class="split-icon-row">
+          <svg class="mini-icon" viewBox="0 0 200 200" fill="none"><path d="M60 50C60 38 70 30 100 30C130 30 140 38 140 50V120C140 150 122 168 100 168C78 168 60 150 60 120Z" fill="#D97B5A" stroke="#1F1410" stroke-width="10" stroke-linejoin="round"/></svg>
+        </div>
+        <svg class="split-icon" viewBox="0 0 200 220" fill="none">
+          <path d="M60 50C60 38 70 30 100 30C130 30 140 38 140 50V120C140 150 122 168 100 168C78 168 60 150 60 120Z" fill="#D97B5A" stroke="#1F1410" stroke-width="12" stroke-linejoin="round"/>
+          <path d="M60 170C56 184 48 194 48 194" stroke="#1F1410" stroke-width="8" stroke-linecap="round" opacity=".2"/>
+          <circle cx="44" cy="205" r="6" fill="#9E7B6E" opacity=".6"/>
+          <circle cx="68" cy="212" r="5" fill="#9E7B6E" opacity=".45"/>
+          <circle cx="140" cy="206" r="6" fill="#9E7B6E" opacity=".6"/>
+          <circle cx="118" cy="214" r="4" fill="#9E7B6E" opacity=".4"/>
+        </svg>
+        <p class="split-kicker">The Polish</p>
+        <p class="split-title">Non-porous, so nothing sticks</p>
+        <ul class="split-list">
+          <li>No fibers, no crevices — zero pores to trap anything</li>
+          <li>Rinses fully clean in 60 seconds</li>
+          <li>Hangs dry — no damp core to breed in</li>
+          <li>Nothing for a biofilm to anchor to</li>
+        </ul>
+      </div>
+    </div>
+    <div class="split-cite">Sources: Bottone et al. 1994 (J Clin Microbiol) · Cleveland Clinic · Rossi et al. 2020 (Rev Inst Adolfo Lutz) · Lam et al. 2022 (IDCases)</div>
+  </div>
+</div>
+
+</body>
+</html>

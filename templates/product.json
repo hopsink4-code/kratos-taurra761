@@ -8,7 +8,7 @@
           "settings": {
             "icon": "water_drop",
             "title": "Anti-Mold",
-            "text": "<p>Non-porous silicone</p>"
+            "text": "<p>Non-porous silicone<\/p>"
           }
         },
         "stat_2": {
@@ -16,15 +16,15 @@
           "settings": {
             "icon": "timer",
             "title": "30 Sec",
-            "text": "<p>To rinse clean</p>"
+            "text": "<p>To rinse clean<\/p>"
           }
         },
         "stat_3": {
           "type": "column",
           "settings": {
             "icon": "all_inclusive",
-            "title": "Years",
-            "text": "<p>Of use, one scrubber</p>"
+            "title": "Hangs Dry",
+            "text": "<p>Rinses clean in seconds<\/p>"
           }
         },
         "stat_4": {
@@ -32,7 +32,7 @@
           "settings": {
             "icon": "local_shipping",
             "title": "1-3 Days",
-            "text": "<p>Processing, ships free</p>"
+            "text": "<p>Processing, ships free<\/p>"
           }
         }
       },
@@ -127,7 +127,7 @@
                 "star_color": "#E5A84B",
                 "bg_stars_style": "full",
                 "bg_star_color": "#ececec",
-                "label": "4.8/5 — 12 reviews",
+                "label": "4.8\/5 — 12 reviews",
                 "size": 16,
                 "scroll_id": "",
                 "alignment": "flex-start",
@@ -286,7 +286,7 @@
                 "pickers_label": "",
                 "enable_variant_selectors_on_quantity_of_1": false,
                 "update_prices": true,
-                "pickers_number_text": "<strong>#[index]</strong>",
+                "pickers_number_text": "<strong>#[index]<\/strong>",
                 "show_selected_variant_images": false,
                 "variant_images_position": "middle",
                 "skip_unavailable": false,
@@ -310,7 +310,7 @@
                 "upsell_1_design": "primary",
                 "upsell_1_badge_position": "left",
                 "upsell_1_text_left": "Add [title]",
-                "upsell_1_text_right": "<strong>[price]</strong>",
+                "upsell_1_text_right": "<strong>[price]<\/strong>",
                 "upsell_1_badge_text": "",
                 "upsell_2_product": "",
                 "upsell_2_min_offer": "2",
@@ -318,7 +318,7 @@
                 "upsell_2_design": "primary",
                 "upsell_2_badge_position": "left",
                 "upsell_2_text_left": "Add [title]",
-                "upsell_2_text_right": "<strong>[price]</strong>",
+                "upsell_2_text_right": "<strong>[price]<\/strong>",
                 "upsell_2_badge_text": "",
                 "upsell_3_product": "",
                 "upsell_3_min_offer": "2",
@@ -326,17 +326,17 @@
                 "upsell_3_design": "primary",
                 "upsell_3_badge_position": "left",
                 "upsell_3_text_left": "Add [title]",
-                "upsell_3_text_right": "<strong>[price]</strong>",
+                "upsell_3_text_right": "<strong>[price]<\/strong>",
                 "upsell_3_badge_text": "",
                 "option_1_quantity": 1,
                 "option_1_percentage_off_text": "0",
                 "option_1_fixed_amount_off": "0",
                 "option_1_compare_price": "compare_price",
                 "option_1_badge": "",
-                "option_1_label": "<strong>Buy [quantity]</strong>",
+                "option_1_label": "<strong>Buy [quantity]<\/strong>",
                 "option_1_benefit": "",
                 "option_1_caption": "You save [amount_saved]",
-                "option_1_price_text": "<em><strong>[price]</strong></em>",
+                "option_1_price_text": "<em><strong>[price]<\/strong><\/em>",
                 "option_1_compare_price_text": "[compare_price]",
                 "option_1_badge_style": "1",
                 "option_1_badge_color": "accent-1",
@@ -349,10 +349,10 @@
                 "option_2_fixed_amount_off": "0",
                 "option_2_compare_price": "compare_price",
                 "option_2_badge": "",
-                "option_2_label": "<strong>Buy [quantity]</strong>",
+                "option_2_label": "<strong>Buy [quantity]<\/strong>",
                 "option_2_benefit": "",
                 "option_2_caption": "You save [amount_saved]",
-                "option_2_price_text": "<em><strong>[price]</strong></em>",
+                "option_2_price_text": "<em><strong>[price]<\/strong><\/em>",
                 "option_2_compare_price_text": "[compare_price]",
                 "option_2_badge_style": "1",
                 "option_2_badge_color": "accent-1",
@@ -365,10 +365,10 @@
                 "option_3_fixed_amount_off": "0",
                 "option_3_compare_price": "compare_price",
                 "option_3_badge": "",
-                "option_3_label": "<strong>Buy [quantity]</strong>",
+                "option_3_label": "<strong>Buy [quantity]<\/strong>",
                 "option_3_benefit": "",
                 "option_3_caption": "You save [amount_saved]",
-                "option_3_price_text": "<em><strong>[price]</strong></em>",
+                "option_3_price_text": "<em><strong>[price]<\/strong><\/em>",
                 "option_3_compare_price_text": "[compare_price]",
                 "option_3_badge_style": "1",
                 "option_3_badge_color": "accent-1",
@@ -381,10 +381,10 @@
                 "option_4_fixed_amount_off": "0",
                 "option_4_compare_price": "compare_price",
                 "option_4_badge": "",
-                "option_4_label": "<strong>Buy [quantity]</strong>",
+                "option_4_label": "<strong>Buy [quantity]<\/strong>",
                 "option_4_benefit": "",
                 "option_4_caption": "You save [amount_saved]",
-                "option_4_price_text": "<em><strong>[price]</strong></em>",
+                "option_4_price_text": "<em><strong>[price]<\/strong><\/em>",
                 "option_4_compare_price_text": "[compare_price]",
                 "option_4_badge_style": "1",
                 "option_4_badge_color": "accent-1",
@@ -427,7 +427,7 @@
               "type": "custom-liquid",
               "disabled": true,
               "settings": {
-                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-urgency-widget' %}</div>"
+                "custom_liquid": "<div class=\"tbg-mobile\">{% render 'taurra-urgency-widget' %}<\/div>"
               },
               "blocks": {}
             },
@@ -442,19 +442,19 @@
               "type": "product_shipping-checkpoints",
               "settings": {
                 "visibility": "always-display",
-                "top_text_1": "<strong>[start_date]</strong>",
+                "top_text_1": "<strong>[start_date]<\/strong>",
                 "bottom_text_1": "Ordered",
                 "icon_1": "add_shopping_cart",
                 "filled_icon_1": false,
                 "min_days_1": 0,
                 "max_days_1": 0,
-                "top_text_2": "<strong>[start_date] - [end_date]</strong>",
+                "top_text_2": "<strong>[start_date] - [end_date]<\/strong>",
                 "bottom_text_2": "Order Ready",
                 "icon_2": "local_shipping",
                 "filled_icon_2": false,
                 "min_days_2": 1,
                 "max_days_2": 2,
-                "top_text_3": "<strong>[start_date] - [end_date]</strong>",
+                "top_text_3": "<strong>[start_date] - [end_date]<\/strong>",
                 "bottom_text_3": "Delivered",
                 "icon_3": "redeem",
                 "filled_icon_3": false,
@@ -542,7 +542,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p>Gentle exfoliation that actually stays clean. The Polish is a soft silicone body scrubber that lifts away dry skin without the bacteria problem of a loofah.</p><ul><li><strong>Gentle on skin, tough on dryness</strong> &mdash; soft silicone bristles polish without scratching</li><li><strong>Anti-mold by design</strong> &mdash; silicone doesn&#39;t trap moisture or bacteria the way loofahs do</li><li><strong>Rinses clean in seconds</strong> &mdash; no scrubbing the scrubber</li><li><strong>Hangs to dry</strong> &mdash; built-in hook for the shower wall</li><li><strong>Works with any wash</strong> &mdash; body wash, soap, or exfoliating scrubs</li></ul><p><strong>Material:</strong> soft-touch silicone</p><p><strong>Dimensions:</strong> oval, palm-sized with built-in hanging hook</p><p><strong>Care:</strong> rinse and hang after use. Dishwasher safe for deep cleans.</p><p><strong>Colors:</strong> Black, Gray, Pink</p>"
+                "content": "<p>Gentle exfoliation that actually stays clean. The Polish is a soft silicone body scrubber that lifts away dry skin without the bacteria problem of a loofah.<\/p><ul><li><strong>Gentle on skin, tough on dryness<\/strong> &mdash; soft silicone bristles polish without scratching<\/li><li><strong>Anti-mold by design<\/strong> &mdash; silicone doesn&#39;t trap moisture or bacteria the way loofahs do<\/li><li><strong>Rinses clean in seconds<\/strong> &mdash; no scrubbing the scrubber<\/li><li><strong>Hangs to dry<\/strong> &mdash; built-in hook for the shower wall<\/li><li><strong>Works with any wash<\/strong> &mdash; body wash, soap, or exfoliating scrubs<\/li><\/ul><p><strong>Material:<\/strong> soft-touch silicone<\/p><p><strong>Dimensions:<\/strong> oval, palm-sized with built-in hanging hook<\/p><p><strong>Care:<\/strong> rinse and hang after use. Dishwasher safe for deep cleans.<\/p><p><strong>Colors:<\/strong> Black, Gray, Pink<\/p>"
               },
               "blocks": {}
             },
@@ -570,7 +570,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions — the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
+                "content": "<p>1. Wet the scrubber and add your body wash or soap.<\/p><p>2. Scrub in gentle circular motions — the bristles do the work.<\/p><p>3. Rinse clean in seconds and hang it by the hook to dry.<\/p>"
               },
               "blocks": {}
             },
@@ -598,7 +598,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p>100% premium silicone — non-porous and BPA-free. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
+                "content": "<p>100% premium silicone — non-porous and BPA-free. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.<\/p><p>Built-in hanging hook for shower storage.<\/p>"
               },
               "blocks": {}
             },
@@ -626,7 +626,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p>Every piece is quality-inspected before it ships.</p><p>Processing takes 1-3 business days, and transit is 8-15 business days to the US (10-20 to Canada). A tracking number lands in your email the moment your order leaves the warehouse.</p><p>Free shipping on every order.</p>"
+                "content": "<p>Every piece is quality-inspected before it ships.<\/p><p>Processing takes 1-3 business days, and transit is 8-15 business days to the US (10-20 to Canada). A tracking number lands in your email the moment your order leaves the warehouse.<\/p><p>Free shipping on every order.<\/p>"
               },
               "blocks": {}
             },
@@ -784,21 +784,21 @@
           "type": "competitor",
           "settings": {
             "label": "Loofah",
-            "image": "shopify://shop_images/cmp-cut-loofah.png"
+            "image": "shopify:\/\/shop_images\/cmp-cut-loofah.png"
           }
         },
         "comp_2": {
           "type": "competitor",
           "settings": {
             "label": "Plastic Pouf",
-            "image": "shopify://shop_images/cmp-cut-pouf.png"
+            "image": "shopify:\/\/shop_images\/cmp-cut-pouf.png"
           }
         },
         "comp_3": {
           "type": "competitor",
           "settings": {
             "label": "Washcloth",
-            "image": "shopify://shop_images/cmp-cut-washcloth.png"
+            "image": "shopify:\/\/shop_images\/cmp-cut-washcloth.png"
           }
         },
         "row_1": {
@@ -856,8 +856,8 @@
         "row_5": {
           "type": "row",
           "settings": {
-            "label": "Lasts for years",
-            "us_text": "One Polish. Years of showers.",
+            "label": "Doesn't break down like loofah",
+            "us_text": "Non-porous silicone",
             "c1_type": "partial",
             "c1_text": "Months, not years",
             "c2_type": "cross",
@@ -906,7 +906,7 @@
         "row_7"
       ],
       "settings": {
-        "us_image": "shopify://shop_images/cmp-cut-polish.png",
+        "us_image": "shopify:\/\/shop_images\/cmp-cut-polish.png",
         "padding_top": 36,
         "padding_bottom": 36
       }
@@ -917,7 +917,7 @@
         "step_1": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/final-08-lifestyle.png",
+            "image": "shopify:\/\/shop_images\/final-08-lifestyle.png",
             "step_number": "01",
             "title": "Wet",
             "text": "Get the Polish wet and add your favorite body wash."
@@ -926,7 +926,7 @@
         "step_2": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
+            "image": "shopify:\/\/shop_images\/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
             "step_number": "02",
             "title": "Glide",
             "text": "Scrub in gentle circular motions. The bristles do the work."
@@ -935,7 +935,7 @@
         "step_3": {
           "type": "step",
           "settings": {
-            "image": "shopify://shop_images/final-05-gunkfree.png",
+            "image": "shopify:\/\/shop_images\/final-05-gunkfree.png",
             "step_number": "03",
             "title": "Rinse",
             "text": "Rinse clean in seconds and hang it by the hook."
@@ -990,18 +990,18 @@
       "settings": {
         "label": "What the science says",
         "heading": "Your loofah is alive.",
-        "text": "A damp, fibrous surface is the easiest place for bacteria to set up shop. Dermatologists have cultured [i]E. coli[/i] and [i]Staph[/i] off loofahs straight out of the package. It isn't the material. It's the shape.",
+        "text": "A damp, fibrous surface is the easiest place for bacteria to set up shop. Dermatologists have cultured [i]E. coli[\/i] and [i]Staph[\/i] off loofahs straight out of the package. It isn't the material. It's the shape.",
         "cross_section_caption": "A fiber network has nowhere for trapped moisture and skin cells to go. That trapped layer is where bacteria actually grow.",
         "offender_1_name": "Natural loofah",
-        "offender_1_note": "The dried gourd fiber holds water [b]long after you rinse[/b]. A 1994 study found pathogenic bacteria growing in brand-new loofahs within hours of first contact with water.",
+        "offender_1_note": "The dried gourd fiber holds water [b]long after you rinse[\/b]. A 1994 study found pathogenic bacteria growing in brand-new loofahs within hours of first contact with water.",
         "offender_2_name": "Mesh pouf",
-        "offender_2_note": "Dozens of plastic mesh layers bunch around one tied center knot. That knot [b]never fully dries[/b] between showers, even if the outside feels dry to the touch.",
+        "offender_2_note": "Dozens of plastic mesh layers bunch around one tied center knot. That knot [b]never fully dries[\/b] between showers, even if the outside feels dry to the touch.",
         "offender_3_name": "Cotton washcloth",
-        "offender_3_note": "Lowest bacterial load of the group in testing, but only if it's [b]washed after every single use[/b]. Reused once before laundering, it reloads the same bacteria back onto skin.",
+        "offender_3_note": "Lowest bacterial load of the group in testing, but only if it's [b]washed after every single use[\/b]. Reused once before laundering, it reloads the same bacteria back onto skin.",
         "offender_4_name": "Konjac sponge",
-        "offender_4_note": "Soft plant-fiber sponge. The manufacturer's own care instructions call for [b]weekly boiling[/b] just to keep bacteria at bay, a maintenance step most people skip.",
+        "offender_4_note": "Soft plant-fiber sponge. The manufacturer's own care instructions call for [b]weekly boiling[\/b] just to keep bacteria at bay, a maintenance step most people skip.",
         "polish_name": "The Polish",
-        "polish_copy": "One piece of molded silicone. [b]No seams, no fibers, nowhere to hide.[/b] It dries in the time it takes to put the cap back on your body wash.",
+        "polish_copy": "One piece of molded silicone. [b]No seams, no fibers, nowhere to hide.[\/b] It dries in the time it takes to put the cap back on your body wash.",
         "source_citation": "Bottone et al., Journal of Clinical Microbiology (1994). Cleveland Clinic dermatology, 2024. Rossi et al., Revista do Instituto Adolfo Lutz (2020), 30-sponge comparative study. Lam et al., IDCases (2022), confirmed loofah-to-skin transmission case.",
         "padding_top": 48,
         "padding_bottom": 48
@@ -1014,7 +1014,7 @@
         "headline": "Love It In 30 Days Or Your Money Back",
         "body": "Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.",
         "button_label": "SHOP NOW",
-        "button_link": "/products/silicone-body-scrubber-taurra",
+        "button_link": "\/products\/silicone-body-scrubber-taurra",
         "card_bg": "#FBF1EA",
         "section_bg": "#FFFFFF",
         "padding_top": 36,
@@ -1072,7 +1072,7 @@
         "badge_text": "WHY IT'S BETTER",
         "heading_main": "Explore The Polish.",
         "heading_accent": "Feature by feature.",
-        "main_image": "shopify://shop_images/polish-cutout-clean.png",
+        "main_image": "shopify:\/\/shop_images\/polish-cutout-clean.png",
         "section_bg": "#FFFFFF"
       }
     },
@@ -1099,7 +1099,7 @@
             "quote": "Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.",
             "topics": "loofah lather clean price",
             "date_shown": "Feb 2024",
-            "photo": "shopify://shop_images/polish-review-photo-1.jpg"
+            "photo": "shopify:\/\/shop_images\/polish-review-photo-1.jpg"
           }
         },
         "r2": {
@@ -1111,7 +1111,7 @@
             "quote": "Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.",
             "topics": "loofah skin last",
             "date_shown": "Sep 2026",
-            "photo": "shopify://shop_images/polish-review-photo-3.jpg"
+            "photo": "shopify:\/\/shop_images\/polish-review-photo-3.jpg"
           }
         },
         "r9": {
@@ -1145,7 +1145,7 @@
             "quote": "Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.",
             "topics": "skin clean",
             "date_shown": "Aug 2024",
-            "photo": "shopify://shop_images/polish-review-photo-4.jpg"
+            "photo": "shopify:\/\/shop_images\/polish-review-photo-4.jpg"
           }
         },
         "r12": {
@@ -1154,7 +1154,7 @@
             "name": "Sophie",
             "rating": 5,
             "title": "A month of daily showers with zero wear",
-            "quote": "5/5 durable product. Survived a month of daily showers with zero wear. The silicone is thick and the texture hasn't softened at all. Will buy again as a gift.",
+            "quote": "5\/5 durable product. Survived a month of daily showers with zero wear. The silicone is thick and the texture hasn't softened at all. Will buy again as a gift.",
             "topics": "last",
             "date_shown": "Aug 2026"
           }
@@ -1168,7 +1168,7 @@
             "quote": "Makes for a noticeably better shower. The bristles create a good lather with any body wash and it's way more hygienic than a pouf. Easy to clean and it looks good hanging in the shower.",
             "topics": "loofah lather clean",
             "date_shown": "Sep 2026",
-            "photo": "shopify://shop_images/polish-review-photo-2.jpg"
+            "photo": "shopify:\/\/shop_images\/polish-review-photo-2.jpg"
           }
         },
         "r10": {
@@ -1283,9 +1283,9 @@
       "settings": {
         "kicker": "How it works",
         "heading": "A reset for your skin, every time",
-        "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/polish-skinreset-poster.jpg?v=1794925262",
-        "video_1080": "https://cdn.shopify.com/videos/c/vp/af25c6e1f853486199434e6ead7f673a/af25c6e1f853486199434e6ead7f673a.HD-1080p-7.2Mbps-101704024.mp4",
-        "video_720": "https://cdn.shopify.com/videos/c/vp/af25c6e1f853486199434e6ead7f673a/af25c6e1f853486199434e6ead7f673a.HD-720p-4.5Mbps-101704024.mp4",
+        "poster": "https:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/polish-skinreset-poster.jpg?v=1794925262",
+        "video_1080": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/af25c6e1f853486199434e6ead7f673a\/af25c6e1f853486199434e6ead7f673a.HD-1080p-7.2Mbps-101704024.mp4",
+        "video_720": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/af25c6e1f853486199434e6ead7f673a\/af25c6e1f853486199434e6ead7f673a.HD-720p-4.5Mbps-101704024.mp4",
         "padding_top": 60,
         "padding_bottom": 60,
         "highlight": "reset"
@@ -1295,7 +1295,7 @@
       "type": "ugc-marquee",
       "settings": {
         "heading": "In the shower, every day",
-        "image_urls": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-01-bralette-arm.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-02-towel-shoulder.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-03-closeup-suds.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-04-bikini-chest.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-05-green-tile-hand.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-06-outdoor-shower.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-07-wooden-shelf.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-08-marble-vanity.jpg?v=1793023938",
+        "image_urls": "https:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-01-bralette-arm.jpg?v=1793023937\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-02-towel-shoulder.jpg?v=1793023938\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-03-closeup-suds.jpg?v=1793023938\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-04-bikini-chest.jpg?v=1793023938\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-05-green-tile-hand.jpg?v=1793023938\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-06-outdoor-shower.jpg?v=1793023937\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-07-wooden-shelf.jpg?v=1793023937\nhttps:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/files\/ugc-08-marble-vanity.jpg?v=1793023938",
         "image_alt": "Taurra Polish silicone body scrubber in use — lifestyle photo",
         "loop_seconds": 70,
         "padding_top": 48,
@@ -1308,97 +1308,97 @@
         "vs_1": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/final-01-hero.png",
+            "image": "shopify:\/\/shop_images\/final-01-hero.png",
             "caption": "The Polish — Pink",
             "cta_label": "Shop Now",
-            "cta_link": "/products/silicone-body-scrubber-taurra",
-            "video_url": "https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/scrubbing-in-shower.mp4?v=1794716901"
+            "cta_link": "\/products\/silicone-body-scrubber-taurra",
+            "video_url": "https:\/\/cdn.shopify.com\/s\/files\/1\/0996\/9267\/5442\/t\/5\/assets\/scrubbing-in-shower.mp4?v=1794716901"
           }
         },
         "vs_2": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/final-08-lifestyle.png",
+            "image": "shopify:\/\/shop_images\/final-08-lifestyle.png",
             "caption": "Bath time — the polish in use.",
             "cta_label": "Shop Now",
-            "video_url": "https://cdn.shopify.com/videos/c/vp/dec638cff5b144a19959ea5992ab6705/dec638cff5b144a19959ea5992ab6705.SD-480p-1.5Mbps-101465973.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/dec638cff5b144a19959ea5992ab6705\/dec638cff5b144a19959ea5992ab6705.SD-480p-1.5Mbps-101465973.mp4"
           }
         },
         "vs_3": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/hf_s2.png",
+            "image": "shopify:\/\/shop_images\/hf_s2.png",
             "caption": "Part of the routine",
             "cta_label": "Shop Now",
-            "video_url": "https://cdn.shopify.com/videos/c/vp/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1.SD-480p-1.2Mbps-101482969.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1\/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1.SD-480p-1.2Mbps-101482969.mp4"
           }
         },
         "vs_4": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/hf_s4.png",
+            "image": "shopify:\/\/shop_images\/hf_s4.png",
             "caption": "The switch to silicone — AI-generated scene.",
             "playback_speed": "0.7",
             "cta_label": "Shop Now",
-            "video_url": "https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/82e0c7d25ebc40a1b27a6e83e01b75a2\/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4"
           }
         },
         "vs_5": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/polish-poster-vs5.jpg",
+            "image": "shopify:\/\/shop_images\/polish-poster-vs5.jpg",
             "caption": "Built for daily use",
             "playback_speed": "0.7",
             "cta_label": "Shop Now",
-            "video_url": "https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/3901856f604c46a897437ae6e0c7b26c\/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4"
           }
         },
         "vs_6": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/polish-poster-vs6.jpg",
+            "image": "shopify:\/\/shop_images\/polish-poster-vs6.jpg",
             "caption": "Soapy hands — the raised center grip pad in use.",
             "cta_label": "Shop Now",
             "has_audio": true,
-            "video_url": "https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/f433f19f687a415cbb5cdbc1f0ff2eeb\/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4"
           }
         },
         "vs_7": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/polish-poster-vs7.jpg",
+            "image": "shopify:\/\/shop_images\/polish-poster-vs7.jpg",
             "caption": "Leaving the loofah behind — AI-generated scene.",
             "cta_label": "Shop Now",
             "has_audio": true,
-            "video_url": "https://cdn.shopify.com/videos/c/vp/feaa5c68ca9743548d216fb52b6957cc/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/feaa5c68ca9743548d216fb52b6957cc\/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4"
           }
         },
         "vs_8": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/polish-poster-vs8.jpg",
+            "image": "shopify:\/\/shop_images\/polish-poster-vs8.jpg",
             "caption": "One material, nothing to hide",
             "cta_label": "Shop Now",
             "has_audio": true,
-            "video_url": "https://cdn.shopify.com/videos/c/vp/7f174996e9c24ba49ce2db605a8e7bec/7f174996e9c24ba49ce2db605a8e7bec.SD-480p-1.5Mbps-101577018.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/7f174996e9c24ba49ce2db605a8e7bec\/7f174996e9c24ba49ce2db605a8e7bec.SD-480p-1.5Mbps-101577018.mp4"
           }
         },
         "vs_9": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/polish-poster-vs9.jpg",
+            "image": "shopify:\/\/shop_images\/polish-poster-vs9.jpg",
             "caption": "A first-use moment — AI-generated scene.",
             "cta_label": "Shop Now",
-            "video_url": "https://cdn.shopify.com/videos/c/vp/542268e406ac420b9016a75b783efd81/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/542268e406ac420b9016a75b783efd81\/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4"
           }
         },
         "vs_10": {
           "type": "video_card",
           "settings": {
-            "image": "shopify://shop_images/polish-poster-vs10.jpg",
+            "image": "shopify:\/\/shop_images\/polish-poster-vs10.jpg",
             "caption": "Bathroom routine, upgraded",
             "cta_label": "Shop Now",
-            "video_url": "https://cdn.shopify.com/videos/c/vp/c54bdd824938410e874909592fce877f/c54bdd824938410e874909592fce877f.SD-480p-1.5Mbps-101636312.mp4"
+            "video_url": "https:\/\/cdn.shopify.com\/videos\/c\/vp\/c54bdd824938410e874909592fce877f\/c54bdd824938410e874909592fce877f.SD-480p-1.5Mbps-101636312.mp4"
           }
         }
       },
@@ -1430,8 +1430,8 @@
         "pair_1": {
           "type": "pair",
           "settings": {
-            "before_image": "shopify://shop_images/taurra-tba-before.jpg",
-            "after_image": "shopify://shop_images/taurra-tba-after.jpg",
+            "before_image": "shopify:\/\/shop_images\/taurra-tba-before.jpg",
+            "after_image": "shopify:\/\/shop_images\/taurra-tba-after.jpg",
             "before_label": "Before",
             "after_label": "After",
             "before_alt": "Illustration of a forearm before using The Polish.",
@@ -1443,8 +1443,8 @@
         "pair_2": {
           "type": "pair",
           "settings": {
-            "before_image": "shopify://shop_images/taurra-tba-woman_5-before.jpg",
-            "after_image": "shopify://shop_images/taurra-tba-woman_5-after.jpg",
+            "before_image": "shopify:\/\/shop_images\/taurra-tba-woman_5-before.jpg",
+            "after_image": "shopify:\/\/shop_images\/taurra-tba-woman_5-after.jpg",
             "before_label": "Before",
             "after_label": "After",
             "before_alt": "Illustration of a forearm before using The Polish.",
@@ -1456,8 +1456,8 @@
         "pair_3": {
           "type": "pair",
           "settings": {
-            "before_image": "shopify://shop_images/taurra-tba-woman_6-before.jpg",
-            "after_image": "shopify://shop_images/taurra-tba-woman_6-after.jpg",
+            "before_image": "shopify:\/\/shop_images\/taurra-tba-woman_6-before.jpg",
+            "after_image": "shopify:\/\/shop_images\/taurra-tba-woman_6-after.jpg",
             "before_label": "Before",
             "after_label": "After",
             "before_alt": "Illustration of a forearm before using The Polish.",
@@ -1469,8 +1469,8 @@
         "pair_4": {
           "type": "pair",
           "settings": {
-            "before_image": "shopify://shop_images/taurra-tba-woman_7-before.jpg",
-            "after_image": "shopify://shop_images/taurra-tba-woman_7-after.jpg",
+            "before_image": "shopify:\/\/shop_images\/taurra-tba-woman_7-before.jpg",
+            "after_image": "shopify:\/\/shop_images\/taurra-tba-woman_7-after.jpg",
             "before_label": "Before",
             "after_label": "After",
             "before_alt": "Illustration of a forearm before using The Polish.",
@@ -1482,8 +1482,8 @@
         "pair_5": {
           "type": "pair",
           "settings": {
-            "before_image": "shopify://shop_images/taurra-tba-woman_beach-before.jpg",
-            "after_image": "shopify://shop_images/taurra-tba-woman_beach-after.jpg",
+            "before_image": "shopify:\/\/shop_images\/taurra-tba-woman_beach-before.jpg",
+            "after_image": "shopify:\/\/shop_images\/taurra-tba-woman_beach-after.jpg",
             "before_label": "Before",
             "after_label": "After",
             "before_alt": "Illustration of a forearm before using The Polish.",

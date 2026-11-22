@@ -8,7 +8,7 @@
           "settings": {
             "icon": "water_drop",
             "title": "Anti-Mold Silicone",
-            "text": "<p>Stays clean where loofahs collect bacteria</p>"
+            "text": "<p>Stays clean where loofahs collect bacteria<\/p>"
           }
         },
         "tb_2": {
@@ -16,7 +16,7 @@
           "settings": {
             "icon": "brush",
             "title": "Gentle Exfoliation",
-            "text": "<p>Soft bristles lift dry skin without scratching</p>"
+            "text": "<p>Soft bristles lift dry skin without scratching<\/p>"
           }
         },
         "tb_3": {
@@ -24,7 +24,7 @@
           "settings": {
             "icon": "timer",
             "title": "Rinses in Seconds",
-            "text": "<p>Hang to dry with the built-in hook</p>"
+            "text": "<p>Hang to dry with the built-in hook<\/p>"
           }
         },
         "tb_4": {
@@ -32,7 +32,7 @@
           "settings": {
             "icon": "local_shipping",
             "title": "Ships in 1-3 Days",
-            "text": "<p>Free shipping, quality-inspected</p>"
+            "text": "<p>Free shipping, quality-inspected<\/p>"
           }
         }
       },
@@ -60,21 +60,21 @@
         "sh_1": {
           "type": "shade",
           "settings": {
-            "image": "shopify://shop_images/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
+            "image": "shopify:\/\/shop_images\/final-01-hero_8e42ea77-bb7e-4957-acc0-f348fb158749.png",
             "name": "Pink"
           }
         },
         "sh_2": {
           "type": "shade",
           "settings": {
-            "image": "shopify://shop_images/polish-variant-grey.png",
+            "image": "shopify:\/\/shop_images\/polish-variant-grey.png",
             "name": "Gray"
           }
         },
         "sh_3": {
           "type": "shade",
           "settings": {
-            "image": "shopify://shop_images/polish-variant-black.png",
+            "image": "shopify:\/\/shop_images\/polish-variant-black.png",
             "name": "Black"
           }
         }
@@ -90,8 +90,8 @@
         "heading_accent": "In three colors.",
         "price": "$24.99",
         "price_note": "Free shipping",
-        "cta_label": "Shop The Polish \u2014 $24.99",
-        "cta_link": "/products/silicone-body-scrubber-taurra",
+        "cta_label": "Shop The Polish — $24.99",
+        "cta_link": "\/products\/silicone-body-scrubber-taurra",
         "section_bg": "#FAF7F2",
         "padding_top": 48,
         "padding_bottom": 48
@@ -100,7 +100,7 @@
     "taurra_testi_teaser": {
       "type": "taurra-testi-teaser",
       "settings": {
-        "band_text": "30-day money-back guarantee \u00b7 Free shipping on every order",
+        "band_text": "30-day money-back guarantee · Free shipping on every order",
         "heading": "Feel it for yourself.",
         "heading_underline": "Feel",
         "quote": "Feels great, cleans easily, and the quality is obvious the moment you pick it up.",
@@ -108,7 +108,7 @@
         "stars": 5,
         "context_text": "One of twelve reviews.",
         "link_label": "Read them all",
-        "link_url": "/products/silicone-body-scrubber-taurra#reviews",
+        "link_url": "\/products\/silicone-body-scrubber-taurra#reviews",
         "padding_top": 96,
         "padding_bottom": 96
       }
@@ -150,8 +150,8 @@
         "badge_text": "THE RITUAL",
         "heading_main": "Three steps.",
         "heading_accent": "Every shower.",
-        "cta_label": "See how it works \u2192",
-        "cta_link": "/products/silicone-body-scrubber-taurra",
+        "cta_label": "See how it works →",
+        "cta_link": "\/products\/silicone-body-scrubber-taurra",
         "section_bg": "#F5EEE3",
         "padding_top": 36,
         "padding_bottom": 36
@@ -170,14 +170,14 @@
         "fp_text": {
           "type": "text",
           "settings": {
-            "text": "<p>A soft silicone body scrubber that lifts away dry skin and never collects bacteria. Gentle exfoliation, built-in hanging hook, and it rinses clean in seconds \u2014 everything a loofah isn't.</p>"
+            "text": "<p>A soft silicone body scrubber that lifts away dry skin and never collects bacteria. Gentle exfoliation, built-in hanging hook, and it rinses clean in seconds — everything a loofah isn't.<\/p>"
           }
         },
         "fp_btn": {
           "type": "button",
           "settings": {
-            "button_label": "Shop The Polish \u2014 $24.99",
-            "button_link": "/products/silicone-body-scrubber-taurra",
+            "button_label": "Shop The Polish — $24.99",
+            "button_link": "\/products\/silicone-body-scrubber-taurra",
             "button_style_secondary": false
           }
         }
@@ -217,7 +217,7 @@
           "settings": {
             "icon": "water_drop",
             "title": "ANTI-MOLD BY DESIGN",
-            "text": "<p>Silicone doesn't trap moisture or bacteria the way loofahs do. Rinses clean, hangs to dry, stays fresh.</p>"
+            "text": "<p>Silicone doesn't trap moisture or bacteria the way loofahs do. Rinses clean, hangs to dry, stays fresh.<\/p>"
           }
         },
         "hr_2": {
@@ -225,7 +225,7 @@
           "settings": {
             "icon": "brush",
             "title": "GENTLE EXFOLIATION",
-            "text": "<p>Soft-touch bristles lift away dry skin without scratching. Gentle enough for daily use, effective enough to feel it work.</p>"
+            "text": "<p>Soft-touch bristles lift away dry skin without scratching. Gentle enough for daily use, effective enough to feel it work.<\/p>"
           }
         },
         "hr_3": {
@@ -233,7 +233,7 @@
           "settings": {
             "icon": "timer",
             "title": "RINSES CLEAN IN SECONDS",
-            "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean \u2014 hang it on the built-in hook and it dries itself.</p>"
+            "text": "<p>No more scrubbing your scrubber. A quick rinse and it's clean — hang it on the built-in hook and it dries itself.<\/p>"
           }
         },
         "hr_4": {
@@ -241,15 +241,15 @@
           "settings": {
             "icon": "soap",
             "title": "WORKS WITH ANY WASH",
-            "text": "<p>Body wash, bar soap, exfoliating scrubs \u2014 The Polish lathers with whatever's already in your shower.</p>"
+            "text": "<p>Body wash, bar soap, exfoliating scrubs — The Polish lathers with whatever's already in your shower.<\/p>"
           }
         },
         "hr_5": {
           "type": "icon",
           "settings": {
             "icon": "all_inclusive",
-            "title": "OUTLASTS EVERY LOOFAH",
-            "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone lasts for years \u2014 one Polish replaces dozens of loofahs.</p>"
+            "title": "WHY SILICONE, NOT LOOFAH",
+            "text": "<p>Loofahs need replacing every 4-6 weeks. Silicone doesn't absorb water or break down the way loofah fiber does — it rinses clean and hangs to dry.<\/p>"
           }
         }
       },
@@ -288,42 +288,42 @@
           "type": "collapsible-row-content",
           "settings": {
             "heading": "Does it collect bacteria like a loofah?",
-            "row_content": "<p>No. The Polish is made of silicone \u2014 a non-porous material that doesn't trap moisture, dead skin, or bacteria the way loofah fibers do. Rinse it, hang it, and it stays clean.</p>"
+            "row_content": "<p>No. The Polish is made of silicone — a non-porous material that doesn't trap moisture, dead skin, or bacteria the way loofah fibers do. Rinse it, hang it, and it stays clean.<\/p>"
           }
         },
         "faq_2": {
           "type": "collapsible-row-content",
           "settings": {
             "heading": "Is it gentle enough for sensitive skin?",
-            "row_content": "<p>Yes \u2014 the silicone bristles are soft-touch and flex with pressure. They lift dry skin without scratching, gentle enough for daily use.</p>"
+            "row_content": "<p>Yes — the silicone bristles are soft-touch and flex with pressure. They lift dry skin without scratching, gentle enough for daily use.<\/p>"
           }
         },
         "faq_3": {
           "type": "collapsible-row-content",
           "settings": {
             "heading": "How do I use it?",
-            "row_content": "<p>Wet it, add your body wash or soap, and scrub in circular motions. Rinse the brush, hang it by the hook, and it air-dries in seconds.</p>"
+            "row_content": "<p>Wet it, add your body wash or soap, and scrub in circular motions. Rinse the brush, hang it by the hook, and it air-dries in seconds.<\/p>"
           }
         },
         "faq_4": {
           "type": "collapsible-row-content",
           "settings": {
             "heading": "How do I clean it?",
-            "row_content": "<p>Rinse with warm water after each use. For a deeper clean, toss it in the dishwasher or soak in warm soapy water once a week.</p>"
+            "row_content": "<p>Rinse with warm water after each use. For a deeper clean, toss it in the dishwasher or soak in warm soapy water once a week.<\/p>"
           }
         },
         "faq_5": {
           "type": "collapsible-row-content",
           "settings": {
             "heading": "How long does it last?",
-            "row_content": "<p>Years \u2014 silicone is incredibly durable. One Polish replaces dozens of disposable loofahs and plastic poufs.</p>"
+            "row_content": "<p>Silicone doesn't absorb water or break down the way loofah fiber does, so it doesn't need replacing on a loofah's 4-6 week schedule. Rinse it clean, hang it to dry, keep using it.<\/p>"
           }
         },
         "faq_6": {
           "type": "collapsible-row-content",
           "settings": {
             "heading": "What's your return policy?",
-            "row_content": "<p>30-Day Money-Back Guarantee. Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.</p>"
+            "row_content": "<p>30-Day Money-Back Guarantee. Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.<\/p>"
           }
         }
       },
@@ -367,9 +367,9 @@
         "slide_main": {
           "type": "slide",
           "settings": {
-            "desktop_bg_image": "shopify://shop_images/taurra-hero-trio-still.png",
+            "desktop_bg_image": "shopify:\/\/shop_images\/taurra-hero-trio-still.png",
             "desktop_overlay_opacity": 0,
-            "mobile_bg_image": "shopify://shop_images/taurra-hero-trio-still.png",
+            "mobile_bg_image": "shopify:\/\/shop_images\/taurra-hero-trio-still.png",
             "mobile_overlay_opacity": 0,
             "heading_prefix": "",
             "heading": "Stays clean. Never smells. Exfoliates gently.",
@@ -378,11 +378,11 @@
             "heading_suffix": "",
             "text": "",
             "pro_badge": "",
-            "pro_rating": "4.8/5 \u2014 12 reviews",
+            "pro_rating": "4.8\/5 — 12 reviews",
             "pro_checks": "Anti-mold by design|Gentle exfoliation|Rinses in seconds",
             "pro_guarantee": "30-Day Money-Back Guarantee",
-            "button_label_1": "Shop The Polish \u2014 $24.99",
-            "button_link_1": "/products/silicone-body-scrubber-taurra",
+            "button_label_1": "Shop The Polish — $24.99",
+            "button_link_1": "\/products\/silicone-body-scrubber-taurra",
             "button_style_secondary_1": false,
             "button_label_2": "",
             "color_scheme": "transparent",
@@ -392,7 +392,7 @@
             "content_vertical_position": "center",
             "content_horizontal_position": "left",
             "desktop_bg_video_url": "",
-            "desktop_bg_video_poster_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9/hf_20261003_210729_665cfc80-2f3f-4c9b-9350-22d43e644010.png",
+            "desktop_bg_video_poster_url": "https:\/\/d8j0ntlcm91z4.cloudfront.net\/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9\/hf_20261003_210729_665cfc80-2f3f-4c9b-9350-22d43e644010.png",
             "content_max_width": "percentage"
           }
         }
@@ -444,7 +444,7 @@
         "i1": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/ticker-home-bold4.png"
+            "image": "shopify:\/\/shop_images\/ticker-home-bold4.png"
           }
         },
         "t1": {
@@ -456,7 +456,7 @@
         "i2": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/ticker-star-bold4.png"
+            "image": "shopify:\/\/shop_images\/ticker-star-bold4.png"
           }
         },
         "t2": {
@@ -468,7 +468,7 @@
         "i3": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/ticker-truck-bold4.png"
+            "image": "shopify:\/\/shop_images\/ticker-truck-bold4.png"
           }
         },
         "t3": {
@@ -480,7 +480,7 @@
         "i4": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/ticker-chat-bold4.png"
+            "image": "shopify:\/\/shop_images\/ticker-chat-bold4.png"
           }
         },
         "t4": {
@@ -508,7 +508,7 @@
         "headline": "Love It In 30 Days Or Your Money Back",
         "body": "Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.",
         "button_label": "SHOP NOW",
-        "button_link": "/products/silicone-body-scrubber-taurra",
+        "button_link": "\/products\/silicone-body-scrubber-taurra",
         "card_bg": "#FBF1EA",
         "section_bg": "#FAF7F2",
         "padding_top": 72,
@@ -522,21 +522,21 @@
           "type": "competitor",
           "settings": {
             "label": "Loofah",
-            "image": "shopify://shop_images/cmp-cut-loofah.png"
+            "image": "shopify:\/\/shop_images\/cmp-cut-loofah.png"
           }
         },
         "comp_2": {
           "type": "competitor",
           "settings": {
             "label": "Plastic Pouf",
-            "image": "shopify://shop_images/cmp-cut-pouf.png"
+            "image": "shopify:\/\/shop_images\/cmp-cut-pouf.png"
           }
         },
         "comp_3": {
           "type": "competitor",
           "settings": {
             "label": "Washcloth",
-            "image": "shopify://shop_images/cmp-cut-washcloth.png"
+            "image": "shopify:\/\/shop_images\/cmp-cut-washcloth.png"
           }
         },
         "row_1": {
@@ -594,8 +594,8 @@
         "row_5": {
           "type": "row",
           "settings": {
-            "label": "Lasts for years",
-            "us_text": "One Polish. Years of showers.",
+            "label": "Doesn't break down like loofah",
+            "us_text": "Non-porous silicone",
             "c1_type": "partial",
             "c1_text": "Months, not years",
             "c2_type": "cross",
@@ -644,7 +644,7 @@
         "row_7"
       ],
       "settings": {
-        "us_image": "shopify://shop_images/cmp-cut-polish.png",
+        "us_image": "shopify:\/\/shop_images\/cmp-cut-polish.png",
         "padding_top": 36,
         "padding_bottom": 36
       }

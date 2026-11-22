@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>BF Urgency — Option B: Split Pills (v2)</title>
+<style>
+  :root {
+    --dr-ink: #1F1410;
+    --dr-sand: #F5E6D8;
+    --dr-rose: #D97B5A;
+    --dr-taupe: #9E7B6E;
+    --dr-hair: rgba(158,123,110,.4);
+    --dr-surface: #FBF1E5;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, system-ui, sans-serif;
+    background: #EFE4D4;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+  }
+  .frame { width: 380px; }
+  .tuw {
+    background: var(--dr-surface);
+    border: 1px solid var(--dr-hair);
+    border-radius: 18px;
+    padding: 18px;
+    color: var(--dr-ink);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .tuw__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tuw__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tuw__pill--sale {
+    background: var(--dr-ink);
+    color: var(--dr-sand);
+    letter-spacing: .04em;
+  }
+  .tuw__pill--time {
+    background: rgba(31,20,16,0.06);
+    border: 1px solid var(--dr-hair);
+    color: var(--dr-ink);
+    font-variant-numeric: tabular-nums;
+    flex: 1;
+    justify-content: center;
+  }
+  .tuw__hair {
+    height: 1px;
+    background: var(--dr-hair);
+    margin: 2px 0;
+  }
+  .tuw__stockrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .tuw__stocklabel {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--dr-rose);
+    white-space: nowrap;
+  }
+  .tuw__track {
+    position: relative;
+    flex: 1;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(31,20,16,0.06);
+    overflow: hidden;
+  }
+  .tuw__track span {
+    display: block;
+    height: 100%;
+    width: 98%;
+    background: var(--dr-rose);
+    border-radius: 999px;
+    transform-origin: left center;
+    animation: tuw-grow-sm 1.2s cubic-bezier(.165,.84,.44,1) forwards;
+  }
+  @keyframes tuw-grow-sm {
+    0% { transform: scaleX(0); }
+    100% { transform: scaleX(1); }
+  }
+  .tuw__track::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0;
+    left: 96%;
+    width: 10px;
+    background: rgba(217,123,90,0.55);
+    border-radius: 999px;
+    filter: blur(2px);
+    animation: tuw-edge-pulse 1.6s ease-in-out infinite;
+    animation-delay: 1.2s;
+  }
+  @keyframes tuw-edge-pulse {
+    0%, 100% { opacity: 0.3; transform: scaleX(1); }
+    50% { opacity: 0.9; transform: scaleX(1.6); }
+  }
+  .tuw__pct {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--dr-ink);
+  }
+  .tuw__title {
+    text-align: center;
+    margin: 0 0 6px;
+    font-size: 10px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--dr-taupe);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tuw__track span, .tuw__track::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="frame">
+  <p class="tuw__title">Option B v2 — correct rose #D97B5A + expanding edge pulse</p>
+  <div class="tuw">
+    <div class="tuw__row">
+      <span class="tuw__pill tuw__pill--sale">Black Friday</span>
+      <span class="tuw__pill tuw__pill--time">04h : 12m : 33s</span>
+    </div>
+    <div class="tuw__hair"></div>
+    <div class="tuw__stockrow">
+      <span class="tuw__stocklabel">Selling fast</span>
+      <div class="tuw__track"><span></span></div>
+      <span class="tuw__pct">98%</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>

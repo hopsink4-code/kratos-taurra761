@@ -1,0 +1,43 @@
+Spec: Fable research task — redesign Taurra footer's closing zone (logo integration + darker bg + bolder type)
+
+YOUR JOB
+Produce a written research doc PLUS a built HTML/CSS mockup (like your last footer research pass — footer_redesign_research.md + mockups/footer-redesign-proposal.html), this time focused specifically on fixing THREE concrete problems Nadil flagged after seeing the current live footer. This is NOT a full footer rebuild from scratch — the newsletter block, Shop/Help/Company link columns, and promise row are approved and stay as-is. Your scope is the CLOSING ZONE of the footer: the big wordmark logo area + the background treatment + the typographic weight used in that zone.
+
+CONTEXT: WHAT'S LIVE NOW
+sections/footer.liquid currently has (bottom to top of the footer, in render order):
+1. Newsletter block (left) + two link columns (right) — approved, do not touch.
+2. Promise row (4-cell: money-back guarantee / free shipping / quality-inspected / reply time) — approved, do not touch.
+3. Legal line (copyright, Privacy Policy, Terms of Service, language selector) — approved, do not touch.
+4. A NEW closing band below the legal line: just the big "taurra" wordmark, centered, alone, on the same light sandstone background as the rest of the footer, with generous padding above/below it.
+
+THE PROBLEM (Nadil's words, verbatim)
+"this doe not look profession can you do actual desgin reseracha nd fin how to desgin this area better alos use bolder sdesign ques isndatead of hwhat you currently have the big taurra logog is on the bottome alone it should be integrated and still big there is enpty space round the logo get fable to design the best design possible also don't use new times roman for this section use bolder fonts have fbael do reseach on howto make the ebst posisbel design for this section i sent you exmaples aldo the backgorund of this section should be darker thats what eveyh=one lese does so do the same"
+
+Translated to concrete requirements:
+1. The closing band (item 4 above) does not look professional. Needs real design research, not another guess.
+2. The big logo currently sits ALONE in a nearly-empty band — too much dead space around it, feels disconnected/bolted-on rather than integrated into the footer.
+3. The logo must STAY BIG (do not shrink it back down) but needs to feel INTEGRATED — likely by combining it with other footer content in that same zone (e.g. alongside the legal line, or alongside a tagline/social row, or redesigning the whole bottom third as one cohesive "signature" zone) rather than floating alone with nothing else nearby.
+4. Current type in that zone uses "Libre Caslon Display" (our heading serif) at a normal/400 weight — Nadil is calling this "new times roman" and wants BOLDER type for this specific zone. IMPORTANT CONSTRAINT: we have a hard brand rule that we never swap the brand's font family. So the fix is NOT a new typeface — it's using our EXISTING secondary font (Inter, the body sans-serif already loaded on this theme) at a bold/700 weight for this zone's display text, since Inter has real bold cuts unlike Libre Caslon Display (which only has a single regular weight — faux-bolding it looks rough, confirmed by a prior build). Research whether this reads as sufenciently "bolder" or if there's a better existing-font solution within our two already-loaded font families (Libre Caslon Display + Inter) — do not propose adding a third font.
+5. Background of this zone should be DARKER. Nadil observed "that's what everyone else does" — reference real competitor/DTC footers that use a darker closing band (e.g. dark brown/ink) distinct from the lighter body of the page above it, and confirm this is in fact a common real pattern (cite at least 3-5 real brand examples, similar rigor to your last research pass which cited NN/g, Baymard, Omnisend, Klaviyo and 13 competitor footers). CRITICAL CONSTRAINT: do not invent a new color. Our theme already has an "ink" token (near-black, #1F1410 per our Desert Rose brand doc) used elsewhere for text — propose using THIS existing ink color as the darker background fill for just this closing zone, with sandstone-colored text/logo on top (inverted from the rest of the footer). This keeps us inside the existing palette while achieving the "darker" requirement. If research suggests a different existing token reads better, say so and why, but do not propose a brand-new hex value.
+
+REFERENCE IMAGES — ALREADY DESCRIBED FOR YOU (do not re-read the raw PNG files; the descriptions below are complete and accurate, extracted via vision analysis)
+
+Image 1 & 2 (our own live footer closing band, the problem):
+The current live footer has a newsletter block (left, "Join the list" heading, pill email input, round rose arrow button), brand tagline + Calgary address, social icon row (currently empty/hidden), two link columns (right: Shop+Company, Help), a 4-cell promise row, a legal line (copyright, Privacy Policy, Terms of Service, language selector) — all on a light sandstone background. Below the legal line sits a NEW closing band: just the big "taurra" wordmark logo (lowercase, thick rounded sans-serif, dark ink color), centered, alone, on the SAME light sandstone background, with generous empty padding above and below it and nothing else nearby. It reads as visually disconnected/bolted-on rather than integrated — a large logo floating in empty space with no supporting content sharing its zone.
+
+Image 3 (reference: "Cowboy Colostrum" brand footer):
+Dark, rich brown background (like dark soil/coffee, roughly #4A3C32) for the ENTIRE lower footer section — a deliberate color shift from lighter sections above it. Within this dark band: the brand logo sits in the BOTTOM-LEFT corner (not centered/alone) — a lockup with "Cowboy" in an elegant serif/script font and "COLOSTRUM" below it in a clean bold all-caps sans-serif, both rendered in a light cream/off-white color against the dark brown background (inverted contrast). Accessibility icon sits right next to the logo. To the RIGHT of this same logo lockup, in the SAME row/horizontal band, are four columns of navigation links ("COMPANY", "DISCOVER", "SUPPORT", "COMMUNITY") with golden-yellow all-caps headings and cream-colored links below each. Bottom-right of this same dark band: copyright and legal links. The key integration technique: the big logo shares its horizontal row with the navigation columns and legal info — it is not isolated in its own empty band, it's one part of a cohesive dark "closing section" where everything (logo, nav, legal) lives together with consistent spacing, all against the same dark background, all in light text for contrast. This is what Nadil means by "integrated."
+
+RESEARCH TASKS
+1. Find and cite 3-5 more real brand footers (DTC/premium home or bath brands preferred) that (a) use a darker closing band distinct from the rest of the footer, and/or (b) integrate a big logo without isolating it in empty space. Screenshot or describe each if you can access them.
+2. Propose 2 concrete layout options for how to integrate the big logo into a darker closing zone without the current "floating alone" problem — e.g. Option A: logo + legal line share the same dark band (legal line moves down into it). Option B: logo sits inline with a short tagline/social icons in the dark band, legal line stays light above it. Pick your own option names/structures if better ones emerge from research.
+3. For each option, specify: exact background color (must be --tft-ink / #1F1410, already in our palette — do not invent one), text/logo color (must be our existing sandstone, inverted), and the typographic treatment (Inter bold/700 for the display text in this zone specifically, confirm if logo itself — being a graphic wordmark — needs any treatment change or just stays as the existing ink-masked-now-sandstone-masked graphic).
+4. Build BOTH options as live HTML/CSS mockups you can screenshot, same as your last footer pass (mockups/ directory, your own naming).
+5. Recommend one option with reasoning.
+
+DELIVERABLES
+- A written research doc (similar format/rigor to footer_redesign_research.md from your last pass).
+- Built mockups for both options, screenshotted desktop + mobile.
+- A clear recommendation + the exact color/font/spacing values @taurra-shop should hand to Claude Code in a build spec afterward.
+
+DO NOT touch any live files, do not push/deploy anything, do not touch config/settings_data.json or settings.animations_type. This is research + mockup only — @taurra-shop will write the actual build spec and dispatch it separately once Nadil picks an option.

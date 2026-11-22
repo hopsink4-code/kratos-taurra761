@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taurra: Loofah bacteria section, revised</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;500;600;700;800&display=swap');
+  :root {
+    --sand: #F5E6D8;
+    --surface: #FBF1E5;
+    --taupe: #9E7B6E;
+    --rose: #D97B5A;
+    --terracotta: #C86848;
+    --ink: #1F1410;
+    --hair: rgba(158,123,110,.4);
+    --display: 'Libre Caslon Display', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#ddd; font-family: Inter, sans-serif; color: var(--ink); }
+  .mock-label { background:var(--ink); color:var(--surface); font-size:13px; font-weight:600; padding:10px 24px; letter-spacing:.04em; }
+  .frame { max-width: 1180px; margin: 0 auto 60px; background: var(--surface); position: relative; }
+  .section { padding: 64px 40px 56px; }
+
+  /* Asymmetric head: label sits off to the side of the heading, not stacked centered */
+  .head-row { display:grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: start; max-width: 1000px; margin: 0 auto; }
+  .kicker-col { padding-top: 10px; }
+  .kicker { font-size: 12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color: var(--taupe); border-left: 2px solid var(--rose); padding-left: 12px; line-height:1.4; }
+  h2.heading { font-family:var(--display); font-weight:400; font-size:clamp(34px,4.4vw,52px); line-height:1.04; margin:0; letter-spacing:-.015em; text-align:left; }
+  p.sub { font-size:15.5px; line-height:1.6; color:rgba(31,20,16,.72); margin:14px 0 0; max-width:480px; }
+
+  /* Mechanism band: unequal columns (not symmetric 50/50), real cutaway diagram left, named-offenders stack right */
+  .mech { display:grid; grid-template-columns: 0.82fr 1.18fr; gap: 0; max-width: 1040px; margin: 56px auto 0; border-radius: 28px; overflow: visible; background: var(--sand); border: 1px solid var(--hair); }
+  .mech-visual { padding: 40px 32px 36px; display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; border-right: 1px solid var(--hair); }
+  .mech-visual-tag { position:absolute; top:18px; left:18px; font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color: var(--taupe); }
+  .cutaway { width: 230px; height: 230px; }
+  .mech-caption { margin:18px 0 0; font-size:12.5px; line-height:1.5; color:rgba(31,20,16,.6); text-align:center; max-width:220px; }
+
+  .mech-list { padding: 36px 36px 36px 40px; }
+  .offender { display:grid; grid-template-columns: 54px 1fr; gap:16px; padding: 16px 0; border-bottom: 1px solid var(--hair); align-items:start; }
+  .offender:first-child { padding-top: 2px; }
+  .offender:last-child { border-bottom: none; }
+  .offender-icon { width:54px; height:54px; }
+  .offender-name { font-weight:700; font-size:14.5px; margin:0 0 4px; }
+  .offender-note { font-size:13px; line-height:1.5; color:rgba(31,20,16,.68); margin:0; }
+  .offender-note b { color: var(--ink); font-weight:600; }
+
+  /* The Polish breakout card: deliberately escapes the band's bottom edge and rotates slightly */
+  .polish-break {
+    position: relative;
+    margin: -34px auto 0;
+    max-width: 1040px;
+    padding: 0 36px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .polish-card {
+    background: var(--ink);
+    color: var(--surface);
+    border-radius: 20px;
+    padding: 22px 26px 20px;
+    width: 300px;
+    transform: rotate(-1.4deg);
+    box-shadow: 0 18px 34px rgba(31,20,16,.22);
+    display:flex;
+    gap:16px;
+    align-items:center;
+  }
+  .polish-icon { width:58px; height:58px; flex: none; }
+  .polish-name { font-family: var(--display); font-size: 19px; margin:0 0 3px; color: var(--surface); }
+  .polish-copy { font-size:12px; line-height:1.45; color: rgba(251,241,229,.75); margin:0; }
+  .polish-copy b { color: var(--rose); }
+
+  .foot-note { max-width:700px; margin:68px auto 0; text-align:center; font-size:11.5px; line-height:1.6; color:rgba(31,20,16,.5); border-top:1px solid var(--hair); padding-top:18px; }
+
+  @media screen and (max-width: 749px) {
+    .section { padding: 40px 20px 44px; }
+    .head-row { grid-template-columns: 1fr; gap: 14px; }
+    h2.heading { font-size: clamp(27px, 7.4vw, 34px); }
+    .mech { grid-template-columns: 1fr; margin-top: 36px; border-radius: 20px; }
+    .mech-visual { border-right: none; border-bottom: 1px solid var(--hair); padding: 30px 20px 26px; }
+    .cutaway { width: 170px; height: 170px; }
+    .mech-list { padding: 24px 20px 28px; }
+    .polish-break { margin-top: -24px; padding: 0 20px; justify-content: center; }
+    .polish-card { width: 100%; max-width: 340px; transform: rotate(0deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="mock-label">REVISED: asymmetric mechanism layout, real silhouette icons, no AI-slop tells</div>
+<div class="frame">
+  <div class="section">
+
+    <div class="head-row">
+      <div class="kicker-col">
+        <div class="kicker">What's actually<br>living in your<br>bathroom</div>
+      </div>
+      <div>
+        <h2 class="heading">Your loofah is alive.</h2>
+        <p class="sub">A damp, fibrous surface is the easiest place for bacteria to set up shop. Dermatologists have cultured <em>E. coli</em> and <em>Staph</em> off loofahs straight out of the package. It isn't the material. It's the shape.</p>
+      </div>
+    </div>
+
+    <div class="mech">
+      <div class="mech-visual">
+        <span class="mech-visual-tag">Cross-section</span>
+        <svg class="cutaway" viewBox="0 0 240 240" fill="none">
+          <circle cx="120" cy="120" r="98" fill="var(--surface)" stroke="#1F1410" stroke-width="7"/>
+          <path d="M60 90 Q90 70 85 110 Q80 150 115 145 Q150 140 140 95 Q135 65 170 85 Q195 100 185 140 Q175 180 130 185 Q85 190 65 150 Q50 120 60 90Z" fill="none" stroke="#9E7B6E" stroke-width="5" stroke-linejoin="round" opacity=".85"/>
+          <path d="M100 100 Q115 120 105 145" stroke="#9E7B6E" stroke-width="4" opacity=".6"/>
+          <path d="M150 105 Q140 130 155 150" stroke="#9E7B6E" stroke-width="4" opacity=".6"/>
+          <circle cx="92" cy="98" r="5.5" fill="#1F1410"/>
+          <circle cx="140" cy="88" r="4.5" fill="#1F1410"/>
+          <circle cx="158" cy="135" r="5" fill="#1F1410"/>
+          <circle cx="110" cy="150" r="4.5" fill="#1F1410"/>
+          <circle cx="78" cy="138" r="4" fill="#1F1410"/>
+          <circle cx="128" cy="118" r="4" fill="#1F1410"/>
+        </svg>
+        <p class="mech-caption">A fiber network has nowhere for trapped moisture and skin cells to go. That trapped layer is where bacteria actually grow.</p>
+      </div>
+
+      <div class="mech-list">
+        <div class="offender">
+          <svg class="offender-icon" viewBox="0 0 100 100" fill="none">
+            <path d="M50 10C62 10 70 20 68 32C80 30 90 40 86 52C96 56 96 70 84 74C86 86 74 94 64 88C60 96 46 96 42 86C30 90 20 80 24 68C12 66 10 52 22 46C18 36 28 24 40 28C40 16 44 10 50 10Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="42" cy="38" r="4" fill="#1F1410"/><circle cx="62" cy="34" r="3.5" fill="#1F1410"/><circle cx="68" cy="58" r="4" fill="#1F1410"/><circle cx="46" cy="68" r="3.5" fill="#1F1410"/>
+          </svg>
+          <div>
+            <p class="offender-name">Natural loofah</p>
+            <p class="offender-note">The dried gourd fiber holds water <b>long after you rinse</b>. A 1994 study found pathogenic bacteria growing in brand-new loofahs within hours of first contact with water.</p>
+          </div>
+        </div>
+        <div class="offender">
+          <svg class="offender-icon" viewBox="0 0 100 100" fill="none">
+            <path d="M50 14C68 10 82 24 80 40C92 44 92 60 80 64C82 80 66 90 52 84C48 92 34 90 32 80C18 82 10 68 18 56C8 50 10 36 22 32C20 20 34 10 46 16C46 14 48 14 50 14Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M32 36 L68 36 M28 50 L72 50 M30 64 L70 64" stroke="#9E7B6E" stroke-width="3.5" opacity=".7"/>
+            <circle cx="40" cy="42" r="3.5" fill="#1F1410"/><circle cx="60" cy="58" r="4" fill="#1F1410"/>
+          </svg>
+          <div>
+            <p class="offender-name">Mesh pouf</p>
+            <p class="offender-note">Dozens of plastic mesh layers bunch around one tied center knot. That knot <b>never fully dries</b> between showers, even if the outside feels dry to the touch.</p>
+          </div>
+        </div>
+        <div class="offender">
+          <svg class="offender-icon" viewBox="0 0 100 100" fill="none">
+            <path d="M24 22 L76 22 L72 78 L28 78 Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M30 34 L70 34 M28 48 L72 48 M29 62 L71 62" stroke="#9E7B6E" stroke-width="3.5" opacity=".7"/>
+            <circle cx="40" cy="40" r="3.5" fill="#1F1410"/><circle cx="60" cy="55" r="4" fill="#1F1410"/><circle cx="45" cy="68" r="3" fill="#1F1410"/>
+          </svg>
+          <div>
+            <p class="offender-name">Cotton washcloth</p>
+            <p class="offender-note">Lowest bacterial load of the group in testing, but only if it's <b>washed after every single use</b>. Reused once before laundering, it reloads the same bacteria back onto skin.</p>
+          </div>
+        </div>
+        <div class="offender">
+          <svg class="offender-icon" viewBox="0 0 100 100" fill="none">
+            <path d="M50 16C70 16 84 34 80 54C76 76 58 86 42 80C24 74 16 54 24 38C30 24 40 16 50 16Z" fill="#EAD9C4" stroke="#1F1410" stroke-width="6" stroke-linejoin="round"/>
+            <circle cx="40" cy="42" r="2.5" fill="#9E7B6E"/><circle cx="54" cy="36" r="2" fill="#9E7B6E"/><circle cx="62" cy="52" r="2.5" fill="#9E7B6E"/><circle cx="46" cy="64" r="2" fill="#9E7B6E"/><circle cx="34" cy="58" r="2.5" fill="#9E7B6E"/>
+            <circle cx="50" cy="50" r="4" fill="#1F1410"/><circle cx="62" cy="64" r="3.5" fill="#1F1410"/>
+          </svg>
+          <div>
+            <p class="offender-name">Konjac sponge</p>
+            <p class="offender-note">Soft plant-fiber sponge. The manufacturer's own care instructions call for <b>weekly boiling</b> just to keep bacteria at bay, a maintenance step most people skip.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="polish-break">
+      <div class="polish-card">
+        <svg class="polish-icon" viewBox="0 0 120 150" fill="none">
+          <path d="M60 10C84 10 96 26 94 50L90 110C88 128 76 138 60 138C44 138 32 128 30 110L26 50C24 26 36 10 60 10Z" fill="#D97B5A" stroke="#1F1410" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M55 16L65 16L62 28L58 28Z" fill="#1F1410" opacity=".9"/>
+          <path d="M34 58L58 78L34 96" stroke="#1F1410" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+          <path d="M86 58L62 78L86 96" stroke="#1F1410" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>
+          <ellipse cx="60" cy="78" rx="22" ry="13" fill="#C86848" stroke="#1F1410" stroke-width="5"/>
+        </svg>
+        <div>
+          <p class="polish-name">The Polish</p>
+          <p class="polish-copy">One piece of molded silicone. <b>No seams, no fibers, nowhere to hide.</b> It dries in the time it takes to put the cap back on your body wash.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot-note">
+      Bottone et al., Journal of Clinical Microbiology (1994). Cleveland Clinic dermatology, 2024. Rossi et al., Revista do Instituto Adolfo Lutz (2020), 30-sponge comparative study. Lam et al., IDCases (2022), confirmed loofah-to-skin transmission case.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
