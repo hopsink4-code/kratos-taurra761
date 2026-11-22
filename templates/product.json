@@ -127,7 +127,7 @@
                 "star_color": "#E5A84B",
                 "bg_stars_style": "full",
                 "bg_star_color": "#ececec",
-                "label": "4.8/5 \u2014 12 reviews",
+                "label": "4.8/5 — 12 reviews",
                 "size": 16,
                 "scroll_id": "",
                 "alignment": "flex-start",
@@ -410,7 +410,7 @@
                 "atc_custom_label": "",
                 "display_price": false,
                 "price_position": "left",
-                "price_separator": "\u2022",
+                "price_separator": "•",
                 "enable_custom_color": false,
                 "custom_color": "#53af01",
                 "custom_text_color": "#ffffff",
@@ -570,7 +570,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions \u2014 the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
+                "content": "<p>1. Wet the scrubber and add your body wash or soap.</p><p>2. Scrub in gentle circular motions — the bristles do the work.</p><p>3. Rinse clean in seconds and hang it by the hook to dry.</p>"
               },
               "blocks": {}
             },
@@ -598,7 +598,7 @@
                 "closed_state_border": "#EDE6DA",
                 "closed_state_header_bg": "#FAF7F2",
                 "closed_state_header_text": "#26241F",
-                "content": "<p>100% premium silicone \u2014 non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
+                "content": "<p>100% premium silicone — non-porous, BPA-free, and hypoallergenic. Silicone doesn't trap moisture or bacteria the way loofah fibers do, so it never smells.</p><p>Built-in hanging hook for shower storage.</p>"
               },
               "blocks": {}
             },
@@ -988,15 +988,21 @@
     "taurra_problem": {
       "type": "taurra-problem",
       "settings": {
-        "label": "THE PROBLEM",
+        "label": "What the science says",
         "heading": "Your loofah is alive.",
-        "text": "Loofah fibers hold onto water long after you step out. The Polish is non-porous silicone, so nothing soaks in. Rinse it, hang it, done.",
-        "stat_1_value": "0",
-        "stat_1_text": "pores to soak up water",
-        "stat_2_value": "100%",
-        "stat_2_text": "premium silicone, BPA-free",
-        "stat_3_value": "60S",
-        "stat_3_text": "to rinse The Polish clean",
+        "text": "A damp, fibrous surface is the easiest place for bacteria to set up shop. Dermatologists have cultured [i]E. coli[/i] and [i]Staph[/i] off loofahs straight out of the package. It isn't the material. It's the shape.",
+        "cross_section_caption": "A fiber network has nowhere for trapped moisture and skin cells to go. That trapped layer is where bacteria actually grow.",
+        "offender_1_name": "Natural loofah",
+        "offender_1_note": "The dried gourd fiber holds water [b]long after you rinse[/b]. A 1994 study found pathogenic bacteria growing in brand-new loofahs within hours of first contact with water.",
+        "offender_2_name": "Mesh pouf",
+        "offender_2_note": "Dozens of plastic mesh layers bunch around one tied center knot. That knot [b]never fully dries[/b] between showers, even if the outside feels dry to the touch.",
+        "offender_3_name": "Cotton washcloth",
+        "offender_3_note": "Lowest bacterial load of the group in testing, but only if it's [b]washed after every single use[/b]. Reused once before laundering, it reloads the same bacteria back onto skin.",
+        "offender_4_name": "Konjac sponge",
+        "offender_4_note": "Soft plant-fiber sponge. The manufacturer's own care instructions call for [b]weekly boiling[/b] just to keep bacteria at bay, a maintenance step most people skip.",
+        "polish_name": "The Polish",
+        "polish_copy": "One piece of molded silicone. [b]No seams, no fibers, nowhere to hide.[/b] It dries in the time it takes to put the cap back on your body wash.",
+        "source_citation": "Bottone et al., Journal of Clinical Microbiology (1994). Cleveland Clinic dermatology, 2024. Rossi et al., Revista do Instituto Adolfo Lutz (2020), 30-sponge comparative study. Lam et al., IDCases (2022), confirmed loofah-to-skin transmission case.",
         "padding_top": 48,
         "padding_bottom": 48
       }
@@ -1076,7 +1082,7 @@
         "eyebrow": "What customers say",
         "headline_quote": "Switched from a loofah and I'm never going back.",
         "headline_highlight": "never going back",
-        "headline_attribution": "W.S \u00b7 five stars \u00b7 switched from a loofah",
+        "headline_attribution": "W.S · five stars · switched from a loofah",
         "chip_prompt": "Pick your question. Read what customers said about it.",
         "credibility_line": "All twelve reviews are here. Nothing filtered out, the three-star included.",
         "expand_label": "Show all twelve",
@@ -1171,7 +1177,7 @@
             "name": "Rocky Tkalcic",
             "rating": 5,
             "title": "Smoother skin after the first week",
-            "quote": "Noticeably smoother skin after the first week. The exfoliation level is spot on \u2014 enough to make a difference without being harsh. Excellent quality silicone.",
+            "quote": "Noticeably smoother skin after the first week. The exfoliation level is spot on — enough to make a difference without being harsh. Excellent quality silicone.",
             "topics": "skin last",
             "date_shown": "Apr 2026"
           }
@@ -1182,7 +1188,7 @@
             "name": "Videogamefan",
             "rating": 5,
             "title": "Real but gentle",
-            "quote": "Stop using your hands \u2014 buy this instead. Your body will thank you. The exfoliation is real but gentle, and it works with any body wash. Cleaning it takes five seconds. Should have bought one sooner.",
+            "quote": "Stop using your hands — buy this instead. Your body will thank you. The exfoliation is real but gentle, and it works with any body wash. Cleaning it takes five seconds. Should have bought one sooner.",
             "topics": "lather skin clean price",
             "date_shown": "Apr 2026"
           }
@@ -1290,7 +1296,7 @@
       "settings": {
         "heading": "In the shower, every day",
         "image_urls": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-01-bralette-arm.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-02-towel-shoulder.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-03-closeup-suds.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-04-bikini-chest.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-05-green-tile-hand.jpg?v=1793023938\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-06-outdoor-shower.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-07-wooden-shelf.jpg?v=1793023937\nhttps://cdn.shopify.com/s/files/1/0996/9267/5442/files/ugc-08-marble-vanity.jpg?v=1793023938",
-        "image_alt": "Taurra Polish silicone body scrubber in use \u2014 lifestyle photo",
+        "image_alt": "Taurra Polish silicone body scrubber in use — lifestyle photo",
         "loop_seconds": 70,
         "padding_top": 48,
         "padding_bottom": 48
@@ -1303,7 +1309,7 @@
           "type": "video_card",
           "settings": {
             "image": "shopify://shop_images/final-01-hero.png",
-            "caption": "The Polish \u2014 Pink",
+            "caption": "The Polish — Pink",
             "cta_label": "Shop Now",
             "cta_link": "/products/silicone-body-scrubber-taurra",
             "video_url": "https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/scrubbing-in-shower.mp4?v=1794716901"
@@ -1351,7 +1357,7 @@
           "type": "video_card",
           "settings": {
             "image": "shopify://shop_images/polish-poster-vs6.jpg",
-            "caption": "Fully soaped up, still doesn't slip",
+            "caption": "Soapy hands — the raised center grip pad in use.",
             "cta_label": "Shop Now",
             "has_audio": true,
             "video_url": "https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4"
