@@ -1319,7 +1319,7 @@
           "type": "video_card",
           "settings": {
             "image": "shopify://shop_images/final-08-lifestyle.png",
-            "caption": "Real baths. Real scrubbing.",
+            "caption": "Bath time — the polish in use.",
             "cta_label": "Shop Now",
             "video_url": "https://cdn.shopify.com/videos/c/vp/dec638cff5b144a19959ea5992ab6705/dec638cff5b144a19959ea5992ab6705.SD-480p-1.5Mbps-101465973.mp4"
           }
@@ -1337,7 +1337,7 @@
           "type": "video_card",
           "settings": {
             "image": "shopify://shop_images/hf_s4.png",
-            "caption": "Why she switched",
+            "caption": "The switch to silicone — AI-generated scene.",
             "playback_speed": "0.7",
             "cta_label": "Shop Now",
             "video_url": "https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4"
@@ -1367,7 +1367,7 @@
           "type": "video_card",
           "settings": {
             "image": "shopify://shop_images/polish-poster-vs7.jpg",
-            "caption": "Why she left the loofah behind",
+            "caption": "Leaving the loofah behind — AI-generated scene.",
             "cta_label": "Shop Now",
             "has_audio": true,
             "video_url": "https://cdn.shopify.com/videos/c/vp/feaa5c68ca9743548d216fb52b6957cc/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4"
@@ -1387,7 +1387,7 @@
           "type": "video_card",
           "settings": {
             "image": "shopify://shop_images/polish-poster-vs9.jpg",
-            "caption": "The reaction says it all",
+            "caption": "A first-use moment — AI-generated scene.",
             "cta_label": "Shop Now",
             "video_url": "https://cdn.shopify.com/videos/c/vp/542268e406ac420b9016a75b783efd81/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4"
           }
@@ -1416,7 +1416,7 @@
       ],
       "settings": {
         "heading_main": "Watch The Polish",
-        "heading_highlight": "in real hands.",
+        "heading_highlight": "at work.",
         "subheading": "Tap play to watch The Polish in action.",
         "background": "background-1",
         "padding_top": 45,
