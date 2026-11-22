@@ -99,42 +99,18 @@
     },
     "taurra_testi_teaser": {
       "type": "taurra-testi-teaser",
-      "blocks": {
-        "tt_1": {
-          "type": "testimonial",
-          "settings": {
-            "photo": "shopify://shop_images/polish-review-photo-1.jpg",
-            "review_text": "Honestly I highly recommend this product. Works well and the texture feels great in the shower.",
-            "author_name": "Alina K.",
-            "stars": 5,
-            "verified_badge": true
-          }
-        },
-        "tt_2": {
-          "type": "testimonial",
-          "settings": {
-            "photo": "shopify://shop_images/polish-review-photo-3.jpg",
-            "review_text": "Very good scrubber. Comfortable to hold, easy to use, and it rinses clean in seconds.",
-            "author_name": "Marcus T.",
-            "stars": 5,
-            "verified_badge": true
-          }
-        }
-      },
-      "block_order": [
-        "tt_1",
-        "tt_2"
-      ],
       "settings": {
-        "badge_text": "VERIFIED REVIEWS",
-        "heading_main": "What customers say.",
-        "heading_accent": "Real showers. Real reviews.",
-        "reviews_label": "See all reviews \u2192",
-        "reviews_link": "/products/silicone-body-scrubber-taurra",
-        "stars_color": "#E5A84B",
-        "section_bg": "#FFFFFF",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "band_text": "30-day money-back guarantee \u00b7 Free shipping on every order",
+        "heading": "Feel it for yourself.",
+        "heading_underline": "Feel",
+        "quote": "Feels great, cleans easily, and the quality is obvious the moment you pick it up.",
+        "author_name": "Y. Edwards",
+        "stars": 5,
+        "context_text": "One of twelve reviews.",
+        "link_label": "Read them all",
+        "link_url": "/products/silicone-body-scrubber-taurra#reviews",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "taurra_ritual_teaser": {
