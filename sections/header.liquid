@@ -639,7 +639,7 @@
             endfor
           -%}
           <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
-          {%- if non_upsell_count > 0-%}
+          {%- if non_upsell_count > 0 or text_cart_icon -%}
             <div class="cart-count-bubble">
               {%- if non_upsell_count < 100 -%}
                 <span aria-hidden="true">{{ non_upsell_count }}</span>
