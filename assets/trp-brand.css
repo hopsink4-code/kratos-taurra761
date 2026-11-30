@@ -291,8 +291,14 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 }
 .section-header.dr-solid .header-wrapper::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .section-header .header-wrapper::before { transition: none; } }
-/* active nav pill stays bone-on-ink in every header state (Shrine swaps it to clay once scrolled) */
-.section-header .header__active-menu-item-v2 { background: var(--dr-ink) !important; color: var(--dr-surface) !important; }
+/* active nav link: plain underline, not a filled pill (mockup header style, applied site-wide) */
+.header__active-menu-item-v2::before { display: none !important; }
+.section-header .header__active-menu-item-v2 {
+  background: none !important; color: inherit !important; font-weight: 500 !important;
+  padding: 0 !important; text-decoration: underline !important;
+  text-decoration-color: var(--dr-rose) !important; text-decoration-thickness: 2px !important;
+  text-underline-offset: 6px !important;
+}
 
 /* ---------- Type scale correction: readable kickers + small text (px, because some templates run a 10px root so rem undershoots) ---------- */
 /* kickers / uppercase eyebrow labels: 13.6px, 0.12em */

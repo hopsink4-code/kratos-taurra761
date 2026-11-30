@@ -399,12 +399,7 @@ p.hero-pro-guarantee svg, p.hero-pro-guarantee svg path,
 }
 
 
-/* ===== TAURRA: active nav pill text must be bone on the onyx pill (was onyx-on-onyx = invisible) ===== */
-.header__menu-item span.header__active-menu-item-v2,
-span.header__active-menu-item-v2 {
-  color: #FAF7F2 !important;
-  -webkit-text-fill-color: #FAF7F2;
-}
+/* ===== TAURRA: active nav link color — inherits from .trp-brand.css underline rule (was a pill-text fix, pill removed) ===== */
 
   [id*="taurra_hero_v2"] .hero__social,
 [id*="taurra_hero_v2"] .hero__social span {
