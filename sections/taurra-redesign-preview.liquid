@@ -117,6 +117,12 @@
 {{ s }} .trp-cta:active{transform:scale(.985)}
 {{ s }} .trp-express{display:block;text-align:center;margin-top:12px;font:400 13px/1 var(--trp-sans);text-decoration:underline;color:var(--trp-umber)}
 {{ s }} .trp-express:hover{color:var(--trp-carbon)}
+{{ s }} .trp-bar{position:fixed;left:0;right:0;bottom:0;background:var(--trp-chalk);border-top:1px solid var(--trp-carbon);transform:translateY(102%);transition:transform .3s var(--trp-ease);z-index:20}
+{{ s }} .trp-bar.trp-on{transform:none}
+{{ s }} .trp-bar .trp-wrap{display:flex;align-items:center;gap:21px;height:66px}
+{{ s }} .trp-bar-obj{height:45px;width:45px;object-fit:cover;border-radius:3px}
+{{ s }} .trp-bar b{font:400 20px/1 var(--trp-serif)}
+{{ s }} .trp-bar-cta{width:300px;height:45px;margin-left:auto}
 {{ s }} .trp-assure{margin-top:18px;color:var(--trp-umber);font-size:14px}
 {{ s }} .trp-assure b{color:var(--trp-carbon);font-weight:500}
 
@@ -242,6 +248,8 @@
   {{ s }} .trp-tl,{{ s }} .trp-tr{display:none}
   {{ s }} .trp-root tbody th{width:auto}
   {{ s }} .trp-wrap > div > span:empty,{{ s }} .trp-wrap > span:empty,{{ s }} .trp-rv-body > span:empty{display:none}
+  {{ s }} .trp-bar-cta{width:auto;flex:1 1 auto}
+  {{ s }} .trp-bar b{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-root *{transition:none!important}
@@ -465,7 +473,7 @@
           <tr><th>Finishes</th><td>{{ trp_finishes | join: ', ' }}</td></tr>
           <tr><th>Care</th><td>Rinse after use and let it dry</td></tr>
           <tr><th>Works with</th><td>Body wash, bar soap, exfoliating scrubs</td></tr>
-          <tr><th>In the box</th><td>One scrubber</td></tr>
+          <tr><th>In the box</th><td>One scrubber, or two</td></tr>
           <tr><th>Returns</th><td>30 days. Full refund on return, free return shipping, no restocking fee</td></tr>
           <tr><th>Lead time</th><td>Dispatch 1–3 business days. Canada 10–20, US 8–15 business days in transit</td></tr>
         </tbody>
@@ -533,6 +541,7 @@
       <details><summary>How firm is it?</summary><p>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</p></details>
       <details><summary>How do I clean it?</summary><p>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</p></details>
       <details><summary>Why does delivery take 10–20 business days?</summary><p>The Polish ships from our fulfilment partner, not from a local warehouse. Dispatch takes 1–3 business days and tracked delivery to Canada takes 10–20 more.</p></details>
+      <details><summary>Is it a good gift?</summary><p>Two cost {{ trp_two_cents | money }}, which is {{ trp_each_cents | money }} each. You can choose a different finish for each one.</p></details>
     </div>
   </div>
 </div></div>
@@ -553,6 +562,15 @@
     {%- endform -%}
   </div>
 </div></div>
+
+<!-- sticky buy bar: shows once the hero CTA scrolls out of view -->
+<div class="trp-bar" id="trp-bar-{{ section.id }}">
+  <div class="trp-wrap">
+    <img class="trp-bar-obj" src="{{ img_grip | image_url: width: 90 }}" width="45" height="45" alt="">
+    <div><b>{{ trp_name }}</b><div class="trp-mono trp-dim"><span data-trp-finish-name>{{ trp_finishes.first }}</span> · <span data-trp-qty-name>One</span></div></div>
+    <a class="trp-cta trp-bar-cta" href="{{ trp_p.url }}" data-trp-cta><span>Add to cart</span><span data-trp-cta-price>{{ trp_price }} →</span></a>
+  </div>
+</div>
 
 </div>
 
@@ -577,8 +595,13 @@
         var money = {{ trp_one_cents | money | json }};
         var fmt = b.getAttribute('data-trp-price');
         /* Reuse the server-rendered money string's currency prefix/suffix; only the digits move. */
-        var template = money.replace(/[0-9]+([.,][0-9]+)?/, (parseInt(fmt, 10) / 100).toFixed(2));
-        all('[data-trp-cta-price]').forEach(function (e) { e.textContent = template + ' ↓'; });
+        var digits = (parseInt(fmt, 10) / 100).toFixed(2);
+        var template = money.replace(/[0-9]+([.,][0-9]+)?/, digits);
+        all('[data-trp-cta-price]').forEach(function (e) {
+          var arrow = e.textContent.trim().slice(-1);
+          e.textContent = template + ' ' + (arrow === '→' || arrow === '↓' ? arrow : '↓');
+        });
+        all('[data-trp-qty-name]').forEach(function (e) { e.textContent = b.getAttribute('data-trp-qty') === '2' ? 'Two' : 'One'; });
       });
     });
 
@@ -593,8 +616,7 @@
     });
 
     /* CTA: scroll to the real buy box (same target as taurra-versus); href #MainContent is the no-JS fallback */
-    var cta = root.querySelector('[data-trp-cta]');
-    if (cta) {
+    all('[data-trp-cta]').forEach(function (cta) {
       cta.addEventListener('click', function (e) {
         var form = document.querySelector('product-form[data-main="true"]');
         var target = form && (form.closest('.product__info-wrapper') || form);
@@ -603,6 +625,16 @@
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
+    });
+
+    /* sticky buy bar: appears once the hero CTA scrolls out of view */
+    var bar = document.getElementById('trp-bar-{{ section.id }}');
+    var heroCta = document.getElementById('trp-cta-{{ section.id }}');
+    if (bar && heroCta && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        var e = entries[0];
+        bar.classList.toggle('trp-on', !e.isIntersecting && e.boundingClientRect.top < 0);
+      }).observe(heroCta);
     }
   })();
 </script>
