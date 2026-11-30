@@ -291,13 +291,33 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 }
 .section-header.dr-solid .header-wrapper::before { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .section-header .header-wrapper::before { transition: none; } }
-/* active nav link: plain underline, not a filled pill (mockup header style, applied site-wide) */
+/* ---------- 5b. Header: mockup label system (uppercase interface labels, clay active border, text ACCOUNT/CART) ---------- */
+.section-header .header__menu-item--main,
+.section-header .header__icon--text {
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  font-weight: 500;
+}
+/* active nav link: 1px clay border under the label (mockup), not a text underline */
 .header__active-menu-item-v2::before { display: none !important; }
 .section-header .header__active-menu-item-v2 {
   background: none !important; color: inherit !important; font-weight: 500 !important;
-  padding: 0 !important; text-decoration: underline !important;
-  text-decoration-color: var(--dr-rose) !important; text-decoration-thickness: 2px !important;
-  text-underline-offset: 6px !important;
+  padding: 0 0 2px !important; text-decoration: none !important;
+  border-bottom: 1px solid var(--dr-rose);
+}
+/* text-mode CART: reveal the live count inline as (n) instead of the round badge */
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble {
+  position: static; width: auto; height: auto; min-width: 0; border-radius: 0;
+  background: none; color: inherit; font-size: inherit; padding: 0; margin-left: .35em;
+}
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble span { line-height: inherit; }
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble::before { content: "("; }
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble::after { content: ")"; }
+/* utility bar: uppercase interface labels + hide the literal 'none' icon fallback */
+.announcement-bar .material-icon { display: none !important; }
+.announcement-bar .announcement-bar__message {
+  text-transform: uppercase; letter-spacing: .09em; font-weight: 500;
+  font-size: 11px !important;
 }
 
 /* ---------- Type scale correction: readable kickers + small text (px, because some templates run a 10px root so rem undershoots) ---------- */
