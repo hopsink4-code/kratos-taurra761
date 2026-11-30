@@ -80,7 +80,6 @@
 
 /* hero */
 {{ s }} .trp-hero{border-top:1px solid var(--trp-carbon)}
-{{ s }} .trp-crumb{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--trp-line)}
 {{ s }} .trp-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:var(--trp-gut);align-items:start;padding:var(--trp-gut) 0 57px}
 {{ s }} .trp-plate{position:relative;background:var(--trp-oat);aspect-ratio:1/1;max-height:760px;width:100%;overflow:hidden;border:1px solid var(--trp-line)}
 {{ s }} .trp-shot{position:absolute;inset:0;display:none}
@@ -260,7 +259,6 @@
 
 <!-- 1 · HERO -->
 <div class="trp-sec trp-hero"><div class="trp-wrap">
-  <div class="trp-crumb trp-label"><span>{{ trp_name }} / {{ trp_fn }}</span><span class="trp-dim">Finish: <span data-trp-finish-name>{{ trp_finishes.first }}</span></span></div>
   <div class="trp-hero-grid">
     <div>
       <div class="trp-plate" id="trp-plate-{{ section.id }}">
