@@ -16,11 +16,30 @@
   assign img_wall = images['final-08-lifestyle.png']
   assign img_grip = images['final-06-material.png']
   assign img_cut = images['polish-cutout-clean.png']
-  if product
-    assign trp_price = product.price | money
-  else
-    assign trp_price = '$24.99'
+  comment
+    On the standalone page template there is no `product` in scope, so fall back to the real PDP product.
+  endcomment
+  assign trp_p = product | default: all_products['silicone-body-scrubber-taurra']
+  assign trp_title = trp_p.title | default: 'The Polish | Silicone Body Scrubber'
+  assign trp_parts = trp_title | split: '|'
+  assign trp_name = trp_parts.first | strip
+  assign trp_fn = trp_parts.last | strip
+  assign trp_price = trp_p.price | money
+  assign trp_finishes = trp_p.options_by_name['Color'].values | map: 'name'
+  if trp_finishes == blank
+    assign trp_finishes = 'Pink,Gray,Black' | split: ','
   endif
+  assign trp_finishes_str = trp_finishes | join: ', '
+  assign trp_alt_trio = trp_name | append: ' in ' | append: trp_finishes_str
+  assign trp_alt_wall = trp_name | append: ' hanging to dry on a wall hook'
+  comment
+    Two-pack bundle math: 25% off the pair, rounded to the cent. Derived from
+    the real live price so it never drifts if the price changes.
+  endcomment
+  assign trp_one_cents = trp_p.price
+  assign trp_two_cents = trp_one_cents | times: 150 | plus: 50 | divided_by: 100
+  assign trp_each_cents = trp_two_cents | plus: 1 | divided_by: 2
+  assign trp_save_cents = trp_one_cents | times: 2 | minus: trp_two_cents
 -%}
 {%- comment -%} Brand fonts are not theme assets; Google Fonts is the only host for them (spec requirement). {%- endcomment -%}
 {%- # theme-check-disable-next-line RemoteAsset -%}
@@ -30,7 +49,7 @@
   --trp-chalk:#F9F7F2; --trp-oat:#E8E0D4; --trp-obsidian:#201F22; --trp-clay:#B98B6F;
   --trp-carbon:#1E1C1A; --trp-basalt:#9B9D99; --trp-umber:#6A5446; --trp-pumice:#9D988F;
   --trp-line:color-mix(in srgb,var(--trp-pumice) 45%,var(--trp-chalk));
-  --trp-line-oat:rgba(106,84,70,.22);
+  --trp-line-oat:color-mix(in srgb,var(--trp-umber) 22%,transparent);
   --trp-serif:'Newsreader',Georgia,'Times New Roman',serif;
   --trp-sans:'Hanken Grotesk',system-ui,'Helvetica Neue',Arial,sans-serif;
   --trp-mono:'DM Mono',ui-monospace,'SF Mono',Menlo,monospace;
@@ -44,6 +63,10 @@
 {{ s }} .trp-root button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit;text-transform:inherit;min-height:0;box-shadow:none}
 {{ s }} .trp-root :focus-visible{outline:2px solid var(--trp-carbon);outline-offset:3px}
 {{ s }} .trp-statement :focus-visible,{{ s }} .trp-foot :focus-visible{outline-color:var(--trp-oat)}
+/* theme guard: live taurra-desert*.css forces Libre Caslon/Inter and ink colour on #MainContent h1-h3 (with !important) and p/li/td/th/button. Without this the Obsidian statement headline renders ink-on-Obsidian (invisible). */
+{{ s }} .trp-root :where(p,li,td,th,label,input,button,blockquote,cite,summary){font-family:inherit}
+{{ s }} .trp-root :is(h2,h3){font-family:var(--trp-serif)!important;font-weight:400!important;font-style:normal!important;color:inherit!important}
+{{ s }} .trp-statement .trp-h2{font-weight:300!important;font-style:italic!important;color:var(--trp-chalk)!important}
 {{ s }} .trp-wrap{max-width:var(--trp-wrap);margin:0 auto;padding:0 var(--trp-gut)}
 {{ s }} .trp-mono{font:400 11px/1.5 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase}
 {{ s }} .trp-label{font:500 11px/1.5 var(--trp-sans);letter-spacing:.09em;text-transform:uppercase}
@@ -54,7 +77,6 @@
 {{ s }} .trp-sec{border-top:1px solid var(--trp-line)}
 {{ s }} .trp-sec-head{display:grid;grid-template-columns:200px 1fr;gap:var(--trp-gut);padding:30px 0 0}
 {{ s }} .trp-sec-head .trp-mono{padding-top:12px}
-{{ s }} .trp-tag-ai{position:absolute;left:9px;bottom:9px;font:400 10px/1.4 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--trp-chalk);border:1px solid var(--trp-line);padding:3px 9px;color:var(--trp-umber)}
 
 /* hero */
 {{ s }} .trp-hero{border-top:1px solid var(--trp-carbon)}
@@ -66,9 +88,6 @@
 {{ s }} .trp-shot img{width:100%;height:100%;object-fit:cover}
 {{ s }} .trp-corner{position:absolute;margin:12px;padding:3px 9px;background:color-mix(in srgb,var(--trp-chalk) 88%,transparent)}
 {{ s }} .trp-tl{top:0;left:0}{{ s }} .trp-tr{top:0;right:0;text-align:right}{{ s }} .trp-bl{bottom:0;left:0}{{ s }} .trp-br{bottom:0;right:0;text-align:right}
-{{ s }} .trp-scale{display:block;width:76px;border-top:1px solid var(--trp-umber);margin:6px 0 3px;position:relative}
-{{ s }} .trp-scale:before,{{ s }} .trp-scale:after{content:"";position:absolute;top:-4px;height:7px;border-left:1px solid var(--trp-umber)}
-{{ s }} .trp-scale:after{right:0}
 {{ s }} .trp-reel{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:9px;scrollbar-width:none}
 {{ s }} .trp-reel::-webkit-scrollbar{display:none}
 {{ s }} .trp-reel img{height:260px;width:auto;max-width:none;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--trp-line)}
@@ -86,9 +105,18 @@
 {{ s }} .trp-finishes button:hover{border-color:var(--trp-umber)}
 {{ s }} .trp-finishes button img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 {{ s }} .trp-finishes button[aria-pressed=true]{border-color:var(--trp-carbon);box-shadow:inset 0 0 0 1px var(--trp-carbon)}
+{{ s }} .trp-qty{display:flex;gap:9px}
+{{ s }} .trp-qty button{flex:1 1 0;display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:9px 12px;background:var(--trp-chalk);border:1px solid var(--trp-line);border-radius:4px;transition:border-color .15s var(--trp-ease)}
+{{ s }} .trp-qty button:hover{border-color:var(--trp-umber)}
+{{ s }} .trp-qty button[aria-pressed=true]{border-color:var(--trp-carbon);box-shadow:inset 0 0 0 1px var(--trp-carbon)}
+{{ s }} .trp-qty button b{font:500 15px/1 var(--trp-sans)}
+{{ s }} .trp-qty button span{font:400 13px/1 var(--trp-mono);color:var(--trp-umber)}
+{{ s }} .trp-qty-note{font:400 13px/1 var(--trp-mono);color:var(--trp-umber);margin-top:9px}
 {{ s }} a.trp-cta{display:flex;justify-content:space-between;align-items:center;width:100%;height:57px;padding:0 21px;background:var(--trp-obsidian);color:var(--trp-chalk);font:500 15px/1 var(--trp-sans);letter-spacing:.01em;border-radius:4px;text-decoration:none;transition:transform .15s var(--trp-ease),background .25s var(--trp-ease)}
 {{ s }} a.trp-cta:hover{background:var(--trp-carbon);color:var(--trp-chalk)}
 {{ s }} .trp-cta:active{transform:scale(.985)}
+{{ s }} .trp-express{display:block;text-align:center;margin-top:12px;font:400 13px/1 var(--trp-sans);text-decoration:underline;color:var(--trp-umber)}
+{{ s }} .trp-express:hover{color:var(--trp-carbon)}
 {{ s }} .trp-assure{margin-top:18px;color:var(--trp-umber);font-size:14px}
 {{ s }} .trp-assure b{color:var(--trp-carbon);font-weight:500}
 
@@ -130,7 +158,7 @@
 {{ s }} .trp-root table{width:100%;border-collapse:collapse;font-size:14px;border:0;table-layout:auto}
 {{ s }} .trp-root th,{{ s }} .trp-root td{text-align:left;vertical-align:top;padding:13px 15px;border:0;border-bottom:1px solid var(--trp-line);background:none}
 {{ s }} .trp-root thead th{font:500 11px/1.4 var(--trp-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--trp-umber);border-bottom:1px solid var(--trp-carbon)}
-{{ s }} .trp-root tbody th{font:400 11px/1.9 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--trp-umber);width:190px}
+{{ s }} .trp-root tbody th{font:500 11px/1.9 var(--trp-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--trp-umber);width:190px}
 {{ s }} .trp-cmp td:last-child,{{ s }} .trp-cmp th:last-child{background:var(--trp-oat);border-left:1px solid var(--trp-carbon);border-right:1px solid var(--trp-carbon)}
 {{ s }} .trp-cmp thead th:last-child{color:var(--trp-carbon);border-top:1px solid var(--trp-carbon)}
 {{ s }} .trp-cmp tbody tr:last-child td:last-child{border-bottom:1px solid var(--trp-carbon)}
@@ -139,7 +167,7 @@
 {{ s }} .trp-spec{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--trp-gut);padding:30px 0 81px;align-items:start}
 {{ s }} .trp-spec .trp-sheet{position:sticky;top:24px}
 {{ s }} .trp-spec-plate{display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 38%,var(--trp-chalk),var(--trp-oat))}
-{{ s }} .trp-spec-plate img{height:78%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 22px rgba(30,28,26,.2))}
+{{ s }} .trp-spec-plate img{height:78%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 22px color-mix(in srgb,var(--trp-carbon) 20%,transparent))}
 {{ s }} .trp-spec-cap{display:flex;justify-content:space-between;margin-top:12px}
 {{ s }} .trp-fn{margin-top:15px;color:var(--trp-umber);font-size:13px;max-width:80ch}
 
@@ -171,11 +199,11 @@
 {{ s }} .trp-bars span:last-child{text-align:right}
 {{ s }} .trp-rv-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--trp-gut);padding-bottom:81px}
 {{ s }} .trp-chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
-{{ s }} .trp-chips button{padding:9px 15px;border:1px solid rgba(106,84,70,.3);border-radius:4px;background:var(--trp-chalk);transition:border-color .15s var(--trp-ease)}
+{{ s }} .trp-chips button{padding:9px 15px;border:1px solid color-mix(in srgb,var(--trp-umber) 30%,transparent);border-radius:4px;background:var(--trp-chalk);transition:border-color .15s var(--trp-ease)}
 {{ s }} .trp-chips button:hover{border-color:var(--trp-umber)}
 {{ s }} .trp-chips button[aria-pressed=true]{background:var(--trp-obsidian);color:var(--trp-chalk);border-color:var(--trp-obsidian)}
 {{ s }} .trp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:21px;align-items:start}
-{{ s }} .trp-card{background:var(--trp-chalk);border:1px solid rgba(106,84,70,.18);padding:21px 21px 24px}
+{{ s }} .trp-card{background:var(--trp-chalk);border:1px solid color-mix(in srgb,var(--trp-umber) 18%,transparent);padding:21px 21px 24px}
 {{ s }} .trp-card[hidden]{display:none}
 {{ s }} .trp-meta{display:flex;justify-content:space-between;margin-bottom:12px}
 {{ s }} .trp-card h3{font:400 22px/1.15 var(--trp-serif);margin-bottom:9px;color:inherit;text-transform:none}
@@ -184,12 +212,16 @@
 
 /* join (newsletter) on Carbon */
 {{ s }} .trp-foot{background:var(--trp-carbon);color:var(--trp-chalk);border-top:0}
-{{ s }} .trp-foot .trp-wrap{padding-top:57px;padding-bottom:57px}
+{{ s }} .trp-foot .trp-wrap{padding-top:57px;padding-bottom:57px;position:relative}
+/* signature device (BRAND.md s5): the Oat / dune tape from the lull reference, Umber ink on Oat ground, sealing the join band like packing tape */
+{{ s }} .trp-tape{position:absolute;top:-23px;left:var(--trp-gut);width:min(calc(100% - 2 * var(--trp-gut)),713px);height:46px;background:var(--trp-oat);transform:rotate(-1.2deg);transform-origin:0 50%;box-shadow:0 1px 2px color-mix(in srgb,var(--trp-carbon) 14%,transparent),0 8px 18px color-mix(in srgb,var(--trp-carbon) 7%,transparent);pointer-events:none}
+{{ s }} .trp-tape:before{content:"";position:absolute;inset:0;background:var(--trp-umber);--trp-dune:url("data:image/png;base64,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");-webkit-mask:var(--trp-dune) 50% 100%/cover no-repeat;mask:var(--trp-dune) 50% 100%/cover no-repeat}
+{{ s }} .trp-tape span{position:absolute;left:15px;top:0;padding:0 9px;font:400 11px/46px var(--trp-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--trp-umber);background:var(--trp-oat)}
 {{ s }} .trp-join{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:var(--trp-gut);align-items:center}
-{{ s }} .trp-join .trp-label{color:var(--trp-pumice)}
+{{ s }} .trp-join > .trp-label{color:var(--trp-pumice)}
 {{ s }} .trp-join b{font:italic 300 36px/1 var(--trp-serif)}
 {{ s }} .trp-join form{display:flex;gap:9px;margin:0}
-{{ s }} .trp-join input{width:300px;height:48px;padding:0 15px;background:transparent;border:1px solid var(--trp-umber);border-radius:4px;color:var(--trp-chalk);font:400 14px var(--trp-sans);box-shadow:none}
+{{ s }} .trp-join input{width:300px;height:48px;padding:0 15px;background:transparent;border:1px solid var(--trp-pumice);border-radius:4px;color:var(--trp-chalk);font:400 14px var(--trp-sans);box-shadow:none}
 {{ s }} .trp-join input::placeholder{color:var(--trp-pumice)}
 {{ s }} .trp-join form button{height:48px;padding:0 18px;background:var(--trp-oat);color:var(--trp-carbon);border-radius:4px;transition:background .25s var(--trp-ease)}
 {{ s }} .trp-join form button:hover{background:var(--trp-chalk)}
@@ -220,40 +252,82 @@
 
 <!-- 1 · HERO -->
 <div class="trp-sec trp-hero"><div class="trp-wrap">
-  <div class="trp-crumb trp-label"><span>The Polish / Body Scrubber</span><span class="trp-dim">Finish: <span data-trp-finish-name>Pink</span></span></div>
+  <div class="trp-crumb trp-label"><span>{{ trp_name }} / {{ trp_fn }}</span><span class="trp-dim">Finish: <span data-trp-finish-name>{{ trp_finishes.first }}</span></span></div>
   <div class="trp-hero-grid">
     <div>
       <div class="trp-plate" id="trp-plate-{{ section.id }}">
-        {%- if img_pink -%}<div class="trp-shot trp-on" data-trp-shot="pink">{{ img_pink | image_url: width: 1400 | image_tag: alt: 'The Polish in Pink, back view: chevron ridges and a raised grip pad with the Taurra wordmark', sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
-        {%- if img_gray -%}<div class="trp-shot" data-trp-shot="gray">{{ img_gray | image_url: width: 1400 | image_tag: alt: 'The Polish in Gray', loading: 'lazy', sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
-        {%- if img_black -%}<div class="trp-shot" data-trp-shot="black">{{ img_black | image_url: width: 1400 | image_tag: alt: 'The Polish in Black', loading: 'lazy', sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
-        <div class="trp-corner trp-tl trp-mono">Back view</div>
+        {%- for fin in trp_finishes -%}
+          {%- liquid
+            assign fk = fin | downcase
+            case fk
+              when 'pink'
+                assign fimg = img_pink
+              when 'gray', 'grey'
+                assign fimg = img_gray
+              when 'black'
+                assign fimg = img_black
+              else
+                assign fimg = nil
+            endcase
+            assign falt = trp_name | append: ' in ' | append: fin
+            if forloop.first
+              assign falt = falt | append: ', back view: chevron ridges and a raised grip pad with the Taurra wordmark'
+              assign fload = 'eager'
+            else
+              assign fload = 'lazy'
+            endif
+          -%}
+          {%- if fimg -%}<div class="trp-shot{% if forloop.first %} trp-on{% endif %}" data-trp-shot="{{ fk }}">{{ fimg | image_url: width: 1400 | image_tag: alt: falt, loading: fload, sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
+        {%- endfor -%}
+        <div class="trp-corner trp-tl trp-label">Back view</div>
         <div class="trp-corner trp-tr trp-mono trp-dim">125 × 93 mm</div>
-        <div class="trp-corner trp-bl trp-mono trp-dim">20 mm<span class="trp-scale"></span></div>
-        <div class="trp-corner trp-br trp-mono trp-dim">Shown in <span data-trp-finish-name>Pink</span></div>
+        <div class="trp-corner trp-br trp-label trp-dim">Shown in <span data-trp-finish-name>{{ trp_finishes.first }}</span></div>
       </div>
       <div class="trp-reel" aria-label="Product images, scroll sideways">
         {%- if img_overlap -%}{{ img_overlap | image_url: width: 600 | image_tag: alt: 'Two scrubbers, back and bristle face', loading: 'lazy' }}{%- endif -%}
-        {%- if img_trio -%}{{ img_trio | image_url: width: 600 | image_tag: alt: 'The Polish in Pink, Gray and Black', loading: 'lazy' }}{%- endif -%}
-        {%- if img_wall -%}{{ img_wall | image_url: width: 600 | image_tag: alt: 'The Polish hanging to dry on a wall hook', loading: 'lazy' }}{%- endif -%}
+        {%- if img_trio -%}{{ img_trio | image_url: width: 600 | image_tag: alt: trp_alt_trio, loading: 'lazy' }}{%- endif -%}
+        {%- if img_wall -%}{{ img_wall | image_url: width: 600 | image_tag: alt: trp_alt_wall, loading: 'lazy' }}{%- endif -%}
       </div>
     </div>
 
     <div class="trp-buy">
-      <div class="trp-lockup"><h2 class="trp-title">The Polish</h2><span class="trp-price">{{ trp_price }}</span></div>
-      <div class="trp-subline trp-label"><span>Silicone body scrubber</span><span class="trp-dim">One piece</span></div>
+      <div class="trp-lockup"><h2 class="trp-title">{{ trp_name }}</h2><span class="trp-price">{{ trp_price }}</span></div>
+      <div class="trp-subline trp-label"><span>{{ trp_fn }}</span><span class="trp-dim">One piece</span></div>
       <p class="trp-tagline">One piece of non-porous silicone. Nothing to soak in, nothing to hold.</p>
 
       <div class="trp-field">
-        <div class="trp-field-h trp-label"><span>Finish</span><span class="trp-dim" data-trp-finish-name>Pink</span></div>
+        <div class="trp-field-h trp-label"><span>Finish</span><span class="trp-dim" data-trp-finish-name>{{ trp_finishes.first }}</span></div>
         <div class="trp-finishes">
-          {%- if img_pink -%}<button type="button" aria-pressed="true" data-trp-finish="pink" aria-label="Pink">{{ img_pink | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
-          {%- if img_gray -%}<button type="button" aria-pressed="false" data-trp-finish="gray" aria-label="Gray">{{ img_gray | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
-          {%- if img_black -%}<button type="button" aria-pressed="false" data-trp-finish="black" aria-label="Black">{{ img_black | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
+          {%- for fin in trp_finishes -%}
+            {%- liquid
+              assign fk = fin | downcase
+              case fk
+                when 'pink'
+                  assign fimg = img_pink
+                when 'gray', 'grey'
+                  assign fimg = img_gray
+                when 'black'
+                  assign fimg = img_black
+                else
+                  assign fimg = nil
+              endcase
+            -%}
+            {%- if fimg -%}<button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-trp-finish="{{ fk }}" aria-label="{{ fin | escape }}">{{ fimg | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
+          {%- endfor -%}
         </div>
       </div>
 
-      <a class="trp-cta" id="trp-cta-{{ section.id }}" href="#MainContent" data-trp-cta><span>See it below</span><span>{{ trp_price }} ↓</span></a>
+      <div class="trp-field">
+        <div class="trp-field-h trp-label"><span>How many</span><span class="trp-dim">Per piece</span></div>
+        <div class="trp-qty">
+          <button type="button" aria-pressed="true" data-trp-qty="1" data-trp-price="{{ trp_one_cents }}"><b>One</b><span>{{ trp_one_cents | money }}</span></button>
+          <button type="button" aria-pressed="false" data-trp-qty="2" data-trp-price="{{ trp_two_cents }}"><b>Two</b><span>{{ trp_two_cents | money }} &middot; {{ trp_each_cents | money }} each</span></button>
+        </div>
+        <p class="trp-qty-note">Two saves {{ trp_save_cents | money }} against two singles.</p>
+      </div>
+
+      <a class="trp-cta" id="trp-cta-{{ section.id }}" href="{{ trp_p.url }}" data-trp-cta><span>See it below</span><span data-trp-cta-price>{{ trp_price }} ↓</span></a>
+      <a class="trp-express" href="{{ trp_p.url }}">Or check out with Shop Pay</a>
 
       <p class="trp-assure"><b>Arrives in Canada 10–20 business days after dispatch.</b> Free tracked shipping. 30-day returns, refunded in full. <a class="trp-link" href="#trp-lead-{{ section.id }}">Shipping and returns</a></p>
     </div>
@@ -262,7 +336,7 @@
 
 <!-- 2 · STATEMENT -->
 <div class="trp-sec trp-statement"><div class="trp-wrap">
-  <span class="trp-mono">Fig. 0<br>The idea</span>
+  <span class="trp-mono">Fig. 0<br><span class="trp-label">The idea</span></span>
   <h2 class="trp-h2">One part. Nothing to soak in.</h2>
   <p>A loofah is plant fibre. A pouf is layers of mesh tied in a knot. The Polish is a single moulding of silicone: a bristle face, a ridged back and a grip pad. Water runs off it.</p>
 </div></div>
@@ -270,7 +344,7 @@
 <!-- 3 · ANATOMY DRAWING -->
 <div class="trp-sec"><div class="trp-wrap">
   <div class="trp-drawing">
-    <div class="trp-mono">Fig. 1<br><span class="trp-dim">Drawing, back and face<br>Dimensions in mm</span></div>
+    <div class="trp-mono">Fig. 1<br><span class="trp-label trp-dim">Drawing, back and face<br>Dimensions in mm</span></div>
     <div class="trp-sheet">
       <svg viewBox="0 0 560 330" role="img" aria-label="Line drawing of The Polish, back and face views, with dimensions 125 by 93 millimetres">
         <defs>
@@ -338,7 +412,7 @@
 <!-- 5 · WHAT TO EXPECT -->
 <div class="trp-sec"><div class="trp-wrap">
   <div class="trp-use">
-    <div class="trp-mono">Fig. 2<br><span class="trp-dim">Expectations</span></div>
+    <div class="trp-mono">Fig. 2<br><span class="trp-label trp-dim">Expectations</span></div>
     <div>
       <h2 class="trp-h2" style="margin-bottom:21px">What you are getting.</h2>
       <div class="trp-expect">
@@ -355,12 +429,12 @@
 
 <!-- 6 · COMPARISON -->
 <div class="trp-sec"><div class="trp-wrap">
-  <div class="trp-sec-head"><span class="trp-mono">Table 1<br><span class="trp-dim">Compared</span></span><h2 class="trp-h2">Next to what is already in your shower.</h2></div>
+  <div class="trp-sec-head"><span class="trp-mono">Table 1<br><span class="trp-label trp-dim">Compared</span></span><h2 class="trp-h2">Next to what is already in your shower.</h2></div>
   <div class="trp-tbl-wrap">
     <span></span>
     <div>
     <table class="trp-cmp">
-      <thead><tr><th></th><th>Natural loofah</th><th>Mesh pouf</th><th>Washcloth</th><th>The Polish</th></tr></thead>
+      <thead><tr><th></th><th>Natural loofah</th><th>Mesh pouf</th><th>Washcloth</th><th>{{ trp_name }}</th></tr></thead>
       <tbody>
         <tr><th>What it is</th><td>Dried plant fibre</td><td>Gathered nylon mesh</td><td>Woven cotton</td><td>One moulding of silicone</td></tr>
         <tr><th>Takes up water</th><td>Yes, into the fibre</td><td>Between the layers</td><td>Yes, into the weave</td><td>No. Silicone is non-porous</td></tr>
@@ -377,18 +451,18 @@
 
 <!-- 7 · SPECIFICATION -->
 <div class="trp-sec" id="trp-spec-{{ section.id }}"><div class="trp-wrap">
-  <div class="trp-sec-head"><span class="trp-mono">Table 2<br><span class="trp-dim">Specification</span></span><h2 class="trp-h2">Everything there is to know about it.</h2></div>
+  <div class="trp-sec-head"><span class="trp-mono">Table 2<br><span class="trp-label trp-dim">Specification</span></span><h2 class="trp-h2">Everything there is to know about it.</h2></div>
   <div class="trp-spec">
     <span></span>
     <div>
       <table>
         <tbody>
-          <tr><th>Name</th><td>The Polish | Body Scrubber</td></tr>
+          <tr><th>Name</th><td>{{ trp_title }}</td></tr>
           <tr><th>Material</th><td>Silicone, single moulding. No seams, cords or inserts</td></tr>
           <tr><th>Height × width</th><td>125 × 93 mm (4.9 × 3.7 in). 70 mm across the top edge</td></tr>
           <tr><th>Face</th><td>Fine silicone bristles</td></tr>
           <tr><th>Back</th><td>Chevron ridges, raised grip pad with debossed wordmark</td></tr>
-          <tr><th>Finishes</th><td>Pink, Gray, Black</td></tr>
+          <tr><th>Finishes</th><td>{{ trp_finishes | join: ', ' }}</td></tr>
           <tr><th>Care</th><td>Rinse after use and let it dry</td></tr>
           <tr><th>Works with</th><td>Body wash, bar soap, exfoliating scrubs</td></tr>
           <tr><th>In the box</th><td>One scrubber</td></tr>
@@ -399,14 +473,14 @@
     </div>
     <div class="trp-sheet">
       <div class="trp-spec-plate">{%- if img_cut -%}{{ img_cut | image_url: width: 800 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</div>
-      <div class="trp-spec-cap trp-mono trp-dim"><span>The Polish / Pink</span><span>Height 125 mm</span></div>
+      <div class="trp-spec-cap trp-mono trp-dim"><span>{{ trp_name }} / {{ trp_finishes.first }}</span><span>Height 125 mm</span></div>
     </div>
   </div>
 </div></div>
 
 <!-- 8 · LEAD TIME + RETURNS -->
 <div class="trp-sec" id="trp-lead-{{ section.id }}"><div class="trp-wrap">
-  <div class="trp-sec-head"><span class="trp-mono">Fig. 3<br><span class="trp-dim">Order to door</span></span><h2 class="trp-h2">How long it takes, and what happens if you change your mind.</h2></div>
+  <div class="trp-sec-head"><span class="trp-mono">Fig. 3<br><span class="trp-label trp-dim">Order to door</span></span><h2 class="trp-h2">How long it takes, and what happens if you change your mind.</h2></div>
   <div class="trp-lead">
     <span></span>
     <div class="trp-cell"><span class="trp-mono trp-dim">Day 0</span><b>Order</b><p>Shipping is free on every order. The price you see is the price you pay.</p></div>
@@ -419,8 +493,8 @@
 <!-- 9a · REVIEWS -->
 <div class="trp-sec trp-reviews"><div class="trp-wrap">
   <div class="trp-rv-top">
-    <div class="trp-mono">Reviews<br><span class="trp-dim">Twelve so far</span></div>
-    <div><blockquote>“Switched from a loofah and I'm <em>never going back.</em>”</blockquote><p class="trp-mono trp-dim" style="margin-top:15px">W.S · five stars · switched from a loofah</p></div>
+    <div class="trp-label">Reviews<br><span class="trp-dim">Twelve so far</span></div>
+    <div><blockquote>“Switched from a loofah and I'm <em>never going back.</em>”</blockquote><p class="trp-label trp-dim" style="margin-top:15px">W.S · five stars · switched from a loofah</p></div>
     <div>
       <div class="trp-mono trp-avg"><span>Average 4.8 / 5</span><span class="trp-dim">12 reviews</span></div>
       <div class="trp-bars">
@@ -437,14 +511,14 @@
     <div class="trp-chips trp-label" role="group" aria-label="Filter reviews by question">
       <button type="button" aria-pressed="true" data-trp-topic="all">All</button><button type="button" aria-pressed="false" data-trp-topic="loofah">Leaving the loofah</button><button type="button" aria-pressed="false" data-trp-topic="lather">Does it lather</button><button type="button" aria-pressed="false" data-trp-topic="rough">Rough on skin</button><button type="button" aria-pressed="false" data-trp-topic="clean">Keeping it clean</button><button type="button" aria-pressed="false" data-trp-topic="price">Worth the price</button>
     </div>
-    <p class="trp-mono trp-dim">Six of the twelve, the three-star included.</p>
+    <p class="trp-label trp-dim">Six of the twelve, the three-star included.</p>
     <div class="trp-cards">
-      <article class="trp-card" data-trp-topics="loofah lather clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Feb 2024</span></div><h3>Never going back</h3><p>“Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.”</p><cite class="trp-mono">W.S</cite></article>
-      <article class="trp-card" data-trp-topics="rough clean loofah"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>Firm but not scratchy</h3><p>“Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.”</p><cite class="trp-mono">Brad</cite></article>
-      <article class="trp-card" data-trp-topics="price clean"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>The quality is clearly better</h3><p>“A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.”</p><cite class="trp-mono">Sascha T.</cite></article>
-      <article class="trp-card" data-trp-topics="lather loofah"><div class="trp-meta trp-mono"><span>3 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Limited lather</h3><p>“Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.”</p><cite class="trp-mono">Jack Harvey</cite></article>
-      <article class="trp-card" data-trp-topics="rough clean"><div class="trp-meta trp-mono"><span>4 / 5</span><span class="trp-dim">Aug 2024</span></div><h3>Gentle enough for daily use</h3><p>“Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.”</p><cite class="trp-mono">Mayco</cite></article>
-      <article class="trp-card" data-trp-topics="clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Buy it</h3><p>“Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.”</p><cite class="trp-mono">Y. Edwards</cite></article>
+      <article class="trp-card" data-trp-topics="loofah lather clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Feb 2024</span></div><h3>Never going back</h3><p>“Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.”</p><cite class="trp-label">W.S</cite></article>
+      <article class="trp-card" data-trp-topics="rough clean loofah"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>Firm but not scratchy</h3><p>“Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.”</p><cite class="trp-label">Brad</cite></article>
+      <article class="trp-card" data-trp-topics="price clean"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>The quality is clearly better</h3><p>“A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.”</p><cite class="trp-label">Sascha T.</cite></article>
+      <article class="trp-card" data-trp-topics="lather loofah"><div class="trp-meta trp-mono"><span>3 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Limited lather</h3><p>“Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.”</p><cite class="trp-label">Jack Harvey</cite></article>
+      <article class="trp-card" data-trp-topics="rough clean"><div class="trp-meta trp-mono"><span>4 / 5</span><span class="trp-dim">Aug 2024</span></div><h3>Gentle enough for daily use</h3><p>“Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.”</p><cite class="trp-label">Mayco</cite></article>
+      <article class="trp-card" data-trp-topics="clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Buy it</h3><p>“Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.”</p><cite class="trp-label">Y. Edwards</cite></article>
     </div>
   </div></div>
 </div></div>
@@ -452,7 +526,7 @@
 <!-- 9b · QUESTIONS -->
 <div class="trp-sec"><div class="trp-wrap">
   <div class="trp-qa">
-    <div class="trp-mono">Questions<br><span class="trp-dim">Answered plainly</span></div>
+    <div class="trp-label">Questions<br><span class="trp-dim">Answered plainly</span></div>
     <div>
       <details open><summary>How long will it last?</summary><p>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</p></details>
       <details><summary>Does it lather?</summary><p>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</p></details>
@@ -465,6 +539,7 @@
 
 <!-- 10 · JOIN -->
 <div class="trp-sec trp-foot"><div class="trp-wrap">
+  <div class="trp-tape" aria-hidden="true"><span>Oat / dune</span></div>
   <div class="trp-join">
     <span class="trp-label">Stay in the loop</span><b>Join the list</b>
     {%- form 'customer', id: 'trp-join-form', class: 'trp-join-form' -%}
@@ -493,6 +568,17 @@
         all('[data-trp-finish]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         all('[data-trp-shot]').forEach(function (s) { s.classList.toggle('trp-on', s.getAttribute('data-trp-shot') === f); });
         all('[data-trp-finish-name]').forEach(function (e) { e.textContent = b.getAttribute('aria-label'); });
+      });
+    });
+
+    all('[data-trp-qty]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        all('[data-trp-qty]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var money = {{ trp_one_cents | money | json }};
+        var fmt = b.getAttribute('data-trp-price');
+        /* Reuse the server-rendered money string's currency prefix/suffix; only the digits move. */
+        var template = money.replace(/[0-9]+([.,][0-9]+)?/, (parseInt(fmt, 10) / 100).toFixed(2));
+        all('[data-trp-cta-price]').forEach(function (e) { e.textContent = template + ' ↓'; });
       });
     });
 
