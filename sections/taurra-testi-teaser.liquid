@@ -10,7 +10,7 @@
 {%- liquid
   assign ttt_stars = section.settings.stars_color
   if ttt_stars == blank
-    assign ttt_stars = '#E5A84B'
+    assign ttt_stars = '#B98B6F'
   endif
 
   assign ttt_link = section.settings.reviews_link
@@ -25,9 +25,10 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@700&family=DM+Serif+Display:ital@0;1&display=swap');
 
   {{ ttt_scope }} {
-    --ttt-clay: #b98b6f;
-    --ttt-onyx: #26241f;
-    --ttt-bone: #faf7f2;
+    --ttt-clay: rgb(var(--color-base-accent-1));
+    --ttt-umber: #6A5446;
+    --ttt-onyx: rgb(var(--color-base-text));
+    --ttt-bone: rgb(var(--color-base-background-1));
     --ttt-stars: {{ ttt_stars }};
     background-color: {{ section.settings.section_bg }};
     display: block;
@@ -62,10 +63,10 @@
     display: inline-block;
     margin: 0 0 12px;
     padding: 6px 15px;
-    border: 1px solid rgba(185, 139, 111, 0.35);
+    border: 1px solid rgba(var(--color-base-accent-1), 0.35);
     border-radius: 999px;
-    background-color: rgba(185, 139, 111, 0.09);
-    color: var(--ttt-clay);
+    background-color: rgba(var(--color-base-accent-1), 0.09);
+    color: var(--ttt-umber);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -74,7 +75,7 @@
   }
   {{ ttt_scope }} .ttt__heading {
     margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body-family), sans-serif;
     font-weight: 700;
     font-size: clamp(30px, 3.4vw, 42px);
     line-height: 1.14;
@@ -82,10 +83,10 @@
     color: var(--ttt-onyx);
   }
   {{ ttt_scope }} .ttt__heading-accent {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--font-heading-family), Georgia, serif;
     font-style: italic;
     font-weight: 400;
-    color: var(--ttt-clay);
+    color: var(--ttt-umber);
   }
 
   {{ ttt_scope }} .ttt__all {
@@ -94,14 +95,14 @@
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--ttt-clay);
+    color: var(--ttt-umber);
     text-decoration: none;
-    border-bottom: 1px solid rgba(185, 139, 111, 0.35);
+    border-bottom: 1px solid rgba(var(--color-base-accent-1), 0.35);
     padding-bottom: 2px;
     transition: border-color 0.18s ease;
   }
   {{ ttt_scope }} .ttt__all:hover {
-    color: var(--ttt-clay);
+    color: var(--ttt-umber);
     border-color: var(--ttt-clay);
   }
   {{ ttt_scope }} .ttt__all:focus-visible {
@@ -124,10 +125,10 @@
     gap: 12px;
     margin: 0;
     padding: 15px;
-    background-color: #ffffff;
-    border: 1px solid rgba(185, 139, 111, 0.2);
+    background-color: rgb(var(--color-base-background-1));
+    border: 1px solid rgba(var(--color-base-accent-1), 0.2);
     border-radius: 18px;
-    box-shadow: 0 8px 24px -14px rgba(38, 36, 31, 0.15);
+    box-shadow: 0 8px 24px -14px rgba(var(--color-base-text), 0.15);
   }
 
   {{ ttt_scope }} .ttt__photo {
@@ -150,21 +151,21 @@
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.03em;
-    color: rgba(38, 36, 31, 0.62);
+    color: rgba(var(--color-base-text), 0.62);
   }
   {{ ttt_scope }} .ttt__verified svg {
     display: block;
     width: 14px;
     height: 14px;
     flex: none;
-    color: var(--ttt-clay);
+    color: var(--ttt-umber);
   }
 
   {{ ttt_scope }} .ttt__quote {
     margin: 0;
     font-size: 15px;
     line-height: 1.6;
-    color: rgba(38, 36, 31, 0.85);
+    color: rgba(var(--color-base-text), 0.85);
   }
 
   {{ ttt_scope }} .ttt__stars {
@@ -180,7 +181,7 @@
     fill: var(--ttt-stars);
   }
   {{ ttt_scope }} .ttt__star--off svg path {
-    fill: #e5e5e5;
+    fill: rgba(var(--color-base-text), 0.15);
   }
 
   {{ ttt_scope }} .ttt__author {
@@ -198,7 +199,7 @@
     flex: none;
     border-radius: 50%;
     background-color: var(--ttt-clay);
-    color: var(--ttt-bone);
+    color: var(--ttt-onyx);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -206,7 +207,7 @@
   {{ ttt_scope }} .ttt__name {
     font-size: 14px;
     font-weight: 600;
-    color: rgba(38, 36, 31, 0.9);
+    color: rgba(var(--color-base-text), 0.9);
   }
 
   {{ ttt_scope }} .ttt__vh {
@@ -374,14 +375,14 @@
       "type": "color",
       "id": "stars_color",
       "label": "Star color",
-      "default": "#E5A84B",
+      "default": "#B98B6F",
       "info": "Empty stars use a fixed light gray."
     },
     {
       "type": "color",
       "id": "section_bg",
       "label": "Section background",
-      "default": "#FFFFFF"
+      "default": "#F9F7F2"
     },
     {
       "type": "header",

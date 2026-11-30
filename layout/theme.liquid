@@ -455,17 +455,17 @@
       {{ 'rtl.css' | asset_url | stylesheet_tag: preload: true }}
     {% endif %}
 
-    {%- comment -%} Desert Rose (Phase 2): homepage-only tokens, restyle and motion layer (PDP loads its own from main-product.liquid) {%- endcomment -%}
+    {%- comment -%} Brand skin (BRAND.md, the lull): trp-brand.css everywhere except the PDP, which stays on taurra-desert.css via main-product.liquid {%- endcomment -%}
     {%- if template.name == 'index' -%}
-      {{ 'taurra-desert.css' | asset_url | stylesheet_tag }}
+      {{ 'trp-brand.css' | asset_url | stylesheet_tag }}
       {{ 'taurra-desert-home.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'taurra-motion.js' | asset_url }}" defer></script>
     {%- elsif template.name == 'page' and template.suffix == 'contact' -%}
-      {{ 'taurra-desert.css' | asset_url | stylesheet_tag }}
+      {{ 'trp-brand.css' | asset_url | stylesheet_tag }}
       {{ 'taurra-desert-contact.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'taurra-motion.js' | asset_url }}" defer></script>
     {%- elsif template.name != 'product' and template.name != 'password' and template.name != 'gift_card' and template.suffix != 'advertorial-1' and template.suffix != 'advertorial-2' and template.suffix != 'advertorial-3' -%}
-      {{ 'taurra-desert.css' | asset_url | stylesheet_tag }}
+      {{ 'trp-brand.css' | asset_url | stylesheet_tag }}
       {{ 'taurra-desert-pages.css' | asset_url | stylesheet_tag }}
       <script src="{{ 'taurra-motion.js' | asset_url }}" defer></script>
     {%- endif -%}

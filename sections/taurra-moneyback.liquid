@@ -28,13 +28,14 @@
 {%- capture tmb_p -%}tmb--{{ section.id }}{%- endcapture -%}
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+  {% if template.name == 'product' %}@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');{% endif %}
+  /* --trp-* tokens exist only where trp-brand.css loads (every template but the PDP); the fallbacks keep the PDP unchanged */
 
   .{{ tmb_p }} {
-    --tmb-clay: #B98B6F;
-    --tmb-clay-dark: #A67B60;
-    --tmb-onyx: #26241F;
-    --tmb-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tmb-clay: var(--trp-clay, #B98B6F);
+    --tmb-clay-dark: var(--trp-umber, #A67B60);
+    --tmb-onyx: var(--trp-carbon, #26241F);
+    --tmb-sans: var(--trp-sans, 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif);
     background-color: {{ section.settings.section_bg }};
     font-family: var(--tmb-sans);
     display: block;
@@ -56,18 +57,18 @@
     max-width: 600px;
     margin: 0 auto;
     background-color: {{ section.settings.card_bg }};
-    border: 1px solid rgba(185, 139, 111, 0.2);
+    border: 1px solid color-mix(in srgb, var(--trp-clay, #B98B6F) 20%, transparent);
     border-radius: 24px;
     padding: 40px 20px;
     text-align: center;
-    box-shadow: 0 30px 60px -36px rgba(38, 36, 31, 0.35), 0 2px 6px rgba(38, 36, 31, 0.04);
+    box-shadow: 0 30px 60px -36px color-mix(in srgb, var(--trp-carbon, #26241F) 35%, transparent), 0 2px 6px color-mix(in srgb, var(--trp-carbon, #26241F) 4%, transparent);
   }
 
   .{{ tmb_p }}-badge {
     display: block;
     width: 140px;
     margin: 0 auto 24px;
-    filter: drop-shadow(0 12px 21px rgba(38, 36, 31, 0.24));
+    filter: drop-shadow(0 12px 21px color-mix(in srgb, var(--trp-carbon, #26241F) 24%, transparent));
   }
   .{{ tmb_p }}-badge svg {
     display: block;
@@ -92,7 +93,7 @@
     margin: 15px auto 0;
     font-size: 15px;
     line-height: 1.65;
-    color: rgba(38, 36, 31, 0.75);
+    color: color-mix(in srgb, var(--trp-carbon, #26241F) 75%, transparent);
     text-wrap: pretty;
   }
   .{{ tmb_p }}-cta {
@@ -101,7 +102,7 @@
     padding: 15px 42px;
     border-radius: 999px;
     background-color: var(--tmb-clay);
-    color: #FFFFFF;
+    color: var(--trp-carbon, #FFFFFF);
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0.15em;
@@ -110,7 +111,7 @@
   }
   .{{ tmb_p }}-cta:hover {
     background-color: var(--tmb-clay-dark);
-    color: #FFFFFF;
+    color: var(--trp-chalk, #FFFFFF);
   }
   .{{ tmb_p }}-cta:focus-visible {
     outline: 2px solid var(--tmb-clay);
@@ -173,14 +174,14 @@
         <svg viewBox="0 0 200 200" focusable="false" role="img" aria-label="{{ tmb_days | escape }} money back guarantee">
           <defs>
             <linearGradient id="tmb-ring-{{ section.id }}" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#3F3830"/>
-              <stop offset="0.5" stop-color="#2B2622"/>
-              <stop offset="1" stop-color="#1F1B17"/>
+              <stop offset="0" style="stop-color:var(--trp-obsidian, #3F3830)"/>
+              <stop offset="0.5" style="stop-color:var(--trp-obsidian, #2B2622)"/>
+              <stop offset="1" style="stop-color:var(--trp-carbon, #1F1B17)"/>
             </linearGradient>
             <radialGradient id="tmb-inner-{{ section.id }}" cx="0.38" cy="0.32" r="0.85">
-              <stop offset="0" stop-color="#E3BC97"/>
-              <stop offset="0.55" stop-color="#C89F7C"/>
-              <stop offset="1" stop-color="#B4855D"/>
+              <stop offset="0" style="stop-color:var(--trp-clay, #E3BC97)"/>
+              <stop offset="0.55" style="stop-color:var(--trp-clay, #C89F7C)"/>
+              <stop offset="1" style="stop-color:var(--trp-clay, #B4855D)"/>
             </radialGradient>
             <path id="tmb-star-{{ section.id }}" d="M0,-5.5 L1.29,-1.78 L5.23,-1.7 L2.09,0.68 L3.23,4.45 L0,2.2 L-3.23,4.45 L-2.09,0.68 L-5.23,-1.7 L-1.29,-1.78 Z"/>
             <path id="tmb-arc-top-{{ section.id }}" d="M 18,100 A 82,82 0 0 1 182,100" fill="none"/>
@@ -188,23 +189,23 @@
           </defs>
 
           <circle cx="100" cy="100" r="99" fill="url(#tmb-ring-{{ section.id }})"/>
-          <circle cx="100" cy="100" r="94.5" fill="none" stroke="rgba(235,211,180,0.16)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="94.5" fill="none" style="stroke:color-mix(in srgb, var(--trp-oat, #EBD3B4) 16%, transparent)" stroke-width="1"/>
           <circle cx="100" cy="100" r="63" fill="url(#tmb-inner-{{ section.id }})"/>
-          <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(235,211,180,0.28)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="70" fill="none" style="stroke:color-mix(in srgb, var(--trp-oat, #EBD3B4) 28%, transparent)" stroke-width="1"/>
 
-          <text font-size="15" font-weight="700" letter-spacing="2.8" fill="#FFFFFF">
+          <text font-size="15" font-weight="700" letter-spacing="2.8" style="fill:var(--trp-chalk, #FFFFFF)">
             <textPath href="#tmb-arc-top-{{ section.id }}" startOffset="50%" text-anchor="middle">MONEY BACK</textPath>
           </text>
-          <text font-size="15" font-weight="700" letter-spacing="3.2" fill="#FFFFFF">
+          <text font-size="15" font-weight="700" letter-spacing="3.2" style="fill:var(--trp-chalk, #FFFFFF)">
             <textPath href="#tmb-arc-bottom-{{ section.id }}" startOffset="50%" text-anchor="middle">GUARANTEE</textPath>
           </text>
 
-          <use href="#tmb-star-{{ section.id }}" x="14.5" y="94.5" fill="#EBD3B4"/>
-          <use href="#tmb-star-{{ section.id }}" x="178.5" y="94.5" fill="#EBD3B4"/>
+          <use href="#tmb-star-{{ section.id }}" x="14.5" y="94.5" style="fill:var(--trp-oat, #EBD3B4)"/>
+          <use href="#tmb-star-{{ section.id }}" x="178.5" y="94.5" style="fill:var(--trp-oat, #EBD3B4)"/>
 
-          <text x="100" y="104" font-size="46" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_top | escape }}</text>
+          <text x="100" y="104" font-size="46" font-weight="700" letter-spacing="-0.5" style="fill:var(--trp-chalk, #FFFFFF)" text-anchor="middle">{{ tmb_days_top | escape }}</text>
           {%- if tmb_days_bottom != blank -%}
-            <text x="100" y="130" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_bottom | escape }}</text>
+            <text x="100" y="130" font-size="13.5" font-weight="700" letter-spacing="4.2" style="fill:var(--trp-chalk, #FFFFFF)" text-anchor="middle">{{ tmb_days_bottom | escape }}</text>
           {%- endif -%}
         </svg>
       </span>
@@ -306,13 +307,13 @@
       "type": "color",
       "id": "card_bg",
       "label": "Card background",
-      "default": "#FBF1EA"
+      "default": "#E8E0D4"
     },
     {
       "type": "color",
       "id": "section_bg",
       "label": "Section background",
-      "default": "#FAF7F2"
+      "default": "#F9F7F2"
     },
     {
       "type": "header",

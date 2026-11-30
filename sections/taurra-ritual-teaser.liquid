@@ -9,7 +9,7 @@
 {%- liquid
   assign trt_bg = section.settings.section_bg
   if trt_bg == blank
-    assign trt_bg = '#F5EEE3'
+    assign trt_bg = '#E8E0D4'
   endif
 
   assign trt_link = section.settings.cta_link
@@ -24,8 +24,9 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=DM+Serif+Display:ital@0;1&display=swap');
 
   {{ trt_scope }} {
-    --trt-clay: #b98b6f;
-    --trt-onyx: #26241f;
+    --trt-clay: rgb(var(--color-base-accent-1));
+    --trt-umber: #6A5446;
+    --trt-onyx: rgb(var(--color-base-text));
     background-color: {{ trt_bg }};
     display: block;
     overflow: hidden;
@@ -48,10 +49,10 @@
     display: inline-block;
     margin: 0 0 12px;
     padding: 6px 15px;
-    border: 1px solid rgba(185, 139, 111, 0.35);
+    border: 1px solid rgba(var(--color-base-accent-1), 0.35);
     border-radius: 999px;
-    background-color: rgba(185, 139, 111, 0.09);
-    color: var(--trt-clay);
+    background-color: rgba(var(--color-base-accent-1), 0.09);
+    color: var(--trt-umber);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -60,7 +61,7 @@
   }
   {{ trt_scope }} .trt__heading {
     margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body-family), sans-serif;
     font-weight: 700;
     font-size: clamp(30px, 3.4vw, 42px);
     line-height: 1.14;
@@ -68,10 +69,10 @@
     color: var(--trt-onyx);
   }
   {{ trt_scope }} .trt__heading-accent {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--font-heading-family), Georgia, serif;
     font-style: italic;
     font-weight: 400;
-    color: var(--trt-clay);
+    color: var(--trt-umber);
   }
 
   {{ trt_scope }} .trt__steps {
@@ -97,15 +98,15 @@
   }
   {{ trt_scope }} .trt__num {
     margin: 0;
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--font-heading-family), Georgia, serif;
     font-weight: 400;
     font-size: 30px;
     line-height: 1;
-    color: var(--trt-clay);
+    color: var(--trt-umber);
   }
   {{ trt_scope }} .trt__title {
     margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body-family), sans-serif;
     font-size: 17px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -115,7 +116,7 @@
     margin: 3px 0 0;
     font-size: 14.5px;
     line-height: 1.6;
-    color: rgba(38, 36, 31, 0.8);
+    color: rgba(var(--color-base-text), 0.8);
   }
 
   {{ trt_scope }} .trt__arrow {
@@ -123,7 +124,7 @@
     align-self: center;
     flex: none;
     margin: 0 3px;
-    color: rgba(185, 139, 111, 0.65);
+    color: rgba(var(--color-base-accent-1), 0.65);
   }
   {{ trt_scope }} .trt__arrow svg {
     display: block;
@@ -137,14 +138,14 @@
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--trt-clay);
+    color: var(--trt-umber);
     text-decoration: none;
-    border-bottom: 1px solid rgba(185, 139, 111, 0.35);
+    border-bottom: 1px solid rgba(var(--color-base-accent-1), 0.35);
     padding-bottom: 2px;
     transition: border-color 0.18s ease;
   }
   {{ trt_scope }} .trt__cta:hover {
-    color: var(--trt-clay);
+    color: var(--trt-umber);
     border-color: var(--trt-clay);
   }
   {{ trt_scope }} .trt__cta:focus-visible {
@@ -278,7 +279,7 @@
       "type": "color",
       "id": "section_bg",
       "label": "Section background",
-      "default": "#F5EEE3",
+      "default": "#E8E0D4",
       "info": "Light sand, to sit apart from the bone sections around it."
     },
     {

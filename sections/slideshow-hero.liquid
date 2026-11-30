@@ -110,7 +110,7 @@
     vertical-align: middle;
     gap: 0.25rem;
     margin-right: 1rem;
-    color: #e5a84b;
+    color: rgb(var(--color-base-accent-1));
   }
   .hero-pro-rating__stars svg {
     width: 1.5rem;
@@ -137,7 +137,7 @@
   .hero-pro-check svg {
     width: 1.4rem;
     height: 1.4rem;
-    fill: #e5a84b;
+    fill: rgb(var(--color-base-accent-1));
     flex: none;
   }
   .hero-pro-guarantee {
@@ -151,7 +151,7 @@
     width: 1.3rem;
     height: 1.3rem;
     margin-right: 0.5rem;
-    fill: #e5a84b;
+    fill: rgb(var(--color-base-accent-1));
   }
 
   /* Taurra CTA animation: shine sweep on hover + soft idle pulse */
@@ -165,7 +165,7 @@
     position: absolute;
     top: 0; left: -80%;
     width: 50%; height: 100%;
-    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
+    background: linear-gradient(100deg, transparent, rgba(var(--color-base-background-1),0.35), transparent);
     transform: skewX(-20deg);
     pointer-events: none;
   }
@@ -179,8 +179,8 @@
     animation: hero-pulse-{{ section.id }} 5s ease-in-out 3s infinite;
   }
   @keyframes hero-pulse-{{ section.id }} {
-    0%, 92%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(185, 139, 111, 0); }
-    95% { transform: scale(1.025); box-shadow: 0 6px 22px rgba(185, 139, 111, 0.35); }
+    0%, 92%, 100% { transform: scale(1); box-shadow: 0 0 0 rgba(var(--color-base-accent-1), 0); }
+    95% { transform: scale(1.025); box-shadow: 0 6px 22px rgba(var(--color-base-accent-1), 0.35); }
   }
   @media (prefers-reduced-motion: reduce), (max-width: 749px) {
     .hero-{{ section.id }} .button--primary { animation: none; }
@@ -271,7 +271,7 @@
                         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
                         src="https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/hero-ritual-1080.mp4?v=1791064367"
                       ></video>
-                        {% if block.settings.desktop_bg_video_url != blank %}<div class="hero-slide__scrim" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(250,247,242,0.85) 0%, rgba(250,247,242,0) 26%);"></div>{% endif %}
+                        {% if block.settings.desktop_bg_video_url != blank %}<div class="hero-slide__scrim" aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom, rgba(var(--color-base-background-1),0.85) 0%, rgba(var(--color-base-background-1),0) 26%);"></div>{% endif %}
                       {% elsif block.settings.desktop_bg_video != blank %}
                       <internal-video
                         class="internal-video internal-video--playing internal-video--muted"
@@ -435,9 +435,9 @@
                     {% endif %}
                     {% comment %} social proof pill: avatars + stars + claim {% endcomment %}
                       <div class="hero__social" style="display:flex;align-items:center;gap:12px;margin:18px 0 4px;">
-  <span style="display:flex;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-1.jpg?v=1791055963" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-2.jpg?v=1791055964" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-3.jpg?v=1791055966" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(38,36,31,.85);margin-right:-10px;"></span>
-  <span style="color:#ECA3B5;font-size:14px;letter-spacing:2px;line-height:1;">★★★★★</span>
-  <span style="font-size:14px;font-weight:600;color:#26241F;line-height:1.3;">Loved by <strong>5,000+</strong> customers</span>
+  <span style="display:flex;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-1.jpg?v=1791055963" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(var(--color-base-text),.85);margin-right:-10px;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-2.jpg?v=1791055964" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(var(--color-base-text),.85);margin-right:-10px;"><img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/taurra-customer-3.jpg?v=1791055966" alt="Customer" width="34" height="34" loading="lazy" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid rgba(var(--color-base-text),.85);margin-right:-10px;"></span>
+  <span style="color:rgb(var(--color-base-accent-1));font-size:14px;letter-spacing:2px;line-height:1;">★★★★★</span>
+  <span style="font-size:14px;font-weight:600;color:rgb(var(--color-base-text));line-height:1.3;">Loved by <strong>5,000+</strong> customers</span>
 </div>
 {% unless block.settings.button_label_1 == blank and block.settings.button_label_2 == blank %}
                       <div class="hero__buttons">

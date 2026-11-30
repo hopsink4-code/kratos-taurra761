@@ -11,7 +11,7 @@
 {%- liquid
   assign tsd_bg = section.settings.section_bg
   if tsd_bg == blank
-    assign tsd_bg = '#FAF7F2'
+    assign tsd_bg = '#F9F7F2'
   endif
 
   assign tsd_link = section.settings.cta_link
@@ -26,11 +26,12 @@
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=DM+Serif+Display:ital@0;1&display=swap');
 
   {{ tsd_scope }} {
-    --tsd-clay: #b98b6f;
-    --tsd-clay-dark: #a67b60;
-    --tsd-clay-deeper: #97705a;
-    --tsd-onyx: #26241f;
-    --tsd-bone: #faf7f2;
+    --tsd-clay: rgb(var(--color-base-accent-1));
+    --tsd-umber: #6A5446;
+    --tsd-clay-dark: var(--tsd-umber);
+    --tsd-clay-deeper: var(--tsd-umber);
+    --tsd-onyx: rgb(var(--color-base-text));
+    --tsd-bone: rgb(var(--color-base-background-1));
     background-color: {{ tsd_bg }};
     display: block;
     overflow: hidden;
@@ -57,10 +58,10 @@
     display: inline-block;
     margin: 0 0 12px;
     padding: 6px 15px;
-    border: 1px solid rgba(185, 139, 111, 0.35);
+    border: 1px solid rgba(var(--color-base-accent-1), 0.35);
     border-radius: 999px;
-    background-color: rgba(185, 139, 111, 0.09);
-    color: var(--tsd-clay);
+    background-color: rgba(var(--color-base-accent-1), 0.09);
+    color: var(--tsd-umber);
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.16em;
@@ -69,7 +70,7 @@
   }
   {{ tsd_scope }} .tsd__heading {
     margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body-family), sans-serif;
     font-weight: 700;
     font-size: clamp(30px, 3.4vw, 42px);
     line-height: 1.14;
@@ -77,10 +78,10 @@
     color: var(--tsd-onyx);
   }
   {{ tsd_scope }} .tsd__heading-accent {
-    font-family: 'DM Serif Display', Georgia, serif;
+    font-family: var(--font-heading-family), Georgia, serif;
     font-style: italic;
     font-weight: 400;
-    color: var(--tsd-clay);
+    color: var(--tsd-umber);
   }
 
   {{ tsd_scope }} .tsd__grid {
@@ -99,10 +100,10 @@
     gap: 9px;
     margin: 0;
     padding: 21px 15px;
-    background-color: #ffffff;
-    border: 1px solid rgba(185, 139, 111, 0.2);
+    background-color: rgb(var(--color-base-background-1));
+    border: 1px solid rgba(var(--color-base-accent-1), 0.2);
     border-radius: 18px;
-    box-shadow: 0 8px 24px -14px rgba(38, 36, 31, 0.15);
+    box-shadow: 0 8px 24px -14px rgba(var(--color-base-text), 0.15);
     text-decoration: none;
     transition:
       transform 0.18s ease,
@@ -111,8 +112,8 @@
   }
   {{ tsd_scope }} .tsd__card:hover {
     transform: translateY(-3px);
-    border-color: rgba(185, 139, 111, 0.4);
-    box-shadow: 0 14px 30px -14px rgba(38, 36, 31, 0.22);
+    border-color: rgba(var(--color-base-accent-1), 0.4);
+    box-shadow: 0 14px 30px -14px rgba(var(--color-base-text), 0.22);
   }
   {{ tsd_scope }} .tsd__card:focus-visible {
     outline: 2px solid var(--tsd-clay);
@@ -125,8 +126,8 @@
     height: 120px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid rgba(185, 139, 111, 0.35);
-    background-color: rgba(185, 139, 111, 0.06);
+    border: 1px solid rgba(var(--color-base-accent-1), 0.35);
+    background-color: rgba(var(--color-base-accent-1), 0.06);
   }
   {{ tsd_scope }} .tsd__swatch svg {
     display: block;
@@ -137,7 +138,7 @@
 
   {{ tsd_scope }} .tsd__name {
     margin: 0;
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body-family), sans-serif;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
@@ -147,7 +148,7 @@
     font-size: 12.5px;
     font-weight: 600;
     letter-spacing: 0.02em;
-    color: var(--tsd-clay);
+    color: var(--tsd-umber);
   }
 
   {{ tsd_scope }} .tsd__price {
@@ -159,7 +160,7 @@
     margin: 27px 0 0;
   }
   {{ tsd_scope }} .tsd__price-value {
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-body-family), sans-serif;
     font-size: 21px;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -167,7 +168,7 @@
   }
   {{ tsd_scope }} .tsd__price-note {
     font-size: 12.5px;
-    color: rgba(38, 36, 31, 0.6);
+    color: rgba(var(--color-base-text), 0.6);
   }
 
   {{ tsd_scope }} .tsd__cta {
@@ -176,8 +177,8 @@
     padding: 15px 36px;
     border-radius: 999px;
     background-color: var(--tsd-clay);
-    color: var(--tsd-bone);
-    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    color: var(--tsd-onyx);
+    font-family: var(--font-body-family), sans-serif;
     font-size: 14.5px;
     font-weight: 600;
     letter-spacing: 0.02em;
@@ -191,7 +192,7 @@
     background-color: var(--tsd-clay-dark);
     color: var(--tsd-bone);
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px -8px rgba(166, 123, 96, 0.6);
+    box-shadow: 0 8px 18px -8px rgba(var(--color-base-accent-1), 0.6);
   }
   {{ tsd_scope }} .tsd__cta:active {
     background-color: var(--tsd-clay-deeper);
@@ -375,7 +376,7 @@
       "type": "color",
       "id": "section_bg",
       "label": "Section background",
-      "default": "#FAF7F2"
+      "default": "#F9F7F2"
     },
     {
       "type": "header",

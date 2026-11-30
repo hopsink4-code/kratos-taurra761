@@ -2,16 +2,17 @@
 /* Taurra — UGC marquee (Desert Rose). Flat and matte: the only gradient is the edge-fade mask. */
 
 .tmq {
-  --tmq-sand: #F5E6D8;
-  --tmq-ink: #1F1410;
-  --tmq-hair: rgba(158, 123, 110, 0.4);
+  /* --trp-* tokens exist only where trp-brand.css loads (not the PDP); the fallbacks keep the PDP unchanged */
+  --tmq-sand: var(--trp-oat, #F5E6D8);
+  --tmq-ink: var(--trp-carbon, #1F1410);
+  --tmq-hair: color-mix(in srgb, var(--trp-pumice, #9E7B6E) 40%, transparent);
   --tmq-card-w: 220px;
   --tmq-gap: 16px;
   --tmq-radius: 20px;
   --tmq-speed: 70s;
   background-color: var(--tmq-sand);
   color: var(--tmq-ink);
-  font-family: 'Inter', sans-serif;
+  font-family: var(--trp-sans, 'Inter', sans-serif);
   font-weight: 400;
   overflow: hidden;
   overflow: clip;
@@ -26,7 +27,7 @@
   margin: 0 0 30px;
   padding: 0 20px;
   text-align: center;
-  font-family: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif;
+  font-family: var(--trp-serif, 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif);
   font-weight: 400;
   font-size: clamp(28px, 3.2vw, 40px);
   line-height: 1.16;

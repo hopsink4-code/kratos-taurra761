@@ -7,15 +7,18 @@
 
 {%- style -%}
   .tft {
-    --tft-ink: #1F1410;
-    --tft-sand: #F5E6D8;
-    --tft-rose: #D97B5A;
-    --tft-taupe: #9E7B6E;
-    --tft-ink78: rgba(31, 20, 16, 0.78);
-    --tft-sand72: rgba(245, 230, 216, 0.72);
-    --tft-hair: rgba(158, 123, 110, 0.4);
-    --tft-display: var(--dr-display, 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif);
-    --tft-body: Inter, system-ui, sans-serif;
+    /* BRAND.md tokens via the theme scheme (self-contained: the footer also renders on the PDP).
+       Legacy names: ink = Carbon, sand = Oat, rose = Clay, taupe = Pumice (rules), accent = Umber (small text on Oat). */
+    --tft-ink: rgb(var(--color-base-text));
+    --tft-sand: rgb(var(--color-base-background-2));
+    --tft-rose: rgb(var(--color-base-accent-1));
+    --tft-taupe: #9D988F;
+    --tft-accent: #6A5446;
+    --tft-ink78: rgba(var(--color-base-text), 0.78);
+    --tft-sand72: rgba(var(--color-base-background-2), 0.72);
+    --tft-hair: color-mix(in srgb, var(--tft-taupe) 45%, transparent);
+    --tft-display: var(--font-heading-family), Georgia, serif;
+    --tft-body: var(--font-body-family), system-ui, sans-serif;
     margin-top: 0;
     background: var(--tft-sand);
     color: var(--tft-ink);
@@ -33,7 +36,7 @@
 
   .tft a:focus-visible, .tft button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 4px; }
 
-  /* text link: 1.5px rose underline grows from left */
+  /* text link: 1.5px Clay underline grows from left */
   .tft__lnk {
     background: linear-gradient(var(--tft-rose), var(--tft-rose)) 0 100% / 0 1.5px no-repeat;
     transition: background-size 0.2s cubic-bezier(0.25, 1, 0.5, 1);
@@ -48,14 +51,14 @@
   /* newsletter (left zone) */
   .tft__left { position: relative; }
   .tft__left::after { content: ''; position: absolute; right: -36px; top: 4px; bottom: 4px; width: 1px; background: var(--tft-hair); }
-  .tft__eyebrow { margin: 0 0 18px; font: 700 11px/1.2 var(--tft-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tft-rose); }
+  .tft__eyebrow { margin: 0 0 18px; font: 700 11px/1.2 var(--tft-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--tft-accent); }
   .tft__nl { max-width: 520px; }
   .tft__nlh { font-size: 52px; line-height: 1.05; letter-spacing: -0.02em; }
   .tft__form {
     margin-top: 24px; position: relative; display: flex; align-items: stretch; height: 60px; gap: 12px;
   }
-  .tft__field { flex: 1; min-width: 0; display: block; border-radius: 30px; background: rgba(31, 20, 16, 0.06); box-shadow: inset 0 0 0 1px var(--tft-hair); overflow: hidden; transition: box-shadow 0.2s; }
-  .tft__field:focus-within { box-shadow: inset 0 0 0 1.5px var(--tft-rose); }
+  .tft__field { flex: 1; min-width: 0; display: block; border-radius: 30px; background: rgba(var(--color-base-text), 0.06); box-shadow: inset 0 0 0 1px var(--tft-hair); overflow: hidden; transition: box-shadow 0.2s; }
+  .tft__field:focus-within { box-shadow: inset 0 0 0 1.5px var(--tft-accent); }
   .tft__input {
     width: 100%; height: 60px; background: transparent; border: 0; border-radius: 0;
     font: 400 16px/1 var(--tft-body); color: var(--tft-ink); padding: 0 24px; outline: none; box-shadow: none;
@@ -109,7 +112,7 @@
 
   /* promise row */
   /* legal line */
-  .tft__legal { position: relative; z-index: 1; margin-top: 200px; padding-top: 24px; border-top: 1px solid rgba(245, 230, 216, 0.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--tft-sand); }
+  .tft__legal { position: relative; z-index: 1; margin-top: 200px; padding-top: 24px; border-top: 1px solid rgba(var(--color-base-background-2), 0.15); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--tft-sand); }
   .tft__legal a { color: var(--tft-sand); }
   .tft__pol { display: flex; flex-wrap: wrap; gap: 6px 24px; }
   .tft__pol a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -125,7 +128,7 @@
     transition: border-color 0.2s, background-color 0.2s, transform 0.15s;
   }
   .tft__lang .localization-form__select:hover,
-  .tft__lang .disclosure__button:hover { border-color: var(--tft-sand); background: rgba(245, 230, 216, 0.06); }
+  .tft__lang .disclosure__button:hover { border-color: var(--tft-sand); background: rgba(var(--color-base-background-2), 0.06); }
   .tft__lang .localization-form__select:active,
   .tft__lang .disclosure__button:active { transform: scale(0.96); }
   /* open dropdown stays light-on-dark-band readable */
@@ -1003,7 +1006,7 @@
     {
       "type": "color",
       "id": "custom_colors_background",
-      "default": "#121212",
+      "default": "#1E1C1A",
       "label": "Custom background color",
       "visible_if": "{{ section.settings.color_scheme == 'custom' }}"
     },
@@ -1030,28 +1033,28 @@
     {
       "type": "color",
       "id": "custom_colors_text",
-      "default": "#FFFFFF",
+      "default": "#F9F7F2",
       "label": "Custom text color",
       "visible_if": "{{ section.settings.color_scheme == 'custom' }}"
     },
     {
       "type": "color",
       "id": "custom_colors_solid_button_background",
-      "default": "#FFFFFF",
+      "default": "#F9F7F2",
       "label": "Custom solid button background",
       "visible_if": "{{ section.settings.color_scheme == 'custom' }}"
     },
     {
       "type": "color",
       "id": "custom_colors_solid_button_text",
-      "default": "#121212",
+      "default": "#1E1C1A",
       "label": "Custom solid button label",
       "visible_if": "{{ section.settings.color_scheme == 'custom' }}"
     },
     {
       "type": "color",
       "id": "custom_colors_outline_button",
-      "default": "#ffffff",
+      "default": "#F9F7F2",
       "label": "Custom outline button color",
       "visible_if": "{{ section.settings.color_scheme == 'custom' }}"
     },
@@ -1123,7 +1126,7 @@
       "type": "color",
       "id": "pattern_color",
       "label": "Pattern color",
-      "default": "#6D388B",
+      "default": "#B98B6F",
       "visible_if": "{{ section.settings.pattern_bg != 'none' }}"
     },
     {

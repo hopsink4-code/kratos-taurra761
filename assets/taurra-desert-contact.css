@@ -4,15 +4,15 @@
    Motion: CSS transitions gated behind .is-in (IntersectionObserver in the section) and prefers-reduced-motion. */
 
 .tct {
-  --tct-sand: #F5E6D8;
-  --tct-surface: #FBF1E5;
-  --tct-taupe: #9E7B6E;
-  --tct-rose: #D97B5A;
-  --tct-ink: #1F1410;
-  --tct-ink-78: rgba(31, 20, 16, 0.78);
-  --tct-hair: rgba(158, 123, 110, 0.4);
-  --tct-serif: 'Libre Caslon Display', 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
-  --tct-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --tct-sand: var(--trp-chalk);
+  --tct-surface: var(--trp-oat);
+  --tct-taupe: var(--trp-umber);
+  --tct-rose: var(--trp-clay);
+  --tct-ink: var(--trp-carbon);
+  --tct-ink-78: rgba(var(--color-base-text), 0.78);
+  --tct-hair: color-mix(in srgb, var(--trp-pumice) 45%, transparent);
+  --tct-serif: var(--font-heading-family), Georgia, serif;
+  --tct-sans: var(--font-body-family), system-ui, sans-serif;
   --tct-ease: cubic-bezier(0.165, 0.84, 0.44, 1);
   display: block;
   background-color: var(--tct-sand);
@@ -437,7 +437,7 @@ select.tct__input:valid ~ .tct__float,
   height: 16px;
   margin: -8px 0 0 -8px;
   border-radius: 50%;
-  border: 2px solid rgba(31, 20, 16, 0.25);
+  border: 2px solid rgba(var(--color-base-text), 0.25);
   border-top-color: var(--tct-ink);
   opacity: 0;
 }

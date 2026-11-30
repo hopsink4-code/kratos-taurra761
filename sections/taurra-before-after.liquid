@@ -53,12 +53,12 @@
 <style>
   .tba--{{ section.id }} {
     --tba-ink: var(--dr-ink, #1F1410);
-    --tba-ink-78: rgba(31, 20, 16, 0.78);
+    --tba-ink-78: color-mix(in srgb, var(--tba-ink) 78%, transparent);
     --tba-taupe: var(--dr-taupe, #9E7B6E);
     --tba-sand: var(--dr-sand, #F5E6D8);
     --tba-surface: var(--dr-surface, #FBF1E5);
     --tba-serif: var(--dr-display, 'Libre Caslon Display', 'Libre Caslon Text', Georgia, serif);
-    --tba-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    --tba-sans: var(--trp-sans, 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif);
     --tba-ease: cubic-bezier(0.25, 1, 0.5, 1); /* ease-out-quart */
     --tba-pt: {{ section.settings.padding_top_mobile }}px;
     --tba-pb: {{ section.settings.padding_bottom_mobile }}px;
@@ -96,7 +96,7 @@
   /* beats the store-wide #MainContent :is(h1,h2,h3) :is(span,em,strong) ink !important lock,
      same specificity trick as taurra-face-reviews .tcs__hl */
   #shopify-section-{{ section.id }} .tba .tba__hl {
-    color: #C86848 !important;
+    color: var(--trp-umber, #C86848) !important;
   }
 
   /* ---- photo pair: side by side at every width ---- */
