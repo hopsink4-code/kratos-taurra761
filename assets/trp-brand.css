@@ -307,6 +307,7 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 }
 /* text-mode CART: reveal the live count inline as (n) instead of the round badge */
 .section-header .header__icon--cart.header__icon--text .cart-count-bubble {
+  display: inline-block;
   position: static; width: auto; height: auto; min-width: 0; border-radius: 0;
   background: none; color: inherit; font-size: inherit; padding: 0; margin-left: .35em;
 }
