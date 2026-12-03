@@ -261,6 +261,23 @@
 {{ s }} .trp-join form button:hover{background:var(--trp-chalk)}
 {{ s }} .trp-join-msg{color:var(--trp-oat)}
 
+/* 0 · holiday banner: CSS marquee, two identical copies translate -50% for a seamless loop */
+{{ s }} .trp-promo{display:flex;align-items:center;gap:15px;height:45px;padding:0 var(--trp-gut);background:var(--trp-obsidian);color:var(--trp-chalk)}
+{{ s }} .trp-promo :focus-visible{outline-color:var(--trp-oat)}
+{{ s }} .trp-promo-badge{flex:none;padding:3px 9px;background:var(--trp-clay);color:var(--trp-obsidian);font-weight:500;border-radius:2px}
+{{ s }} .trp-marquee{flex:1 1 auto;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent)}
+{{ s }} .trp-marquee-track{display:flex;width:max-content;animation:trp-marquee 45s linear infinite}
+{{ s }} .trp-marquee:hover .trp-marquee-track,{{ s }} .trp-marquee:focus-within .trp-marquee-track,{{ s }} .trp-promo.trp-paused .trp-marquee-track{animation-play-state:paused}
+{{ s }} .trp-marquee-copy{display:flex;flex:none}
+{{ s }} .trp-marquee-item{flex:none;padding-right:48px;font-size:14px;white-space:nowrap}
+{{ s }} .trp-marquee-item:before{content:"";display:inline-block;width:5px;height:5px;margin-right:15px;vertical-align:middle;border-radius:50%;background:var(--trp-clay)}
+{{ s }} .trp-marquee-item a{margin-left:6px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+{{ s }} .trp-marquee-toggle{flex:none;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;color:var(--trp-oat)}
+{{ s }} .trp-marquee-toggle:hover{color:var(--trp-chalk)}
+{{ s }} .trp-marquee-toggle svg + svg,{{ s }} .trp-promo.trp-paused .trp-marquee-toggle svg:first-child{display:none}
+{{ s }} .trp-promo.trp-paused .trp-marquee-toggle svg + svg{display:block}
+@keyframes trp-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
 @media (max-width:980px){
   {{ s }}{--trp-gut:21px}
   {{ s }} .trp-hero-grid,{{ s }} .trp-drawing,{{ s }} .trp-use,{{ s }} .trp-spec,{{ s }} .trp-qa,{{ s }} .trp-tbl-wrap,{{ s }} .trp-sec-head,{{ s }} .trp-row,{{ s }} .trp-statement .trp-wrap,{{ s }} .trp-rv-top,{{ s }} .trp-rv-body,{{ s }} .trp-join{grid-template-columns:minmax(0,1fr)}
@@ -281,10 +298,43 @@
 }
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-root *{transition:none!important}
+  /* frozen: one static line that wraps so the CTA is never clipped */
+  {{ s }} .trp-promo{height:auto;min-height:45px;padding-top:9px;padding-bottom:9px}
+  {{ s }} .trp-marquee{-webkit-mask:none;mask:none}
+  {{ s }} .trp-marquee-track{animation:none;width:auto}
+  {{ s }} .trp-marquee-copy + .trp-marquee-copy,{{ s }} .trp-marquee-item + .trp-marquee-item,{{ s }} .trp-marquee-toggle{display:none}
+  {{ s }} .trp-marquee-copy,{{ s }} .trp-marquee-item{flex:1 1 auto;white-space:normal;padding-right:0}
 }
 {% endstyle %}
 
 <div class="trp-root">
+
+<!-- 0 · HOLIDAY BANNER -->
+{%- comment -%} Each copy repeats the line 5x so one copy outspans wide screens; only the first item is exposed to assistive tech. {%- endcomment -%}
+<div class="trp-promo" role="region" aria-label="Holiday sale">
+  <span class="trp-promo-badge trp-mono">Holiday sale</span>
+  <div class="trp-marquee">
+    <div class="trp-marquee-track">
+      {%- for copy in (1..2) -%}
+        <span class="trp-marquee-copy"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+          {%- for i in (1..5) -%}
+            {%- liquid
+              assign trp_dup = false
+              if copy == 2 or i > 1
+                assign trp_dup = true
+              endif
+            -%}
+            <span class="trp-marquee-item"{% if trp_dup and copy == 1 %} aria-hidden="true"{% endif %}>Save 25% sitewide for the holidays.<a href="{{ trp_p.url }}"{% if trp_dup %} tabindex="-1"{% endif %}>Shop now</a></span>
+          {%- endfor -%}
+        </span>
+      {%- endfor -%}
+    </div>
+  </div>
+  <button type="button" class="trp-marquee-toggle" aria-label="Pause scrolling message" data-trp-marquee-toggle>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5h2v9H3zm4 0h2v9H7z" fill="currentColor"/></svg>
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1.5l7 4.5-7 4.5z" fill="currentColor"/></svg>
+  </button>
+</div>
 
 <!-- 1 · HERO -->
 <div class="trp-sec trp-hero"><div class="trp-wrap">
@@ -616,6 +666,14 @@
     var root = document.getElementById('shopify-section-{{ section.id }}');
     if (!root) return;
     var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+    /* holiday banner: pause/play is the WCAG 2.2.2 control; hover/focus pause is CSS-only */
+    all('[data-trp-marquee-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var paused = b.closest('.trp-promo').classList.toggle('trp-paused');
+        b.setAttribute('aria-label', paused ? 'Resume scrolling message' : 'Pause scrolling message');
+      });
+    });
 
     all('[data-trp-finish]').forEach(function (b) {
       b.addEventListener('click', function () {
