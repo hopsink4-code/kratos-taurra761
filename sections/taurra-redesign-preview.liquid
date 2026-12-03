@@ -122,13 +122,16 @@
 {{ s }} .trp-price-compare{font:400 17px/1 var(--trp-sans);color:var(--trp-umber);text-decoration:line-through;text-decoration-thickness:1px}
 {{ s }} .trp-price-badge{font:500 11px/1 var(--trp-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--trp-chalk);background:var(--trp-obsidian);padding:3px 7px;border-radius:3px;white-space:nowrap}
 {{ s }} .trp-subline{display:flex;justify-content:space-between;padding:12px 0 0}
-{{ s }} .trp-tagline{font:italic 300 23px/1.32 var(--trp-serif);margin:24px 0 27px;max-width:28ch;text-wrap:pretty}
+{{ s }} .trp-tagline{font:italic 300 23px/1.32 var(--trp-serif);margin:24px 0 18px;max-width:28ch;text-wrap:pretty}
+{{ s }} .trp-benefits{list-style:none;margin:0 0 27px;padding:0;display:flex;flex-direction:column;gap:12px}
+{{ s }} .trp-benefits li{position:relative;padding-left:20px;font:400 16px/1.5 var(--trp-sans);color:var(--trp-carbon);max-width:42ch}
+{{ s }} .trp-benefits li:before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--trp-clay)}
 {{ s }} .trp-field{border-top:1px solid var(--trp-line);padding:15px 0}
 {{ s }} .trp-field-h{display:flex;justify-content:space-between;margin-bottom:9px}
 {{ s }} .trp-finishes{display:flex;gap:12px}
 {{ s }} .trp-finishes button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent;background:none;overflow:visible;transition:border-color .15s var(--trp-ease)}
 {{ s }} .trp-finishes button span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid var(--trp-line)}
-{{ s }} .trp-finishes button[data-trp-finish=pink] span{background:#D9A68C}
+{{ s }} .trp-finishes button[data-trp-finish=pink] span{background:#E2B5B8}
 {{ s }} .trp-finishes button[data-trp-finish=black] span{background:#201F22}
 {{ s }} .trp-finishes button[data-trp-finish=gray] span,{{ s }} .trp-finishes button[data-trp-finish=grey] span{background:#9B9D99}
 {{ s }} .trp-finishes button:hover{border-color:var(--trp-pumice)}
@@ -269,6 +272,8 @@
 {{ s }} .trp-promo-msg{position:relative;z-index:1;flex:1 1 auto;min-width:0;overflow:hidden}
 {{ s }} .trp-promo-slide{display:flex;align-items:center;flex:none;white-space:nowrap;font-size:14px;animation:trp-slide-in .9s var(--trp-ease) .3s both}
 {{ s }} .trp-promo-slide a{margin-left:6px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+{{ s }} .trp-promo-sep{position:relative;margin-left:18px;padding-left:18px}
+{{ s }} .trp-promo-sep:before{content:"";position:absolute;left:0;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--trp-oat)}
 @keyframes trp-slide-in{from{transform:translateX(42px);opacity:0}to{transform:translateX(0);opacity:1}}
 
 @media (max-width:980px){
@@ -288,6 +293,11 @@
   {{ s }} .trp-wrap > div > span:empty,{{ s }} .trp-wrap > span:empty,{{ s }} .trp-rv-body > span:empty{display:none}
   {{ s }} .trp-bar-cta{width:auto;flex:1 1 auto}
   {{ s }} .trp-bar b{font-size:16px}
+  /* holiday banner: four offers in one line is too long for narrow screens -- wrap and grow the bar */
+  {{ s }} .trp-promo{height:auto;min-height:45px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;align-items:flex-start}
+  {{ s }} .trp-promo-slide{flex-wrap:wrap;white-space:normal}
+  {{ s }} .trp-promo-sep{flex:1 1 100%;display:block;margin-left:0;padding-left:0;margin-top:3px}
+  {{ s }} .trp-promo-sep:before{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-root *{transition:none!important}
@@ -301,12 +311,25 @@
 
 <!-- 0 · HOLIDAY BANNER -->
 {%- comment -%} Badge stays fixed; the single message slides in once from the right over the mountain-tape background, then holds (Manscaped-style discrete reveal, not a looping marquee). One-shot < 5s entrance, no pause control needed per WCAG 2.2.2. {%- endcomment -%}
-<div class="trp-promo" role="region" aria-label="Holiday sale">
+<div class="trp-promo" role="region" aria-label="Holiday sale" id="trp-promo-{{ section.id }}">
   <span class="trp-promo-badge trp-mono">Holiday sale</span>
   <div class="trp-promo-msg">
-    <span class="trp-promo-slide">Save 25% sitewide for the holidays.<a href="{{ trp_p.url }}">Shop now</a></span>
+    <span class="trp-promo-slide">Save 25% sitewide for the holidays.<a href="{{ trp_p.url }}">Shop now</a><span class="trp-promo-sep">Free tracked shipping on every order</span><span class="trp-promo-sep">Canada 10-20 business days &middot; US 8-15</span><span class="trp-promo-sep">30-day returns, refunded in full</span></span>
   </div>
 </div>
+<script>
+/* Design-preview-only: lift the promo banner out of <main> and insert it as the very first
+   child of <body>, ahead of <sticky-group-manager> (which holds the sticky header), so it
+   renders ABOVE the nav/logo like a real top announcement bar -- not below it. Runs inline,
+   synchronously, before first paint, so there is no visible layout jump. Scoped to this
+   page only: it only ever touches the #trp-promo-{{ section.id }} node this section renders. */
+(function(){
+  var el = document.getElementById('trp-promo-{{ section.id }}');
+  if (el && document.body.firstElementChild !== el) {
+    document.body.insertBefore(el, document.body.firstElementChild);
+  }
+})();
+</script>
 
 <!-- 1 · HERO -->
 <div class="trp-sec trp-hero"><div class="trp-wrap">
@@ -372,7 +395,13 @@
         </span>
       </div>
       <div class="trp-subline trp-label"><span>{{ trp_fn }}</span><span class="trp-dim">One piece</span></div>
-      <p class="trp-tagline">One piece of non-porous silicone. Nothing to soak in, nothing to hold.</p>
+      <p class="trp-tagline">Gentle exfoliation that actually stays clean — silicone that lifts away dry skin without the bacteria problem of a loofah.</p>
+      <ul class="trp-benefits">
+        <li>Gentle on skin, tough on dryness — soft silicone bristles polish without scratching</li>
+        <li>Anti-mold by design — silicone doesn&rsquo;t trap moisture or bacteria the way loofahs do</li>
+        <li>Rinses clean in seconds — no scrubbing the scrubber</li>
+        <li>Hangs to dry — built-in hook for the shower wall</li>
+      </ul>
 
       <div class="trp-field">
         <div class="trp-field-h trp-label"><span>Finish</span><span class="trp-dim" data-trp-finish-name>{{ trp_finishes.first }}</span></div>
