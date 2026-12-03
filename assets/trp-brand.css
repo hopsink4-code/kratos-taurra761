@@ -286,7 +286,10 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
 .section-header .header-wrapper { position: relative; isolation: isolate; background: transparent !important; border-bottom: 0 !important; }
 .section-header .header-wrapper::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--dr-surface); border-bottom: 1px solid var(--dr-hair);
+  /* Chalk (--dr-sand), not Oat (--dr-surface): the mockup's header blends into the page body,
+     it is not a boxed/beige strip. --dr-surface is reserved for card/alternating-band surfaces
+     elsewhere in this file -- do not swap those to --dr-sand. */
+  background: var(--dr-sand); border-bottom: 1px solid var(--dr-hair);
   opacity: 0; transition: opacity 250ms ease;
 }
 .section-header.dr-solid .header-wrapper::before { opacity: 1; }
@@ -311,9 +314,45 @@ html body .sticky-atc .sticky-atc__add_button { background: var(--dr-rose) !impo
   position: static; width: auto; height: auto; min-width: 0; border-radius: 0;
   background: none; color: inherit; font-size: inherit; padding: 0; margin-left: .35em;
 }
+/* #cart-icon-bubble has no intrinsic width so flex shrinks it to its narrowest content box
+   (as low as ~14px), forcing "(" "0" ")" onto separate lines instead of flowing inline --
+   force the no-wrap on both the bubble and its wrapper div so "(0)" reads as one unit. */
+.section-header .header__icon--cart.header__icon--text #cart-icon-bubble {
+  white-space: nowrap; flex-shrink: 0;
+}
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble {
+  white-space: nowrap;
+}
+/* base.css sets ".header__icon span { display: flex; }" -- flex gets an outer display:block,
+   which forces the aria-hidden count span onto its own line inside the bubble's inline-block
+   box (that's the 3-line-tall "(" / "0" / ")" stack bug). inline-flex keeps the same centering
+   but is inline-level, so it flows with the ::before/::after parens on one line. */
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble span[aria-hidden] {
+  display: inline-flex;
+}
 .section-header .header__icon--cart.header__icon--text .cart-count-bubble span { line-height: inherit; }
 .section-header .header__icon--cart.header__icon--text .cart-count-bubble::before { content: "("; }
 .section-header .header__icon--cart.header__icon--text .cart-count-bubble::after { content: ")"; }
+/* .header__icon--text sets letter-spacing:.09em (mockup's uppercase label tracking) on the
+   whole Cart element, which also widens the gaps inside "(0)" to "( 0 )". Zero it only on the
+   count bubble so Cart/Account keep their tracked label look but the parenthetical count reads
+   as one tight unit. */
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble {
+  letter-spacing: normal;
+}
+/* The theme markup is "<span aria-hidden>0</span>\n  <span class=visually-hidden>0 items</span>"
+   -- that literal newline/indentation text node between the two inline spans renders as a real
+   space, pushing ")" away from "0". Collapse it with font-size:0 on the bubble (the visually-hidden
+   span's own text stays in the accessibility tree regardless of font-size) and restore font-size
+   explicitly on the glyphs that must still render: the "0" span and the ::before/::after parens. */
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble {
+  font-size: 0;
+}
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble span[aria-hidden],
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble::before,
+.section-header .header__icon--cart.header__icon--text .cart-count-bubble::after {
+  font-size: 14px;
+}
 /* utility bar: uppercase interface labels + hide the literal 'none' icon fallback */
 .announcement-bar .material-icon { display: none !important; }
 .announcement-bar .announcement-bar__message {
@@ -386,3 +425,20 @@ s.taurra-duo__compare, #MainContent .tug__soon { color: rgba(var(--color-base-te
 }
 /* narrow phones: the 40px stepper pushes the ATC to the edge, so the thumbnail steps aside */
 @media (max-width: 380px) { .sticky-atc__image { display: none; } }
+
+/* ---------- Design Preview page: scoped header match to mockup (redesign_concept_a_r2.html) ----------
+   logo_width=130 is a GLOBAL theme setting (shared by home/catalog/about/PDP); the mockup's wordmark
+   is 104px. Do NOT change the global setting -- the real PDP header is frozen (taurra_pdp_color_lock).
+   Instead scope to this page only via :has() on its unique main-content section id. */
+body:has(#shopify-section-template--29639012680050__main) .header__heading-logo {
+  width: 104px !important;
+}
+/* Mockup header is a slim ~60px band (18px top/bottom padding around a 24px logo, no fixed
+   tap-target height). Live Shrine markup has a 44px-tall icon tap target plus the theme's
+   global padding_top/padding_bottom=20 setting, giving 84px total. Don't touch the global
+   setting (shared by every page) -- shrink just the vertical padding on this page's header
+   so total height lands close to the mockup's 60px while keeping the 44px icon tap target. */
+body:has(#shopify-section-template--29639012680050__main) header.header {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+}

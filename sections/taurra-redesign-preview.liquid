@@ -40,6 +40,24 @@
   assign trp_two_cents = trp_one_cents | times: 150 | plus: 50 | divided_by: 100
   assign trp_each_cents = trp_two_cents | plus: 1 | divided_by: 2
   assign trp_save_cents = trp_one_cents | times: 2 | minus: trp_two_cents
+  comment
+    Discount display: real compare_at_price from the live variants (currently 34.99 vs 24.99).
+    Integer division truncates (28, not 29) — matches the "SAVE 28%" badge already used
+    elsewhere on the site, so the percentage reads the same everywhere.
+  endcomment
+  assign trp_compare_cents = trp_p.compare_at_price | default: 0
+  assign trp_has_discount = false
+  if trp_compare_cents > trp_one_cents
+    assign trp_has_discount = true
+    assign trp_discount_pct = trp_compare_cents | minus: trp_one_cents | times: 100 | divided_by: trp_compare_cents
+  endif
+  comment
+    Star rating: design-preview placeholder stats, matching the "Average 4.8 / 5" / "12 reviews"
+    copy already used in the Reviews section further down this same page (keep both in sync).
+  endcomment
+  assign trp_avg_rating = 4.8
+  assign trp_review_count = 12
+  assign trp_fill_pct = trp_avg_rating | times: 20
 -%}
 {%- comment -%} Brand fonts are not theme assets; Google Fonts is the only host for them (spec requirement). {%- endcomment -%}
 {%- # theme-check-disable-next-line RemoteAsset -%}
@@ -92,18 +110,29 @@
 {{ s }} .trp-reel img{height:260px;width:auto;max-width:none;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--trp-line)}
 
 {{ s }} .trp-buy{position:sticky;top:24px}
+{{ s }} .trp-rating{display:flex;align-items:center;gap:7px;margin-bottom:12px}
+{{ s }} .trp-stars{display:inline-flex;gap:2px;line-height:1}
+{{ s }} .trp-stars svg{width:14px;height:14px;display:block}
+{{ s }} .trp-stars svg path{fill:var(--trp-clay)}
+{{ s }} .trp-stars svg.trp-star-empty path{fill:none;stroke:var(--trp-clay);stroke-width:1.2}
+{{ s }} .trp-rating-count{font:400 13px/1 var(--trp-mono);color:var(--trp-umber)}
 {{ s }} .trp-lockup{display:flex;justify-content:space-between;align-items:baseline;gap:15px;border-bottom:1px solid var(--trp-carbon);padding-bottom:15px}
 {{ s }} .trp-title{font:400 48px/1 var(--trp-serif);letter-spacing:-.018em;color:inherit;text-transform:none}
-{{ s }} .trp-price{font:500 24px/1 var(--trp-sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+{{ s }} .trp-price{display:inline-flex;align-items:baseline;gap:9px;font:500 24px/1 var(--trp-sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+{{ s }} .trp-price-compare{font:400 17px/1 var(--trp-sans);color:var(--trp-umber);text-decoration:line-through;text-decoration-thickness:1px}
+{{ s }} .trp-price-badge{font:500 11px/1 var(--trp-sans);letter-spacing:.04em;text-transform:uppercase;color:var(--trp-chalk);background:var(--trp-obsidian);padding:3px 7px;border-radius:3px;white-space:nowrap}
 {{ s }} .trp-subline{display:flex;justify-content:space-between;padding:12px 0 0}
 {{ s }} .trp-tagline{font:italic 300 23px/1.32 var(--trp-serif);margin:24px 0 27px;max-width:28ch;text-wrap:pretty}
 {{ s }} .trp-field{border-top:1px solid var(--trp-line);padding:15px 0}
 {{ s }} .trp-field-h{display:flex;justify-content:space-between;margin-bottom:9px}
-{{ s }} .trp-finishes{display:flex;gap:9px}
-{{ s }} .trp-finishes button{width:69px;height:69px;padding:6px;background:var(--trp-chalk);border:1px solid var(--trp-line);border-radius:4px;overflow:hidden;transition:border-color .15s var(--trp-ease)}
-{{ s }} .trp-finishes button:hover{border-color:var(--trp-umber)}
-{{ s }} .trp-finishes button img{width:100%;height:100%;object-fit:cover;border-radius:2px}
-{{ s }} .trp-finishes button[aria-pressed=true]{border-color:var(--trp-carbon);box-shadow:inset 0 0 0 1px var(--trp-carbon)}
+{{ s }} .trp-finishes{display:flex;gap:12px}
+{{ s }} .trp-finishes button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent;background:none;overflow:visible;transition:border-color .15s var(--trp-ease)}
+{{ s }} .trp-finishes button span{display:block;width:100%;height:100%;border-radius:50%;border:1px solid var(--trp-line)}
+{{ s }} .trp-finishes button[data-trp-finish=pink] span{background:#D9A68C}
+{{ s }} .trp-finishes button[data-trp-finish=black] span{background:#201F22}
+{{ s }} .trp-finishes button[data-trp-finish=gray] span,{{ s }} .trp-finishes button[data-trp-finish=grey] span{background:#9B9D99}
+{{ s }} .trp-finishes button:hover{border-color:var(--trp-pumice)}
+{{ s }} .trp-finishes button[aria-pressed=true]{border-color:var(--trp-carbon)}
 {{ s }} .trp-qty{display:flex;gap:9px}
 {{ s }} .trp-qty button{flex:1 1 0;display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:9px 12px;background:var(--trp-chalk);border:1px solid var(--trp-line);border-radius:4px;transition:border-color .15s var(--trp-ease)}
 {{ s }} .trp-qty button:hover{border-color:var(--trp-umber)}
@@ -297,7 +326,29 @@
     </div>
 
     <div class="trp-buy">
-      <div class="trp-lockup"><h2 class="trp-title">{{ trp_name }}</h2><span class="trp-price">{{ trp_price }}</span></div>
+      <div class="trp-rating" aria-hidden="false">
+        <span class="trp-stars" role="img" aria-label="Rated {{ trp_avg_rating }} out of 5 stars">
+          {%- for i in (1..5) -%}
+            {%- assign trp_star_n = i | times: 20 -%}
+            {%- if trp_fill_pct >= trp_star_n -%}
+              <svg viewBox="0 0 20 20"><path d="M10 1.2l2.7 5.75 6.2.56-4.7 4.3 1.35 6.2L10 14.9l-5.55 3.1 1.35-6.2-4.7-4.3 6.2-.56z"/></svg>
+            {%- else -%}
+              <svg class="trp-star-empty" viewBox="0 0 20 20"><path d="M10 1.2l2.7 5.75 6.2.56-4.7 4.3 1.35 6.2L10 14.9l-5.55 3.1 1.35-6.2-4.7-4.3 6.2-.56z"/></svg>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+        <span class="trp-rating-count">{{ trp_avg_rating }} · {{ trp_review_count }} reviews</span>
+      </div>
+      <div class="trp-lockup">
+        <h2 class="trp-title">{{ trp_name }}</h2>
+        <span class="trp-price">
+          {%- if trp_has_discount -%}
+            <span class="trp-price-compare">{{ trp_compare_cents | money }}</span><span>{{ trp_price }}</span><span class="trp-price-badge">Save {{ trp_discount_pct }}%</span>
+          {%- else -%}
+            {{ trp_price }}
+          {%- endif -%}
+        </span>
+      </div>
       <div class="trp-subline trp-label"><span>{{ trp_fn }}</span><span class="trp-dim">One piece</span></div>
       <p class="trp-tagline">One piece of non-porous silicone. Nothing to soak in, nothing to hold.</p>
 
@@ -305,20 +356,8 @@
         <div class="trp-field-h trp-label"><span>Finish</span><span class="trp-dim" data-trp-finish-name>{{ trp_finishes.first }}</span></div>
         <div class="trp-finishes">
           {%- for fin in trp_finishes -%}
-            {%- liquid
-              assign fk = fin | downcase
-              case fk
-                when 'pink'
-                  assign fimg = img_pink
-                when 'gray', 'grey'
-                  assign fimg = img_gray
-                when 'black'
-                  assign fimg = img_black
-                else
-                  assign fimg = nil
-              endcase
-            -%}
-            {%- if fimg -%}<button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-trp-finish="{{ fk }}" aria-label="{{ fin | escape }}">{{ fimg | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
+            {%- assign fk = fin | downcase -%}
+            <button type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" data-trp-finish="{{ fk }}" aria-label="{{ fin | escape }}"><span></span></button>
           {%- endfor -%}
         </div>
       </div>
