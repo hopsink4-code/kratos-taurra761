@@ -8,6 +8,7 @@
 {%- endcomment -%}
 {%- liquid
   assign s = '#shopify-section-' | append: section.id
+  assign ps = '#trp-promo-' | append: section.id
   assign img_pink = images['final-01-hero.png']
   assign img_gray = images['polish-variant-grey.png']
   assign img_black = images['polish-variant-black.png']
@@ -264,16 +265,19 @@
 {{ s }} .trp-join form button:hover{background:var(--trp-chalk)}
 {{ s }} .trp-join-msg{color:var(--trp-oat)}
 
-/* 0 · holiday banner: static badge + single message that slides in once (right-to-left) over a mountain-tape background image, then holds */
-{{ s }} .trp-promo{position:relative;display:flex;align-items:center;gap:15px;height:45px;padding:0 var(--trp-gut);background:var(--trp-obsidian) url('{{ "trp-banner-mountains.png" | asset_url }}') no-repeat center/cover;color:var(--trp-chalk);overflow:hidden}
-{{ s }} .trp-promo:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--trp-obsidian) 0%,rgba(30,28,26,.55) 45%,rgba(30,28,26,.55) 100%)}
-{{ s }} .trp-promo :focus-visible{outline-color:var(--trp-oat)}
-{{ s }} .trp-promo-badge{position:relative;z-index:1;flex:none;padding:3px 9px;background:var(--trp-clay);color:var(--trp-obsidian);font-weight:500;border-radius:2px}
-{{ s }} .trp-promo-msg{position:relative;z-index:1;flex:1 1 auto;min-width:0;overflow:hidden}
-{{ s }} .trp-promo-slide{display:flex;align-items:center;flex:none;white-space:nowrap;font-size:14px;animation:trp-slide-in .9s var(--trp-ease) .3s both}
-{{ s }} .trp-promo-slide a{margin-left:6px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-{{ s }} .trp-promo-sep{position:relative;margin-left:18px;padding-left:18px}
-{{ s }} .trp-promo-sep:before{content:"";position:absolute;left:0;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--trp-oat)}
+/* 0 · holiday banner: static badge + single message that slides in once (right-to-left) over a mountain-tape background image, then holds.
+   NOTE: scoped with {{ ps }} (#trp-promo-{{ section.id }}, the id on .trp-promo itself) not {{ s }} --
+   the inline script below re-parents this element to <body> as the very first child so it renders
+   above the sticky header, so it's no longer inside the #shopify-section-... wrapper {{ s }} targets. */
+{{ ps }}{position:relative;display:flex;align-items:center;flex-wrap:wrap;gap:15px 0;height:auto;min-height:45px;padding:9px var(--trp-gut);background:var(--trp-obsidian) url('{{ "trp-banner-mountains.png" | asset_url }}') no-repeat center/cover;color:var(--trp-chalk);overflow:hidden}
+{{ ps }}:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--trp-obsidian) 0%,rgba(30,28,26,.55) 45%,rgba(30,28,26,.55) 100%)}
+{{ ps }} :focus-visible{outline-color:var(--trp-oat)}
+{{ ps }} .trp-promo-badge{position:relative;z-index:1;flex:none;padding:3px 9px;background:var(--trp-clay);color:var(--trp-obsidian);font-weight:500;border-radius:2px}
+{{ ps }} .trp-promo-msg{position:relative;z-index:1;flex:1 1 auto;min-width:0}
+{{ ps }} .trp-promo-slide{display:flex;align-items:center;flex-wrap:wrap;white-space:normal;font-size:14px;animation:trp-slide-in .9s var(--trp-ease) .3s both}
+{{ ps }} .trp-promo-slide a{margin-left:6px;font-weight:500;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+{{ ps }} .trp-promo-sep{position:relative;margin-left:18px;padding-left:18px}
+{{ ps }} .trp-promo-sep:before{content:"";position:absolute;left:0;top:50%;width:3px;height:3px;margin-top:-1.5px;border-radius:50%;background:var(--trp-oat)}
 @keyframes trp-slide-in{from{transform:translateX(42px);opacity:0}to{transform:translateX(0);opacity:1}}
 
 @media (max-width:980px){
@@ -294,16 +298,16 @@
   {{ s }} .trp-bar-cta{width:auto;flex:1 1 auto}
   {{ s }} .trp-bar b{font-size:16px}
   /* holiday banner: four offers in one line is too long for narrow screens -- wrap and grow the bar */
-  {{ s }} .trp-promo{height:auto;min-height:45px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;align-items:flex-start}
-  {{ s }} .trp-promo-slide{flex-wrap:wrap;white-space:normal}
-  {{ s }} .trp-promo-sep{flex:1 1 100%;display:block;margin-left:0;padding-left:0;margin-top:3px}
-  {{ s }} .trp-promo-sep:before{display:none}
+  {{ ps }}{height:auto;min-height:45px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap;align-items:flex-start}
+  {{ ps }} .trp-promo-slide{flex-wrap:wrap;white-space:normal}
+  {{ ps }} .trp-promo-sep{flex:1 1 100%;display:block;margin-left:0;padding-left:0;margin-top:3px}
+  {{ ps }} .trp-promo-sep:before{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-root *{transition:none!important}
   /* frozen: badge + message visible immediately, no slide-in animation, toggle hidden */
-  {{ s }} .trp-promo{height:auto;min-height:45px;padding-top:9px;padding-bottom:9px}
-  {{ s }} .trp-promo-slide{animation:none;opacity:1;transform:none;white-space:normal}
+  {{ ps }}{height:auto;min-height:45px;padding-top:9px;padding-bottom:9px}
+  {{ ps }} .trp-promo-slide{animation:none;opacity:1;transform:none;white-space:normal}
 }
 {% endstyle %}
 
