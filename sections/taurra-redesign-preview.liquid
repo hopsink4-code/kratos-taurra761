@@ -340,6 +340,33 @@ body:has({{ s }}) #shopify-section-sections--28608252838258__footer .tft__nl{dis
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-vs-card,{{ s }} .trp-vs-play,{{ s }} .trp-vs-cta{transition:none}
 }
+/* 11 · feature carousel — 4 slides, peek, clay arrows + dots (photos pending) */
+{{ s }} .trp-fc{padding:45px 0 48px;overflow:hidden}
+{{ s }} .trp-fc-head{text-align:center;margin:0 0 30px}
+{{ s }} .trp-fc-viewport{overflow:visible;margin:0 auto;max-width:1080px}
+{{ s }} .trp-fc-track{display:flex;gap:24px;transition:transform .55s var(--trp-ease);will-change:transform}
+{{ s }} .trp-fc-slide{flex:0 0 78%;min-width:0;text-align:center;padding:0 15px}
+{{ s }} .trp-fc-media{width:100%;aspect-ratio:4/3;background:var(--trp-oat);border-radius:6px;margin-bottom:21px}
+{{ s }} .trp-fc-h{font-family:var(--trp-serif);font-weight:500;font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em;color:var(--trp-carbon);margin:0 0 9px}
+{{ s }} .trp-fc-p{font-family:var(--trp-sans);font-size:15px;line-height:1.55;color:var(--trp-umber);max-width:420px;margin:0 auto}
+{{ s }} .trp-fc-slide:not(.is-active) .trp-fc-media{opacity:.55}
+{{ s }} .trp-fc-slide:not(.is-active) .trp-fc-h,.trp-fc-slide:not(.is-active) .trp-fc-p{opacity:.5}
+{{ s }} .trp-fc-slide{transition:opacity .55s var(--trp-ease)}
+{{ s }} .trp-fc-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
+{{ s }} .trp-root .trp-fc-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--trp-clay);background:var(--trp-clay);color:var(--trp-chalk);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s var(--trp-ease),transform .3s var(--trp-ease)}
+{{ s }} .trp-root .trp-fc-btn:hover{background:var(--trp-umber);border-color:var(--trp-umber);transform:scale(1.05)}
+{{ s }} .trp-root .trp-fc-btn:disabled{opacity:.35;cursor:default;transform:none}
+{{ s }} .trp-fc-dots{display:flex;gap:9px}
+{{ s }} .trp-root .trp-fc-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--trp-clay);background:transparent;padding:0;cursor:pointer;transition:background .3s var(--trp-ease)}
+{{ s }} .trp-root .trp-fc-dot.is-active{background:var(--trp-clay)}
+{{ s }} .trp-root .trp-fc-dot:hover{background:color-mix(in srgb,var(--trp-clay) 45%,transparent)}
+@media (max-width:749px){
+  {{ s }} .trp-fc-slide{flex-basis:88%}
+  {{ s }} .trp-fc-media{aspect-ratio:1/1}
+}
+@media (prefers-reduced-motion:reduce){
+  {{ s }} .trp-fc-track,{{ s }} .trp-fc-slide,{{ s }} .trp-fc-btn,{{ s }} .trp-root .trp-fc-dot{transition:none}
+}
 {% endstyle %}
 
 <div class="trp-root">
@@ -837,6 +864,86 @@ body:has({{ s }}) #shopify-section-sections--28608252838258__footer .tft__nl{dis
       });
     }, { threshold: [0, 0.6] });
     Array.prototype.forEach.call(vids, function (v) { vsPlayer.observe(v); });
+  })();
+</script>
+
+<!-- 11 · FEATURE CAROUSEL (4 slides, peek + arrows + dots — placeholders pending real photos) -->
+<div class="trp-sec trp-fc" id="trp-fc-{{ section.id }}">
+  <div class="trp-wrap trp-fc-head">
+    <h2 class="trp-h2">Polish, better.</h2>
+  </div>
+  <div class="trp-fc-viewport">
+    <div class="trp-fc-track" data-trp-fc-track>
+      <div class="trp-fc-slide is-active" data-trp-fc-slide>
+        <div class="trp-fc-media" role="img" aria-label="Placeholder — macro texture shot">&nbsp;</div>
+        <h3 class="trp-fc-h">Polish, not scratch.</h3>
+        <p class="trp-fc-p">Rounded silicone tips lift dead skin without micro-tears — smoother after the first shower.</p>
+      </div>
+      <div class="trp-fc-slide" data-trp-fc-slide>
+        <div class="trp-fc-media" role="img" aria-label="Placeholder — lather close-up">&nbsp;</div>
+        <h3 class="trp-fc-h">Lathers in seconds.</h3>
+        <p class="trp-fc-p">Bristle channels whip any body wash into a rich foam — less product, more lather.</p>
+      </div>
+      <div class="trp-fc-slide" data-trp-fc-slide>
+        <div class="trp-fc-media" role="img" aria-label="Placeholder — drying shot">&nbsp;</div>
+        <h3 class="trp-fc-h">Clean that stays clean.</h3>
+        <p class="trp-fc-p">Non-porous silicone rinses dry in moments. No soggy loofah, no lingering odour.</p>
+      </div>
+      <div class="trp-fc-slide" data-trp-fc-slide>
+        <div class="trp-fc-media" role="img" aria-label="Placeholder — grip or handle shot">&nbsp;</div>
+        <h3 class="trp-fc-h">Built for real showers.</h3>
+        <p class="trp-fc-p">No-drill mount, hangs anywhere. Full reach across your back without contorting.</p>
+      </div>
+    </div>
+  </div>
+  <div class="trp-fc-nav">
+    <button class="trp-fc-btn" type="button" data-trp-fc-prev aria-label="Previous slide">←</button>
+    <div class="trp-fc-dots" data-trp-fc-dots role="tablist" aria-label="Slide position">
+      <button class="trp-fc-dot is-active" type="button" aria-label="Go to slide 1"></button>
+      <button class="trp-fc-dot" type="button" aria-label="Go to slide 2"></button>
+      <button class="trp-fc-dot" type="button" aria-label="Go to slide 3"></button>
+      <button class="trp-fc-dot" type="button" aria-label="Go to slide 4"></button>
+    </div>
+    <button class="trp-fc-btn" type="button" data-trp-fc-next aria-label="Next slide">→</button>
+  </div>
+</div>
+
+<script>
+  /* 11 · feature carousel: translateX track, peek, arrows + dots, swipe */
+  (function () {
+    var root = document.getElementById('trp-fc-{{ section.id }}');
+    if (!root) return;
+    var track = root.querySelector('[data-trp-fc-track]');
+    var slides = Array.prototype.slice.call(root.querySelectorAll('[data-trp-fc-slide]'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.trp-fc-dot'));
+    var prev = root.querySelector('[data-trp-fc-prev]');
+    var next = root.querySelector('[data-trp-fc-next]');
+    var i = 0, n = slides.length;
+    function go(k) {
+      i = Math.max(0, Math.min(n - 1, k));
+      var step = slides[0].getBoundingClientRect().width;
+      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
+      track.style.transform = 'translateX(' + (-i * (step + gap)) + 'px)';
+      slides.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });
+      dots.forEach(function (d, j) {
+        d.classList.toggle('is-active', j === i);
+        d.setAttribute('aria-current', j === i ? 'true' : 'false');
+      });
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+    }
+    prev.addEventListener('click', function () { go(i - 1); });
+    next.addEventListener('click', function () { go(i + 1); });
+    dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); }); });
+    var sx = null;
+    track.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    window.addEventListener('pointerup', function (e) {
+      if (sx === null) return;
+      var dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    });
+    window.addEventListener('resize', function () { go(i); });
+    go(0);
   })();
 </script>
 
