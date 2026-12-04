@@ -302,6 +302,44 @@
 }
 /* preview-only: hide site footer newsletter signup on this page, scoped via body:has so it never leaks to other templates */
 body:has({{ s }}) #shopify-section-sections--28608252838258__footer .tft__nl{display:none!important}
+
+/* 10 · video stories (ported from live PDP, recolored to redesign-preview tokens: umber for rose accent, clay for CTA) */
+{{ s }} .trp-vs{overflow:hidden;padding:45px 0}
+{{ s }} .trp-vs-head{text-align:center;margin:0 auto 24px}
+{{ s }} .trp-vs .trp-h2{font-size:clamp(24px,4vw,33px)}
+{{ s }} .trp-vs-stat,{{ s }} .trp-vs-hl{color:var(--trp-umber)}
+/* beats both store-wide #MainContent :is(h1,h2,h3[,.title]) :is(span,em,strong) ink !important locks —
+   the second lock's :is(...,.title) list raises its specificity via the class argument, so a single
+   extra ID+class isn't enough; doubling the class here (two selectors, same effect) wins the tie */
+#shopify-section-{{ section.id }} .trp-vs-stat.trp-vs-stat,
+#shopify-section-{{ section.id }} .trp-vs-hl.trp-vs-hl{color:var(--trp-umber)!important}
+{{ s }} .trp-vs-sub{margin:9px 0 0;font:400 14px/1.5 var(--trp-sans);color:var(--trp-carbon);opacity:.7}
+{{ s }} .trp-vs-track{display:flex;gap:15px;padding:3px var(--trp-gut) 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+{{ s }} .trp-vs-track::-webkit-scrollbar{display:none}
+{{ s }} .trp-vs-card{position:relative;flex:0 0 62vw;min-width:0;aspect-ratio:9/16;border:1px solid var(--trp-line);border-radius:12px;background-color:var(--trp-oat);overflow:hidden;scroll-snap-align:start;transition:translate .2s var(--trp-ease)}
+{{ s }} .trp-vs-media{display:block;width:100%;height:100%;object-fit:cover}
+{{ s }} .trp-vs-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:auto;padding:0;border:0;border-radius:50%;background-color:var(--trp-obsidian);color:var(--trp-chalk);cursor:pointer;transition:transform .2s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
+{{ s }} .trp-vs-play svg{display:block;width:18px;height:18px;margin-left:3px}
+{{ s }} .trp-vs-cta{position:absolute;left:50%;bottom:18px;display:inline-flex;align-items:center;justify-content:center;min-height:45px;max-width:calc(100% - 36px);padding:12px 24px;border:0;border-radius:4px;background-color:var(--trp-clay);color:var(--trp-carbon);font:500 14px/1.2 var(--trp-sans);text-decoration:none;white-space:nowrap;transform:translateX(-50%);transition:filter .2s var(--trp-ease),transform .15s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
+{{ s }} .trp-vs-cta:active{transform:translateX(-50%) scale(.97)}
+{{ s }} .trp-vs-sound{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background-color:color-mix(in srgb,var(--trp-obsidian) 65%,transparent);color:var(--trp-chalk);cursor:pointer}
+{{ s }} .trp-vs-sound svg{width:18px;height:18px}
+{{ s }} .trp-vs-i-vol,{{ s }} .trp-vs-sound.is-unmuted .trp-vs-i-mute{display:none}
+{{ s }} .trp-vs-sound.is-unmuted .trp-vs-i-vol{display:block}
+{{ s }} .trp-vs-card.is-started .trp-vs-play,{{ s }} .trp-vs-card.is-started .trp-vs-cta{opacity:0;visibility:hidden}
+{{ s }} .trp-vs-progress{width:180px;max-width:calc(100% - 3rem);height:3px;margin:24px auto 0;border-radius:3px;background-color:var(--trp-line)}
+{{ s }} .trp-vs-bar{position:relative;display:block;width:33%;min-width:12px;height:100%;border-radius:3px;background-color:var(--trp-clay)}
+@media (hover:hover){
+  {{ s }} .trp-vs-card:hover{translate:0 -2px}
+  {{ s }} .trp-vs-card:hover .trp-vs-play{transform:scale(1.06)}
+  {{ s }} .trp-vs-cta:hover{filter:brightness(1.05)}
+}
+@media screen and (min-width:750px){
+  {{ s }} .trp-vs-card{flex-basis:min(22vw,240px)}
+}
+@media (prefers-reduced-motion:reduce){
+  {{ s }} .trp-vs-card,{{ s }} .trp-vs-play,{{ s }} .trp-vs-cta{transition:none}
+}
 {% endstyle %}
 
 <div class="trp-root">
@@ -703,6 +741,104 @@ body:has({{ s }}) #shopify-section-sections--28608252838258__footer .tft__nl{dis
   </div>
 </div></div>
 
+
+<!-- 10 · VIDEO STORIES (ported from live PDP taurra-video-stories, recolored to preview tokens) -->
+<div class="trp-sec trp-vs"><div class="trp-wrap trp-vs-head">
+  <h2 class="trp-h2"><span class="trp-vs-stat">5K+</span> happy customers.<br><span class="trp-vs-hl">Watch it in real hands.</span></h2>
+  <p class="trp-vs-sub">Tap play to watch real customers use {{ trp_name }}.</p>
+</div>
+<div class="trp-vs-track" role="region" aria-label="5K+ happy customers." tabindex="0">
+  {%- liquid
+    assign trp_vs_videos = 'https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/scrubbing-in-shower.mp4?v=1794716901,https://cdn.shopify.com/videos/c/vp/dec638cff5b144a19959ea5992ab6705/dec638cff5b144a19959ea5992ab6705.SD-480p-1.5Mbps-101465973.mp4,https://cdn.shopify.com/videos/c/vp/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1.SD-480p-1.2Mbps-101482969.mp4,https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4,https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4,https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4,https://cdn.shopify.com/videos/c/vp/feaa5c68ca9743548d216fb52b6957cc/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4,https://cdn.shopify.com/videos/c/vp/7f174996e9c24ba49ce2db605a8e7bec/7f174996e9c24ba49ce2db605a8e7bec.SD-480p-1.5Mbps-101577018.mp4,https://cdn.shopify.com/videos/c/vp/542268e406ac420b9016a75b783efd81/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4,https://cdn.shopify.com/videos/c/vp/c54bdd824938410e874909592fce877f/c54bdd824938410e874909592fce877f.SD-480p-1.5Mbps-101636312.mp4' | split: ','
+    assign trp_vs_posters = 'final-01-hero.png,final-08-lifestyle.png,hf_s2.png,hf_s4.png,polish-poster-vs5.jpg,polish-poster-vs6.jpg,polish-poster-vs7.jpg,polish-poster-vs8.jpg,polish-poster-vs9.jpg,polish-poster-vs10.jpg' | split: ','
+    assign trp_vs_captions = 'The Polish — Pink,Real baths. Real scrubbing.,Part of the routine,Why she switched,Built for daily use,Fully soaped up—still does not slip,Why she left the loofah behind,One material—nothing to hide,The reaction says it all,Bathroom routine—upgraded' | split: ','
+    assign trp_vs_speeds = '1.0,1.0,1.0,0.7,0.7,1.0,1.0,1.0,1.0,1.0' | split: ','
+    assign trp_vs_audio = '0,0,0,0,0,1,1,1,0,0' | split: ','
+  -%}
+  {%- for src in trp_vs_videos -%}
+    {%- liquid
+      assign vi = forloop.index0
+      assign poster_key = trp_vs_posters[vi]
+      assign poster_img = images[poster_key]
+      assign caption = trp_vs_captions[vi]
+      assign speed = trp_vs_speeds[vi]
+      assign has_audio = trp_vs_audio[vi]
+    -%}
+    <div class="trp-vs-card" style="--trp-vs-i:{{ vi }}">
+      <video class="trp-vs-media" playsinline muted loop preload="metadata" aria-label="{{ caption | escape }}" {% if poster_img %}poster="{{ poster_img | image_url: width: 720 }}"{% endif %} data-trp-vs-video data-trp-vs-speed="{{ speed }}">
+        <source src="{{ src | escape }}">
+      </video>
+      <button type="button" class="trp-vs-play" aria-label="Play video: {{ caption | escape }}" data-trp-vs-play>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
+      </button>
+      <a class="trp-vs-cta" href="{{ trp_p.url }}" data-trp-cta>Shop Now</a>
+      {%- if has_audio == '1' -%}
+        <button type="button" class="trp-vs-sound" aria-label="Unmute" aria-pressed="false" data-trp-vs-sound>
+          <svg class="trp-vs-i-mute" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6m0-6l-5 6"/></svg>
+          <svg class="trp-vs-i-vol" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+        </button>
+      {%- endif -%}
+    </div>
+  {%- endfor -%}
+</div>
+<div class="trp-vs-progress" aria-hidden="true"><span class="trp-vs-bar"></span></div>
+</div>
+<script>
+  (function () {
+    var vsRoot = document.querySelector('#shopify-section-{{ section.id }} .trp-vs');
+    if (!vsRoot) return;
+    var track = vsRoot.querySelector('.trp-vs-track');
+    var progress = vsRoot.querySelector('.trp-vs-progress');
+    var pbar = vsRoot.querySelector('.trp-vs-bar');
+    var vids = vsRoot.querySelectorAll('[data-trp-vs-video]');
+
+    function vsSync() {
+      var scrollable = track.scrollWidth - track.clientWidth > 1;
+      progress.hidden = !scrollable;
+      if (scrollable) {
+        pbar.style.width = Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth) * 100 + '%';
+      }
+    }
+    track.addEventListener('scroll', vsSync, { passive: true });
+    window.addEventListener('resize', vsSync);
+    vsSync();
+
+    function vsSafePlay(v) { var a = v.play(); if (a && a.catch) a.catch(function () {}); }
+
+    Array.prototype.forEach.call(vids, function (video) {
+      var card = video.closest('.trp-vs-card');
+      function syncPlay() { if (!video.paused) card.classList.add('is-started'); }
+      function toggle() { video.trpVsUser = true; if (video.paused) vsSafePlay(video); else video.pause(); }
+      function applySpeed() { var r = parseFloat(video.getAttribute('data-trp-vs-speed')); video.playbackRate = r > 0 ? r : 1; }
+      applySpeed();
+      video.addEventListener('loadedmetadata', applySpeed);
+      video.addEventListener('play', syncPlay);
+      video.addEventListener('pause', syncPlay);
+      video.addEventListener('click', toggle);
+      card.querySelector('[data-trp-vs-play]').addEventListener('click', function () { vsSafePlay(video); });
+      var sound = card.querySelector('[data-trp-vs-sound]');
+      if (sound) {
+        sound.addEventListener('click', function (e) {
+          e.stopPropagation();
+          video.muted = !video.muted;
+          sound.classList.toggle('is-unmuted', !video.muted);
+          sound.setAttribute('aria-pressed', String(!video.muted));
+          sound.setAttribute('aria-label', video.muted ? 'Unmute' : 'Mute');
+        });
+      }
+      syncPlay();
+    });
+
+    if (!vids.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var vsPlayer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target.trpVsUser) return;
+        if (entry.intersectionRatio >= 0.6) { vsSafePlay(entry.target); } else { entry.target.pause(); }
+      });
+    }, { threshold: [0, 0.6] });
+    Array.prototype.forEach.call(vids, function (v) { vsPlayer.observe(v); });
+  })();
+</script>
 
 <!-- sticky buy bar: shows once the hero CTA scrolls out of view -->
 <div class="trp-bar" id="trp-bar-{{ section.id }}">
