@@ -1,0 +1,21 @@
+[
+  {
+    "created_at": "2026-11-29T16:02:06.107939Z",
+    "display_name": "Ideogram Vector",
+    "id": "4d8f498e-758d-498d-b724-97a748f83245",
+    "job_type": "ideogram_vector",
+    "min_result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9/hf_20261129_160206_4d8f498e-758d-498d-b724-97a748f83245_min.webp",
+    "params": {
+      "aspect_ratio": "16:9",
+      "batch_size": 1,
+      "height": 1152,
+      "medias": [],
+      "operation": "generate",
+      "prompt": "Badlands eroded earth landscape frieze: tall narrow hoodoos and eroded earth pinnacles of varying width and height standing side by side on a common ground line, weathered fins and gully-cut ridges between them, formations repeating rhythmically across the full width, rich internal detail with fine horizontal erosion-banding hatching on every pinnacle face and short vertical hatching in the gullies, engraved woodcut print style, consistent line weight, tileable edge to edge, strictly black and white, no text, no sky objects",
+      "quality": "high",
+      "width": 2048
+    },
+    "result_url": "https://d8j0ntlcm91z4.cloudfront.net/user_3JvSMh0Tz43h83FzMue4ZCD0Ol9/hf_20261129_160206_4d8f498e-758d-498d-b724-97a748f83245.svg",
+    "status": "completed"
+  }
+]

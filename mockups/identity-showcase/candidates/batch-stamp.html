@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra — signature device candidate: the dial (batch stamp)</title>
+<style>
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;src:url(../../redesign-assets/fonts/Figtree-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-italic.woff2) format('woff2')}
+:root{--bone:#F4EFE8;--chalk:#EAE3D9;--line:#D8CFC3;--onyx:#201B18;--stone:#6F655D;--clay:#B98B6F;--board:#E6DCCB}
+*{box-sizing:border-box}
+body{margin:0 auto;width:1280px;padding:56px 64px 72px;background:var(--bone);color:var(--onyx);font:400 15px/1.55 Figtree,sans-serif;-webkit-font-smoothing:antialiased}
+h1{font:300 76px/1 Figtree;letter-spacing:-.03em;margin:56px 0 10px}
+h2{font:600 13px/1 Figtree;letter-spacing:.02em;margin:0 0 22px;padding-top:18px;border-top:1px solid var(--onyx)}
+h3{font:600 15px/1.3 Figtree;margin:0 0 6px}
+p{margin:0 0 12px}
+.it{font:italic 400 16px/1.45 Newsreader,serif;color:var(--stone)}
+.sub{font:italic 400 24px/1.3 Newsreader,serif;color:var(--stone);margin:0 0 44px}
+header{display:flex;justify-content:space-between;align-items:center}
+header img{height:30px;display:block}
+section{margin-top:64px}
+.dial{display:inline-block;line-height:0;vertical-align:middle}
+.dial svg{display:block}
+.g1{display:grid;grid-template-columns:880px 240px;gap:32px;align-items:center}
+.cons{background:var(--chalk);border-radius:4px}
+.cons>text,.cons>g>text{font-family:Figtree;font-size:14px;font-weight:600;fill:var(--onyx)}
+.cons>text.d,.cons>g>text.d{font-family:Newsreader;font-style:italic;font-weight:400;font-size:15px;fill:var(--stone)}
+.cons .ld{stroke:var(--onyx);stroke-width:1;fill:none}
+.reads{text-align:left}
+.reads dl{margin:24px 0 14px;display:grid;grid-template-columns:76px 1fr;row-gap:8px;border-top:1px solid var(--line);padding-top:16px}
+.reads dt{color:var(--stone)}.reads dd{margin:0;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:48px}
+.g2 ol{margin:0;padding-left:20px}.g2 li{margin-bottom:8px}
+.lead{font-size:17px;line-height:1.6}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.src div{height:120px;background-size:cover;background-position:center;border-radius:4px}
+.src p{font-size:13px;color:var(--stone);margin:8px 0 0;line-height:1.4}
+.row{display:flex;gap:0;justify-content:space-between;margin-top:48px}
+.row figure{margin:0;text-align:center;font-size:13px;color:var(--stone);line-height:1.4}
+.row figure b{display:block;color:var(--onyx);font-weight:600;margin-top:12px}
+.apps{display:grid;grid-template-columns:352px 380px 1fr;gap:44px;align-items:start}
+.cap{font-size:13px;color:var(--stone);margin:14px 0 0;line-height:1.45}
+/* product card */
+.card{background:#FBF8F4;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card nav{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;font-size:13px;border-bottom:1px solid var(--line)}
+.card nav img{height:17px;display:block}
+.card .ph{height:290px;background:url(../../redesign-assets/face-warm.jpg) center/cover}
+.card .info{position:relative;padding:20px 124px 22px 22px;min-height:132px}
+.card .info .dial{position:absolute;right:22px;bottom:22px}
+.card .nm{font:600 21px/1.2 Figtree;letter-spacing:-.01em}
+.card .ds{color:var(--stone);font-size:14px;margin:2px 0 10px}
+.sw{display:flex;gap:8px;margin-top:12px}
+.sw i{width:18px;height:18px;border-radius:50%;display:block}
+.sw i:first-child{outline:1px solid var(--onyx);outline-offset:2px}
+/* box */
+.box{position:relative;height:380px;background:var(--board);border-radius:2px;box-shadow:0 1px 0 #fff8 inset,0 18px 30px -18px #3a2a1a55;padding:26px}
+.box:before{content:"";position:absolute;left:0;right:0;top:74px;border-top:1px solid #cdbfa9}
+.box img{height:24px;display:block}
+.box .tx{position:absolute;left:26px;bottom:26px;font-size:13px;line-height:1.45;color:#5d5248}
+.box .tx b{display:block;font:600 19px/1.3 Figtree;color:var(--onyx)}
+.box .dial{position:absolute;right:26px;bottom:26px;border-radius:50%;box-shadow:0 1px 2px #3a2a1a40}
+.seals{display:flex;gap:14px;align-items:center;margin-top:18px}
+.seals .dial{border-radius:50%;box-shadow:0 1px 2px #3a2a1a40}
+/* icons */
+.sizes{display:flex;align-items:flex-end;gap:18px;padding:18px;border-radius:4px;background:#FBF8F4;border:1px solid var(--line)}
+.sizes.dk{background:var(--onyx);border-color:var(--onyx);margin-top:10px}
+.sizes figure{margin:0;text-align:center;font-size:11px;color:var(--stone);line-height:1}
+.sizes figure .dial{margin-bottom:8px}
+.zoom{display:flex;gap:14px;margin-top:14px}
+.zoom figure{margin:0;font-size:12px;color:var(--stone)}
+.zoom canvas{width:128px;height:128px;image-rendering:pixelated;display:block;margin-bottom:6px;background:#FBF8F4;border:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:8px;margin-top:14px;width:230px;padding:9px 12px;background:#fff;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;font-size:12px}
+/* dark corner */
+.foot{position:relative;margin-top:44px;height:176px;background:var(--onyx);border-radius:4px;padding:28px 30px;color:#b9aea4;font-size:13px}
+.foot img{height:26px;display:block;filter:brightness(0) invert(1);opacity:.94}
+.foot p{position:absolute;left:30px;bottom:26px;margin:0}
+.foot .dial{position:absolute;right:26px;bottom:26px}
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(11,1fr);gap:10px}
+.pal div{font-size:12px;line-height:1.35;color:var(--stone)}
+.pal i{display:block;height:72px;border-radius:4px;border:1px solid #0000000f;margin-bottom:8px}
+.pal b{display:block;color:var(--onyx);font-weight:600}
+.g3{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:40px}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="../../redesign-assets/logo-real.png" alt="taurra">
+  <span class="it">Signature device, candidate: the batch stamp</span>
+</header>
+
+<h1>The dial</h1>
+<p class="sub">A date stamp that is drawn, not typeset. Read it like a clock.</p>
+
+<!-- 1. the device -->
+<div class="g1">
+  <svg class="cons" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="Construction of the dial">
+    <g id="cons" transform="translate(220 20) scale(2)"></g>
+    <g class="ld">
+      <path d="M335 92H206"/><path d="M254 220H206"/><path d="M325 385H206"/>
+      <path d="M496 186H644"/><path d="M462 288L500 258H644"/><path d="M551 351H644"/>
+    </g>
+    <g fill="#201B18"><circle cx="335" cy="92" r="2.5"/><circle cx="254" cy="220" r="2.5"/><circle cx="325" cy="385" r="2.5"/><circle cx="496" cy="186" r="2.5"/><circle cx="462" cy="288" r="2.5"/><circle cx="551" cy="351" r="2.5"/></g>
+    <g text-anchor="end">
+      <text x="198" y="88">Chevron</text><text class="d" x="198" y="107">the month it was moulded</text>
+      <text x="198" y="216">Twelve nubs</text><text class="d" x="198" y="235">the months, placed as hours</text>
+      <text x="198" y="381">Witness line</text><text class="d" x="198" y="400">the edge of the mould insert</text>
+    </g>
+    <text x="652" y="182">Object number</text><text class="d" x="652" y="201">01 is The Polish</text>
+    <text x="652" y="254">Year</text><text class="d" x="652" y="273">two digits, under the rib</text>
+    <text x="652" y="347">Colour</text><text class="d" x="652" y="366">the finish it was cast in</text>
+  </svg>
+
+  <div class="reads">
+    <span class="dial" data-d="01,26,11,188,pink,cast"></span>
+    <dl>
+      <dt>Object</dt><dd>01, The Polish</dd>
+      <dt>Finish</dt><dd>Pink</dd>
+      <dt>Moulded</dt><dd>November 2026</dd>
+    </dl>
+    <p class="it" style="font-size:14px">Sample values. As pressed: sunk into a disc of its own finish, tone on tone.</p>
+  </div>
+</div>
+
+<div class="g2">
+  <div>
+    <p class="lead">Moulded parts are commonly dated by a small round insert in the tool: a dial with an arrow turned to the month. It sits on the underside of a great many ordinary objects and no brand has taken it as a mark. Taurra's dial is built only from what is already on the object. The nubs of the front face mark the twelve months. The chevron rib of the back takes the place of the month it was moulded in. The whole mark is pressed into its ground the way the wordmark is pressed into the grip.</p>
+    <p class="lead">It carries the object, the finish and the batch in one drawn form, so no part number, batch line or finish label is ever set in small type. It has twelve positions a year, so it is never quite the same mark twice, and it is always true.</p>
+    <div class="src">
+      <div><div style="background-image:url(../../redesign-assets/face-warm.jpg);background-size:340%"></div><p>Nubs, from the front face.</p></div>
+      <div><div style="background-image:url(../../redesign-assets/macro-texture-warm.jpg)"></div><p>Chevron, from the back ribs.</p></div>
+      <div><div style="background-image:url(../../redesign-assets/macro-grip-warm.jpg)"></div><p>Pressed in, like the wordmark on the grip.</p></div>
+    </div>
+  </div>
+  <div>
+    <h3>The rule</h3>
+    <ol>
+      <li><b>One dial per surface.</b> Bottom right, inset by a quarter of its diameter. The wordmark names the maker, top left. The dial dates the object, bottom right. They never touch.</li>
+      <li><b>Month is an hour.</b> January at one o'clock, December at twelve. The chevron replaces that nub and points outward.</li>
+      <li><b>Cast, not printed.</b> Always a disc of the finish it describes, marks sunk tone on tone. Flat two-colour only below 40 px.</li>
+      <li><b>Always true.</b> No object, finish and month, no dial. Brand-level surfaces show the batch now shipping, in wordmark clay.</li>
+      <li><b>No codes in type.</b> The same data may be typed as 01 PK 2611 for alt text and search only. It is never shown as a label.</li>
+    </ol>
+    <h3 style="margin-top:22px">It closes up as it shrinks</h3>
+    <p style="color:var(--stone)">88 px and up: nubs, chevron, object, year. 40 to 87: the year drops. 24 to 39: numerals close to a single centre nub. 16 to 23: disc, centre nub, chevron. The month survives at every size. The object and year do not.</p>
+  </div>
+</div>
+
+<div class="row">
+  <figure><span class="dial" data-d="01,26,11,132,pink,cast"></span><b>Pink</b>01, Nov 2026</figure>
+  <figure><span class="dial" data-d="01,26,9,132,gray,cast"></span><b>Gray</b>01, Sep 2026</figure>
+  <figure><span class="dial" data-d="01,27,2,132,black,cast"></span><b>Black</b>01, Feb 2027</figure>
+  <figure><span class="dial" data-d="02,27,4,132,sand,cast"></span><b>Sand</b>02, Apr 2027</figure>
+  <figure><span class="dial" data-d="03,27,7,132,clay,cast"></span><b>Clay</b>03, Jul 2027</figure>
+  <figure><span class="dial" data-d="04,27,12,132,sienna,cast"></span><b>Sienna</b>04, Dec 2027</figure>
+</div>
+<p class="cap">Three current finishes, then three placeholder earth tones for later objects. All dates are samples.</p>
+
+<div class="row" id="year" style="margin-top:36px"></div>
+<p class="cap">Twelve states of one mark, January to December, line version on bone.</p>
+
+<!-- 2. applications -->
+<section>
+  <h2>Three applications</h2>
+  <div class="apps">
+    <div>
+      <div class="card">
+        <nav><img src="../../redesign-assets/logo-real.png" alt="taurra"><span>Shop &nbsp;&nbsp; Care &nbsp;&nbsp; About</span></nav>
+        <div class="ph"></div>
+        <div class="info">
+          <div class="nm">The Polish</div>
+          <div class="ds">Silicone body scrubber<br>125 × 93 mm</div>
+          <div>CA$24.99</div>
+          <div class="sw"><i style="background:#EDB3B8"></i><i style="background:#B4B2AE"></i><i style="background:#2A2826"></i></div>
+          <span class="dial" data-d="01,26,11,88,pink,cast"></span>
+        </div>
+      </div>
+      <p class="cap">Product card. Wordmark top left, dial bottom right. Choosing a finish recasts the dial. No part number appears in type.</p>
+    </div>
+
+    <div>
+      <div class="box">
+        <img src="../../redesign-assets/logo-real.png" alt="taurra">
+        <div class="tx"><b>The Polish</b>Silicone body scrubber<br>125 × 93 mm</div>
+        <span class="dial" data-d="01,26,11,112,pink,cast"></span>
+      </div>
+      <div class="seals">
+        <span class="dial" data-d="01,26,11,56,pink,cast"></span>
+        <span class="dial" data-d="01,26,11,56,gray,cast"></span>
+        <span class="dial" data-d="01,26,11,56,black,cast"></span>
+        <span class="cap" style="margin:0">One box for every finish. The seal is the only part printed per batch, and the only colour on the board.</span>
+      </div>
+    </div>
+
+    <div>
+      <div class="sizes">
+        <figure><span class="dial" data-d="01,26,11,64,clay,flat,#F4EFE8"></span><br>64</figure>
+        <figure><span class="dial" data-d="01,26,11,48,clay,flat,#F4EFE8"></span><br>48</figure>
+        <figure><span class="dial" data-d="01,26,11,32,clay,flat,#F4EFE8"></span><br>32</figure>
+        <figure><span class="dial" data-d="01,26,11,24,clay,flat,#F4EFE8"></span><br>24</figure>
+        <figure><span class="dial" data-d="01,26,11,16,clay,flat,#F4EFE8"></span><br>16</figure>
+      </div>
+      <div class="sizes dk">
+        <figure><span class="dial" data-d="01,26,11,64,#F4EFE8,flat,#201B18"></span><br>64</figure>
+        <figure><span class="dial" data-d="01,26,11,48,#F4EFE8,flat,#201B18"></span><br>48</figure>
+        <figure><span class="dial" data-d="01,26,11,32,#F4EFE8,flat,#201B18"></span><br>32</figure>
+        <figure><span class="dial" data-d="01,26,11,24,#F4EFE8,flat,#201B18"></span><br>24</figure>
+        <figure><span class="dial" data-d="01,26,11,16,#F4EFE8,flat,#201B18"></span><br>16</figure>
+      </div>
+      <div class="zoom">
+        <figure><canvas data-d="01,26,11,32,clay,flat,#F4EFE8"></canvas>32 px, pixels × 4</figure>
+        <figure><canvas data-d="01,26,11,16,clay,flat,#F4EFE8"></canvas>16 px, pixels × 8</figure>
+      </div>
+      <div class="tab"><span class="dial" data-d="01,26,11,16,clay,flat,#F4EFE8"></span>The Polish — Taurra</div>
+      <p class="cap" style="margin-top:0;padding-top:12px;border-top:1px solid var(--line)">Icon, flat version, actual size on light and dark. At 32 the ring of months still reads. At 16 it is a disc with a caret at eleven o'clock: recognisable as a shape, no longer a code.</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <img src="../../redesign-assets/logo-real.png" alt="taurra">
+    <p>Shipping &nbsp;&nbsp; Returns &nbsp;&nbsp; Care &nbsp;&nbsp; Contact</p>
+    <span class="dial" data-d="01,26,11,96,clay,cast"></span>
+  </div>
+  <p class="cap">Website corner on a dark ground. Wordmark in its light state. The dial keeps its own disc, so it does not depend on the ground behind it.</p>
+</section>
+
+<!-- 3. palette -->
+<section>
+  <h2>Palette</h2>
+  <div class="pal">
+    <div><i style="background:#F4EFE8"></i><b>Bone</b>#F4EFE8<br>ground</div>
+    <div><i style="background:#EAE3D9"></i><b>Chalk</b>#EAE3D9<br>panel</div>
+    <div><i style="background:#E6DCCB"></i><b>Board</b>#E6DCCB<br>packaging</div>
+    <div><i style="background:#D8CFC3"></i><b>Line</b>#D8CFC3<br>rules</div>
+    <div><i style="background:#6F655D"></i><b>Stone</b>#6F655D<br>captions</div>
+    <div><i style="background:#201B18"></i><b>Onyx</b>#201B18<br>text, dark ground</div>
+    <div><i style="background:#B98B6F"></i><b>Clay</b>#B98B6F<br>wordmark, brand dial</div>
+    <div><i style="background:#EDB3B8"></i><b>Pink</b>#EDB3B8<br>finish</div>
+    <div><i style="background:#B4B2AE"></i><b>Gray</b>#B4B2AE<br>finish</div>
+    <div><i style="background:#2A2826"></i><b>Black</b>#2A2826<br>finish</div>
+    <div><i style="background:linear-gradient(90deg,#D8C3A4 50%,#9C5B3F 50%)"></i><b>Sand, Sienna</b>#D8C3A4 #9C5B3F<br>placeholders</div>
+  </div>
+  <div class="g3">
+    <div>
+      <h3>No accent colour</h3>
+      <p style="color:var(--stone)">Warm neutrals and the wordmark clay. The only other colours the brand ever shows are the finishes its objects are made in, and they only appear inside a dial. Type is Figtree, close in geometry to the wordmark, with Newsreader italic for asides. No monospace anywhere.</p>
+    </div>
+    <div>
+      <h3>How far this is from the spec sheet</h3>
+      <p style="color:var(--stone)">Not as far as it looks. It is still an object number and a date, the same cataloguing habit as before. What changed is the form: a drawn mark with twelve states instead of a line of mono type. Without its numerals, at about 32 px, a ring of dots can read as a loading indicator. The tone-on-tone version needs its own disc and cannot sit directly on a photograph. And it is only worth having if the batch months are real.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+const FIN={pink:'#EDB3B8',gray:'#B4B2AE',black:'#2A2826',sand:'#D8C3A4',clay:'#B98B6F',sienna:'#9C5B3F'};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const lum=h=>{const n=parseInt(h.slice(1),16);return(.2126*(n>>16)+.7152*(n>>8&255)+.0722*(n&255))/255};
+const tierOf=s=>s>=88?'full':s>=40?'mid':s>=24?'small':'seed';
+
+// All marks in a 200-unit box, drawn in currentColor. Month m sits at hour m (12 = top).
+function marks(o,t){
+  const chev={full:['M89 27L100 16L111 27M89 38L100 27L111 38',5],mid:['M88 28L100 16L112 28M88 40L100 28L112 40',6.5],
+              small:['M85 31L100 16L115 31M85 46L100 31L115 46',9],seed:['M70 50L100 22L130 50',21]}[t];
+  let s=`<path transform="rotate(${o.month*30} 100 100)" d="${chev[0]}" fill="none" stroke="currentColor" stroke-width="${chev[1]}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  if(t!='seed')for(let h=1;h<=12;h++){if(h==o.month)continue;const a=h*Math.PI/6;
+    s+=`<circle cx="${(100+76*Math.sin(a)).toFixed(2)}" cy="${(100-76*Math.cos(a)).toFixed(2)}" r="${t=='small'?8:t=='mid'?6.5:6}" fill="currentColor"/>`}
+  const tx=(y,size,w,v)=>`<text x="100" y="${y}" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="${w}" font-size="${size}" fill="currentColor">${v}</text>`;
+  if(t=='full')s+=`<circle cx="100" cy="100" r="95" fill="none" stroke="currentColor" stroke-width="1.5"/>`+tx(104,56,800,o.obj)
+    +`<path d="M80 115H120" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>`+tx(143,27,700,o.year);
+  else if(t=='mid')s+=tx(122,62,800,o.obj);
+  else s+=`<circle cx="100" cy="100" r="${t=='small'?13:17}" fill="currentColor"/>`;
+  return s;
+}
+function inner(o){
+  const t=tierOf(o.size),m=marks(o,t);let s=o.fill?`<circle cx="100" cy="100" r="100" fill="${o.fill}"/>`:'';
+  if(o.mode=='cast'){const L=lum(o.fill)>.35,d=t=='full'?1.4:2.4; // sunk marks: darker face, lit lower-right edge
+    s+=`<g style="color:rgba(255,255,255,${L?.7:.32})" transform="translate(${d} ${d})">${m}</g><g style="color:color-mix(in srgb,${o.fill} ${L?(t=='full'?80:72):45}%,#000)">${m}</g>`}
+  else s+=`<g style="color:${o.ink}">${m}</g>`;
+  return s;
+}
+const dial=o=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="${o.size}" height="${o.size}" role="img" aria-label="Taurra dial: object ${o.obj}, ${o.name}, moulded ${MON[o.month-1]} 20${o.year}">${inner(o)}</svg>`;
+// data-d = object, year, month, size, fill (finish name, hex, or -), mode (cast|flat|line), ink
+const parse=d=>{const[obj,year,month,size,fill,mode,ink]=d.split(',');
+  return{obj,year,month:+month,size:+size,name:fill,fill:fill=='-'?'':FIN[fill]||fill,mode,ink:ink||'#201B18'}};
+
+document.getElementById('year').innerHTML=MON.map((n,i)=>`<figure><span class="dial" data-d="01,26,${i+1},72,-,line"></span><br><br>${n}</figure>`).join('');
+document.querySelectorAll('.dial').forEach(e=>e.innerHTML=dial(parse(e.dataset.d)));
+document.getElementById('cons').innerHTML=inner({obj:'01',year:'26',month:11,size:400,fill:FIN.pink,mode:'flat',ink:'#201B18'});
+// true pixel renders, enlarged without smoothing
+document.querySelectorAll('canvas[data-d]').forEach(c=>{const o=parse(c.dataset.d),img=new Image();c.width=c.height=o.size;
+  img.onload=()=>c.getContext('2d').drawImage(img,0,0,o.size,o.size);img.src='data:image/svg+xml,'+encodeURIComponent(dial(o))});
+</script>
+</body>
+</html>

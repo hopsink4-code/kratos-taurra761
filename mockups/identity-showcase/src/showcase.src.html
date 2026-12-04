@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra — identity showcase: the cove</title>
+<meta name="viewport" content="width=1440">
+<style>
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-italic.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;src:url(../../redesign-assets/fonts/HankenGrotesk-normal.woff2) format('woff2')}
+
+:root{
+  --bone:#EFE9DF; --chalk:#FAF6EF; --shelf:#E5DDD0; --grout:#D8CFC2; --stone:#6A5E54; --umber:#2B2420; --mark:#B98B6F;
+  --u:14px; --dry:var(--bone); --wet:var(--umber); --ink:var(--umber);
+}
+/* A finish is one hue in two tones: dry (ground) and wet (what is held). */
+.f-house{--dry:#EFE9DF;--wet:#2B2420;--ink:#2B2420}
+.f-pink{--dry:#EFD3CE;--wet:#9A5A61;--ink:#2B2420}
+.f-gray{--dry:#D5D2CD;--wet:#6F6C68;--ink:#2B2420}
+.f-black{--dry:#5A5753;--wet:#23211F;--ink:#FAF6EF}
+.f-sand{--dry:#E2D3BC;--wet:#846A48;--ink:#2B2420}
+.f-clay{--dry:#E0BFA9;--wet:#935E40;--ink:#2B2420}
+.f-sienna{--dry:#D9A483;--wet:#85462A;--ink:#2B2420}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bone);color:var(--umber);font:400 15px/1.55 'Hanken Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block}
+svg rect{shape-rendering:crispEdges}
+.sheet{width:1440px;margin:0 auto;padding:64px 64px 0}
+.serif{font-family:'Newsreader',Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1}
+.lab{font-size:11px;line-height:1.4;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.cap{font-size:13px;line-height:1.5;color:var(--stone);margin-top:14px;max-width:560px}
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.plate{position:relative;background:var(--dry);color:var(--ink);overflow:hidden}
+
+/* ── THE COVE ─────────────────────────────────────────────
+   .held = a block joined to an edge. Its outside corners stay square;
+   the two inside corners at the joint are concave quarter-circles of radius --u. */
+.held{position:absolute;background:var(--wet);color:var(--chalk)}
+.held.rel{position:relative}
+.held::before,.held::after{content:"";position:absolute;width:var(--u);height:var(--u);pointer-events:none}
+.held.t{top:0}
+.held.t::before{top:0;left:calc(-1*var(--u));background:radial-gradient(circle at 0 100%,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.t::after{top:0;right:calc(-1*var(--u));background:radial-gradient(circle at 100% 100%,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.b::before{bottom:0;left:calc(-1*var(--u));background:radial-gradient(circle at 0 0,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.b::after{bottom:0;right:calc(-1*var(--u));background:radial-gradient(circle at 100% 0,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.l{left:0}
+.held.l::before{left:0;top:calc(-1*var(--u));background:radial-gradient(circle at 100% 0,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.l::after{left:0;bottom:calc(-1*var(--u));background:radial-gradient(circle at 100% 100%,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.r{right:0}
+.held.r::before{right:0;top:calc(-1*var(--u));background:radial-gradient(circle at 0 0,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+.held.r::after{right:0;bottom:calc(-1*var(--u));background:radial-gradient(circle at 0 100%,transparent calc(var(--u) - .7px),var(--wet) var(--u))}
+
+/* sections */
+.sec{position:relative;border-top:2px solid var(--umber);margin-top:104px}
+.sec-h{display:flex;align-items:flex-start;gap:30px;height:104px}
+.sec-h .num{margin-left:var(--u);padding:13px 18px 15px;font-size:13px;font-weight:600;letter-spacing:.06em}
+.sec-h h2{font:300 42px/1 'Newsreader',Georgia,serif;letter-spacing:-.02em;margin-top:26px}
+.sec-h p{margin:32px 0 0 auto;max-width:470px;font-size:14px;line-height:1.5;color:var(--stone);text-align:right}
+.tag{padding:10px 16px 11px}
+
+/* 01 logo */
+.logo-main{background:var(--chalk);height:452px;display:flex;align-items:center;justify-content:center}
+.cs{position:relative;padding:48px;outline:1px dashed var(--mark)}
+.cs span{display:block;outline:1px dashed rgba(185,139,111,.55)}
+.cs i{position:absolute;width:48px;height:48px;background:rgba(185,139,111,.17);font:500 12px/48px 'Hanken Grotesk';font-style:normal;text-align:center;color:#8A6248}
+.cs i.t{top:0;left:50%;margin-left:-24px}.cs i.b{bottom:0;left:50%;margin-left:-24px}.cs i.l{left:0;top:50%;margin-top:-24px}.cs i.r{right:0;top:50%;margin-top:-24px}
+.logo-main .note{position:absolute;left:32px;right:32px;bottom:24px;display:flex;justify-content:space-between;font-size:13px;color:var(--stone)}
+.logo-main .min{position:absolute;right:32px;top:28px;text-align:right;font-size:12px;color:var(--stone)}
+.logo-main .min img{width:72px;margin:0 0 8px auto}
+.logo-side{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.logo-side .plate{display:flex;align-items:center;justify-content:center}
+.logo-side .k{position:absolute;left:20px;bottom:14px;font-size:12px;opacity:.75}
+
+/* 02 colour */
+.sw{height:150px;padding:16px 18px;display:flex;flex-direction:column;font-size:13px;line-height:1.45}
+.sw b,.pair b{font-weight:600}
+.sw em{font-style:normal;margin-top:auto;opacity:.75}
+.pair{position:relative;height:236px;background:var(--dry);color:var(--ink);font-size:13px;line-height:1.45}
+.pair .d{padding:16px 18px}
+.pair .w{position:absolute;left:0;right:0;bottom:0;height:92px;background:var(--wet);color:var(--chalk);padding:38px 18px 0}
+.pair .nm{right:28px;bottom:92px;padding:8px 14px 6px;font-weight:600}
+.pair span,.sw span{display:block;font-variant-numeric:tabular-nums}
+
+/* 03 type */
+.type-a{background:var(--chalk);height:470px;padding:76px 40px 0}
+.type-a .aa{font-size:270px;margin-left:-10px}
+.type-b{height:470px;padding:76px 40px 0}
+.type-b .aa{font:500 220px/1 'Hanken Grotesk';letter-spacing:-.04em;margin:18px 0 0 -8px}
+.type-meta{position:absolute;left:40px;right:40px;bottom:30px;display:flex;justify-content:space-between;align-items:flex-end;font-size:13px}
+.type-meta .wts span{margin-left:14px}
+.scale{background:var(--chalk);padding:14px 40px}
+.scale div{display:grid;grid-template-columns:150px 1fr 280px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--grout)}
+.scale div:last-child{border:0}
+.scale small{font-size:12px;color:var(--stone)}
+.scale small:last-child{text-align:right}
+
+/* 04 device */
+.rules{padding:6px 0 0 24px}
+.rules li{list-style:none;display:grid;grid-template-columns:44px 1fr;padding:19px 0;border-top:1px solid var(--grout);font-size:15px;line-height:1.5}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules li i{font:300 30px/1 'Newsreader';font-style:normal}
+.rules b{font-weight:600}
+.why{font-size:17px;line-height:1.55;margin:0 0 26px 24px}
+.frag svg{width:100%;height:auto}
+.dd{height:200px;background:var(--shelf)}
+.dd .k{position:absolute;left:18px;bottom:14px;font-size:12px}
+.dd .k b{font-weight:600;margin-right:8px}
+.dd .x{position:absolute;right:28px;top:60px;padding:14px 20px;background:var(--umber);color:var(--chalk);font-weight:600}
+.markrow{background:var(--chalk);height:200px;display:flex;align-items:center;gap:22px;padding:0 28px}
+.markrow p{font-size:14px;line-height:1.5;max-width:230px;margin-left:10px}
+
+/* 05 web */
+.web{border:1px solid var(--grout);background:var(--bone)}
+.web-bar{position:relative;height:64px;display:flex;align-items:flex-start;padding-left:28px}
+.web-bar img{height:28px;margin-top:18px}
+.web-bar nav{margin-left:auto;display:flex;align-items:flex-start;padding-right:28px;font-size:14px;font-weight:500}
+.web-bar nav span{padding:21px 20px 0}
+.web-bar nav .held{padding:21px 22px 0;height:50px;margin:0 var(--u)}
+.stage{position:relative;height:520px;background:var(--dry);color:var(--ink);overflow:hidden}
+.stage .shot{position:absolute;left:50%;top:50px;height:338px;transform:translateX(-50%);filter:drop-shadow(0 18px 24px rgba(110,50,55,.2))}
+.band{position:absolute;left:0;right:0;bottom:0;height:84px;background:var(--wet);color:var(--chalk);padding:0 28px;display:flex;align-items:center;gap:20px}
+.band .serif{font-size:36px}
+.band small{font-size:13px;opacity:.85}
+.band .one{margin-left:auto;font-size:13px}
+.btn{right:28px;bottom:84px;padding:17px 28px 15px;font-size:15px;font-weight:600}
+.opt{height:72px;padding:13px 18px 0;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+.opt b{display:block;font-size:17px;letter-spacing:0;text-transform:none;font-weight:600;margin-top:3px}
+.fin{top:176px;padding:15px 18px 13px}
+.fin .sq{display:flex;gap:6px;margin-bottom:9px}
+.fin .sq i{width:18px;height:18px;display:block}
+.fin .sq i.on{outline:2px solid var(--chalk);outline-offset:-2px}
+.card .stage{height:300px}
+.card .shot{height:186px;top:26px;filter:grayscale(1) brightness(.93) drop-shadow(0 12px 16px rgba(40,40,40,.2))}
+.card .band{height:64px;padding:0 20px}.card .band .serif{font-size:26px}
+.states{height:268px;background:var(--shelf)}
+.states .held{height:38px;padding:10px 16px 0;font-size:13px;font-weight:500}
+.states p{position:absolute;right:24px;top:28px;width:176px;font-size:13px;line-height:1.5}
+
+/* 06 packaging */
+.pack{background:var(--shelf);height:640px;display:flex;align-items:center;padding:0 56px;gap:72px}
+.pack .box{filter:drop-shadow(0 26px 30px rgba(60,35,25,.2))}
+.spines{display:flex;gap:10px;align-items:flex-end}
+.spines figure{width:60px}
+.spines figcaption{font-size:11px;line-height:1.35;margin-top:10px;height:30px}
+.pack .txt{max-width:300px;font-size:14px;line-height:1.55}
+.pack .txt h3,.print h3{font:300 30px/1.05 'Newsreader';letter-spacing:-.02em;margin-bottom:14px}
+
+/* 07 small */
+.small{background:var(--chalk);padding:76px 40px 36px}
+.icons{display:flex;align-items:flex-end;gap:14px}
+.icons figure{margin-right:6px}
+.icons figcaption{font-size:11px;color:var(--stone);margin-top:6px}
+.tabs{display:flex;flex-direction:column;gap:10px;margin-top:40px;width:330px}
+.tabbar{height:40px;padding:8px 10px 0;background:#D9D2C6}
+.tabbar div{height:32px;width:232px;background:var(--chalk);display:flex;align-items:center;gap:9px;padding:0 10px;font-size:13px}
+.tabbar.dk{background:#3A3531}.tabbar.dk div{background:#55504B;color:var(--chalk)}
+.social{display:flex;gap:16px;align-items:flex-end}
+.avatar{width:96px;height:96px;border-radius:50%;overflow:hidden}
+
+/* 08 print */
+.print{background:var(--shelf);padding:76px 40px 48px;display:flex;gap:40px;align-items:flex-start}
+.ccard{position:relative;width:290px;height:410px;flex:none;box-shadow:0 18px 28px rgba(60,35,25,.14)}
+.ccard.back{background:var(--chalk);padding:70px 26px 0;font-size:13px;line-height:1.45}
+.ccard.back dl{display:grid;grid-template-columns:78px 1fr;row-gap:13px}
+.ccard.back dt{color:var(--stone)}
+.ccard.back .bandb{position:absolute;left:0;right:0;bottom:0;height:44px;background:var(--wet);color:var(--chalk);padding:13px 26px 0;font-size:12px}
+.parcel{position:relative;flex:1;height:410px;background:#C9AE8B;overflow:hidden}
+.parcel .tape{position:absolute;left:0;right:0;top:232px}
+.label{position:absolute;left:36px;top:34px;width:330px;height:176px;background:var(--chalk);font-size:13px;line-height:1.5;padding:22px 20px 0 126px}
+.label .held{top:22px;width:92px;height:36px;padding:9px 14px 0;font-size:12px;font-weight:600}
+.label img{position:absolute;right:18px;bottom:16px;height:20px}
+.parcel .txt{position:absolute;left:36px;right:36px;bottom:28px;font-size:13px;line-height:1.5;color:#3d2f24;max-width:520px}
+
+.foot{background:var(--umber);color:var(--chalk);height:230px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:1.6}
+.foot img{height:84px}
+.foot p{max-width:420px;text-align:right;opacity:.8}
+</style>
+</head>
+<body>
+
+<!-- shared geometry: #cv is one cove (unit square, solid corner at 0,0); #hold is the mark on a 16-unit grid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <path id="cv" d="M-.04 -.04H1V0A1 1 0 0 0 0 1H-.04Z"/>
+  <path id="hold" d="M0 0H4V2A4 4 0 0 0 8 6H14V10H8A4 4 0 0 0 4 14V16H0Z"/>
+  <pattern id="frz" width="84" height="56" patternUnits="userSpaceOnUse">
+    <g fill="#2B2420"><rect y="42" width="84" height="14"/><rect x="28" y="14" width="28" height="28"/><use href="#cv" transform="translate(28 42) scale(-14 -14)"/><use href="#cv" transform="translate(56 42) scale(14 -14)"/></g>
+  </pattern>
+</defs></svg>
+
+<div class="sheet">
+
+<!-- HERO -->
+<svg viewBox="0 0 1312 560" width="1312" height="560" role="img" aria-label="Taurra identity system: the cove. The wordmark held on a ledge joined to a wall by two concave corners.">
+  <rect width="1312" height="560" fill="#EFD3CE"/>
+  <g fill="#9A5A61">
+    <rect width="56" height="560"/>
+    <rect x="56" y="196" width="646" height="168"/>
+    <use href="#cv" transform="translate(56 196) scale(56 -56)"/><use href="#cv" transform="translate(56 364) scale(56 56)"/>
+    <rect y="504" width="1312" height="56"/><use href="#cv" transform="translate(56 504) scale(56 -56)"/>
+    <rect x="1088" width="168" height="132"/>
+    <use href="#cv" transform="translate(1088 0) scale(-56 56)"/><use href="#cv" transform="translate(1256 0) scale(56 56)"/>
+  </g>
+  <image href="../assets/logo-light.png" x="140" y="224" width="478.6" height="112"/>
+  <g font-family="'Hanken Grotesk',sans-serif" fill="#FAF6EF">
+    <text x="1110" y="52" font-size="11" font-weight="500" letter-spacing="1.5">IDENTITY SYSTEM</text>
+    <text x="1110" y="72" font-size="11" font-weight="500" letter-spacing="1.5">PROPOSAL 0.1</text>
+    <text x="1110" y="104" font-size="11" letter-spacing="1.5" opacity=".8">28 NOV 2026</text>
+    <text x="84" y="537" font-size="12" font-weight="500" letter-spacing="1.7">LOGO · COLOUR · TYPE · THE DEVICE · WEB · PACKAGING · ICON · PRINT</text>
+    <text x="1256" y="537" font-size="12" letter-spacing="1.7" text-anchor="end" opacity=".85">WORDMARK UNCHANGED</text>
+  </g>
+  <text x="772" y="318" font-family="'Newsreader',Georgia,serif" font-weight="300" font-size="136" letter-spacing="-4" fill="#9A5A61">The cove</text>
+  <g font-family="'Hanken Grotesk',sans-serif" font-size="19" fill="#2B2420">
+    <text x="778" y="380">Taurra rounds the inside of a joint</text>
+    <text x="778" y="408">and never the outside of a shape.</text>
+    <text x="778" y="436">One rule, on every surface.</text>
+  </g>
+</svg>
+
+<!-- 01 LOGO -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">01</div><h2>Logo and clear space</h2><p>The wordmark is the existing file, untouched. It has two colour states and nothing else about it is open.</p></header>
+  <div class="row">
+    <div class="plate logo-main" style="grid-column:span 8">
+      <div class="min"><img src="../../redesign-assets/logo-real.png" alt="">Minimum 72 px · 18 mm</div>
+      <div class="cs"><i class="t">u</i><i class="b">u</i><i class="l">u</i><i class="r">u</i><span><img src="../../redesign-assets/logo-real.png" alt="taurra wordmark" height="96"></span></div>
+      <div class="note"><span>u = half the height of the wordmark</span><span>Clear space is 1u on every side</span><span>Clay #B98B6F on light grounds</span></div>
+    </div>
+    <div class="logo-side" style="grid-column:span 4">
+      <div class="plate" style="background:var(--umber);color:var(--chalk)"><img src="../assets/logo-light.png" alt="taurra wordmark, light" height="64"><span class="k">Light on dark</span></div>
+      <div class="plate f-pink" style="--u:28px">
+        <div class="held l" style="top:42px;height:112px;padding:28px 34px 0 36px"><img src="../assets/logo-light.png" alt="taurra wordmark, held" height="56"></div>
+        <span class="k" style="left:auto;right:20px">Held: light on a wet tone, u = 28</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">Never redrawn, re-lettered, outlined, stretched or given a third colour. On a finish surface the wordmark does not sit on the dry tone, where clay loses contrast. It is held, reversed, on the wet tone.</p>
+</section>
+
+<!-- 02 COLOUR -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">02</div><h2>Colour</h2><p>Colour carries information. The hue is the finish. The tone says whether a thing is the ground or is held on it.</p></header>
+  <div class="row">
+    <div class="sw" style="grid-column:span 2;background:#EFE9DF"><b>Bone</b><span>#EFE9DF</span><em>Page ground</em></div>
+    <div class="sw" style="grid-column:span 2;background:#FAF6EF"><b>Chalk</b><span>#FAF6EF</span><em>Raised ground, type on wet</em></div>
+    <div class="sw" style="grid-column:span 2;background:#D8CFC2"><b>Grout</b><span>#D8CFC2</span><em>Hairlines</em></div>
+    <div class="sw" style="grid-column:span 2;background:#6A5E54;color:#FAF6EF"><b>Stone</b><span>#6A5E54</span><em>Secondary text</em></div>
+    <div class="sw" style="grid-column:span 2;background:#2B2420;color:#FAF6EF"><b>Umber</b><span>#2B2420</span><em>Text, house wet tone</em></div>
+    <div class="sw" style="grid-column:span 2;background:#B98B6F;color:#2B2420"><b>Clay</b><span>#B98B6F</span><em>The wordmark, only</em></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="pair f-pink" style="grid-column:span 2"><div class="d"><b>Pink dry</b><span>#EFD3CE</span></div><div class="held b nm">Pink</div><div class="w"><b>Pink wet</b><span>#9A5A61</span></div></div>
+    <div class="pair f-gray" style="grid-column:span 2"><div class="d"><b>Gray dry</b><span>#D5D2CD</span></div><div class="held b nm">Gray</div><div class="w"><b>Gray wet</b><span>#6F6C68</span></div></div>
+    <div class="pair f-black" style="grid-column:span 2"><div class="d"><b>Black dry</b><span>#5A5753</span></div><div class="held b nm">Black</div><div class="w"><b>Black wet</b><span>#23211F</span></div></div>
+    <div class="pair f-sand" style="grid-column:span 2"><div class="d"><b>Sand dry</b><span>#E2D3BC</span></div><div class="held b nm">Sand</div><div class="w"><b>Sand wet</b><span>#846A48</span></div></div>
+    <div class="pair f-clay" style="grid-column:span 2"><div class="d"><b>Clay dry</b><span>#E0BFA9</span></div><div class="held b nm">Clay</div><div class="w"><b>Clay wet</b><span>#935E40</span></div></div>
+    <div class="pair f-sienna" style="grid-column:span 2"><div class="d"><b>Sienna dry</b><span>#D9A483</span></div><div class="held b nm">Sienna</div><div class="w"><b>Sienna wet</b><span>#85462A</span></div></div>
+  </div>
+  <p class="cap">A surface uses one pair and no second hue. The wet tone is the same colour darkened, the way stone, clay and silicone darken under water. Pink, Gray and Black are the current finishes of The Polish. Sand, Clay and Sienna are placeholders for the earth-toned line, not confirmed product colours.</p>
+</section>
+
+<!-- 03 TYPE -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">03</div><h2>Type</h2><p>Two families. A bracketed serif for names, because a bracket is a cove in a letter: the curve sits where stem meets serif. A plain grotesque for everything else.</p></header>
+  <div class="row">
+    <div class="plate type-a" style="grid-column:span 7">
+      <div class="held t tag lab" style="left:54px">Newsreader · names and display</div>
+      <div class="serif aa">Aa<span style="font-style:italic;font-size:92px;margin-left:30px;color:var(--mark);white-space:nowrap">the polish</span></div>
+      <div class="type-meta"><span class="serif" style="font-size:26px;letter-spacing:-.01em">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</span><span>Light 300<br>Light italic for asides</span></div>
+    </div>
+    <div class="plate type-b f-house" style="grid-column:span 5;background:var(--umber);color:var(--chalk);--wet:var(--bone)">
+      <div class="held t tag lab" style="left:54px;color:var(--umber)">Hanken Grotesk · everything else</div>
+      <div class="aa">Aa</div>
+      <div class="type-meta"><span>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 CA$24.99</span><span class="wts"><span style="font-weight:400">Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:600">Semibold</span></span></div>
+    </div>
+  </div>
+  <div class="scale" style="margin-top:16px">
+    <div><small>Display</small><span class="serif" style="font-size:84px;letter-spacing:-.03em">Held, not drilled.</span><small>Newsreader 300 · 84 / 1.0 · −0.03em</small></div>
+    <div><small>Name</small><span class="serif" style="font-size:44px">The Polish</span><small>Newsreader 300 · 44 / 1.0 · −0.02em</small></div>
+    <div><small>Lead</small><span style="font-size:20px;line-height:1.45">Soft-molded silicone, in three finishes.</span><small>Hanken Grotesk 400 · 20 / 1.45</small></div>
+    <div><small>Body</small><span>The polish is a silicone body scrubber. It is non-porous, so it does not absorb water. 125 × 93 mm.</span><small>Hanken Grotesk 400 · 15 / 1.55</small></div>
+    <div><small>Label</small><span class="lab">Finish · Pink &nbsp;&nbsp; One &nbsp;&nbsp; Two &nbsp;&nbsp; Add to bag</span><small>Hanken Grotesk 500 · 11 caps · 0.14em</small></div>
+    <div><small>Price</small><span style="font-size:17px;font-weight:600;font-variant-numeric:tabular-nums">CA$24.99 &nbsp;&nbsp; CA$37.49</span><small>Hanken Grotesk 600 · 17 · tabular figures</small></div>
+  </div>
+  <p class="cap">No monospace and no part numbers set as decoration. Sentence case. No exclamation marks. Product names lowercase in running copy.</p>
+</section>
+
+<!-- 04 DEVICE -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">04</div><h2>The signature device: the cove</h2><p>The one thing that is Taurra's. A fragment with a single joint in it should be enough to name the brand.</p></header>
+  <div class="row">
+    <div style="grid-column:span 6">
+      <svg viewBox="0 0 640 520" width="648" role="img" aria-label="Construction of the cove: a wall, a floor, a ledge and a post, with every inside corner a concave quarter-circle of radius one unit and every outside corner square." style="width:100%;height:auto">
+        <rect width="640" height="520" fill="#E5DDD0"/>
+        <g stroke="#D8CFC2" stroke-width="1"><path d="M80 0V520M120 0V520M160 0V520M200 0V520M240 0V520M280 0V520M320 0V520M360 0V520M400 0V520M440 0V520M480 0V520M520 0V520M560 0V520M600 0V520M0 40H640M0 80H640M0 120H640M0 160H640M0 200H640M0 240H640M0 280H640M0 320H640M0 360H640M0 400H640M0 440H640"/></g>
+        <g fill="#2B2420">
+          <rect width="40" height="520"/><rect y="480" width="640" height="40"/>
+          <rect x="40" y="160" width="400" height="80"/>
+          <use href="#cv" transform="translate(40 160) scale(40 -40)"/><use href="#cv" transform="translate(40 240) scale(40 40)"/>
+          <rect x="240" y="80" width="80" height="80"/>
+          <use href="#cv" transform="translate(240 160) scale(-40 -40)"/><use href="#cv" transform="translate(320 160) scale(40 -40)"/>
+          <use href="#cv" transform="translate(40 480) scale(40 -40)"/>
+          <rect x="440" y="320" width="120" height="160"/>
+          <use href="#cv" transform="translate(440 480) scale(-40 -40)"/><use href="#cv" transform="translate(560 480) scale(40 -40)"/>
+        </g>
+        <g fill="none" stroke="#B98B6F" stroke-width="1.5" stroke-dasharray="3 4">
+          <circle cx="80" cy="120" r="40"/><circle cx="80" cy="280" r="40"/><circle cx="400" cy="440" r="40"/><circle cx="360" cy="120" r="40"/>
+        </g>
+        <g stroke="#B98B6F" stroke-width="1.5"><path d="M80 120H40M80 280V240M400 440H440M360 120V160"/></g>
+        <g fill="#B98B6F"><circle cx="80" cy="120" r="3"/><circle cx="80" cy="280" r="3"/><circle cx="400" cy="440" r="3"/><circle cx="360" cy="120" r="3"/></g>
+        <g font-family="'Hanken Grotesk',sans-serif" font-size="12" fill="#2B2420">
+          <text x="128" y="124">r = 1u</text><text x="128" y="284">r = 1u</text><text x="318" y="424" text-anchor="end">r = 1u</text><text x="408" y="124">r = 1u</text>
+          <text x="456" y="196">Outside corners</text><text x="456" y="212">stay square</text>
+          <text x="52" y="28">Wall = 1u</text>
+        </g>
+        <g font-family="'Hanken Grotesk',sans-serif" font-size="11" font-weight="500" letter-spacing="1.5" fill="#FAF6EF">
+          <text x="72" y="204">A LEDGE, JOINED TO THE WALL</text><text x="280" y="124" text-anchor="middle">HELD</text><text x="500" y="404" text-anchor="middle">HELD</text><text x="72" y="504">THE FLOOR</text>
+        </g>
+      </svg>
+    </div>
+    <div style="grid-column:span 6">
+      <p class="why">In a bathroom nothing meets anything else with a bare corner. Tub and tile, basin and wall: each joint is closed with a concave bead of silicone. Taurra works in silicone, and its storage holds by contact, not by drilling. The cove is that joint, drawn.</p>
+      <ol class="rules">
+        <li><i>1</i><span><b>Everything is held.</b> Every block touches an edge of its surface or another block. No floating cards, pills or badges, and nothing overlaps.</span></li>
+        <li><i>2</i><span><b>Square outside, coved inside.</b> Outside corners are square, like tile. Where two things meet, the inside corner is a concave quarter-circle.</span></li>
+        <li><i>3</i><span><b>One radius.</b> It is 1u, and u is half the height of the wordmark on that piece. With no wordmark, a quarter of the short side. No other radius exists.</span></li>
+        <li><i>4</i><span><b>Dry and wet.</b> One hue per surface, in two tones. The ground is dry. What is held is wet. Selection is reach: the chosen option extends further from the wall.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="row frag" style="margin-top:16px">
+    <svg viewBox="0 0 208 208" style="grid-column:span 2"><rect width="208" height="208" fill="#EFD3CE"/><g fill="#9A5A61"><rect width="40" height="208"/><rect x="40" y="72" width="112" height="64"/><use href="#cv" transform="translate(40 72) scale(40 -40)"/><use href="#cv" transform="translate(40 136) scale(40 40)"/></g></svg>
+    <svg viewBox="0 0 208 208" style="grid-column:span 2"><rect width="208" height="208" fill="#E2D3BC"/><g fill="#846A48"><rect y="152" width="208" height="56"/><rect x="120" y="64" width="88" height="88"/><use href="#cv" transform="translate(120 152) scale(-40 -40)"/></g></svg>
+    <svg viewBox="0 0 208 208" style="grid-column:span 2"><rect width="208" height="208" fill="#D9A483"/><g fill="#85462A"><rect x="72" width="64" height="128"/><use href="#cv" transform="translate(72 0) scale(-40 40)"/><use href="#cv" transform="translate(136 0) scale(40 40)"/></g></svg>
+    <svg viewBox="0 0 208 208" style="grid-column:span 2"><rect width="208" height="208" fill="#D5D2CD"/><g fill="#6F6C68"><rect width="56" height="208"/><rect y="152" width="208" height="56"/><use href="#cv" transform="translate(56 152) scale(40 -40)"/><rect x="136" y="96" width="48" height="56"/><use href="#cv" transform="translate(136 152) scale(-40 -40)"/><use href="#cv" transform="translate(184 152) scale(40 -40)"/></g></svg>
+    <svg viewBox="0 0 208 208" style="grid-column:span 2"><rect width="208" height="208" fill="#5A5753"/><g fill="#23211F"><rect x="168" width="40" height="208"/><rect x="64" y="56" width="104" height="48"/><use href="#cv" transform="translate(168 56) scale(-40 -40)"/><use href="#cv" transform="translate(168 104) scale(-40 40)"/><rect y="184" width="208" height="24"/><use href="#cv" transform="translate(168 184) scale(-40 -40)"/></g></svg>
+    <svg viewBox="0 0 208 208" style="grid-column:span 2"><rect width="208" height="208" fill="#E0BFA9"/><g fill="#935E40"><rect width="32" height="208"/><rect x="32" y="24" width="80" height="40"/><use href="#cv" transform="translate(32 24) scale(40 -40)"/><use href="#cv" transform="translate(32 64) scale(40 40)"/><rect x="32" y="144" width="144" height="40"/><use href="#cv" transform="translate(32 144) scale(40 -40)"/><use href="#cv" transform="translate(32 184) scale(40 40)"/></g></svg>
+  </div>
+  <p class="cap">Fragment test. Six uncaptioned crops, one per finish. No logo, no type, no product.</p>
+  <div class="row" style="margin-top:28px">
+    <div class="markrow" style="grid-column:span 6">
+      <svg width="132" height="132" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg>
+      <svg width="132" height="132" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFD3CE"/><use href="#hold" fill="#9A5A61"/></svg>
+      <svg width="132" height="132" viewBox="0 0 16 16"><rect width="16" height="16" fill="#5A5753"/><use href="#hold" fill="#23211F"/></svg>
+      <p><b style="font-weight:600">The hold.</b> The device at its smallest: one wall, one ledge, two coves, on a four-unit grid. Used where the wordmark cannot fit. It never replaces the wordmark.</p>
+    </div>
+    <div class="plate dd f-house" style="grid-column:span 2"><div class="held r" style="top:60px;padding:14px 20px;font-weight:600">CA$24.99</div><span class="k"><b>Taurra</b>Held, coved, square</span></div>
+    <div class="plate dd" style="grid-column:span 2"><div class="x" style="border-radius:999px">CA$24.99</div><span class="k"><b>Not Taurra</b>Floats, a pill</span></div>
+    <div class="plate dd" style="grid-column:span 2"><div class="x" style="right:0;border-radius:14px 0 0 14px">CA$24.99</div><span class="k"><b>Not Taurra</b>Joined, rounded outside</span></div>
+  </div>
+</section>
+
+<!-- 05 WEB -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">05</div><h2>Product card and website corner</h2><p>Everything clings to an edge and the product is alone in the middle. One sentence sits with the button, and nothing else.</p></header>
+  <div class="row">
+    <div class="web" style="grid-column:span 8">
+      <div class="web-bar f-house">
+        <img src="../../redesign-assets/logo-real.png" alt="taurra">
+        <nav><span>Shop</span><span class="held t rel">The Polish</span><span>Care</span><span>Bag</span></nav>
+      </div>
+      <div class="stage f-pink">
+        <img class="shot" src="../assets/polish-back.webp" alt="The Polish in Pink, back face">
+        <div class="held l fin"><div class="sq"><i class="on" style="background:#EFD3CE"></i><i style="background:#D5D2CD"></i><i style="background:#23211F"></i></div><span class="lab">Finish · Pink</span></div>
+        <div class="held r opt" style="top:118px;width:186px">One<b>CA$24.99</b></div>
+        <div class="held r opt" style="top:232px;width:138px">Two<b>CA$37.49</b></div>
+        <div class="held b btn">Add one to bag</div>
+        <div class="band"><span class="serif">The Polish</span><small>Silicone body scrubber · 125 × 93 mm</small><span class="one">Returns within 30 days.</span></div>
+      </div>
+    </div>
+    <div style="grid-column:span 4;display:grid;gap:16px">
+      <div class="card">
+        <div class="stage f-gray">
+          <img class="shot" src="../assets/polish-back.webp" alt="The Polish in Gray, back face">
+          <div class="held r opt" style="top:40px;height:60px;padding-top:10px">Gray<b>CA$24.99</b></div>
+          <div class="band"><span class="serif">The Polish</span><small style="margin-left:auto">Silicone body scrubber</small></div>
+        </div>
+      </div>
+      <div class="plate states f-house">
+        <div class="held l" style="top:34px;width:104px">Available</div>
+        <div class="held l" style="top:114px;width:134px">Hover</div>
+        <div class="held l" style="top:194px;width:178px">Selected</div>
+        <p>Selection is reach. The chosen option extends further from the wall. No outline, no second colour.</p>
+      </div>
+    </div>
+  </div>
+  <p class="cap">u = 14 px, from a 28 px wordmark in the header. The page takes the finish: choose Gray and the ground, the band and every held block change pair together.</p>
+</section>
+
+<!-- 06 PACKAGING -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">06</div><h2>Packaging</h2><p>One box, one pair. The step on the box edge is the object and the hue is the finish, so a shelf can be read without reading.</p></header>
+  <div class="plate pack">
+    <svg class="box" viewBox="0 0 380 500" width="380" height="500" role="img" aria-label="Box face for The Polish in Pink">
+      <rect width="380" height="500" fill="#EFD3CE"/>
+      <image href="../assets/polish-back.webp" x="200" y="262" width="166" height="216"/>
+      <g fill="#9A5A61">
+        <rect width="16" height="500"/><rect width="380" height="16"/><rect y="444" width="380" height="56"/>
+        <rect x="16" y="16" width="184" height="60"/>
+        <use href="#cv" transform="translate(200 16) scale(16 16)"/><use href="#cv" transform="translate(16 76) scale(16 16)"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/>
+      </g>
+      <image href="../assets/logo-light.png" x="34" y="30" width="136.7" height="32"/>
+      <g font-family="'Newsreader',Georgia,serif" font-weight="300" font-size="70" letter-spacing="-1.6" fill="#9A5A61"><text x="38" y="186">The</text><text x="38" y="250">Polish</text></g>
+      <text x="40" y="290" font-family="'Hanken Grotesk',sans-serif" font-size="13" fill="#2B2420">Silicone body scrubber</text>
+      <text x="36" y="477" font-family="'Hanken Grotesk',sans-serif" font-size="12" fill="#FAF6EF" letter-spacing=".3">Pink · Soft-molded silicone · 125 × 93 mm</text>
+    </svg>
+    <div class="spines">
+      <figure><svg viewBox="0 0 60 500" width="60" height="500"><rect width="60" height="500" fill="#EFD3CE"/><g fill="#9A5A61"><rect width="16" height="500"/><rect x="16" y="56" width="22" height="56"/><use href="#cv" transform="translate(16 56) scale(16 -16)"/><use href="#cv" transform="translate(16 112) scale(16 16)"/><rect y="444" width="60" height="56"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/></g></svg><figcaption>The Polish<br>Pink</figcaption></figure>
+      <figure><svg viewBox="0 0 60 500" width="60" height="500"><rect width="60" height="500" fill="#D5D2CD"/><g fill="#6F6C68"><rect width="16" height="500"/><rect x="16" y="56" width="22" height="56"/><use href="#cv" transform="translate(16 56) scale(16 -16)"/><use href="#cv" transform="translate(16 112) scale(16 16)"/><rect y="444" width="60" height="56"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/></g></svg><figcaption>The Polish<br>Gray</figcaption></figure>
+      <figure><svg viewBox="0 0 60 500" width="60" height="500"><rect width="60" height="500" fill="#5A5753"/><g fill="#23211F"><rect width="16" height="500"/><rect x="16" y="56" width="22" height="56"/><use href="#cv" transform="translate(16 56) scale(16 -16)"/><use href="#cv" transform="translate(16 112) scale(16 16)"/><rect y="444" width="60" height="56"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/></g></svg><figcaption>The Polish<br>Black</figcaption></figure>
+      <figure><svg viewBox="0 0 60 500" width="60" height="500"><rect width="60" height="500" fill="#E2D3BC"/><g fill="#846A48"><rect width="16" height="500"/><rect x="16" y="144" width="22" height="56"/><use href="#cv" transform="translate(16 144) scale(16 -16)"/><use href="#cv" transform="translate(16 200) scale(16 16)"/><rect y="444" width="60" height="56"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/></g></svg><figcaption>Object 02<br>Sand</figcaption></figure>
+      <figure><svg viewBox="0 0 60 500" width="60" height="500"><rect width="60" height="500" fill="#E0BFA9"/><g fill="#935E40"><rect width="16" height="500"/><rect x="16" y="232" width="22" height="56"/><use href="#cv" transform="translate(16 232) scale(16 -16)"/><use href="#cv" transform="translate(16 288) scale(16 16)"/><rect y="444" width="60" height="56"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/></g></svg><figcaption>Object 03<br>Clay</figcaption></figure>
+      <figure><svg viewBox="0 0 60 500" width="60" height="500"><rect width="60" height="500" fill="#D9A483"/><g fill="#85462A"><rect width="16" height="500"/><rect x="16" y="320" width="22" height="56"/><use href="#cv" transform="translate(16 320) scale(16 -16)"/><use href="#cv" transform="translate(16 376) scale(16 16)"/><rect y="444" width="60" height="56"/><use href="#cv" transform="translate(16 444) scale(16 -16)"/></g></svg><figcaption>Object 04<br>Sienna</figcaption></figure>
+    </div>
+    <div class="txt">
+      <h3>Box face and box edge</h3>
+      <p>u = 16 px on this drawing, from a 32 px wordmark. The wordmark is held in the top corner, reversed on the wet tone. The product name is the only large type.</p>
+      <p style="margin-top:12px">On the edge, each object owns one step height and each finish owns one pair. Side by side the range reads as a staircase by object and a band by finish. Objects 02 to 04 are placeholders.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 SMALL DIGITAL -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">07</div><h2>Icon, favicon and social tile</h2><p>The hold at true pixel sizes. At 16 px the wall and ledge are 4 px and each cove is a 4 px quarter-circle.</p></header>
+  <div class="row">
+    <div class="plate small" style="grid-column:span 7">
+      <div class="held t tag lab" style="left:54px">App icon and favicon · true size</div>
+      <div class="icons">
+        <figure><svg width="128" height="128" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg><figcaption>128</figcaption></figure>
+        <figure><svg width="64" height="64" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg><figcaption>64</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg><figcaption>32</figcaption></figure>
+        <figure style="margin-right:34px"><svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg><figcaption>16</figcaption></figure>
+        <figure><svg width="128" height="128" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFD3CE"/><use href="#hold" fill="#9A5A61"/></svg><figcaption>128</figcaption></figure>
+        <figure><svg width="64" height="64" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFD3CE"/><use href="#hold" fill="#9A5A61"/></svg><figcaption>64</figcaption></figure>
+        <figure><svg width="32" height="32" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFD3CE"/><use href="#hold" fill="#9A5A61"/></svg><figcaption>32</figcaption></figure>
+        <figure><svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFD3CE"/><use href="#hold" fill="#9A5A61"/></svg><figcaption>16</figcaption></figure>
+      </div>
+      <div style="display:flex;gap:40px;align-items:flex-end">
+        <div class="tabs">
+          <div class="tabbar"><div><svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg>The Polish · Taurra</div></div>
+          <div class="tabbar dk"><div><svg width="16" height="16" viewBox="0 0 16 16"><rect width="16" height="16" fill="#EFE9DF"/><use href="#hold" fill="#2B2420"/></svg>The Polish · Taurra</div></div>
+        </div>
+        <p class="cap" style="margin:0;max-width:330px">The figure is always the wet tone on its dry ground, so the tile keeps its edge on light and dark pages. The artwork is square. Platform masks are the platform's.</p>
+      </div>
+    </div>
+    <div class="plate small" style="grid-column:span 5;background:var(--shelf)">
+      <div class="held t tag lab" style="left:54px">Social tile and avatar</div>
+      <div class="social">
+        <svg viewBox="0 0 300 300" width="300" height="300" role="img" aria-label="Social tile: the wordmark held on a ledge, with the line The Polish. Pink, Gray, Black.">
+          <rect width="300" height="300" fill="#EFD3CE"/>
+          <g fill="#9A5A61"><rect width="20" height="300"/><rect x="20" y="96" width="232" height="80"/><use href="#cv" transform="translate(20 96) scale(20 -20)"/><use href="#cv" transform="translate(20 176) scale(20 20)"/></g>
+          <image href="../assets/logo-light.png" x="50" y="116" width="171" height="40"/>
+          <g font-family="'Newsreader',Georgia,serif" font-weight="300" font-size="24" letter-spacing="-.4" fill="#9A5A61"><text x="50" y="236">The Polish.</text><text x="50" y="264">Pink, Gray, Black.</text></g>
+        </svg>
+        <div>
+          <div class="avatar"><svg width="96" height="96" viewBox="-3 -3 22 22"><rect x="-3" y="-3" width="22" height="22" fill="#EFE9DF"/><rect x="-3" y="-3" width="3" height="22" fill="#2B2420"/><use href="#hold" fill="#2B2420"/></svg></div>
+          <div class="avatar" style="width:40px;height:40px;margin-top:14px"><svg width="40" height="40" viewBox="-3 -3 22 22"><rect x="-3" y="-3" width="22" height="22" fill="#EFE9DF"/><rect x="-3" y="-3" width="3" height="22" fill="#2B2420"/><use href="#hold" fill="#2B2420"/></svg></div>
+          <p style="font-size:11px;color:var(--stone);margin-top:8px;width:96px;line-height:1.4">Circle crop, 96 and 40</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 PRINT -->
+<section class="sec">
+  <header class="sec-h"><div class="held t rel num">08</div><h2>Care card, shipping label and tape</h2><p>What arrives at the door. The tape is the cove as a frieze: posts on a floor, repeating.</p></header>
+  <div class="plate print">
+    <svg class="ccard" viewBox="0 0 290 410" role="img" aria-label="Care card, front">
+      <rect width="290" height="410" fill="#EFD3CE"/>
+      <g fill="#9A5A61"><rect width="14" height="410"/><rect width="290" height="14"/><rect x="14" y="14" width="160" height="52"/><use href="#cv" transform="translate(174 14) scale(14 14)"/><use href="#cv" transform="translate(14 66) scale(14 14)"/><rect y="366" width="290" height="44"/><use href="#cv" transform="translate(14 366) scale(14 -14)"/></g>
+      <image href="../assets/logo-light.png" x="30" y="26" width="119.6" height="28"/>
+      <g font-family="'Newsreader',Georgia,serif" font-weight="300" font-size="58" letter-spacing="-1.4" fill="#9A5A61"><text x="34" y="262">Keep</text><text x="34" y="318">it well.</text></g>
+      <text x="30" y="393" font-family="'Hanken Grotesk',sans-serif" font-size="11" fill="#FAF6EF" letter-spacing="1.4">THE POLISH · CARE CARD</text>
+    </svg>
+    <div class="ccard back f-pink">
+      <dl>
+        <dt>Material</dt><dd>Soft-molded silicone. BPA-free.</dd>
+        <dt>Surface</dt><dd>Non-porous. It does not absorb water.</dd>
+        <dt>Size</dt><dd>125 × 93 mm</dd>
+        <dt>Finish</dt><dd>Pink</dd>
+        <dt>Care</dt><dd>Rinse clean after each use.</dd>
+        <dt>Returns</dt><dd>Within 30 days.</dd>
+      </dl>
+      <div class="held t tag lab" style="left:40px">Care</div><div class="bandb">The polish, silicone body scrubber</div>
+    </div>
+    <div class="parcel">
+      <svg class="tape" width="100%" height="56"><rect width="100%" height="56" fill="#EFE9DF"/><rect width="100%" height="56" fill="url(#frz)"/></svg>
+      <div class="label f-house">
+        <div class="held l">Ship to</div>
+        Name Surname<br>000 Street Name<br>City, Province A0A 0A0<br>Canada
+        <img src="../../redesign-assets/logo-real.png" alt="taurra">
+      </div>
+      <p class="txt">Tape: u = 14 px, posts two units wide on a one-unit floor, six units apart. Printed in Umber on Bone. The label holds its one tab to the left wall.</p>
+    </div>
+  </div>
+  <p class="cap">Placeholder content throughout. Dimensions, prices and material facts are the ones already on the live product page. Nothing here is a new product claim.</p>
+</section>
+
+</div>
+
+<svg width="100%" height="56" style="margin-top:120px" aria-hidden="true"><rect width="100%" height="56" fill="url(#frz)"/></svg>
+<footer class="foot">
+  <img src="../assets/logo-light.png" alt="taurra">
+  <p>Identity system, proposal 0.1, 28 November 2026. The wordmark is unchanged: clay #B98B6F on light grounds, light on dark. Everything else on this sheet is open.</p>
+</footer>
+
+</body>
+</html>

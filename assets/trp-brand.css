@@ -442,3 +442,12 @@ body:has(#shopify-section-template--29639012680050__main) header.header {
   padding-top: 8px !important;
   padding-bottom: 8px !important;
 }
+
+/* Design Preview page: the holiday promo banner (built into the page's own section,
+   see sections/taurra-redesign-preview.liquid .trp-promo) replaces the global
+   announcement bar for this page only -- the global bar is a shared header-group
+   section id (same on every page), so hide it ONLY when this page's unique
+   main-content section is present, never touching the global section itself. */
+body:has(#shopify-section-template--29639012680050__main) #shopify-section-sections--28608252805490__fe1c8c67-b84c-4466-a515-70df3134c1c0 {
+  display: none !important;
+}

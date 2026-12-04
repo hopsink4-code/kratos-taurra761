@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra — signature device candidate: material / grain — The Parting Line</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;src:url(../../redesign-assets/fonts/HankenGrotesk-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-italic.woff2) format('woff2')}
+
+:root{--bone:#F2EDE6;--umber:#2B2320;--clay:#B98B6F;--hair:#DCD3C7;--mute:#786C63;--card:#F8F5EF}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;background:var(--bone);color:var(--umber);font:400 15px/1.55 'Hanken Grotesk',sans-serif;--ink:var(--umber);--gnd:var(--bone);-webkit-font-smoothing:antialiased}
+.wrap{padding:0 60px}
+
+/* device paint: two colours only, set per use through --ink / --gnd */
+.i-f{fill:var(--ink)} .g-f{fill:var(--gnd)}
+.i-s{stroke:var(--ink);fill:none} .g-s{stroke:var(--gnd);fill:none}
+.slot-r{fill:var(--gnd);stroke:var(--ink);paint-order:stroke}
+.on-dark{--ink:var(--bone);--gnd:var(--umber)}
+svg{display:block}
+.band{width:100%;height:14px}
+
+header{display:flex;justify-content:space-between;align-items:center;height:76px}
+header img{height:24px}
+.eyebrow{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+h1{font:300 64px/1 'Newsreader',serif;letter-spacing:-.02em;margin:14px 0 26px}
+h2{font:500 12px/1 'Hanken Grotesk',sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:28px;display:flex;gap:14px;align-items:baseline}
+h2 i{font:italic 300 22px/1 'Newsreader',serif;letter-spacing:0;text-transform:none;color:var(--mute)}
+h3{font:500 11.5px/1.3 'Hanken Grotesk',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:16px}
+section{padding:64px 0}
+.cap{font-size:12.5px;color:var(--mute);margin-top:14px;line-height:1.45}
+
+.s1{display:grid;grid-template-columns:430px 1fr;gap:84px;align-items:start;padding-top:56px}
+.lede{font:300 23px/1.4 'Newsreader',serif;margin-bottom:18px;max-width:600px}
+.s1 p.body{max-width:600px;margin-bottom:14px}
+.geo{display:grid;grid-template-columns:270px 1fr;gap:34px;margin-top:30px;align-items:start}
+dl{display:grid;grid-template-columns:76px 1fr;gap:9px 14px;font-size:13.5px;line-height:1.42}
+dt{font-weight:600}
+dd{color:#4A3F39}
+
+.row{display:flex;gap:28px;align-items:flex-end}
+.tile{display:flex;flex-direction:column;gap:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:84px}
+
+.apps{display:grid;grid-template-columns:372px 372px 1fr;gap:44px;align-items:start}
+.card{background:var(--card);border:1px solid var(--hair)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:15px 18px}
+.nav img{height:17px}
+.nav span{font-size:12px;color:var(--mute);letter-spacing:.02em;word-spacing:10px}
+.shot{height:300px;display:grid;place-items:center;--gnd:#EBC3C1;--ink:#DBA5A6;background:var(--gnd)}
+.info{padding:20px 18px 18px}
+.name{font:400 30px/1.05 'Newsreader',serif;letter-spacing:-.01em}
+.facts{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:7px}
+.facts b{color:var(--umber);font-weight:600}
+.fin{display:flex;gap:10px;margin:18px 0;align-items:center;font-size:12px;color:var(--mute)}
+.fin span{display:block;width:30px;height:38px;background:var(--gnd);padding:5px 6px}
+.fin span.sel{outline:1.5px solid var(--umber);outline-offset:2px}
+/* counterchanged button: left of the spine line-state, right of it solid-state */
+.cc{position:relative;height:50px}
+.cc span{position:absolute;inset:0;display:grid;place-items:center;font-weight:600;font-size:14px;letter-spacing:.06em}
+.cc .a{background:var(--card);color:var(--umber);clip-path:inset(0 50% 0 0);box-shadow:inset 0 0 0 1.5px var(--umber)}
+.cc .b{background:var(--umber);color:var(--bone);clip-path:inset(0 0 0 50%)}
+
+.px{display:flex;gap:26px;align-items:flex-end;padding:22px 24px}
+.px div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;color:var(--mute)}
+.px.on-dark{background:var(--umber)} .px.on-dark div{color:#A99B90}
+.px.lt{background:var(--card);border:1px solid var(--hair);border-bottom:0}
+.tabs{display:flex;gap:10px;margin-top:22px}
+.tab{display:flex;gap:9px;align-items:center;padding:9px 14px 9px 11px;border-radius:9px 9px 0 0;font-size:12px;width:178px;white-space:nowrap;overflow:hidden}
+.tab.l{background:#fff;--gnd:#fff;color:#333}
+.tab.d{background:#2A2A2C;--gnd:#2A2A2C;--ink:#F2EDE6;color:#D8D8D8}
+.appi{display:flex;gap:16px;margin-top:22px;align-items:center}
+.appi span{display:grid;place-items:center;width:84px;height:84px;border-radius:19px;background:var(--gnd)}
+
+.sw{display:flex;gap:14px;flex-wrap:wrap}
+.sw div{width:128px;font-size:12px;line-height:1.4}
+.sw i{display:block;height:64px;margin-bottom:8px;border:1px solid rgba(43,35,32,.08)}
+.sw b{font-weight:600;display:block}
+.fins{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.fins div{font-size:12px;line-height:1.4}
+.fins span{display:grid;place-items:center;height:168px;background:var(--gnd);margin-bottom:8px}
+.fins b{display:block;font-weight:600}
+.limits{columns:2;column-gap:60px;font-size:13.5px;max-width:1000px}
+.limits li{margin-bottom:8px;break-inside:avoid}
+footer{background:var(--umber);color:#A99B90;font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;height:92px}
+footer img{height:24px;filter:brightness(0) invert(1)}
+</style>
+</head>
+<body>
+
+<!-- ============ DEFS: the device, built once ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+  <!-- outline of The Polish, 93 x 125 mm at 4 units per mm -->
+  <path id="barrel" d="M78,0H294C322,0 338,12 344,40C358,110 372,180 372,225C372,300 360,390 344,452C336,484 318,500 288,500H84C54,500 36,484 28,452C12,390 0,300 0,225C0,180 14,110 28,40C34,12 50,0 78,0Z"/>
+  <path id="slot" d="M140,26H232Q242,26 237,35L224,54Q221,58 215,58H157Q151,58 148,54L135,35Q130,26 140,26Z"/>
+  <path id="pad" d="M126,224C160,216 212,216 246,224Q272,228 274,252V296Q272,320 246,324C212,332 160,332 126,324Q100,320 98,296V252Q100,228 126,224Z"/>
+  <clipPath id="cb"><use href="#barrel"/></clipPath>
+  <clipPath id="cl"><rect x="-10" y="-10" width="196" height="520"/></clipPath>
+  <clipPath id="cr"><rect x="186" y="-10" width="196" height="520"/></clipPath>
+
+  <!-- FULL: u = 9 (1.8% of height), pitch 3u, slot + pad + 1u rim -->
+  <g id="pl-full" clip-path="url(#cb)">
+    <g clip-path="url(#cl)">
+      <path data-r="206,-206,-230,230,230,-191.82,19" class="i-s" stroke-width="9"/>
+      <use href="#barrel" class="g-s" stroke-width="18"/>
+      <use href="#slot" class="g-f" style="stroke:var(--gnd)" stroke-width="18" stroke-linejoin="round"/>
+      <use href="#pad" class="i-f" style="stroke:var(--gnd);paint-order:stroke" stroke-width="18"/>
+    </g>
+    <g clip-path="url(#cr)">
+      <rect width="372" height="500" class="i-f"/>
+      <path data-r="166,-206,230,230,-230,-191.82,19" class="g-s" stroke-width="9"/>
+      <use href="#barrel" class="i-s" stroke-width="18"/>
+      <use href="#slot" class="slot-r" stroke-width="18" stroke-linejoin="round"/>
+      <use href="#pad" class="g-f" style="stroke:var(--ink);paint-order:stroke" stroke-width="18"/>
+    </g>
+  </g>
+
+  <!-- REDUCED: u = 28 (5.6%), no slot, no pad, half-u rim -->
+  <g id="pl-mid" clip-path="url(#cb)">
+    <g clip-path="url(#cl)">
+      <path data-r="226,-237.58,-250,250,250,-131.21,7" class="i-s" stroke-width="28"/>
+      <use href="#barrel" class="g-s" stroke-width="28"/>
+    </g>
+    <g clip-path="url(#cr)">
+      <rect width="372" height="500" class="i-f"/>
+      <path data-r="146,-237.58,250,250,-250,-131.21,7" class="g-s" stroke-width="28"/>
+      <use href="#barrel" class="i-s" stroke-width="28"/>
+    </g>
+  </g>
+
+  <!-- MINIMAL: u = 47 (9.4%, 1.5 px at 16 px), no rim -->
+  <g id="pl-min" clip-path="url(#cb)">
+    <g clip-path="url(#cl)">
+      <path data-r="246,-189.4,-270,270,270,-70.6,4" class="i-s" stroke-width="47"/>
+    </g>
+    <g clip-path="url(#cr)">
+      <rect width="372" height="500" class="i-f"/>
+      <path data-r="126,-189.4,270,270,-270,-70.6,4" class="g-s" stroke-width="47"/>
+    </g>
+  </g>
+
+  <!-- BAND: the same rule clipped by a strip; spine at the strip's centre -->
+  <clipPath id="br"><rect x="1800" y="0" width="1800" height="36"/></clipPath>
+  <symbol id="pl-band" viewBox="0 0 3600 36" preserveAspectRatio="xMidYMid slice">
+    <path data-r="1860,-6,-48,48,12,-48,53" class="i-s" stroke-width="8.485"/>
+    <g clip-path="url(#br)">
+      <rect x="1800" width="1800" height="36" class="i-f"/>
+      <path data-r="1740,-6,48,48,-12,-48,53" class="g-s" stroke-width="8.485"/>
+    </g>
+  </symbol>
+
+  <!-- grain tiles -->
+  <clipPath id="tc"><rect width="120" height="120" rx="18"/></clipPath>
+  <clipPath id="tl"><rect width="60" height="120"/></clipPath>
+  <clipPath id="tr"><rect x="60" width="60" height="120"/></clipPath>
+  <pattern id="nubL" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="translate(1.5,3)"><circle cx="4.5" cy="4.5" r="3.1" class="i-f"/><circle cx="13.5" cy="13.5" r="3.1" class="i-f"/></pattern>
+  <pattern id="nubR" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="translate(1.5,3)"><circle cx="4.5" cy="4.5" r="3.1" class="g-f"/><circle cx="13.5" cy="13.5" r="3.1" class="g-f"/></pattern>
+  <clipPath id="dl"><rect width="150" height="220"/></clipPath>
+  <clipPath id="dr"><rect x="150" width="150" height="220"/></clipPath>
+  <clipPath id="bxl"><rect x="-230" width="230" height="48"/></clipPath>
+  <clipPath id="bxr"><rect width="80" height="48"/></clipPath>
+</defs>
+</svg>
+
+<div class="wrap">
+<header>
+  <img src="../../redesign-assets/logo-real.png" alt="taurra">
+  <span class="eyebrow">Signature device candidate · material / grain</span>
+</header>
+</div>
+<svg class="band"><use href="#pl-band" width="100%" height="100%"/></svg>
+
+<div class="wrap">
+
+<!-- ============ 1. THE DEVICE ============ -->
+<section class="s1">
+  <div>
+    <svg viewBox="0 0 372 500" width="430" height="578"><use href="#pl-full"/></svg>
+    <p class="cap">Full state. Left of the spine the ribs are ink on ground. Right of it the same ribs are ground cut from ink. One colour of ink, no outline drawn on the left: the rib ends imply it. The pad swaps sign a second time.</p>
+  </div>
+  <div>
+    <p class="eyebrow">The device</p>
+    <h1>The Parting Line</h1>
+    <p class="lede">A vertical spine splits every Taurra surface in two. On one side the grain is drawn; on the other the same grain is cut away. Part and mould, side by side.</p>
+    <p class="body">The name is the moulder's term for the seam where two halves of a tool meet. The grain is read off the back of The Polish: ribs at 45° that mitre on a centre line, apex up, held inside the 93 × 125 barrel outline and interrupted by the slot and the grip pad. Those are this object's features, not a pattern library's.</p>
+    <p class="body">What makes it more than stripes is the rule at the spine. Ribs never run across. They turn there, and they change sign there: ink becomes ground, ground becomes ink. Remove the ribs and the rule still stands, so a product with nubs, flutes or a plain face is drawn the same way. The rib is the first grain. The spine and the swap are the device.</p>
+
+    <div class="geo">
+      <svg viewBox="0 0 300 220" width="270" height="198">
+        <g clip-path="url(#dl)"><path data-r="180,-70,-200,200,200,-115.15,4" class="i-s" stroke-width="20"/></g>
+        <g clip-path="url(#dr)"><rect x="150" width="150" height="220" class="i-f"/><path data-r="120,-70,200,200,-200,-115.15,4" class="g-s" stroke-width="20"/></g>
+        <!-- annotations -->
+        <g fill="none" stroke="#B98B6F" stroke-width="1.5">
+          <path d="M150,84.85A40,40 0 0 1 121.7,73.1"/>
+          <path d="M70.4,110.4L112.8,152.8"/>
+          <path d="M150,0V220" stroke-dasharray="3 4"/>
+        </g>
+        <g fill="#B98B6F"><circle cx="70.4" cy="110.4" r="3"/><circle cx="84.5" cy="124.5" r="3"/><circle cx="112.8" cy="152.8" r="3"/></g>
+        <g font-family="Hanken Grotesk" font-size="11.5" font-weight="600" fill="#2B2320">
+          <text x="118" y="100">45°</text>
+          <rect x="43" y="124" width="24" height="16" fill="#F2EDE6"/><text x="47" y="136">1u</text>
+          <rect x="70" y="150" width="24" height="16" fill="#F2EDE6"/><text x="74" y="162">2u</text>
+          <text x="162" y="212" fill="#F2EDE6">spine</text>
+        </g>
+      </svg>
+      <dl>
+        <dt>Angle</dt><dd>45° to the spine on both sides, apex up.</dd>
+        <dt>Rib : gap</dt><dd>1 : 2, so pitch is 3u across the rib. Read off product photographs, not tooling drawings.</dd>
+        <dt>Spine</dt><dd>Vertical, zero width. The colour swap is the line; nothing is drawn on it.</dd>
+        <dt>Rim</dt><dd>1u clear inside the outline and around slot and pad.</dd>
+        <dt>Pad</dt><dd>Takes the opposite sign of the side it sits on, so it reads whole across the spine.</dd>
+        <dt>Outline</dt><dd>93 : 125 barrel. Slot centred at top, pad on the spine at 55% of height.</dd>
+        <dt>Colour</dt><dd>Two flat colours per use. Ink and ground, or a finish tone and its shade.</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- states and grains -->
+<section class="split" style="padding-top:8px">
+  <div>
+    <h3>Three states of one drawing</h3>
+    <div class="row">
+      <div class="tile"><svg viewBox="0 0 372 500" width="134" height="180"><use href="#pl-full"/></svg><p class="cap">Full, 120 px and up<br>u = 1.8% of height</p></div>
+      <div class="tile"><svg viewBox="0 0 372 500" width="71" height="96"><use href="#pl-mid"/></svg><p class="cap">Reduced, 32 to 120<br>u = 5.6%, no slot or pad</p></div>
+      <div class="tile"><svg viewBox="0 0 372 500" width="36" height="48"><use href="#pl-min"/></svg><p class="cap">Minimal, under 32<br>u = 9.4%, no rim</p></div>
+    </div>
+  </div>
+  <div>
+    <h3>Other grains, same rule</h3>
+    <div class="row">
+      <div class="tile"><svg viewBox="0 0 120 120" width="120" height="120"><g clip-path="url(#tc)">
+        <g clip-path="url(#tl)"><path data-r="70,-40,-80,80,80,-54.54,7" class="i-s" stroke-width="6"/></g>
+        <g clip-path="url(#tr)"><rect x="60" width="60" height="120" class="i-f"/><path data-r="50,-40,80,80,-80,-54.54,7" class="g-s" stroke-width="6"/></g></g></svg>
+        <p class="cap">Rib<br>The Polish, back</p></div>
+      <div class="tile"><svg viewBox="0 0 120 120" width="120" height="120"><g clip-path="url(#tc)">
+        <rect width="60" height="120" fill="url(#nubL)"/>
+        <rect x="60" width="60" height="120" class="i-f"/><rect x="60" width="60" height="120" fill="url(#nubR)"/></g></svg>
+        <p class="cap">Nub<br>The Polish, face</p></div>
+      <div class="tile"><svg viewBox="0 0 120 120" width="120" height="120"><g clip-path="url(#tc)">
+        <g clip-path="url(#tl)"><path data-r="60,9,-70,0,70,18,7" class="i-s" stroke-width="6"/></g>
+        <g clip-path="url(#tr)"><rect x="60" width="60" height="120" class="i-f"/><path data-r="60,9,70,0,-70,18,7" class="g-s" stroke-width="6"/></g></g></svg>
+        <p class="cap">Flute<br>Hypothetical part</p></div>
+      <div class="tile"><svg viewBox="0 0 120 120" width="120" height="120"><g clip-path="url(#tc)">
+        <rect x="60" width="60" height="120" class="i-f"/></g></svg>
+        <p class="cap">Plain<br>The swap alone</p></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<svg class="band"><use href="#pl-band" width="100%" height="100%"/></svg>
+
+<!-- ============ 2. APPLICATIONS ============ -->
+<div class="wrap">
+<section>
+  <h2>Applications <i>three small ones</i></h2>
+  <div class="apps">
+
+    <!-- A. website corner / product card -->
+    <div>
+      <h3>A · Website corner, product card</h3>
+      <div class="card">
+        <div class="nav"><img src="../../redesign-assets/logo-real.png" alt="taurra"><span>Shop Care About</span></div>
+        <svg class="band" style="height:9px"><use href="#pl-band" width="100%" height="100%"/></svg>
+        <div class="shot"><svg viewBox="0 0 372 500" width="186" height="250"><use href="#pl-full"/></svg></div>
+        <div class="info">
+          <p class="name">The Polish</p>
+          <p class="facts"><span>Silicone body scrubber · 125 × 93 mm</span><b>CA$24.99</b></p>
+          <div class="fin">
+            <span class="sel" style="--gnd:#EBC3C1;--ink:#DBA5A6"><svg viewBox="0 0 372 500" width="18" height="28"><use href="#pl-mid"/></svg></span>
+            <span style="--gnd:#C8C5C0;--ink:#AAA7A2"><svg viewBox="0 0 372 500" width="18" height="28"><use href="#pl-mid"/></svg></span>
+            <span style="--gnd:#3B3735;--ink:#252221"><svg viewBox="0 0 372 500" width="18" height="28"><use href="#pl-mid"/></svg></span>
+            Pink · Gray · Black
+          </div>
+          <div class="cc"><span class="a">Add to bag</span><span class="b">Add to bag</span></div>
+        </div>
+      </div>
+      <p class="cap">The band under the nav carries its spine on the centre of the layout. Finish swatches are the device in tone and shade. The button is split on its own spine.</p>
+    </div>
+
+    <!-- B. packaging -->
+    <div>
+      <h3>B · Packaging, box and seal</h3>
+      <svg viewBox="0 0 390 410" width="372" height="391" style="background:#E6DED2">
+        <polygon points="40,62 270,62 350,26 120,26" fill="#FBF8F3"/>
+        <g transform="translate(270,62) skewY(-24.2)">
+          <rect width="80" height="320" fill="#DDD3C5"/>
+          <g transform="translate(0,222)" clip-path="url(#bxr)">
+            <rect width="80" height="48" class="i-f"/>
+            <path data-r="-63.64,-6,60,60,-38.79,-60,10" class="g-s" stroke-width="5" style="--gnd:#DDD3C5"/>
+          </g>
+        </g>
+        <rect x="40" y="62" width="230" height="320" fill="#F7F3EC"/>
+        <image href="../../redesign-assets/logo-real.png" x="58" y="82" width="77" height="18"/>
+        <svg x="99" y="118" width="112" height="150.5" viewBox="0 0 372 500" style="--ink:#E7DED1;--gnd:#F7F3EC"><use href="#pl-full"/></svg>
+        <g transform="translate(270,284)" clip-path="url(#bxl)">
+          <path data-r="63.64,-6,-60,60,38.79,-60,18" class="i-s" stroke-width="5"/>
+        </g>
+        <text x="58" y="358" font-family="Newsreader" font-size="21" fill="#2B2320">The Polish</text>
+        <text x="252" y="351" text-anchor="end" font-family="Hanken Grotesk" font-size="8.5" fill="#786C63" letter-spacing=".4">Silicone body scrubber</text>
+        <text x="252" y="363" text-anchor="end" font-family="Hanken Grotesk" font-size="8.5" fill="#786C63" letter-spacing=".4">125 × 93 mm · Pink</text>
+      </svg>
+      <p class="cap">The spine always lands on a fold. The seal band is ribs on the front face and solid on the side, so the box edge is the parting line. The barrel on the front is the full state as a blind emboss, tone on tone.</p>
+    </div>
+
+    <!-- C. icon / favicon -->
+    <div>
+      <h3>C · Icon and favicon, true pixel sizes</h3>
+      <div class="px lt">
+        <div><svg viewBox="-64 0 500 500" width="16" height="16"><use href="#pl-min"/></svg>16</div>
+        <div><svg viewBox="-64 0 500 500" width="32" height="32"><use href="#pl-mid"/></svg>32</div>
+        <div><svg viewBox="-64 0 500 500" width="64" height="64"><use href="#pl-mid"/></svg>64</div>
+        <div><svg viewBox="-64 0 500 500" width="128" height="128"><use href="#pl-full"/></svg>128</div>
+      </div>
+      <div class="px on-dark">
+        <div><svg viewBox="-64 0 500 500" width="16" height="16"><use href="#pl-min"/></svg>16</div>
+        <div><svg viewBox="-64 0 500 500" width="32" height="32"><use href="#pl-mid"/></svg>32</div>
+        <div><svg viewBox="-64 0 500 500" width="64" height="64"><use href="#pl-mid"/></svg>64</div>
+        <div><svg viewBox="-64 0 500 500" width="128" height="128"><use href="#pl-full"/></svg>128</div>
+      </div>
+      <div class="tabs">
+        <div class="tab l"><svg viewBox="-64 0 500 500" width="16" height="16"><use href="#pl-min"/></svg>The Polish · Taurra</div>
+        <div class="tab d"><svg viewBox="-64 0 500 500" width="16" height="16"><use href="#pl-min"/></svg>The Polish · Taurra</div>
+      </div>
+      <div class="appi">
+        <span class="on-dark"><svg viewBox="0 0 372 500" width="42" height="56"><use href="#pl-mid"/></svg></span>
+        <span style="--gnd:#F8F5EF;border:1px solid var(--hair)"><svg viewBox="0 0 372 500" width="42" height="56"><use href="#pl-mid"/></svg></span>
+        <span style="--gnd:#B98B6F;--ink:#F2EDE6"><svg viewBox="0 0 372 500" width="42" height="56"><use href="#pl-mid"/></svg></span>
+      </div>
+      <p class="cap">16 px uses the minimal state: three ribs a side, no rim. The half-solid, half-lined split is what survives; individual ribs soften.</p>
+    </div>
+  </div>
+</section>
+</div>
+
+<svg class="band"><use href="#pl-band" width="100%" height="100%"/></svg>
+
+<!-- ============ 3. PALETTE ============ -->
+<div class="wrap">
+<section>
+  <h2>Palette <i>two colours per use</i></h2>
+  <h3>Core</h3>
+  <div class="sw" style="margin-bottom:44px">
+    <div><i style="background:#F2EDE6"></i><b>Bone</b>#F2EDE6 · ground</div>
+    <div><i style="background:#F8F5EF"></i><b>Card</b>#F8F5EF · raised ground</div>
+    <div><i style="background:#2B2320"></i><b>Umber</b>#2B2320 · ink</div>
+    <div><i style="background:#B98B6F"></i><b>Clay</b>#B98B6F · wordmark only</div>
+    <div><i style="background:#786C63"></i><b>Stone</b>#786C63 · small text</div>
+    <div><i style="background:#DCD3C7"></i><b>Hair</b>#DCD3C7 · rules</div>
+  </div>
+  <h3>Finish pairs: tone as ground, shade as ink. Hexes are estimates from photographs; the earth three are proposals.</h3>
+  <div class="fins">
+    <div><span style="--gnd:#EBC3C1;--ink:#DBA5A6"><svg viewBox="0 0 372 500" width="89" height="120"><use href="#pl-full"/></svg></span><b>Pink</b>#EBC3C1 / #DBA5A6</div>
+    <div><span style="--gnd:#C8C5C0;--ink:#AAA7A2"><svg viewBox="0 0 372 500" width="89" height="120"><use href="#pl-full"/></svg></span><b>Gray</b>#C8C5C0 / #AAA7A2</div>
+    <div><span style="--gnd:#3B3735;--ink:#252221"><svg viewBox="0 0 372 500" width="89" height="120"><use href="#pl-full"/></svg></span><b>Black</b>#3B3735 / #252221</div>
+    <div><span style="--gnd:#DCC7AA;--ink:#C7AD89"><svg viewBox="0 0 372 500" width="89" height="120"><use href="#pl-full"/></svg></span><b>Sand</b>#DCC7AA / #C7AD89</div>
+    <div><span style="--gnd:#C39A80;--ink:#A97B5F"><svg viewBox="0 0 372 500" width="89" height="120"><use href="#pl-full"/></svg></span><b>Clay</b>#C39A80 / #A97B5F</div>
+    <div><span style="--gnd:#B4623D;--ink:#954A2A"><svg viewBox="0 0 372 500" width="89" height="120"><use href="#pl-full"/></svg></span><b>Sienna</b>#B4623D / #954A2A</div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <h2>Known limits <i>stated plainly</i></h2>
+  <ul class="limits">
+    <li>Take away the spine and what is left is a chevron hatch. The ownable part is the swap, so every use has to show both sides.</li>
+    <li>At 16 px the ribs blur to texture. The mark is then a half-solid, half-lined tablet, which is recognisable but less specific.</li>
+    <li>Tone-on-tone finish pairs are quiet by design. Black on Black is close to invisible on a poor screen.</li>
+    <li>The wordmark colour sits too close to Sand and Clay grounds, so it stays on Bone or Umber.</li>
+    <li>The nub grain is a dot field. It needs the spine and the swap in view or it reads as generic.</li>
+    <li>Text split on a spine, as in the button, costs some legibility. Keep it to short labels.</li>
+  </ul>
+</section>
+</div>
+
+<footer>
+  <svg class="band on-dark"><use href="#pl-band" width="100%" height="100%"/></svg>
+  <div class="wrap"><img src="../../redesign-assets/logo-real.png" alt="taurra"><span>Wordmark unchanged. Clay on light grounds, light on dark.</span></div>
+</footer>
+
+<script>
+// rib paths: x,y,dx,dy,mx,my,n  ->  M x,y then (l dx,dy m mx,my) n times
+document.querySelectorAll('[data-r]').forEach(p=>{const[x,y,dx,dy,mx,my,n]=p.dataset.r.split(',');p.setAttribute('d','M'+x+','+y+('l'+dx+','+dy+'m'+mx+','+my).repeat(+n))});
+</script>
+</body>
+</html>

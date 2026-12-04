@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra identity candidate: The Index (spatial / geometric law)</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Families to embed later: Bodoni Moda (opsz 6..96; 400, 500, 400 italic) / Jost (300, 400, 500) / DM Mono (300, 400) -->
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=DM+Mono:wght@300;400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#1C1B19; --enamel:#FAF7F2; --pumice:#B8B3AA; --oat:#E8DFCF;
+  --clay:#B98B6F; --loam:#77655A; --eucalypt:#A9B39F; --cypress:#33423A;
+  --serif:"Bodoni Moda","Didot",serif; --sans:"Jost","Futura",sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;background:var(--enamel);color:var(--carbon);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{width:1249px;margin:0 auto}
+section{padding:72px 0 0}
+.label{font:400 11px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--loam)}
+h1{font:400 112px/.95 var(--serif);letter-spacing:-.02em}
+h2{font:400 40px/1.1 var(--serif);letter-spacing:-.01em;margin:10px 0 28px}
+h3{font:500 13px/1.4 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+p+p{margin-top:10px}
+em{font-family:var(--serif);font-style:italic;font-size:1.06em}
+.cap{font:400 11px/1.5 var(--mono);color:var(--loam);margin-top:12px;letter-spacing:.02em}
+
+/* ---------- THE DEVICE ----------
+   One module = 12u. Width is always a whole number of modules (+1px for the closing rib).
+   Rows are 3fr (dry) over 4fr (wet). Ribs: every 3u above, every 4u below. */
+.ix{--u:4px;--k:26;--h:420px;--dry:var(--enamel);--wet:var(--oat);--rib:var(--clay);--ribw:var(--rib);
+  position:relative;width:calc(var(--k)*12*var(--u) + 1px);height:var(--h);display:grid;grid-template-rows:3fr 4fr;overflow:hidden;flex:none}
+.ix>.dry,.ix>.wet{min-height:0;position:relative}
+.ix>.dry{background:repeating-linear-gradient(90deg,var(--rib) 0 1px,transparent 1px calc(3*var(--u))),var(--dry)}
+.ix>.wet{background:repeating-linear-gradient(90deg,var(--ribw) 0 1px,transparent 1px calc(4*var(--u))),var(--wet)}
+/* teaching aid only: through-ribs picked out */
+.ix.thru::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,var(--carbon) 0 1px,transparent 1px calc(12*var(--u)))}
+/* blind emboss: same law, ribs as relief instead of ink */
+.ix.flute>.dry{background:repeating-linear-gradient(90deg,rgba(80,58,36,.16) 0,rgba(255,255,255,.55) calc(3*var(--u)*.3),rgba(255,255,255,0) calc(3*var(--u)*.6),rgba(80,58,36,.12) calc(3*var(--u))),var(--dry)}
+.ix.flute>.wet{background:repeating-linear-gradient(90deg,rgba(80,58,36,.16) 0,rgba(255,255,255,.55) calc(4*var(--u)*.3),rgba(255,255,255,0) calc(4*var(--u)*.6),rgba(80,58,36,.12) calc(4*var(--u))),var(--wet)}
+.obj{box-shadow:0 1px 2px rgba(28,27,25,.10),0 18px 36px -18px rgba(28,27,25,.35)}
+.wm{display:block;position:absolute;height:auto}
+.wm.inv{filter:brightness(0) invert(1);opacity:.94}
+
+/* ---------- page furniture ---------- */
+.top{padding-top:64px;display:flex;justify-content:space-between;align-items:flex-end}
+.top .sub{font:400 italic 30px/1.2 var(--serif);margin-top:18px}
+.top .meta{text-align:right}
+.prop{display:grid;grid-template-columns:1fr 1fr 1fr;gap:48px;margin-top:8px}
+.prop .rule{grid-column:1/-1;font:400 30px/1.32 var(--serif);max-width:1104px;margin-bottom:8px}
+.prop ol{padding-left:18px}.prop li{margin-bottom:8px}
+.prop div{font-size:15px}
+.row{display:flex;gap:36px;align-items:flex-start;flex-wrap:wrap}
+.pal{display:grid;grid-template-columns:repeat(4,289px);gap:31px}
+.pal dl{margin-top:14px;display:grid;grid-template-columns:1fr;gap:10px}
+.pal dt{font:500 15px/1.3 var(--sans)}.pal dt span{font:400 12px var(--mono);color:var(--loam);margin-left:8px}
+.pal dd{font-size:13.5px;line-height:1.45;color:#4a4540}
+.fonts{display:grid;grid-template-columns:560px 1fr 1fr;gap:48px}
+.fonts .spec{border-top:1px solid var(--carbon);padding-top:16px}
+.stage{display:flex;gap:36px;align-items:flex-end;flex-wrap:wrap}
+.stage figure,.row figure{flex:none}
+figure{display:table}figcaption{display:table-caption;caption-side:bottom}
+footer{padding:72px 0 64px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ================= PROPOSAL ================= -->
+<div class="top">
+  <div>
+    <div class="label">Taurra identity candidate / territory: spatial and geometric law</div>
+    <h1 style="margin-top:22px">The Index</h1>
+    <div class="sub">One waterline. Four-thirds below it.</div>
+  </div>
+  <div class="meta label">n = 4/3<br>3u over 4u<br>module 12u</div>
+</div>
+
+<section>
+  <div class="label">01 / Proposal</div>
+  <div class="prop" style="margin-top:14px">
+    <p class="rule">Every Taurra surface holds one level line, three-sevenths of the way down, that is never drawn. Vertical ribs run the full height: four to a module above the line, three to a module below it. So every rib, type size and space that goes under the line continues at four-thirds, and only every twelfth unit does a rib pass straight through.</p>
+
+    <div>
+      <h3>Why it is Taurra's</h3>
+      <p>Four-thirds is not a taste decision. It is the refractive index of water (1.33): the exact amount by which anything looks larger once it is under bathwater. The line is level because water is always level. The ground may deepen below it because wet things darken. The ribs are the room itself: reeded glass, fluted ceramic, ribbed cotton, finger tile.</p>
+      <p>The wordmark is upright stems and round bowls. The device takes the stems and leaves the bowls to the wordmark, so the two never compete.</p>
+    </div>
+
+    <div>
+      <h3>Construction rules</h3>
+      <ol>
+        <li><b>One line.</b> Level, at 3/7 of the height (dry 3 : wet 4). Never a stroke; it exists only as the seam where the pitch changes. One per surface.</li>
+        <li><b>Ribs.</b> Hairlines of one weight. Pitch 3u above, 4u below. Width is always a whole number of modules (1 module = 12u), so both edges are through-ribs.</li>
+        <li><b>Through-ribs are the grid.</b> Type, margins and the wordmark align only to ribs that run through (every 12u). The wordmark spans whole modules, four in the standard lockup, and never crosses the line.</li>
+        <li><b>Four-thirds below.</b> Type and spacing under the line are 4/3 of their dry counterparts. A two-line heading is always one dry line and one wet line.</li>
+        <li><b>Wet tone.</b> Below the line the ground may step to its wet partner (see palette), one step only. Under type, ribs drop to a tonal whisper.</li>
+      </ol>
+    </div>
+
+    <div>
+      <h3>Honest prior art</h3>
+      <p>The parts are all known. <b>Vernier scales</b> use the same arithmetic (two pitches that coincide periodically) on instruments. <b>Moir&eacute; and Op art</b> (Riley, Cruz-Diez) overlay near-equal pitches; this abuts two pitches once, at a fixed ratio. <b>Pinstripe and stripe identities</b> and <b>fluted-glass styling</b> are everywhere; without the seam this is only pinstripe. <b>Sliced or "broken straw" type</b> is a poster habit; here nothing is sliced, it is scaled. The <b>perfect-fourth type scale</b> (1.333) is a standard. The optional tone change is, on its own, a <b>colour-block split</b>.</p>
+      <p>What I have not found, in memory or in two searches: an identity whose law is an undrawn level line with a fixed 4:3 change of pitch across it, the through-lines as its grid, and type scaled by the same index. Two searches are not proof.</p>
+      <h3 style="margin-top:18px">Where it fails</h3>
+      <p>Below one module (favicons, tiny labels) it reads as stripes or a barcode. Crop out the line and it is pinstripe. Fine ribs moir&eacute; on screens and coarse print, so each process needs a minimum pitch. In hard contrast it turns technical, like a ruler; warmth has to come from colour, serif and stock. Fluid web widths must snap to modules. It has no answer yet for photography. The wordmark is exempt from the law, so logo and device sit together rather than fuse.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOCKUP 1: THE LAW AT LARGE SIZE ================= -->
+<section>
+  <div class="label">02 / The device alone, with its construction</div>
+  <svg width="1249" height="46" style="display:block;margin-top:20px;font:400 11px var(--mono);fill:#1C1B19" aria-hidden="true">
+    <path d="M.5 34v8M24.5 34v8M.5 38h24" stroke="#1C1B19" fill="none"/>
+    <text x="1" y="26">3u</text>
+    <path d="M192.5 34v8M288.5 34v8M192.5 38h96" stroke="#1C1B19" fill="none"/>
+    <text x="193" y="26">12u = one module: four ribs above</text>
+    <text x="1152" y="26" text-anchor="end">dark ribs run through, every 12u: these are the layout grid</text>
+  </svg>
+  <div style="display:flex;gap:0">
+    <div class="ix thru" style="--u:8px;--k:12;--h:490px">
+      <div class="dry"></div><div class="wet"></div>
+    </div>
+    <svg width="96" height="490" style="flex:none;font:400 11px var(--mono);fill:#1C1B19" aria-hidden="true">
+      <path d="M16 .5h10M16 210.5h10M16 489.5h10M21 .5v489" stroke="#1C1B19" fill="none"/>
+      <text x="36" y="108">3 dry</text>
+      <text x="36" y="354">4 wet</text>
+      <text x="36" y="214">the line</text>
+    </svg>
+  </div>
+  <svg width="1249" height="40" style="display:block;font:400 11px var(--mono);fill:#1C1B19" aria-hidden="true">
+    <path d="M.5 4v8M32.5 4v8M.5 8h32" stroke="#1C1B19" fill="none"/>
+    <text x="1" y="30">4u</text>
+    <path d="M192.5 4v8M288.5 4v8M192.5 8h96" stroke="#1C1B19" fill="none"/>
+    <text x="193" y="30">the same module: three ribs below</text>
+    <text x="1152" y="30" text-anchor="end">the line is not drawn. it is where four becomes three.</text>
+  </svg>
+
+  <div class="row" style="margin-top:44px">
+    <figure>
+      <div class="ix" style="--u:35px;--k:1;--h:301px;--rib:rgba(28,27,25,.55)">
+        <div class="dry" style="display:grid;grid-template-columns:repeat(4,1fr);align-items:end;font:400 italic 26px var(--serif);padding-bottom:10px"><span style="padding-left:14px">i</span><span style="padding-left:14px">ii</span><span style="padding-left:14px">iii</span><span style="padding-left:14px">iv</span></div>
+        <div class="wet" style="display:grid;grid-template-columns:repeat(3,1fr);align-items:start;font:400 italic 34.67px var(--serif);padding-top:8px"><span style="padding-left:14px">i</span><span style="padding-left:14px">ii</span><span style="padding-left:14px">iii</span></div>
+      </div>
+      <figcaption class="cap">Largest scale, one module: four columns stand on three. The page layout itself.</figcaption>
+    </figure>
+    <figure>
+      <div class="ix" style="--u:3px;--k:10;--h:301px;--dry:var(--eucalypt);--wet:var(--cypress);--rib:rgba(51,66,58,.5);--ribw:rgba(169,179,159,.55)">
+        <div class="dry"></div><div class="wet"></div>
+      </div>
+      <figcaption class="cap">Mid scale, ten modules. Eucalypt, wet to Cypress.</figcaption>
+    </figure>
+    <figure>
+      <div class="ix" style="--u:1px;--k:30;--h:301px;--dry:var(--clay);--wet:var(--loam);--rib:rgba(250,247,242,.5)">
+        <div class="dry"></div><div class="wet"></div>
+      </div>
+      <figcaption class="cap">Finest scale, thirty modules: reeding, with a beat at the line.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= PALETTE ================= -->
+<section>
+  <div class="label">03 / Palette: four dry tones, each with its wet partner</div>
+  <div class="pal" style="margin-top:20px">
+    <div>
+      <div class="ix" style="--u:2px;--k:12;--h:203px;--rib:rgba(185,139,111,.75);outline:1px solid var(--pumice)"><div class="dry"></div><div class="wet"></div></div>
+      <dl>
+        <div><dt>Enamel <span>#FAF7F2</span></dt><dd>The white. A bath's glazed surface; default ground for paper and screen.</dd></div>
+        <div><dt>Oat <span>#E8DFCF</span></dt><dd>Enamel when wet. Warm latte ground for the lower zone, boxes, tissue.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="ix" style="--u:2px;--k:12;--h:203px;--dry:var(--pumice);--wet:var(--carbon);--rib:rgba(28,27,25,.3);--ribw:rgba(184,179,170,.45)"><div class="dry"></div><div class="wet"></div></div>
+      <dl>
+        <div><dt>Pumice <span>#B8B3AA</span></dt><dd>The grey. Dry stone; secondary text, rules, quiet ribs, the white's companion.</dd></div>
+        <div><dt>Carbon <span>#1C1B19</span></dt><dd>Near-black, warm. All reading text; the dark ground for evening and outer cartons.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="ix" style="--u:2px;--k:12;--h:203px;--dry:var(--clay);--wet:var(--loam);--rib:rgba(250,247,242,.42)"><div class="dry"></div><div class="wet"></div></div>
+      <dl>
+        <div><dt>Clay <span>#B98B6F</span></dt><dd>The wordmark's own colour. Skin-warm; used for ribs on light grounds, never for the logo's surroundings.</dd></div>
+        <div><dt>Loam <span>#77655A</span></dt><dd>Clay when wet. Deep taupe for tags, captions and the ground that carries the light wordmark.</dd></div>
+      </dl>
+    </div>
+    <div>
+      <div class="ix" style="--u:2px;--k:12;--h:203px;--dry:var(--eucalypt);--wet:var(--cypress);--rib:rgba(51,66,58,.42);--ribw:rgba(169,179,159,.5)"><div class="dry"></div><div class="wet"></div></div>
+      <dl>
+        <div><dt>Eucalypt <span>#A9B39F</span></dt><dd>Sage. The one cool note; steam, leaf, calm. Seasonal surfaces and card backs.</dd></div>
+        <div><dt>Cypress <span>#33423A</span></dt><dd>Eucalypt when wet. The bold colour: a deep bath-house green for packaging interiors and tape.</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FONTS ================= -->
+<section>
+  <div class="label">04 / Type: three families</div>
+  <div class="fonts" style="margin-top:20px">
+    <div class="spec">
+      <h3>Bodoni Moda / display <span style="font-weight:400;text-transform:none;letter-spacing:0">(400, 500, 400 italic; optical size)</span></h3>
+      <div style="font:400 48px/1.05 var(--serif);margin-top:18px;white-space:nowrap">Above the line, the day.</div>
+      <div style="white-space:nowrap;font:400 italic 64px/1.05 var(--serif);border-top:1px dashed var(--pumice);margin-top:8px;padding-top:6px">Below it, the bath.</div>
+      <p class="cap">Dry line 48, wet line 64 (4/3). Why: a Didone is vertical stress and hairlines, the ribs in letter form, and it brings the feminine note without script or blush.</p>
+    </div>
+    <div class="spec">
+      <h3>Jost / text <span style="font-weight:400;text-transform:none;letter-spacing:0">(300, 400, 500)</span></h3>
+      <p style="font:300 21.33px/1.45 var(--sans);margin-top:18px">Kept within reach, dried between uses, made to be looked at for years.</p>
+      <p style="font:400 16px/1.55 var(--sans)">Reading text, navigation, labels in capitals with open tracking.</p>
+      <p class="cap">Why: a quiet geometric with the same round bowls as the wordmark, light enough never to be mistaken for it.</p>
+    </div>
+    <div class="spec">
+      <h3 style="font-family:var(--sans)">DM Mono / measure <span style="font-weight:400;text-transform:none;letter-spacing:0">(300, 400)</span></h3>
+      <p style="font:300 21.33px/1.45 var(--mono);margin-top:18px">n = 4/3<br>3u | 4u | 12u</p>
+      <p style="font:400 12px/1.6 var(--mono);letter-spacing:.09em;text-transform:uppercase">Batch 0412 / 250 ml / dry 3 : wet 4</p>
+      <p class="cap">Why: the law is a measurement, so measures, codes and small print are set in a soft monospace that keeps columns on the ribs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MOCKUP 2: LOCKUPS ================= -->
+<section>
+  <div class="label">05 / The device with the real wordmark</div>
+  <div class="stage" style="margin-top:20px;gap:95px">
+    <figure>
+      <div class="ix obj" style="--u:8px;--k:6;--h:392px;--rib:rgba(184,179,170,.6);--ribw:rgba(185,139,111,.5)">
+        <div class="dry"><img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra" style="left:96px;width:384px;bottom:24px"></div>
+        <div class="wet"><div style="position:absolute;left:96px;top:32px;font:400 16px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase">Objects for the bath</div></div>
+      </div>
+      <figcaption class="cap">Field lockup. Wordmark = four modules, standing 3u above the line, left edge on a through-rib.</figcaption>
+    </figure>
+    <figure>
+      <div class="obj" style="width:577px;height:392px;background:var(--carbon);position:relative">
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="left:144px;top:124px;width:288px">
+        <div class="ix" style="--u:6px;--k:4;--h:42px;--dry:var(--carbon);--wet:var(--carbon);--rib:var(--clay);position:absolute;left:144px;top:226px"><div class="dry"></div><div class="wet"></div></div>
+      </div>
+      <figcaption class="cap">Band lockup, for where a full field is not possible: the law contracts to 3u over 4u.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= MOCKUP 3: BLANK SURFACES ================= -->
+<section>
+  <div class="label">06 / Surfaces, mostly with the logo removed</div>
+  <div class="stage" style="margin-top:20px;gap:34px">
+    <figure>
+      <div class="ix obj" style="--u:3px;--k:14;--h:287px;--rib:rgba(184,179,170,.55);--ribw:rgba(119,101,90,.2)">
+        <div class="dry"><img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra" style="left:36px;width:144px;bottom:9px"></div>
+        <div class="wet"><div style="position:absolute;left:36px;top:14px;font:400 italic 21.33px/1 var(--serif)">Objects for the bath</div>
+        <div style="position:absolute;left:36px;bottom:16px;font:400 10.67px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--loam)">Kept within reach</div></div>
+      </div>
+      <figcaption class="cap">Card, front. Ribs go tonal under type.</figcaption>
+    </figure>
+    <figure>
+      <div class="ix obj" style="--u:3px;--k:14;--h:287px;--dry:var(--eucalypt);--wet:var(--cypress);--rib:rgba(51,66,58,.45);--ribw:rgba(169,179,159,.5)">
+        <div class="dry"></div><div class="wet"></div>
+      </div>
+      <figcaption class="cap">Card, back. Nothing but the law.</figcaption>
+    </figure>
+    <figure>
+      <div class="ix obj" style="--u:2px;--k:7;--h:336px;--dry:var(--clay);--wet:var(--loam);--rib:rgba(250,247,242,.3)">
+        <div class="dry"><i style="position:absolute;left:78px;top:16px;width:13px;height:13px;border-radius:50%;background:var(--enamel);box-shadow:inset 0 1px 2px rgba(28,27,25,.35)"></i></div>
+        <div class="wet"><img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="left:24px;width:120px;top:16px"></div>
+      </div>
+      <figcaption class="cap">Hang tag.</figcaption>
+    </figure>
+  </div>
+
+  <div class="stage" style="margin-top:44px">
+    <figure>
+      <div class="ix flute obj" style="--u:5px;--k:6;--h:361px;--dry:var(--oat);--wet:var(--oat)">
+        <div class="dry"></div><div class="wet"></div>
+      </div>
+      <figcaption class="cap">Box side, blind emboss. No ink, no tone change.</figcaption>
+    </figure>
+    <figure>
+      <div style="width:144px;height:144px;border-radius:50%;overflow:hidden" class="obj">
+        <div class="ix" style="--u:3px;--k:4;--h:144px;--dry:var(--eucalypt);--wet:var(--cypress);--rib:rgba(51,66,58,.5);--ribw:rgba(169,179,159,.6)"><div class="dry"></div><div class="wet"></div></div>
+      </div>
+      <figcaption class="cap">Avatar, four modules.</figcaption>
+    </figure>
+    <figure>
+      <div style="display:flex;gap:20px;align-items:flex-end;width:330px">
+        <div class="ix" style="--u:1px;--k:4;--h:49px;--dry:var(--enamel);--wet:var(--oat);--rib:var(--carbon)"><div class="dry"></div><div class="wet"></div></div>
+        <div class="ix" style="--u:1px;--k:2;--h:25px;--dry:var(--enamel);--wet:var(--oat);--rib:var(--carbon)"><div class="dry"></div><div class="wet"></div></div>
+        <div class="ix" style="--u:1px;--k:1;--h:13px;--dry:var(--enamel);--wet:var(--oat);--rib:var(--carbon)"><div class="dry"></div><div class="wet"></div></div>
+      </div>
+      <figcaption class="cap">48, 24, 12 px. It holds to about two modules, then becomes a barcode. This is the weak end.</figcaption>
+    </figure>
+  </div>
+
+  <figure style="margin-top:44px">
+    <div class="ix obj" style="--u:2px;--k:52;--h:84px;--dry:var(--pumice);--wet:var(--carbon);--rib:rgba(28,27,25,.3);--ribw:rgba(184,179,170,.34)">
+      <div class="dry"></div>
+      <div class="wet">
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="left:24px;top:13px;width:96px">
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="" style="left:336px;top:13px;width:96px">
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="" style="left:648px;top:13px;width:96px">
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="" style="left:960px;top:13px;width:96px">
+      </div>
+    </div>
+    <figcaption class="cap">Tape. Wordmark every thirteen modules, always under the line.</figcaption>
+  </figure>
+
+  <figure style="margin-top:44px">
+    <div class="ix obj" style="--u:4px;--k:26;--h:518px;--rib:rgba(184,179,170,.5);--ribw:rgba(119,101,90,.17)">
+      <div class="dry">
+        <img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra" style="left:48px;top:30px;width:144px">
+        <nav style="position:absolute;right:48px;top:40px;display:flex;gap:48px;font:400 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase"><span>Objects</span><span>Ritual</span><span>Journal</span><span>Care</span></nav>
+        <div style="position:absolute;left:48px;bottom:12px;font:400 48px/1 var(--serif);letter-spacing:-.01em">Above the line, the day.</div>
+        <div style="position:absolute;left:768px;bottom:20px;font:400 12px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--loam)">The evening edit</div>
+      </div>
+      <div class="wet">
+        <div style="position:absolute;left:48px;top:14px;font:400 italic 64px/1 var(--serif);letter-spacing:-.01em">Below it, the bath.</div>
+        <p style="position:absolute;left:768px;top:26px;width:384px;font:400 16px/1.55 var(--sans)">Quiet objects for the one room that asks nothing of you. Made to stay within reach, and to be worth looking at while they wait.</p>
+        <a style="position:absolute;left:768px;top:130px;font:500 16px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--carbon);padding-bottom:6px">Enter</a>
+      </div>
+    </div>
+    <figcaption class="cap">Web header, no photograph. Dry heading 48, wet heading 64; dry label 12, wet text 16. Everything left-aligns to a through-rib.</figcaption>
+  </figure>
+</section>
+
+<footer class="label">Candidate file / The Index / fonts loaded from Google Fonts for exploration only</footer>
+</div>
+</body>
+</html>

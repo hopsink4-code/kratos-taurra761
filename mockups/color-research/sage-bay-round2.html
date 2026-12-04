@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sage + Bay replacement research — round 2</title>
+<style>
+  :root {
+    --chalk:#F9F7F2; --oat:#E8E0D4; --pumice:#9D988F; --carbon:#1E1C1A;
+    --clay:#B98B6F; --umber:#6A5446;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 56px 96px;
+    background: var(--chalk); color: var(--carbon);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.5;
+  }
+  h1 { font-size: 26px; font-weight: 400; margin: 0 0 4px; }
+  .sub { font-family: Helvetica, Arial, sans-serif; font-size: 13px; color: var(--pumice); margin: 0 0 40px; max-width: 760px; }
+  h2 { font-family: Helvetica, Arial, sans-serif; font-size: 12px; letter-spacing: .08em; text-transform: uppercase;
+       color: var(--umber); border-top: 1px solid var(--pumice); padding-top: 10px; margin: 48px 0 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+  .swatch {
+    width: 148px; display: flex; flex-direction: column;
+  }
+  .chip { height: 108px; border-radius: 3px; border: 1px solid rgba(0,0,0,.08); }
+  .label { font-family: Helvetica, Arial, sans-serif; margin-top: 8px; }
+  .name { font-size: 13px; font-weight: 600; }
+  .hex { font-family: 'Courier New', monospace; font-size: 11px; color: var(--umber); }
+  .role { font-size: 11px; color: var(--pumice); margin-top: 2px; }
+  .locked .name::after { content: " · locked"; font-weight: 400; color: var(--pumice); }
+  .pair-block { margin-bottom: 10px; }
+  .meta {
+    font-family: Helvetica, Arial, sans-serif; font-size: 13px; max-width: 760px;
+    margin: 14px 0 0; padding-left: 2px;
+  }
+  .meta .sourcing { margin: 0 0 8px; }
+  .meta .sourcing b { color: var(--carbon); }
+  .risk {
+    font-size: 12px; color: var(--umber); background: var(--oat); border-left: 3px solid var(--clay);
+    padding: 8px 12px; margin: 0; border-radius: 0 3px 3px 0;
+  }
+  .contrast-note { font-family: 'Courier New', monospace; font-size: 11px; color: var(--pumice); margin-top: 6px; }
+  footer { font-family: Helvetica, Arial, sans-serif; font-size: 12px; color: var(--pumice); margin-top: 72px;
+           border-top: 1px solid var(--pumice); padding-top: 16px; max-width: 760px; }
+  .divider { width: 1px; background: var(--pumice); opacity: .3; margin: 0 4px; }
+</style>
+</head>
+<body>
+
+<h1>Sage + Bay round 2 — real-material replacements, 5 directions</h1>
+<p class="sub">
+  Nadil's note: the greens read as grass/trees, not earth material, and none of the three
+  first-round pairs (bronze/copper patina, slate/malachite, champagne/bronze) landed. This round
+  proposes five new, mutually distinct pairs, each a real named mineral, rock, or alloy — not a
+  prettier green — sourced below. Sage's slot stays the cool counterweight; Bay's slot stays the
+  bolder, darker signature ground. Every pair sits directly beside the 6 locked colors so the
+  adjacency can be judged for real, not in isolation.
+</p>
+
+<h2>Locked reference — unchanged</h2>
+<div class="row">
+  <div class="swatch">
+    <div class="chip locked" style="background:var(--carbon)"></div>
+    <div class="label"><span class="name">Carbon</span><div class="hex">#1E1C1A</div><div class="role">Ink</div></div>
+  </div>
+  <div class="swatch">
+    <div class="chip locked" style="background:var(--chalk)"></div>
+    <div class="label"><span class="name">Chalk</span><div class="hex">#F9F7F2</div><div class="role">Ground</div></div>
+  </div>
+  <div class="swatch">
+    <div class="chip locked" style="background:var(--pumice)"></div>
+    <div class="label"><span class="name">Pumice</span><div class="hex">#9D988F</div><div class="role">Support</div></div>
+  </div>
+  <div class="swatch">
+    <div class="chip locked" style="background:var(--oat)"></div>
+    <div class="label"><span class="name">Oat</span><div class="hex">#E8E0D4</div><div class="role">Ground</div></div>
+  </div>
+  <div class="swatch">
+    <div class="chip locked" style="background:var(--clay)"></div>
+    <div class="label"><span class="name">Clay</span><div class="hex">#B98B6F</div><div class="role">Wordmark</div></div>
+  </div>
+  <div class="swatch">
+    <div class="chip locked" style="background:var(--umber)"></div>
+    <div class="label"><span class="name">Umber</span><div class="hex">#6A5446</div><div class="role">Support</div></div>
+  </div>
+</div>
+
+<!-- ================= PAIR 1 ================= -->
+<h2>Candidate pair 1 — Flint &amp; Graphite</h2>
+<div class="pair-block">
+  <div class="row">
+    <div class="swatch"><div class="chip locked" style="background:var(--carbon)"></div><div class="label"><span class="name">Carbon</span><div class="hex">#1E1C1A</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--pumice)"></div><div class="label"><span class="name">Pumice</span><div class="hex">#9D988F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--oat)"></div><div class="label"><span class="name">Oat</span><div class="hex">#E8E0D4</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--clay)"></div><div class="label"><span class="name">Clay</span><div class="hex">#B98B6F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--umber)"></div><div class="label"><span class="name">Umber</span><div class="hex">#6A5446</div></div></div>
+    <div class="divider"></div>
+    <div class="swatch">
+      <div class="chip" style="background:#A9A79D"></div>
+      <div class="label"><span class="name">Flint</span><div class="hex">#A9A79D</div><div class="role">Accent (Sage slot)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#36383A"></div>
+      <div class="label"><span class="name">Graphite</span><div class="hex">#36383A</div><div class="role">Signature (Bay slot)</div></div>
+    </div>
+  </div>
+  <div class="meta">
+    <p class="sourcing">
+      <b>Flint</b> is the pale grey-buff nodule rock that sits in chalk beds and is knapped into
+      tool edges — a sedimentary stone, not a gem or a paint-chip invention. <b>Graphite</b> is the
+      soft, dark carbon mineral (distinct from Carbon the ink colour here, which is a warm
+      near-black, not the mineral) with a cool slate-blue cast and a metallic sheen. Together:
+      a quarried-stone pairing, cool and mineral rather than plant-green.
+    </p>
+    <p class="risk">
+      Risk: Flint sits close to Pumice in both hue and value — the two could read as the same grey
+      from a distance, weakening Sage's job as a distinct cool note. Graphite is very close in
+      darkness to Carbon; the two dark neutrals need to stay clearly separated in use (ink vs.
+      ground) or the palette loses its one deep accent.
+    </p>
+    <div class="contrast-note">Graphite vs Chalk (#F9F7F2): 11.0:1 — passes AAA as a dark ground for Chalk-coloured text/seals.</div>
+  </div>
+</div>
+
+<!-- ================= PAIR 2 ================= -->
+<h2>Candidate pair 2 — Basalt &amp; Obsidian</h2>
+<div class="pair-block">
+  <div class="row">
+    <div class="swatch"><div class="chip locked" style="background:var(--carbon)"></div><div class="label"><span class="name">Carbon</span><div class="hex">#1E1C1A</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--pumice)"></div><div class="label"><span class="name">Pumice</span><div class="hex">#9D988F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--oat)"></div><div class="label"><span class="name">Oat</span><div class="hex">#E8E0D4</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--clay)"></div><div class="label"><span class="name">Clay</span><div class="hex">#B98B6F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--umber)"></div><div class="label"><span class="name">Umber</span><div class="hex">#6A5446</div></div></div>
+    <div class="divider"></div>
+    <div class="swatch">
+      <div class="chip" style="background:#9B9D99"></div>
+      <div class="label"><span class="name">Basalt</span><div class="hex">#9B9D99</div><div class="role">Accent (Sage slot)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#201F22"></div>
+      <div class="label"><span class="name">Obsidian</span><div class="hex">#201F22</div><div class="role">Signature (Bay slot)</div></div>
+    </div>
+  </div>
+  <div class="meta">
+    <p class="sourcing">
+      <b>Basalt</b> is weathered volcanic rock — cooled lava, matte, cool grey with almost no warm
+      cast. <b>Obsidian</b> is volcanic glass, the same magma cooled fast instead of slow — the
+      darkest, glassiest mineral in the desert-rock family. Pumice is already a volcanic rock in
+      the locked six (porous, light, warm); this pair is the same origin story (volcanic) at the
+      opposite, dense, cool end — same family of fact, not a repeat of Pumice's job.
+    </p>
+    <p class="risk">
+      Risk: because Pumice is already volcanic, adding two more volcanic-rock colours could make
+      the palette feel like it is explaining one geology lesson too hard, rather than reading as
+      effortless. Obsidian is genuinely black, which is a bigger swing from Bay's current deep
+      green than some of the other candidates — check it does not read as "generic premium black"
+      with no story once it is on a lid.
+    </p>
+    <div class="contrast-note">Obsidian vs Chalk: 15.3:1 — passes AAA with large margin as a dark ground.</div>
+  </div>
+</div>
+
+<!-- ================= PAIR 3 ================= -->
+<h2>Candidate pair 3 — Pewter &amp; Gunmetal</h2>
+<div class="pair-block">
+  <div class="row">
+    <div class="swatch"><div class="chip locked" style="background:var(--carbon)"></div><div class="label"><span class="name">Carbon</span><div class="hex">#1E1C1A</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--pumice)"></div><div class="label"><span class="name">Pumice</span><div class="hex">#9D988F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--oat)"></div><div class="label"><span class="name">Oat</span><div class="hex">#E8E0D4</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--clay)"></div><div class="label"><span class="name">Clay</span><div class="hex">#B98B6F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--umber)"></div><div class="label"><span class="name">Umber</span><div class="hex">#6A5446</div></div></div>
+    <div class="divider"></div>
+    <div class="swatch">
+      <div class="chip" style="background:#9C9B92"></div>
+      <div class="label"><span class="name">Pewter</span><div class="hex">#9C9B92</div><div class="role">Accent (Sage slot)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#2A3439"></div>
+      <div class="label"><span class="name">Gunmetal</span><div class="hex">#2A3439</div><div class="role">Signature (Bay slot)</div></div>
+    </div>
+  </div>
+  <div class="meta">
+    <p class="sourcing">
+      This is the metal direction Nadil asked for, but a cool alloy rather than a warm one. Pewter
+      is a tin alloy with a soft, warm-grey metal cast — an old tableware and fixture metal.
+      Gunmetal is a true bronze/steel alloy, cast and blued, reading cool blue-black rather than
+      brown-bronze. Unlike the first round's bronze/champagne (both warm, both close to Clay/Umber
+      already), this pair is the one genuinely cool metal option, so it does not overlap the
+      existing warm-metal family at all.
+    </p>
+    <p class="risk">
+      Risk: Gunmetal's blue-black undertone is the coolest, most industrial-reading candidate in
+      this set — on a bath/body brand it could tip from "premium hardware" into "tool chest" if
+      used at any scale beyond small sealed details. Pewter alone, without Gunmetal next to it,
+      can look like plain grey with no material story.
+    </p>
+    <div class="contrast-note">Gunmetal vs Chalk: 11.9:1 — passes AAA as a dark ground.</div>
+  </div>
+</div>
+
+<!-- ================= PAIR 4 ================= -->
+<h2>Candidate pair 4 — Dolomite &amp; Hematite</h2>
+<div class="pair-block">
+  <div class="row">
+    <div class="swatch"><div class="chip locked" style="background:var(--carbon)"></div><div class="label"><span class="name">Carbon</span><div class="hex">#1E1C1A</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--pumice)"></div><div class="label"><span class="name">Pumice</span><div class="hex">#9D988F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--oat)"></div><div class="label"><span class="name">Oat</span><div class="hex">#E8E0D4</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--clay)"></div><div class="label"><span class="name">Clay</span><div class="hex">#B98B6F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--umber)"></div><div class="label"><span class="name">Umber</span><div class="hex">#6A5446</div></div></div>
+    <div class="divider"></div>
+    <div class="swatch">
+      <div class="chip" style="background:#BCB9AE"></div>
+      <div class="label"><span class="name">Dolomite</span><div class="hex">#BCB9AE</div><div class="role">Accent (Sage slot)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#52504C"></div>
+      <div class="label"><span class="name">Hematite</span><div class="hex">#52504C</div><div class="role">Signature (Bay slot)</div></div>
+    </div>
+  </div>
+  <div class="meta">
+    <p class="sourcing">
+      <b>Dolomite</b> is a pale carbonate rock (the Dolomites' bedrock) — a lighter, chalkier
+      cousin of limestone, cool-neutral rather than green. <b>Hematite</b> is iron ore itself — a
+      dense, dark grey mineral with a faint warm-red undertone from the iron, the same pigment
+      family Umber already comes from. This pair leans the most "quarried" of the five, closest
+      in spirit to Chalk/Pumice/Umber's existing rock-and-pigment logic.
+    </p>
+    <p class="risk">
+      Risk: this is the lowest-contrast, most understated pair of the five — Dolomite sits very
+      close to Oat/Chalk in value, and Hematite's warm undertone pulls it toward Umber rather than
+      reading as a distinct "bolder" signature. If Bay's job is to be the one bold colour, this
+      pair may be too quiet to do that job.
+    </p>
+    <div class="contrast-note">Hematite vs Chalk: 7.5:1 — passes AAA; Dolomite vs Chalk: 1.8:1 (accent role only, same ballpark as the original Sage's 2.1:1 — not meant to carry body text).</div>
+  </div>
+</div>
+
+<!-- ================= PAIR 5 ================= -->
+<h2>Candidate pair 5 — Chert &amp; Anthracite</h2>
+<div class="pair-block">
+  <div class="row">
+    <div class="swatch"><div class="chip locked" style="background:var(--carbon)"></div><div class="label"><span class="name">Carbon</span><div class="hex">#1E1C1A</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--pumice)"></div><div class="label"><span class="name">Pumice</span><div class="hex">#9D988F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--oat)"></div><div class="label"><span class="name">Oat</span><div class="hex">#E8E0D4</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--clay)"></div><div class="label"><span class="name">Clay</span><div class="hex">#B98B6F</div></div></div>
+    <div class="swatch"><div class="chip locked" style="background:var(--umber)"></div><div class="label"><span class="name">Umber</span><div class="hex">#6A5446</div></div></div>
+    <div class="divider"></div>
+    <div class="swatch">
+      <div class="chip" style="background:#B4AD9E"></div>
+      <div class="label"><span class="name">Chert</span><div class="hex">#B4AD9E</div><div class="role">Accent (Sage slot)</div></div>
+    </div>
+    <div class="swatch">
+      <div class="chip" style="background:#24262B"></div>
+      <div class="label"><span class="name">Anthracite</span><div class="hex">#24262B</div><div class="role">Signature (Bay slot)</div></div>
+    </div>
+  </div>
+  <div class="meta">
+    <p class="sourcing">
+      <b>Chert</b> is the same cryptocrystalline quartz family as flint, usually found as pale
+      buff-grey nodules in limestone — a step warmer than Flint (pair 1), closer to Oat's warmth.
+      <b>Anthracite</b> is true hard coal, the densest, highest-carbon coal grade, burned almost
+      smokeless — a blue-black that is a recognised premium material term already (anthracite is a
+      standard name in architectural hardware, slate roofing, and appliance finishes), so it
+      carries a built-in "quality material" association beyond this palette.
+    </p>
+    <p class="risk">
+      Risk: Anthracite is the most "already used everywhere" name of the five — it is common in
+      interior-design and appliance marketing, so it may read as borrowed from architecture rather
+      than specific to Taurra. Chert and Flint (pair 1) are close enough geologically that showing
+      both pairs together risks looking like the same idea twice rather than two real options.
+    </p>
+    <div class="contrast-note">Anthracite vs Chalk: 14.1:1 — passes AAA as a dark ground.</div>
+  </div>
+</div>
+
+<footer>
+  Premium-brand grounding for "cool/dark signature beside warm earth neutrals": Aesop's packaging
+  system (amber #5C2E1F bottle, cream label, soft-black #1A1A1A cap/type) pairs one warm earth
+  tone with one near-black signature, the same two-role structure Clay/Carbon and Sage/Bay already
+  use here. Cowshed's bottle system pairs warm beige-cream bodies with black caps and labels — the
+  same warm-ground-plus-one-dark-signature logic, no green in either system. Quiet-luxury interior
+  palettes (greige/warm-neutral grounds with a single charcoal or slate-blue-grey anchor) use the
+  same two-tier structure this round's pairs are built from, rather than a second warm tone or a
+  metallic-everywhere treatment.
+  <br><br>
+  None of the 5 pairs above reuses or lightly varies the 3 rejected pairs (bronze/copper patina,
+  slate/malachite, champagne/bronze): no malachite, no copper patina, no champagne, and the one
+  "slate-adjacent" grey family here (Basalt/Graphite/Gunmetal) is volcanic-rock or alloy sourced,
+  not the blue-grey roofing-slate hue that was already rejected. No pair uses plant- or ice-world
+  names or imagery.
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,992 @@
+{%- comment -%}
+  Taurra Contact — the Contact page (templates/page.contact.json).
+  Desert Rose: sandstone band, surface form card, ink type, taupe hairlines,
+  dusty rose reserved for the single primary action (Send message).
+  Editorial split on >=990px: sticky intro column (kicker, serif headline,
+  direct contact, self-serve links, reassurance) beside the form card.
+  Form is Shopify's native {% form 'contact' %} POST (store captcha stays
+  intact); JS adds inline validation, a loading state and a soft reveal.
+  No-JS: page renders fully visible and the browser handles validation.
+  Styles: assets/taurra-desert-contact.css (loaded from layout/theme.liquid).
+{%- endcomment -%}
+
+{%- liquid
+  assign tct_links = section.blocks | where: 'type', 'link'
+  assign tct_proof = section.blocks | where: 'type', 'proof'
+  assign tct_email = section.settings.email | default: shop.email
+  assign tct_topics = section.settings.topics | newline_to_br | split: '<br />'
+  assign tct_pad_top = section.settings.padding_top | times: 0.75 | divided_by: 8.0 | round | times: 8
+  assign tct_pad_bottom = section.settings.padding_bottom | times: 0.75 | divided_by: 8.0 | round | times: 8
+  assign tct_pad_top_lg = section.settings.padding_top | plus: 24
+  assign tct_pad_bottom_lg = section.settings.padding_bottom | plus: 24
+-%}
+
+{%- style -%}
+  /* Art-direction pass (contact_art_direction_spec.md). Overrides assets/taurra-desert-contact.css,
+     scoped to this section id so the asset stays untouched. */
+  #shopify-section-{{ section.id }} .tct {
+    padding-top: {{ tct_pad_top }}px;
+    padding-bottom: {{ tct_pad_bottom }}px;
+    letter-spacing: 0;
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .tct {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct {
+      padding-top: {{ tct_pad_top_lg }}px;
+      padding-bottom: {{ tct_pad_bottom_lg }}px;
+    }
+  }
+
+  /* Tonal range: Inter 400 for body roles, 700 only where weight signals a role
+     (uppercase labels, help links, floated form labels, button). Only 400/700 are loaded. */
+  #shopify-section-{{ section.id }} .tct__sub,
+  #shopify-section-{{ section.id }} .tct__meta,
+  #shopify-section-{{ section.id }} .tct__promise,
+  #shopify-section-{{ section.id }} .tct__note,
+  #shopify-section-{{ section.id }} .tct__proof li,
+  #shopify-section-{{ section.id }} .tct__float,
+  #shopify-section-{{ section.id }} .tct__fine,
+  #shopify-section-{{ section.id }} .tct__success-text {
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__kicker,
+  #shopify-section-{{ section.id }} .tct__label,
+  #shopify-section-{{ section.id }} .tct__link,
+  #shopify-section-{{ section.id }} .tct__submit {
+    font-weight: 700;
+  }
+
+  /* Rhythm: 8 / 16 / 24 / 32 / 48 / 72. Hairlines sit 48 above, 24 below. */
+  #shopify-section-{{ section.id }} .tct__kicker { margin: 0 0 16px; }
+  #shopify-section-{{ section.id }} .tct__sub {
+    margin: 24px 0 0;
+    max-width: 34ch;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct__sub { font-size: 18px; }
+  }
+  #shopify-section-{{ section.id }} .tct__block {
+    margin: 48px 0 0;
+    padding: 24px 0 0;
+  }
+  #shopify-section-{{ section.id }} .tct__label { margin: 0 0 16px; }
+
+  /* The email address is the object of the column: display serif, hero size. */
+  #shopify-section-{{ section.id }} .tct__email {
+    font-family: var(--tct-serif);
+    font-weight: 400;
+    font-size: clamp(26px, 20px + 1.2vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    color: var(--tct-ink);
+  }
+  #shopify-section-{{ section.id }} .tct__email::after { bottom: -4px; }
+  #shopify-section-{{ section.id }} .tct__meta {
+    margin: 16px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  #shopify-section-{{ section.id }} .tct__promise {
+    display: block;
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+
+  /* Help links: 56px rows, bold line-art arrow at the buy-box stroke weight. */
+  #shopify-section-{{ section.id }} .tct__link {
+    min-height: 56px;
+    padding: 16px 0;
+  }
+  #shopify-section-{{ section.id }} .tct__link svg {
+    width: 16px;
+    height: 16px;
+  }
+  #shopify-section-{{ section.id }} .tct__note {
+    margin: 16px 0 0;
+    font-size: 14px;
+  }
+
+  /* Reassurance collapses to one quiet line with a middle-dot separator (no icons). */
+  #shopify-section-{{ section.id }} .tct__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 0;
+    margin: 48px 0 0;
+    padding: 24px 0 0;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__proof li {
+    display: inline;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__proof li:not(:last-child)::after {
+    content: '\00B7';
+    margin: 0 12px;
+    color: var(--tct-taupe);
+  }
+
+  /* Form card rhythm. */
+  #shopify-section-{{ section.id }} .tct__card-title { margin: 0 0 32px; }
+  #shopify-section-{{ section.id }} .tct__fields { gap: 24px 24px; }
+  #shopify-section-{{ section.id }} .tct__actions { margin: 8px 0 0; gap: 16px; }
+  #shopify-section-{{ section.id }} .tct__err { margin: 8px 0 0; }
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .tct__grid { gap: 32px; }
+    #shopify-section-{{ section.id }} .tct__block { margin-top: 0; }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct__grid { gap: 72px; }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .tct__grid { gap: 96px; }
+  }
+  /* ---------- Composition (batch 2): Option A split ---------- */
+  /* Option A: no card. The form sits on sandstone and a single full-height hairline divides the
+     columns at the 5/7 boundary. The intro scrolls; the form is the sticky column. */
+  #shopify-section-{{ section.id }} .tct__card {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__input:-webkit-autofill,
+  #shopify-section-{{ section.id }} .tct__input:-webkit-autofill:hover {
+    -webkit-box-shadow: 0 0 0 1000px var(--tct-sand) inset;
+  }
+  #shopify-section-{{ section.id }} .tct__input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 1px 0 0 var(--tct-rose), 0 0 0 1000px var(--tct-sand) inset;
+  }
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .tct__card {
+      margin-top: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--tct-hair);
+    }
+  }
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .tct__grid { position: relative; }
+    #shopify-section-{{ section.id }} .tct__grid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc((100% - 72px) * 5 / 12 + 36px);
+      width: 1px;
+      background: var(--tct-hair);
+      pointer-events: none;
+    }
+    #shopify-section-{{ section.id }} .tct__intro {
+      position: static;
+      top: auto;
+    }
+    #shopify-section-{{ section.id }} .tct__card {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 112px;
+      align-self: start;
+    }
+  }
+  @media screen and (min-width: 1200px) {
+    #shopify-section-{{ section.id }} .tct__grid::before { left: calc((100% - 96px) * 5 / 12 + 48px); }
+  }
+  /* ---------- Form pass (batch 3) ---------- */
+  /* Stacked: 16px on top of the 32px grid gap keeps 48 above every hairline. */
+  @media screen and (max-width: 989px) {
+    #shopify-section-{{ section.id }} .tct__block { margin-top: 16px; }
+  }
+
+  /* Numbered groups: Caslon numeral, uppercase label, hairline under the row. */
+  #shopify-section-{{ section.id }} .tct__group + .tct__group { margin-top: 32px; }
+  #shopify-section-{{ section.id }} .tct__group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin: 0;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--tct-hair);
+  }
+  #shopify-section-{{ section.id }} .tct__num {
+    font-family: var(--tct-serif);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--tct-ink);
+    font-variant-numeric: lining-nums;
+  }
+  #shopify-section-{{ section.id }} .tct h3.tct__group-label,
+  #shopify-section-{{ section.id }} .tct__group-label {
+    margin: 0;
+    font-family: var(--tct-sans) !important;
+    font-size: 11.5px;
+    font-weight: 700 !important;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__group .tct__fields { margin-top: 8px; }
+
+  /* Fields: Inter 400 at rest, the site label token once floated. */
+  #shopify-section-{{ section.id }} .tct__input { border-bottom-color: var(--tct-taupe); }
+  #shopify-section-{{ section.id }} .tct__float {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    transition: transform 150ms var(--tct-ease), color 150ms var(--tct-ease), letter-spacing 150ms var(--tct-ease);
+  }
+  #shopify-section-{{ section.id }} .tct__input:focus ~ .tct__float,
+  #shopify-section-{{ section.id }} input.tct__input:not(:placeholder-shown) ~ .tct__float,
+  #shopify-section-{{ section.id }} textarea.tct__input:not(:placeholder-shown) ~ .tct__float,
+  #shopify-section-{{ section.id }} .tct__field.is-filled .tct__float {
+    transform: translateY(-20px) scale(0.75);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__opt {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} textarea.tct__input {
+    min-height: 160px;
+    padding-bottom: 28px;
+  }
+  #shopify-section-{{ section.id }} .tct__count {
+    position: absolute;
+    right: 0;
+    bottom: 10px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--tct-ink-78);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms var(--tct-ease);
+  }
+  #shopify-section-{{ section.id }} .tct__field.is-typing .tct__count { opacity: 1; }
+  #shopify-section-{{ section.id }} .tct__field.is-invalid .tct__input { border-bottom-color: var(--tct-ink); }
+
+  /* Topic chips: white pill container, ink thumb on the checked chip (versus-switcher language). */
+  #shopify-section-{{ section.id }} .tct__topic {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__legend {
+    display: block;
+    margin: 0 0 12px;
+    padding: 0;
+    font-family: var(--tct-sans);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--tct-ink-78);
+  }
+  #shopify-section-{{ section.id }} .tct__chips {
+    position: relative;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    max-width: 100%;
+    margin: 0;
+    padding: 3px;
+    background-color: #FFFFFF;
+    border-radius: 24px;
+    box-shadow: 0 2px 12px rgba(31, 20, 16, 0.08);
+  }
+  #shopify-section-{{ section.id }} .tct__thumb {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 40px;
+    border-radius: 999px;
+    background-color: var(--tct-ink);
+    transform: translate(0, 0);
+    pointer-events: none;
+  }
+  #shopify-section-{{ section.id }} .tct--js .tct__thumb.is-ready,
+  #shopify-section-{{ section.id }} .tct__thumb.is-ready {
+    transition: transform 220ms var(--tct-ease), width 220ms var(--tct-ease);
+  }
+  #shopify-section-{{ section.id }} .tct__chip {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    margin: 0;
+    cursor: pointer;
+  }
+  #shopify-section-{{ section.id }} .tct__chip-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__chip span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background-color: transparent;
+    color: var(--tct-ink);
+    font-family: var(--tct-sans);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0;
+    white-space: nowrap;
+    transition: color 220ms var(--tct-ease), opacity 150ms var(--tct-ease), transform 150ms var(--tct-ease);
+  }
+  #shopify-section-{{ section.id }} .tct__chip:hover input:not(:checked) + span { opacity: 0.7; }
+  #shopify-section-{{ section.id }} .tct__chip:active span { transform: scale(0.97); }
+  #shopify-section-{{ section.id }} .tct__chip input:checked + span {
+    background-color: var(--tct-ink);
+    color: var(--tct-surface);
+  }
+  #shopify-section-{{ section.id }} .tct--js .tct__chip input:checked + span { background-color: transparent; }
+  #shopify-section-{{ section.id }} .tct__chip input:focus-visible + span {
+    outline: 2px solid var(--tct-ink);
+    outline-offset: 3px;
+  }
+  @media screen and (max-width: 749px) {
+    #shopify-section-{{ section.id }} .tct__chip span { padding: 10px 16px; font-size: 13px; }
+  }
+
+  /* Submit row: the button takes the row, fine print sits under it. */
+  #shopify-section-{{ section.id }} .tct__actions {
+    display: block;
+    margin: 32px 0 0;
+  }
+  #shopify-section-{{ section.id }} .tct__submit {
+    width: 100%;
+    min-height: 52px;
+    padding: 16px 28px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+  #shopify-section-{{ section.id }} .tct__fine {
+    margin: 12px 0 0;
+    max-width: 44ch;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  /* States in the page's voice: no circled icon, hairline-topped alert. */
+  #shopify-section-{{ section.id }} .tct__success { padding: 0; }
+  #shopify-section-{{ section.id }} .tct .tct__success-title { font-size: clamp(28px, 22px + 1vw, 36px); }
+  #shopify-section-{{ section.id }} .tct__success-text { margin: 16px 0 0; }
+  #shopify-section-{{ section.id }} .tct__again {
+    margin: 24px 0 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  #shopify-section-{{ section.id }} .tct__alert {
+    margin: 0 0 32px;
+    padding: 24px 0 0;
+    border: 0;
+    border-top: 1px solid var(--tct-taupe);
+    border-radius: 0;
+  }
+  #shopify-section-{{ section.id }} .tct__alert p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  #shopify-section-{{ section.id }} .tct__alert li {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.55;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #shopify-section-{{ section.id }} .tct__thumb,
+    #shopify-section-{{ section.id }} .tct__chip span,
+    #shopify-section-{{ section.id }} .tct__count,
+    #shopify-section-{{ section.id }} .tct__float { transition: none; }
+    #shopify-section-{{ section.id }} .tct__chip:active span { transform: none; }
+  }
+{%- endstyle -%}
+
+<div class="tct" data-tct>
+  <div class="tct__inner">
+    <div class="tct__grid">
+      <div class="tct__intro">
+        <header class="tct__head">
+          {%- if section.settings.kicker != blank -%}
+            <p class="tct__kicker">{{ section.settings.kicker | escape }}</p>
+          {%- endif -%}
+          <h1 class="tct__heading">{{ section.settings.heading | escape }}</h1>
+          {%- if section.settings.subheading != blank -%}
+            <p class="tct__sub">{{ section.settings.subheading | escape }}</p>
+          {%- endif -%}
+        </header>
+
+        <div class="tct__block" data-reveal style="--i: 1">
+          <p class="tct__label">{{ section.settings.direct_label | escape }}</p>
+          <a class="tct__email" href="mailto:{{ tct_email }}">{{ tct_email }}</a>
+          {%- if section.settings.location != blank -%}
+            <p class="tct__meta">{{ section.settings.location | escape }}</p>
+          {%- endif -%}
+          {%- if section.settings.promise != blank -%}
+            <p class="tct__promise">{{ section.settings.promise | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if tct_links.size > 0 -%}
+          <nav class="tct__block" data-reveal style="--i: 3" aria-label="{{ section.settings.help_label | escape }}">
+            <p class="tct__label">{{ section.settings.help_label | escape }}</p>
+            <ul class="tct__links">
+              {%- for block in tct_links -%}
+                {%- if block.settings.label != blank and block.settings.url != blank -%}
+                  <li {{ block.shopify_attributes }}>
+                    <a class="tct__link" href="{{ block.settings.url }}">
+                      <span>{{ block.settings.label | escape }}</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+                    </a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+            {%- if section.settings.help_note != blank -%}
+              <p class="tct__note">{{ section.settings.help_note | escape }}</p>
+            {%- endif -%}
+          </nav>
+        {%- endif -%}
+
+        {%- if tct_proof.size > 0 -%}
+          <ul class="tct__proof tct__block" data-reveal style="--i: 4" aria-label="Reassurance">
+            {%- for block in tct_proof -%}
+              {%- if block.settings.text != blank -%}
+                <li {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+
+      <div class="tct__card" data-reveal style="--i: 0">
+        {%- form 'contact', id: 'ContactForm', novalidate: true, class: 'tct__form' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="tct__success" role="status" tabindex="-1" data-tct-status>
+              <h2 class="tct__success-title">{{ section.settings.success_title | escape }}</h2>
+              {%- if section.settings.success_text != blank -%}
+                <p class="tct__success-text">{{ section.settings.success_text | escape }}</p>
+              {%- endif -%}
+              <a class="tct__again" href="{{ page.url }}">{{ section.settings.again_label | escape }}</a>
+            </div>
+          {%- else -%}
+            <h2 class="tct__card-title">{{ section.settings.form_title | escape }}</h2>
+
+            {%- if form.errors -%}
+              <div class="tct__alert" role="alert" tabindex="-1" data-tct-status>
+                <p>{{ 'templates.contact.form.error_heading' | t }}</p>
+                <ul>
+                  {%- for field in form.errors -%}
+                    <li>{{ form.errors.translated_fields[field] | capitalize }} {{ form.errors.messages[field] }}</li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+
+            <div class="tct__group">
+              <div class="tct__group-head">
+                <span class="tct__num" aria-hidden="true">01</span>
+                <h3 class="tct__group-label">About you</h3>
+              </div>
+              <div class="tct__fields">
+                <div class="tct__field">
+                  <input
+                    class="tct__input"
+                    type="text"
+                    id="tct-name"
+                    name="contact[name]"
+                    placeholder=" "
+                    autocomplete="name"
+                    required
+                    data-validate
+                    data-msg-required="Enter your name."
+                    aria-describedby="tct-name-err"
+                    value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+                  >
+                  <label class="tct__float" for="tct-name">Name</label>
+                  <p class="tct__err" id="tct-name-err" aria-live="polite"></p>
+                </div>
+
+                <div class="tct__field">
+                  <input
+                    class="tct__input"
+                    type="email"
+                    id="tct-email"
+                    name="contact[email]"
+                    placeholder=" "
+                    autocomplete="email"
+                    autocapitalize="off"
+                    autocorrect="off"
+                    spellcheck="false"
+                    inputmode="email"
+                    required
+                    data-validate
+                    data-msg-required="Enter your email address."
+                    data-msg-type="Enter a valid email address."
+                    aria-describedby="tct-email-err"
+                    value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+                  >
+                  <label class="tct__float" for="tct-email">Email</label>
+                  <p class="tct__err" id="tct-email-err" aria-live="polite"></p>
+                </div>
+
+                <div class="tct__field">
+                  <input
+                    class="tct__input"
+                    type="text"
+                    id="tct-order"
+                    name="contact[Order number]"
+                    placeholder=" "
+                    autocomplete="off"
+                    aria-describedby="tct-order-err"
+                  >
+                  <label class="tct__float" for="tct-order">Order number <span class="tct__opt">(optional)</span></label>
+                  <p class="tct__err" id="tct-order-err" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tct__group">
+              <div class="tct__group-head">
+                <span class="tct__num" aria-hidden="true">02</span>
+                <h3 class="tct__group-label">Your message</h3>
+              </div>
+              <div class="tct__fields">
+                <fieldset class="tct__field tct__field--full tct__topic" data-validate data-msg-required="Choose a topic." aria-describedby="tct-topic-err">
+                  <legend class="tct__legend">Topic</legend>
+                  <div class="tct__chips" data-tct-chips>
+                    <span class="tct__thumb" aria-hidden="true" data-tct-thumb></span>
+                    {%- for topic in tct_topics -%}
+                      {%- assign tct_topic = topic | strip -%}
+                      {%- if tct_topic != blank -%}
+                        <label class="tct__chip">
+                          <input class="tct__chip-input" type="radio" name="contact[Topic]" value="{{ tct_topic | escape }}" required>
+                          <span>{{ tct_topic | escape }}</span>
+                        </label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                  <p class="tct__err" id="tct-topic-err" aria-live="polite"></p>
+                </fieldset>
+
+                <div class="tct__field tct__field--full">
+                  <textarea
+                    class="tct__input"
+                    id="tct-body"
+                    name="contact[body]"
+                    rows="5"
+                    maxlength="1000"
+                    placeholder=" "
+                    required
+                    data-validate
+                    data-msg-required="Tell us how we can help."
+                    aria-describedby="tct-body-err"
+                  >{{ form.body }}</textarea>
+                  <label class="tct__float" for="tct-body">Message</label>
+                  <span class="tct__count" aria-hidden="true" data-tct-count>0 / 1000</span>
+                  <p class="tct__err" id="tct-body-err" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tct__actions">
+              <button type="submit" class="tct__submit">
+                <span class="tct__submit-label">{{ section.settings.button_label | escape }}</span>
+                <span class="tct__spinner" aria-hidden="true"></span>
+              </button>
+              {%- if section.settings.fine_print != blank -%}
+                <p class="tct__fine">{{ section.settings.fine_print | escape }}</p>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.querySelector('#shopify-section-{{ section.id }} [data-tct]');
+    if (!root) return;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.classList.add('tct--js');
+
+    /* Soft reveal: one class on the section, CSS does the motion. */
+    var reveal = function () { root.classList.add('is-in'); };
+    if (reduce || !('IntersectionObserver' in window)) {
+      reveal();
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) { reveal(); io.disconnect(); }
+      }, { rootMargin: '0px 0px -12% 0px' });
+      io.observe(root);
+      window.setTimeout(reveal, 1500);
+    }
+
+    /* Returned from Shopify with a result: bring the panel into view and announce it. */
+    var status = root.querySelector('[data-tct-status]');
+    if (status) {
+      window.setTimeout(function () {
+        status.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        status.focus({ preventScroll: true });
+      }, 60);
+    }
+
+    var form = root.querySelector('form.tct__form');
+    var button = form && form.querySelector('.tct__submit');
+    if (!form || !button) return;
+
+    /* Topic chips: native radios; the ink thumb slides to the checked chip (same language as the versus switcher). */
+    var chips = form.querySelector('[data-tct-chips]');
+    var thumb = chips && chips.querySelector('[data-tct-thumb]');
+    function moveThumb() {
+      if (!chips || !thumb) return;
+      var on = chips.querySelector('input:checked');
+      var target = on && on.parentNode;
+      if (!target) { thumb.style.width = '0px'; return; }
+      thumb.style.width = target.offsetWidth + 'px';
+      thumb.style.height = target.offsetHeight + 'px';
+      thumb.style.transform = 'translate(' + target.offsetLeft + 'px, ' + target.offsetTop + 'px)';
+    }
+    if (chips && thumb) {
+      moveThumb();
+      window.requestAnimationFrame(function () { thumb.classList.add('is-ready'); });
+      chips.addEventListener('change', moveThumb);
+      var raf = 0;
+      window.addEventListener('resize', function () {
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () { raf = 0; moveThumb(); });
+      });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveThumb);
+    }
+
+    /* Message counter: tabular numerals, shown once typing starts. */
+    var body = form.querySelector('#tct-body');
+    var count = form.querySelector('[data-tct-count]');
+    if (body && count) {
+      var max = parseInt(body.getAttribute('maxlength'), 10) || 1000;
+      var tick = function () {
+        var n = body.value.length;
+        count.textContent = n + ' / ' + max;
+        body.closest('.tct__field').classList.toggle('is-typing', n > 0);
+      };
+      body.addEventListener('input', tick);
+      tick();
+    }
+
+    /* Inline validation: constraint API, messages in ink, first invalid field takes focus. */
+    var fields = Array.prototype.slice.call(form.querySelectorAll('[data-validate]'));
+    function isGroup(el) { return el.tagName === 'FIELDSET'; }
+    function messageFor(el) {
+      var required = el.getAttribute('data-msg-required') || 'This field is required.';
+      if (isGroup(el)) return el.querySelector('input:checked') ? '' : required;
+      if (!el.value.trim()) return required;
+      var v = el.validity;
+      if (v.valid) return '';
+      if (v.valueMissing) return required;
+      if (v.typeMismatch) return el.getAttribute('data-msg-type') || required;
+      return required;
+    }
+    function show(el, msg) {
+      var wrap = el.closest('.tct__field');
+      var out = wrap && wrap.querySelector('.tct__err');
+      if (!wrap || !out) return;
+      wrap.classList.toggle('is-invalid', !!msg);
+      if (!isGroup(el)) el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (out.textContent !== msg) out.textContent = msg;
+    }
+    function focusTarget(el) {
+      if (!isGroup(el)) return el;
+      return el.querySelector('input:checked') || el.querySelector('input');
+    }
+    fields.forEach(function (el) {
+      var touched = function () { return el.closest('.tct__field').classList.contains('is-invalid'); };
+      if (isGroup(el)) {
+        el.addEventListener('change', function () { show(el, messageFor(el)); });
+        return;
+      }
+      el.addEventListener('blur', function () { if (el.value || touched()) show(el, messageFor(el)); });
+      el.addEventListener('input', function () { if (touched()) show(el, messageFor(el)); });
+      el.addEventListener('change', function () { if (touched()) show(el, messageFor(el)); });
+    });
+
+    /* Click (not submit) so an invalid form never reaches Shopify's own submit hooks. Implicit
+       submission from Enter also fires a click on the default button. */
+    button.addEventListener('click', function (e) {
+      var first = null;
+      fields.forEach(function (el) {
+        var msg = messageFor(el);
+        show(el, msg);
+        if (msg && !first) first = el;
+      });
+      if (first) {
+        e.preventDefault();
+        var target = focusTarget(first);
+        if (target) target.focus();
+        if (!reduce) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+    var idleTimer = null;
+    function settle() {
+      window.clearTimeout(idleTimer);
+      button.classList.remove('is-loading');
+      button.removeAttribute('aria-busy');
+      button.style.minWidth = '';
+    }
+    form.addEventListener('submit', function () {
+      button.style.minWidth = button.offsetWidth + 'px';
+      button.classList.add('is-loading');
+      button.setAttribute('aria-busy', 'true');
+      /* Shopify's spam check may hold the submit for a challenge; if nothing navigates, hand the button back. */
+      window.clearTimeout(idleTimer);
+      idleTimer = window.setTimeout(settle, 15000);
+    });
+    window.addEventListener('pageshow', settle);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Contact",
+  "limit": 1,
+  "enabled_on": {
+    "templates": ["page"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Headline"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Contact"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Talk to a human."
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "Supporting line",
+      "default": "Questions, order help, or wholesale. We read every message."
+    },
+    {
+      "type": "header",
+      "content": "Direct contact"
+    },
+    {
+      "type": "text",
+      "id": "direct_label",
+      "label": "Label",
+      "default": "Write to us"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email address",
+      "info": "Falls back to the store email."
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Location",
+      "default": "Calgary, Alberta, Canada"
+    },
+    {
+      "type": "text",
+      "id": "promise",
+      "label": "Reply promise",
+      "default": "We reply within 1 business day.",
+      "info": "Leave empty to hide. Keep it to what you actually do."
+    },
+    {
+      "type": "header",
+      "content": "Self-serve links"
+    },
+    {
+      "type": "text",
+      "id": "help_label",
+      "label": "Label",
+      "default": "Help yourself"
+    },
+    {
+      "type": "text",
+      "id": "help_note",
+      "label": "Note under the links",
+      "default": "Tracking a parcel? The link is in your shipping confirmation email."
+    },
+    {
+      "type": "header",
+      "content": "Form"
+    },
+    {
+      "type": "text",
+      "id": "form_title",
+      "label": "Card title",
+      "default": "Send a message"
+    },
+    {
+      "type": "textarea",
+      "id": "topics",
+      "label": "Topics (one per line)",
+      "default": "Order help\nProduct question\nWholesale\nSomething else"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Send message"
+    },
+    {
+      "type": "text",
+      "id": "fine_print",
+      "label": "Fine print beside the button",
+      "default": "Your details are only used to reply to you."
+    },
+    {
+      "type": "text",
+      "id": "success_title",
+      "label": "Success title",
+      "default": "Message sent."
+    },
+    {
+      "type": "text",
+      "id": "success_text",
+      "label": "Success text",
+      "default": "Thank you. We reply by email within 1 business day."
+    },
+    {
+      "type": "text",
+      "id": "again_label",
+      "label": "Send another link",
+      "default": "Send another message"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Help link",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Shipping and delivery"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "proof",
+      "name": "Reassurance",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shield", "label": "Shield check" },
+            { "value": "truck", "label": "Truck" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "refresh", "label": "Refresh" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "30-day money-back guarantee"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Contact",
+      "blocks": [
+        { "type": "link", "settings": { "label": "Shipping and delivery", "url": "/pages/shipping" } },
+        { "type": "link", "settings": { "label": "Returns and the 30-day guarantee", "url": "/pages/returns" } },
+        { "type": "link", "settings": { "label": "Refund policy", "url": "/policies/refund-policy" } },
+        { "type": "proof", "settings": { "icon": "shield", "text": "30-day money-back guarantee" } },
+        { "type": "proof", "settings": { "icon": "truck", "text": "Free shipping on every order" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

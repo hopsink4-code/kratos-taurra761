@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra identity candidate: The Hold</title>
+<meta name="viewport" content="width=1440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Families to embed later: Newsreader 300/400 + italics (opsz 6..72), Jost 300/400/500, DM Mono 400 -->
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=Jost:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --oat:#DCD1BF; --clay:#B98B6F; --chalk:#F6F2EA; --flint:#8D8B85;
+  --carbon:#1F1D1B; --sage:#879180; --silt:#74655A; --kelp:#2F4640;
+  --serif:"Newsreader",Georgia,serif; --sans:"Jost",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+  --lift:0 1px 2px rgba(31,29,27,.10),0 14px 34px rgba(31,29,27,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;background:var(--oat);color:var(--carbon);font-family:var(--sans);font-weight:400;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.page{padding:72px 80px 96px}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.dim{opacity:.62}
+section{margin-top:104px}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(31,29,27,.28);padding-top:14px;margin-bottom:44px}
+h2{font-family:var(--serif);font-weight:300;font-size:44px;line-height:1.1;letter-spacing:-.01em}
+h3{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:400;margin-bottom:12px;opacity:.62}
+p+p{margin-top:10px}
+
+/* ---------- THE DEVICE ----------
+   .held = a coated surface. --f finish colour, --h hold width (short side / 16),
+   --x where the first hold begins (9/16 of the top edge unless locked to the wordmark). */
+.held{position:relative;background:var(--f);--h:12px;--x:56.25%;--shadow:0 0 0 transparent;
+  box-shadow:inset 0 calc(var(--h) * -.25) 0 rgba(31,29,27,.18),var(--shadow)}
+.held::before,.held::after{content:"";position:absolute;top:0;width:var(--h);height:calc(var(--h) * .75)}
+.held::before{left:var(--x);background:var(--oat)}                              /* hold 1: raw */
+.held::after{left:calc(var(--x) + var(--h) * 2.3);background:var(--clay)}       /* hold 2: first coat */
+.held.verso::before{left:auto;right:var(--x)}
+.held.verso::after{left:auto;right:calc(var(--x) + var(--h) * 2.3)}
+.held.one::after{display:none}
+.lift{--shadow:var(--lift)}
+.raw{background:var(--oat);box-shadow:var(--lift)}
+.on-dark{color:var(--chalk)}
+img.wm{display:block}
+img.wm.light{filter:brightness(0) invert(1);opacity:.94}
+
+/* ---------- header ---------- */
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{width:132px}
+.title{margin-top:88px;display:grid;grid-template-columns:560px 1fr;gap:80px;align-items:end}
+h1{font-family:var(--serif);font-weight:300;font-size:168px;line-height:.86;letter-spacing:-.035em}
+h1 em{font-weight:300}
+.rule{font-family:var(--serif);font-weight:300;font-size:29px;line-height:1.32;letter-spacing:-.005em}
+
+/* ---------- proposal ---------- */
+.prop{display:grid;grid-template-columns:1fr 1fr;gap:56px 80px}
+.prop p,.prop li{font-size:16px}
+.prop ol{list-style:none;counter-reset:r}
+.prop ol li{counter-increment:r;padding-left:38px;position:relative;margin-bottom:11px}
+.prop ol li::before{content:"0" counter(r);position:absolute;left:0;top:3px;font-family:var(--mono);font-size:11px;opacity:.62}
+.prop ul{list-style:none}
+.prop ul li{padding-left:18px;position:relative;margin-bottom:8px}
+.prop ul li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--carbon)}
+b{font-weight:500}
+
+/* ---------- device figure ---------- */
+.device{display:grid;grid-template-columns:640px 1fr;gap:80px;align-items:start}
+.big{width:640px;height:440px;--h:27.5px;--f:var(--sage)}
+.big .tag1,.big .tag2{position:absolute;top:33px;color:var(--chalk);font-size:10px}
+.big .tag1{left:360px}.big .tag2{left:423px}
+.big .foot{position:absolute;left:28px;right:28px;bottom:24px;display:flex;justify-content:space-between;color:var(--chalk);font-size:10px}
+.measure{position:relative;height:34px;width:640px}
+.measure i{position:absolute;left:0;width:360px;bottom:9px;border-top:1px solid var(--carbon)}
+.measure i::before,.measure i::after{content:"";position:absolute;top:-5px;height:9px;border-left:1px solid var(--carbon)}
+.measure i::before{left:0}.measure i::after{right:0}
+.measure span{position:absolute;left:0;bottom:16px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:6px}
+.sheet{height:196px;--h:10px}
+.steps p{font-size:14px;line-height:1.45;margin-top:14px}
+.steps .mono{display:block;margin-top:16px}
+.spec{margin-top:40px;border-top:1px solid rgba(31,29,27,.28)}
+.spec div{display:grid;grid-template-columns:150px 1fr;padding:9px 0;border-bottom:1px solid rgba(31,29,27,.14);font-size:14px}
+.spec div span:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.62;padding-top:3px}
+
+/* ---------- palette ---------- */
+.pal{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 28px}
+.sw{height:188px;--h:11.75px;padding:0 18px 22px;display:flex;flex-direction:column;justify-content:flex-end}
+.sw .n{font-family:var(--serif);font-weight:300;font-size:34px;line-height:1}
+.sw .hx{margin-top:8px}
+.pal p{font-size:14px;line-height:1.45;margin-top:12px}
+.pal .mono{display:block;margin-top:12px}
+
+/* ---------- type ---------- */
+.type{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px}
+.type>div{border-top:1px solid rgba(31,29,27,.28);padding-top:16px}
+.spec-serif{font-family:var(--serif);font-weight:300;font-size:76px;line-height:.98;letter-spacing:-.025em;margin:22px 0 20px}
+.spec-sans{font-family:var(--sans);font-weight:300;font-size:40px;line-height:1.1;margin:22px 0 20px}
+.spec-sans small{display:block;font-size:13px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;margin-top:16px}
+.spec-mono{font-family:var(--mono);font-size:15px;line-height:1.9;letter-spacing:.04em;text-transform:uppercase;margin:26px 0 20px;white-space:pre}
+.type p{font-size:14px;line-height:1.45}
+
+/* ---------- lockups ---------- */
+.locks{display:grid;grid-template-columns:auto auto 1fr;gap:56px;align-items:start}
+.lock{--h:calc(var(--W) * .0555);--x:calc(var(--W) * .5633 + var(--h) * 3);
+  padding:calc(var(--h) * 3.6) calc(var(--h) * 3) calc(var(--h) * 3.1);display:inline-block}
+.lock img{width:var(--W)}
+.cap{font-size:14px;line-height:1.45;margin-top:16px;max-width:420px}
+
+/* ---------- surfaces ---------- */
+.surf{display:grid;grid-template-columns:340px 340px 200px 1fr;gap:56px;align-items:start}
+.card{width:340px;height:220px;--h:13.75px;position:relative;margin-top:64px}
+.card .txt{position:absolute;left:24px;bottom:26px;font-size:10px;line-height:1.8}
+.tagwrap{position:relative;padding-top:64px}
+.tagwrap svg{position:absolute;left:0;top:0;overflow:visible}
+.htag{width:200px;height:330px;--h:12.5px}
+.htag .hole{position:absolute;left:calc(56.25% + 3.25px);top:2px;width:6px;height:6px;border-radius:50%;background:var(--carbon);opacity:.55}
+.htag .txt{position:absolute;left:20px;bottom:24px;font-size:10px;line-height:1.9;white-space:pre}
+.av{display:flex;gap:28px;align-items:flex-start}
+.avatar{--W:104px;width:176px;height:176px;--h:calc(var(--W) * .0555);--x:calc(var(--W) * .5633 + 36px);display:flex;align-items:center;justify-content:center}
+.avatar img{width:var(--W)}
+.avatar.blank{--h:11px;--x:56.25%}
+.tape{display:flex;width:1280px;overflow:hidden;margin-top:64px;box-shadow:var(--lift)}
+.tape .held{flex:0 0 384px;height:96px;--h:6px;--f:var(--kelp)}
+
+/* ---------- web header ---------- */
+.web{margin-top:64px;width:1280px;box-shadow:var(--lift);background:var(--chalk)}
+.hero{height:560px;--h:35px;--f:var(--kelp);padding:0 56px}
+.nav{display:flex;justify-content:space-between;align-items:center;height:104px}
+.nav img{width:118px}
+.nav ul{list-style:none;display:flex;gap:36px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:400}
+.hero h4{font-family:var(--serif);font-weight:300;font-size:84px;line-height:.98;letter-spacing:-.025em;margin-top:108px;max-width:780px}
+.hero .sub{display:flex;justify-content:space-between;align-items:flex-end;margin-top:56px}
+.hero .sub p{font-size:17px;max-width:400px;font-weight:300;line-height:1.5}
+.btn{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(246,242,234,.6);padding:15px 26px}
+.below{display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px;padding:44px 56px 52px}
+.below p{font-size:15px;max-width:300px}
+.below .mono{display:block;margin-bottom:10px}
+footer{margin-top:104px;border-top:1px solid rgba(31,29,27,.28);padding-top:16px;display:flex;justify-content:space-between}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <span class="mono dim">Taurra identity reference v2 &nbsp;/&nbsp; candidate &nbsp;/&nbsp; territory: material and production behaviour</span>
+    <img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra">
+  </div>
+
+  <div class="title">
+    <h1>The <em>Hold</em></h1>
+    <p class="rule">A Taurra surface is never printed on. It is coloured whole, both faces and every edge, in two coats while it hangs from two clips. The two places the clips held are left as they were: one still raw, one still showing the first coat. Those two small holds on the top edge are the only ornament the surface gets.</p>
+  </div>
+
+  <!-- 01 PROPOSAL -->
+  <section>
+    <div class="sec-head"><h2>Proposal</h2><span class="mono dim">01</span></div>
+    <div class="prop">
+      <div>
+        <h3>Why it belongs to Taurra</h3>
+        <ul>
+          <li><b>The room.</b> A bathroom is the one room where things are wetted whole, then hung up to drain and dry. Taurra's surfaces are finished the way its world behaves. The top edge says where it was held; the foot says where the water went.</li>
+          <li><b>The double r.</b> The name has two identical stems standing side by side. The holds take their width, their spacing and their position along the edge from those two stems. In the lockup the word hangs from its own rr.</li>
+          <li><b>Clay under everything.</b> The first coat is always the wordmark's colour. Whatever the finish, one small window of Clay shows through, so the brand colour is on every piece without ever being the loudest thing on it.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Construction rules</h3>
+        <ol>
+          <li><b>Coat whole.</b> One finish colour, edge to edge, both faces, edges included. No borders, panels or second colour field on the same surface.</li>
+          <li><b>Two holds on the top edge.</b> Each is h wide and ¾h deep, flat-cut. h is the surface's shorter side ÷ 16. The first begins 9/16 along the top edge; the second begins 2.3h after it. On the verso they mirror, because they are the same two places seen from behind.</li>
+          <li><b>Fixed colours.</b> First hold is Oat, the raw sheet. Second hold is Clay, the first coat. Never anything else. So Clay is never a finish, and a surface left raw carries no holds at all.</li>
+          <li><b>The gather.</b> Along the bottom edge, a line ¼h deep of the finish at double density, where the coat ran down and settled. Never a different hue.</li>
+          <li><b>With the wordmark.</b> When the wordmark stands alone on a surface, h equals its stem width and the holds sit plumb over the two r stems. Nothing may enter the column beneath a hold for a depth of 2h.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>Prior art, honestly</h3>
+        <ul>
+          <li><b>Maison Margiela's four tack stitches</b> are the nearest in spirit: a making artefact left visible as the signature. That is a textile attachment seen from outside, not a reserve in a coating.</li>
+          <li><b>Rack marks</b> in anodising, plating and powder coating, and <b>stilt marks and the unglazed foot</b> on ceramics, are the same physical event. Industry hides them as defects. Two quick searches found no brand that specifies them as identity; that is weak evidence, not proof.</li>
+          <li><b>Film rebates, holder and clip marks</b> kept in darkroom prints, and sheet-film notch codes: holding artefacts shown on purpose, but in photographs only.</li>
+          <li><b>Printers' colour bars and selvedge dots</b> are process marks that get added. These are absences.</li>
+          <li><b>Dip-dyed stationery</b> is partial immersion with a visible line. This is the opposite: total immersion, where the only evidence is what the colour did not reach.</li>
+        </ul>
+        <p>The phenomenon is old. The law, two reserves in raw and first coat, placed from the rr, on every surface in print and on screen, is unused as far as I can tell. The shape itself, two small rectangles, is not new and does not pretend to be.</p>
+      </div>
+      <div>
+        <h3>Where it fails or gets awkward</h3>
+        <ul>
+          <li><b>It is quiet.</b> From across a shop it reads as flat colour. Recognition happens at arm's length.</li>
+          <li><b>Small sizes.</b> Below h of about 3px (favicons, buttons, icons) the holds disappear. Those get the wordmark or nothing.</li>
+          <li><b>Circles.</b> There is no top edge. A circular avatar crop cuts off the second hold; square crops only.</li>
+          <li><b>Misreadings.</b> Enlarged alone it can read as a pause glyph; at the top of a mobile sheet as a drag handle; to a first-time viewer, possibly as a fault.</li>
+          <li><b>Cost.</b> True edge and verso colour means dyed-through stock or flooding both sides plus edge colour. The holds themselves are plain knockouts, but need about ±0.3 mm register at card size.</li>
+          <li><b>Layout.</b> Stacked held surfaces in one view get noisy: one per view on screen. On Chalk the Oat hold is faint.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 DEVICE -->
+  <section>
+    <div class="sec-head"><h2>The device, large</h2><span class="mono dim">02</span></div>
+    <div class="device">
+      <div>
+        <div class="measure"><span class="mono">9/16 of the top edge</span><i></i></div>
+        <div class="held big">
+          <span class="mono tag1">Raw</span><span class="mono tag2">Clay</span>
+          <div class="foot"><span class="mono">Finish: Sage &nbsp;/&nbsp; held twice</span><span class="mono">Gather, h/4</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>How a surface is made</h3>
+        <div class="steps">
+          <div><div class="sheet raw"></div><span class="mono">0 holds</span><p>Raw. Nothing applied, so nothing was held.</p></div>
+          <div><div class="sheet held one lift" style="--f:var(--clay)"></div><span class="mono">1 hold</span><p>First coat, always Clay. One clip; the place it gripped stays raw.</p></div>
+          <div><div class="sheet held lift" style="--f:var(--sage)"></div><span class="mono">2 holds</span><p>Finish coat. A second clip beside the first keeps a window of Clay.</p></div>
+        </div>
+        <div class="spec">
+          <div><span>h</span><span>Shorter side ÷ 16, or the wordmark's stem width in a lockup</span></div>
+          <div><span>Hold</span><span>h wide, ¾h deep, flat-cut corners</span></div>
+          <div><span>Pitch</span><span>2.3h, stem to stem, as in the rr (gap 1.3h)</span></div>
+          <div><span>Position</span><span>First hold begins 9/16 along the top edge</span></div>
+          <div><span>Gather</span><span>¼h along the foot, finish colour ×2</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PALETTE -->
+  <section>
+    <div class="sec-head"><h2>Palette</h2><span class="mono dim">03 &nbsp;/&nbsp; one raw, one first coat, six finishes</span></div>
+    <div class="pal">
+      <div><div class="sw raw"><span class="n">Oat</span><span class="mono hx">#DCD1BF</span></div><span class="mono dim">Raw</span><p>The sheet before anything is done to it. Page grounds, unbleached board, and the first hold.</p></div>
+      <div><div class="sw held one lift on-dark" style="--f:var(--clay)"><span class="n">Clay</span><span class="mono hx">#B98B6F</span></div><span class="mono dim">First coat</span><p>The wordmark's colour and the coat under every other colour. Never a finish; seen only in the mark and the second hold.</p></div>
+      <div><div class="sw held lift" style="--f:var(--chalk)"><span class="n">Chalk</span><span class="mono hx">#F6F2EA</span></div><span class="mono dim">Finish / the white</span><p>Clean and dry. Stationery, screens, anything that carries reading text.</p></div>
+      <div><div class="sw held lift on-dark" style="--f:var(--flint)"><span class="n">Flint</span><span class="mono hx">#8D8B85</span></div><span class="mono dim">Finish / the grey</span><p>Chalk's partner. Neutral and exact; secondary surfaces, inner boxes, utility print.</p></div>
+      <div><div class="sw held lift on-dark" style="--f:var(--sage)"><span class="n">Sage</span><span class="mono hx">#879180</span></div><span class="mono dim">Finish</span><p>The everyday colour. Calm, green-grey, the tone of a room that has just been aired.</p></div>
+      <div><div class="sw held lift on-dark" style="--f:var(--silt)"><span class="n">Silt</span><span class="mono hx">#74655A</span></div><span class="mono dim">Finish</span><p>Deep latte. Warmth and skin without sweetness; tags, tissue, gift surfaces.</p></div>
+      <div><div class="sw held lift on-dark" style="--f:var(--kelp)"><span class="n">Kelp</span><span class="mono hx">#2F4640</span></div><span class="mono dim">Finish / the bold one</span><p>Deep water green. Campaigns, outer cartons, the hero of a page. Used sparingly.</p></div>
+      <div><div class="sw held lift on-dark" style="--f:var(--carbon)"><span class="n">Carbon</span><span class="mono hx">#1F1D1B</span></div><span class="mono dim">Finish / text</span><p>Warm near-black. All reading text, and the most formal surface.</p></div>
+    </div>
+  </section>
+
+  <!-- 04 TYPE -->
+  <section>
+    <div class="sec-head"><h2>Type</h2><span class="mono dim">04 &nbsp;/&nbsp; three families</span></div>
+    <div class="type">
+      <div>
+        <span class="mono dim">Newsreader &nbsp;/&nbsp; Light 300, Regular 400, italics</span>
+        <div class="spec-serif">Held, then<br><em>left to dry.</em></div>
+        <p><b>The voice.</b> Headlines and anything said slowly. A fine, soft-shouldered serif set light and large, the opposite weight to the heavy wordmark so the two never compete. Its italic carries the feminine register without a script.</p>
+      </div>
+      <div>
+        <span class="mono dim">Jost &nbsp;/&nbsp; Light 300, Regular 400, Medium 500</span>
+        <div class="spec-sans">Round bowls, even pace, nothing extra.<small>Labels in medium caps</small></div>
+        <p><b>The hands.</b> Body text, navigation, labels. A geometric sans whose round a and u echo the wordmark's bowls at a fraction of its weight.</p>
+      </div>
+      <div>
+        <span class="mono dim">DM Mono &nbsp;/&nbsp; Regular 400</span>
+        <div class="spec-mono">Surface   card 85 × 55
+Coat 01   Clay
+Coat 02   Sage
+Held      2
+Gather    foot</div>
+        <p><b>The record.</b> Small caps-only production notes: the coat schedule on the foot of each piece, hex values, sizes. It is how a made thing is signed off.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 LOCKUPS -->
+  <section>
+    <div class="sec-head"><h2>Lockup with the wordmark</h2><span class="mono dim">05 &nbsp;/&nbsp; the word hangs from its double r</span></div>
+    <div class="locks">
+      <div>
+        <div class="held lock lift" style="--W:470px;--f:var(--chalk)"><img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra"></div>
+        <p class="cap">On Chalk. Wordmark as supplied. Holds are one stem wide and stand plumb over the two r stems.</p>
+      </div>
+      <div>
+        <div class="held lock lift" style="--W:300px;--f:var(--carbon)"><img class="wm light" src="../../redesign-assets/logo-real.png" alt="taurra"></div>
+        <p class="cap" style="max-width:380px">On Carbon. Same file turned light. The Clay hold is the only place its original colour appears.</p>
+        <div class="av" style="margin-top:40px">
+          <div class="held avatar lift" style="--f:var(--kelp)"><img class="wm light" src="../../redesign-assets/logo-real.png" alt="taurra"></div>
+          <div class="held avatar blank lift" style="--f:var(--silt)"></div>
+        </div>
+        <p class="cap" style="max-width:380px">Square avatar, with and without the word.</p>
+      </div>
+      <div></div>
+    </div>
+  </section>
+
+  <!-- 06 SURFACES -->
+  <section>
+    <div class="sec-head"><h2>Blank surfaces</h2><span class="mono dim">06 &nbsp;/&nbsp; no logo on any of these</span></div>
+    <div class="surf">
+      <div>
+        <div class="held card lift on-dark" style="--f:var(--sage)"><span class="mono txt">Coat 01 Clay<br>Coat 02 Sage</span></div>
+        <p class="cap">Card, recto.</p>
+      </div>
+      <div>
+        <div class="held verso card lift" style="--f:var(--sage)"></div>
+        <p class="cap">Card, verso. Same colour, same two places, mirrored.</p>
+      </div>
+      <div>
+        <div class="tagwrap">
+          <svg width="200" height="70" viewBox="0 0 200 70" fill="none"><path d="M118.7 68 C 119 44, 108 30, 110 0" stroke="#1F1D1B" stroke-width="1"/><path d="M119.7 68 C 124 46, 131 28, 122 0" stroke="#1F1D1B" stroke-width="1"/></svg>
+          <div class="held htag lift on-dark" style="--f:var(--silt)"><i class="hole"></i><span class="mono txt">Coat 01   Clay
+Coat 02   Silt
+Held      2</span></div>
+        </div>
+        <p class="cap">Hang tag. The cord passes through the raw hold: it hangs from where it was held.</p>
+      </div>
+      <div>
+        <div class="held card lift" style="--f:var(--chalk);width:100%;height:330px;--h:20.6px;margin-top:64px"><span class="mono txt">Coat 01 Clay<br>Coat 02 Chalk</span></div>
+        <p class="cap">Note sheet in Chalk. The Oat hold is at its faintest here.</p>
+      </div>
+    </div>
+
+    <div class="tape">
+      <div class="held"></div><div class="held"></div><div class="held"></div><div class="held"></div>
+    </div>
+    <p class="cap">Tape and ribbon, shown close. On continuous goods the pair repeats once every four widths, one per hanging length.</p>
+
+    <div class="web">
+      <div class="held hero on-dark">
+        <div class="nav">
+          <img class="wm light" src="../../redesign-assets/logo-real.png" alt="taurra">
+          <ul><li>Bath</li><li>Body</li><li>Journal</li><li>About</li></ul>
+        </div>
+        <h4>The hour you keep <em>for yourself.</em></h4>
+        <div class="sub">
+          <p>Bath and body accessories, made slowly and finished whole.</p>
+          <span class="btn">Enter</span>
+        </div>
+      </div>
+      <div class="below">
+        <div><span class="mono dim">Made</span><p>Coloured through, both faces and every edge.</p></div>
+        <div><span class="mono dim">Held</span><p>Two places are left as they were. That is the signature.</p></div>
+        <div><span class="mono dim">Kept</span><p>Nothing added afterwards.</p></div>
+      </div>
+    </div>
+    <p class="cap">Website header, no photography. The hero is the one held surface in view; navigation stays out of the columns beneath the holds.</p>
+  </section>
+
+  <footer>
+    <span class="mono dim">The Hold &nbsp;/&nbsp; exploratory candidate, not a finished guide</span>
+    <span class="mono dim">Fonts: Newsreader 300 400 + italics &nbsp;/&nbsp; Jost 300 400 500 &nbsp;/&nbsp; DM Mono 400</span>
+  </footer>
+</div>
+</body>
+</html>

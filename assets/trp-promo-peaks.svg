@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" width="160" height="120">
+  <defs>
+    <pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#B98B6F" stroke-width="1.4"/>
+    </pattern>
+  </defs>
+  <rect width="160" height="120" fill="#201F22"/>
+  <!-- back peak (hatched), then two front peaks; every vertex stays >=20px inside the canvas -->
+  <path d="M46 96 L84 26 L122 96 Z" fill="url(#h)" stroke="#B98B6F" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M84 26 L74 44 L80 41 L84 48 L89 40 L94 44 Z" fill="#B98B6F"/>
+  <path d="M22 96 L54 50 L86 96 Z" fill="#201F22" stroke="#B98B6F" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M54 50 L22 96 L40 96 L54 62 Z" fill="url(#h)"/>
+  <path d="M90 96 L114 62 L138 96 Z" fill="#201F22" stroke="#B98B6F" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M114 62 L138 96 L124 96 Z" fill="url(#h)"/>
+  <line x1="18" y1="96" x2="142" y2="96" stroke="#B98B6F" stroke-width="2" stroke-linecap="round"/>
+</svg>

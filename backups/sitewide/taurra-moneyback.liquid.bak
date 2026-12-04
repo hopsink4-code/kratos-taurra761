@@ -1,0 +1,351 @@
+{%- comment -%}
+  Taurra Moneyback — Quasi-style 30-day guarantee closer.
+  One compact centered card (max-width 600px, margin auto) on a soft bone
+  background (#FBF1EA, radius 24): self-contained inline SVG seal — dark
+  metallic ring carrying "MONEY BACK" / "GUARANTEE" on circular text paths
+  with small stars at the horizontal breaks, and a rose-gold inner circle
+  holding the stacked "30 / DAYS" center — then headline, body and clay
+  button, all stacked and centered. No product image.
+  Entrance motion is opacity/transform only, staggered via
+  IntersectionObserver behind a JS-added class (no-JS visitors see a
+  fully rendered section), neutralized under prefers-reduced-motion.
+  Every class is scoped tmb--{{ section.id }} so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign tmb_link = section.settings.button_link
+  if tmb_link == blank
+    assign tmb_link = '#'
+  endif
+
+  assign tmb_days = section.settings.badge_days | default: '30 DAYS'
+  assign tmb_days_top = tmb_days | split: ' ' | first
+  assign tmb_days_bottom = tmb_days | remove_first: tmb_days_top | strip
+
+  assign tmb_padding_top = section.settings.padding_top | times: 0.66 | round: 0
+  assign tmb_padding_bottom = section.settings.padding_bottom | times: 0.66 | round: 0
+-%}
+{%- capture tmb_p -%}tmb--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+  .{{ tmb_p }} {
+    --tmb-clay: #B98B6F;
+    --tmb-clay-dark: #A67B60;
+    --tmb-onyx: #26241F;
+    --tmb-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+    background-color: {{ section.settings.section_bg }};
+    font-family: var(--tmb-sans);
+    display: block;
+    padding-top: {{ tmb_padding_top }}px;
+    padding-bottom: {{ tmb_padding_bottom }}px;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  .{{ tmb_p }}-inner {
+    max-width: 1242px;
+    margin: 0 auto;
+    padding: 0 21px;
+  }
+
+  /* ============ guarantee card (single compact centered column) ============ */
+  .{{ tmb_p }}-card {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: {{ section.settings.card_bg }};
+    border: 1px solid rgba(185, 139, 111, 0.2);
+    border-radius: 24px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 30px 60px -36px rgba(38, 36, 31, 0.35), 0 2px 6px rgba(38, 36, 31, 0.04);
+  }
+
+  .{{ tmb_p }}-badge {
+    display: block;
+    width: 140px;
+    margin: 0 auto 24px;
+    filter: drop-shadow(0 12px 21px rgba(38, 36, 31, 0.24));
+  }
+  .{{ tmb_p }}-badge svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .{{ tmb_p }}-badge text {
+    font-family: var(--tmb-sans);
+  }
+
+  .{{ tmb_p }}-headline {
+    margin: 0;
+    font-size: clamp(27px, 6.6vw, 33px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.14;
+    color: var(--tmb-onyx);
+    text-wrap: balance;
+  }
+  .{{ tmb_p }}-body {
+    max-width: 42ch;
+    margin: 15px auto 0;
+    font-size: 15px;
+    line-height: 1.65;
+    color: rgba(38, 36, 31, 0.75);
+    text-wrap: pretty;
+  }
+  .{{ tmb_p }}-cta {
+    display: inline-block;
+    margin-top: 27px;
+    padding: 15px 42px;
+    border-radius: 999px;
+    background-color: var(--tmb-clay);
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-decoration: none;
+    transition: background-color 0.18s ease;
+  }
+  .{{ tmb_p }}-cta:hover {
+    background-color: var(--tmb-clay-dark);
+    color: #FFFFFF;
+  }
+  .{{ tmb_p }}-cta:focus-visible {
+    outline: 2px solid var(--tmb-clay);
+    outline-offset: 3px;
+  }
+
+  /* ============ desktop: same card, roomier padding ============ */
+  @media screen and (min-width: 990px) {
+    .{{ tmb_p }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    .{{ tmb_p }}-inner {
+      padding: 0 39px;
+    }
+
+    .{{ tmb_p }}-card {
+      padding: 48px 40px;
+    }
+
+    .{{ tmb_p }}-headline {
+      font-size: clamp(33px, 2.9vw, 39px);
+    }
+    .{{ tmb_p }}-body {
+      font-size: 15.5px;
+    }
+  }
+
+  /* ============ entrance motion (opacity/transform only) ============
+     Hidden states live under a JS-added modifier class so the section is
+     fully rendered when JavaScript is unavailable. */
+  @media (prefers-reduced-motion: no-preference) {
+    .{{ tmb_p }}-anim .{{ tmb_p }}-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s ease var(--d, 0s), transform 0.8s cubic-bezier(0.22, 0.61, 0.21, 1) var(--d, 0s);
+    }
+    .{{ tmb_p }}-anim .{{ tmb_p }}-reveal--badge {
+      transform: translateY(15px) scale(0.94);
+      transition: opacity 0.9s ease var(--d, 0s), transform 0.9s cubic-bezier(0.22, 0.61, 0.21, 1) var(--d, 0s);
+    }
+    .{{ tmb_p }}-anim .{{ tmb_p }}-reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .{{ tmb_p }}-cta {
+      transition: none;
+    }
+  }
+</style>
+
+<section class="{{ tmb_p }}">
+  <div class="{{ tmb_p }}-inner">
+    <div class="{{ tmb_p }}-card">
+      <span class="{{ tmb_p }}-badge {{ tmb_p }}-reveal {{ tmb_p }}-reveal--badge" style="--d: 0ms" aria-hidden="true">
+        <svg viewBox="0 0 200 200" focusable="false" role="img" aria-label="{{ tmb_days | escape }} money back guarantee">
+          <defs>
+            <linearGradient id="tmb-ring-{{ section.id }}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#3F3830"/>
+              <stop offset="0.5" stop-color="#2B2622"/>
+              <stop offset="1" stop-color="#1F1B17"/>
+            </linearGradient>
+            <radialGradient id="tmb-inner-{{ section.id }}" cx="0.38" cy="0.32" r="0.85">
+              <stop offset="0" stop-color="#E3BC97"/>
+              <stop offset="0.55" stop-color="#C89F7C"/>
+              <stop offset="1" stop-color="#B4855D"/>
+            </radialGradient>
+            <path id="tmb-star-{{ section.id }}" d="M0,-5.5 L1.29,-1.78 L5.23,-1.7 L2.09,0.68 L3.23,4.45 L0,2.2 L-3.23,4.45 L-2.09,0.68 L-5.23,-1.7 L-1.29,-1.78 Z"/>
+            <path id="tmb-arc-top-{{ section.id }}" d="M 18,100 A 82,82 0 0 1 182,100" fill="none"/>
+            <path id="tmb-arc-bottom-{{ section.id }}" d="M 18,100 A 82,82 0 0 0 182,100" fill="none"/>
+          </defs>
+
+          <circle cx="100" cy="100" r="99" fill="url(#tmb-ring-{{ section.id }})"/>
+          <circle cx="100" cy="100" r="94.5" fill="none" stroke="rgba(235,211,180,0.16)" stroke-width="1"/>
+          <circle cx="100" cy="100" r="63" fill="url(#tmb-inner-{{ section.id }})"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(235,211,180,0.28)" stroke-width="1"/>
+
+          <text font-size="15" font-weight="700" letter-spacing="2.8" fill="#FFFFFF">
+            <textPath href="#tmb-arc-top-{{ section.id }}" startOffset="50%" text-anchor="middle">MONEY BACK</textPath>
+          </text>
+          <text font-size="15" font-weight="700" letter-spacing="3.2" fill="#FFFFFF">
+            <textPath href="#tmb-arc-bottom-{{ section.id }}" startOffset="50%" text-anchor="middle">GUARANTEE</textPath>
+          </text>
+
+          <use href="#tmb-star-{{ section.id }}" x="14.5" y="94.5" fill="#EBD3B4"/>
+          <use href="#tmb-star-{{ section.id }}" x="178.5" y="94.5" fill="#EBD3B4"/>
+
+          <text x="100" y="104" font-size="46" font-weight="700" letter-spacing="-0.5" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_top | escape }}</text>
+          {%- if tmb_days_bottom != blank -%}
+            <text x="100" y="130" font-size="13.5" font-weight="700" letter-spacing="4.2" fill="#FFFFFF" text-anchor="middle">{{ tmb_days_bottom | escape }}</text>
+          {%- endif -%}
+        </svg>
+      </span>
+
+      {%- if section.settings.headline != blank -%}
+        <h2 class="{{ tmb_p }}-headline {{ tmb_p }}-reveal" style="--d: 90ms">{{ section.settings.headline | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="{{ tmb_p }}-body {{ tmb_p }}-reveal" style="--d: 180ms">{{ section.settings.body | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <a class="{{ tmb_p }}-cta {{ tmb_p }}-reveal" style="--d: 270ms" href="{{ tmb_link }}">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    var root = document.querySelector('.{{ tmb_p }}');
+    if (!root) return;
+
+    var P = '{{ tmb_p }}';
+
+    /* Staggered entrance reveals (opacity/transform only). The anim class is
+       only added when JS runs, so the section never renders empty without it. */
+    root.classList.add(P + '-anim');
+    var targets = root.querySelectorAll('.' + P + '-reveal');
+    if (!('IntersectionObserver' in window)) {
+      for (var j = 0; j < targets.length; j++) {
+        targets[j].classList.add('in');
+      }
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var k = 0; k < entries.length; k++) {
+            if (entries[k].isIntersecting) {
+              io.unobserve(entries[k].target);
+              entries[k].target.classList.add('in');
+            }
+          }
+        },
+        { threshold: 0.18, rootMargin: '0px 0px -6% 0px' }
+      );
+      for (var m = 0; m < targets.length; m++) {
+        io.observe(targets[m]);
+      }
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra Moneyback",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Badge"
+    },
+    {
+      "type": "text",
+      "id": "badge_days",
+      "label": "Badge center text",
+      "default": "30 DAYS",
+      "info": "Stacked in the seal's center — the first word renders large, the rest below it."
+    },
+    {
+      "type": "header",
+      "content": "Card content"
+    },
+    {
+      "type": "text",
+      "id": "headline",
+      "label": "Headline",
+      "default": "Cleaner Skin In 30 Days Or Your Money Back"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Try The Polish for 30 days, risk-free. If you don't love it, we'll make it right — no questions asked."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Card background",
+      "default": "#FBF1EA"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 3,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 3,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Moneyback"
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

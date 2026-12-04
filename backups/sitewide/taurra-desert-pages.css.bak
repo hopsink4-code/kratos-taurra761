@@ -1,0 +1,194 @@
+/* Taurra — Desert Rose (remaining pages: catalog, collections, search, 404, policies, pages, blog, cart, account).
+   Loaded from layout/theme.liquid on every template except index / product / contact / advertorial / password / gift_card,
+   after taurra-desert.css (tokens, display headings, band rhythm, header scroll state live there).
+   Flat on purpose: no gradients. Accent #D97B5A is reserved for one action per page (404 button, cart checkout, login submit). */
+
+/* ---------- 1. Bands: sandstone / surface alternating, hairline between ---------- */
+#MainContent { color: var(--dr-ink); font-family: Inter, sans-serif; }
+#MainContent > .shopify-section:nth-child(even) { --dr-band: var(--dr-surface); --dr-card: var(--dr-sand); }
+#MainContent > .shopify-section:nth-child(odd) { --dr-band: var(--dr-sand); --dr-card: var(--dr-surface); }
+#MainContent > .shopify-section { background-color: var(--dr-band); display: flow-root; }
+#MainContent > .shopify-section > div[class*="color-"],
+#MainContent > .shopify-section > section,
+#MainContent > .shopify-section > .gradient { background: var(--dr-band) !important; color: var(--dr-ink); }
+#MainContent .gradient { background-image: none; }
+#MainContent .newsletter__wrapper,
+#MainContent .collection-hero { background: var(--dr-band) !important; color: var(--dr-ink); }
+#MainContent .collection-hero { border-bottom: 1px solid var(--dr-hair); }
+/* page-scroll-progress carrier on article stays out of the band rhythm */
+#MainContent > [id$="__page_scroll_progress_frxPeK"] { border-top: 0; }
+
+/* ---------- 2. Type ---------- */
+#MainContent :is(h1, h2, h3, .h0, .h1, .h2, .h3, .title, .page-title, .shopify-policy__title h1, .cart__empty-text, .main-page-title) {
+  font-family: var(--dr-display) !important; font-weight: 400 !important; font-style: normal !important;
+  color: var(--dr-ink); letter-spacing: -0.01em; text-transform: none;
+}
+#MainContent :is(h1, .h0, .main-page-title, .page-title, .shopify-policy__title h1, .template-search__header .h2) { font-size: clamp(34px, 20px + 3.2vw, 56px); line-height: 1.08; }
+#MainContent :is(h2, .h2, .title) { font-size: clamp(28px, 20px + 1.8vw, 40px); line-height: 1.12; }
+#MainContent :is(h3, .h3) { font-size: clamp(22px, 18px + 0.8vw, 28px); line-height: 1.2; }
+#MainContent :is(h1, h2, h3, .title) :is(span, em, strong) { font-family: var(--dr-display) !important; font-weight: 400 !important; font-style: normal !important; color: var(--dr-ink) !important; }
+#MainContent :is(h4, h5, h6, .h4, .h5, .h6) { font-family: Inter, sans-serif !important; font-weight: 600 !important; color: var(--dr-ink); letter-spacing: 0; }
+#MainContent :is(p, li, label, td, th, input, select, textarea, button, .rte) { font-family: Inter, sans-serif; }
+#MainContent .rte, #MainContent .shopify-policy__body { font-size: 16px; line-height: 1.65; color: rgba(31, 20, 16, 0.86); }
+#MainContent .caption, #MainContent .caption-large, #MainContent .light, #MainContent .caption-with-letter-spacing { color: var(--dr-taupe); font-family: Inter, sans-serif; }
+#MainContent .caption-with-letter-spacing { letter-spacing: 0.1em; text-transform: uppercase; font-size: 11.5px; }
+
+/* text links: ink with taupe underline that firms up to ink on hover */
+#MainContent .rte a, #MainContent .shopify-policy__body a, #MainContent .link {
+  color: var(--dr-ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--dr-taupe);
+  transition: text-decoration-color 200ms var(--dr-ease);
+}
+#MainContent .rte a:hover, #MainContent .shopify-policy__body a:hover, #MainContent .link:hover { text-decoration-color: var(--dr-ink); }
+#MainContent a:focus-visible, #MainContent button:focus-visible, #MainContent summary:focus-visible, #MainContent select:focus-visible { outline: 2px solid var(--dr-ink) !important; outline-offset: 3px !important; box-shadow: none !important; }
+
+/* ---------- 3. Catalog hero (live custom-liquid banner) ---------- */
+#MainContent .tc-hero { background: var(--dr-sand) !important; background-image: none !important; }
+#MainContent .tc-hero:before { display: none; }
+#MainContent .tc-hero__badge { background: none; border: 0; padding: 0; gap: 9px; font-family: Inter, sans-serif; font-size: 11.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-taupe); }
+#MainContent .tc-hero__badge svg { fill: var(--dr-taupe); }
+#MainContent .tc-hero__title { font-family: var(--dr-display); font-weight: 400; letter-spacing: -0.015em; text-transform: none; color: var(--dr-ink); font-size: clamp(38px, 20px + 4.4vw, 76px); line-height: 1.04; }
+#MainContent .tc-hero__sub { font-family: Inter, sans-serif; font-style: normal; font-size: 16.8px; line-height: 1.65; color: rgba(31, 20, 16, 0.78); }
+#MainContent .tc-hero__points li { font-family: Inter, sans-serif; font-size: 15.2px; color: var(--dr-ink); }
+#MainContent .tc-check { background: none; border: 1px solid var(--dr-taupe); color: var(--dr-ink); }
+#MainContent .tc-hero__right img { box-shadow: none; border: 1px solid var(--dr-hair); border-radius: 20px; }
+
+/* ---------- 4. Product cards (collection, search, related, featured) ---------- */
+#MainContent .card-wrapper { background: none; }
+#MainContent .card--card, #MainContent .card--standard .card__inner, #MainContent .card--card .card__inner {
+  background: var(--dr-card) !important; border: 1px solid var(--dr-hair); border-radius: 20px; box-shadow: none !important; overflow: hidden;
+}
+#MainContent .card--card.card--media, #MainContent .card--card { background: var(--dr-card) !important; }
+#MainContent .card--card .card__inner { border: 0; border-radius: 20px 20px 0 0; background: transparent !important; }
+#MainContent .card--card .card__content, #MainContent .card--standard .card__content { background: transparent; }
+#MainContent .card__content .card__information { text-align: center; }
+#MainContent .card__heading, #MainContent .card__heading a, #MainContent .card__heading.h5 {
+  font-family: var(--dr-display) !important; font-weight: 400 !important; font-size: 20px; line-height: 1.25; color: var(--dr-ink) !important; letter-spacing: -0.005em;
+}
+#MainContent .card__heading a { text-decoration: none; background: none; }
+#MainContent .card .price, #MainContent .card .price-item { font-family: Inter, sans-serif; font-weight: 700; color: var(--dr-ink) !important; }
+#MainContent .card .price-item--regular s, #MainContent .card s.price-item, #MainContent .card .price__compare-price * { font-weight: 400; color: var(--dr-taupe) !important; }
+#MainContent .card .badge, #MainContent .card .card__badge .badge {
+  background: var(--dr-surface) !important; color: var(--dr-ink) !important; border: 1px solid var(--dr-hair) !important; border-radius: 4px !important;
+  font-family: Inter, sans-serif; font-size: 10.9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+}
+#MainContent .card .badge svg { fill: currentColor; }
+/* quick-add + secondary buttons: surface, 1px taupe, ink; hover sand, no lift (nothing in the grid is accent) */
+#MainContent .quick-add__submit, #MainContent .button--secondary, #MainContent .cart__update-button, #MainContent .newsletter__solid-btn, #MainContent .newsletter-form__button {
+  background: var(--dr-surface) !important; color: var(--dr-ink) !important; border: 1px solid var(--dr-taupe) !important; border-radius: 10px !important; box-shadow: none !important;
+  font-family: Inter, sans-serif; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 12.8px;
+  transition: background 200ms var(--dr-ease), transform 150ms var(--dr-ease);
+}
+#MainContent .quick-add__submit:hover, #MainContent .button--secondary:hover, #MainContent .cart__update-button:hover, #MainContent .newsletter__solid-btn:hover { background: var(--dr-sand) !important; }
+#MainContent :is(.quick-add__submit, .button--secondary, .newsletter__solid-btn):active { transform: scale(0.97); }
+#MainContent :is(.quick-add__submit, .button--secondary, .newsletter__solid-btn, .cart__update-button)::before,
+#MainContent :is(.quick-add__submit, .button--secondary, .newsletter__solid-btn, .cart__update-button)::after { display: none !important; }
+#MainContent .quick-add__submit :is(span, svg) { color: var(--dr-ink) !important; }
+#MainContent .quick-add__submit svg { fill: currentColor; }
+@media (hover: hover) {
+  #MainContent .card-wrapper { transition: transform 250ms var(--dr-ease); }
+  #MainContent .card-wrapper:hover { transform: translateY(-4px); }
+  #MainContent .card-wrapper .card--card { transition: box-shadow 250ms var(--dr-ease); }
+  #MainContent .card-wrapper:hover .card--card { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important; }
+}
+#MainContent .media--hover-effect img { transition: transform 400ms var(--dr-ease); }
+
+/* ---------- 5. Facets, sort, pagination ---------- */
+#MainContent .facets, #MainContent .facets-wrapper { color: var(--dr-ink); }
+#MainContent .facets__summary, #MainContent .facet-filters__label, #MainContent .facets__label, #MainContent .product-count__text, #MainContent .facets__heading {
+  font-family: Inter, sans-serif; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-taupe); font-weight: 500;
+}
+#MainContent .facets__summary, #MainContent .facets__summary * { color: var(--dr-ink); }
+#MainContent .facets__disclosure[open] > .facets__display-wrapper, #MainContent .facets__display { background: var(--dr-surface); border: 1px solid var(--dr-hair); border-radius: 10px; box-shadow: none; }
+#MainContent .select__select, #MainContent .select select {
+  background: transparent; color: var(--dr-ink); border: 0; border-bottom: 1px solid var(--dr-taupe); border-radius: 0; box-shadow: none !important; font-family: Inter, sans-serif;
+}
+#MainContent .select:before, #MainContent .select:after, #MainContent .select__select:focus-visible { box-shadow: none !important; }
+#MainContent .select__select:focus { border-bottom-color: var(--dr-rose); box-shadow: 0 1px 0 var(--dr-rose) !important; }
+#MainContent .active-facets__button-inner, #MainContent .facet-pill { background: var(--dr-surface) !important; border: 1px solid var(--dr-hair) !important; color: var(--dr-ink) !important; border-radius: 10px; }
+#MainContent .pagination__item { font-family: Inter, sans-serif; color: var(--dr-ink); border-radius: 10px; transition: background 200ms var(--dr-ease); }
+#MainContent a.pagination__item:hover { background: rgba(31, 20, 16, 0.08); }
+#MainContent .pagination__item--current { background: var(--dr-ink) !important; color: var(--dr-surface) !important; }
+#MainContent .pagination__item--current::after, #MainContent .pagination__item--current::before { display: none; }
+
+/* ---------- 6. Inputs (search, account, cart note, newsletter): borderless, 1px taupe bottom -> accent on focus ---------- */
+#MainContent .field::before, #MainContent .field::after, #MainContent .select::before, #MainContent .select::after { display: none !important; }
+#MainContent .field__input, #MainContent .text-area, #MainContent .search__input, #MainContent .customer .field input {
+  background: transparent !important; border: 0; border-bottom: 1px solid var(--dr-taupe); border-radius: 0; box-shadow: none !important; outline: none;
+  font-family: Inter, sans-serif; color: var(--dr-ink); transition: border-color 200ms var(--dr-ease), box-shadow 200ms var(--dr-ease) !important;
+}
+#MainContent .field__input:focus, #MainContent .text-area:focus, #MainContent .search__input:focus { border-bottom-color: var(--dr-rose); box-shadow: 0 1px 0 var(--dr-rose) !important; }
+#MainContent .field__label { font-family: Inter, sans-serif; color: var(--dr-taupe); }
+#MainContent .field__input:focus ~ .field__label, #MainContent .field__input:not(:placeholder-shown) ~ .field__label {
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-taupe); font-size: 11.5px;
+}
+#MainContent .field__button, #MainContent .search__button, #MainContent .reset__button { color: var(--dr-ink); background: transparent; border: 0; box-shadow: none; }
+#MainContent .search__button:hover, #MainContent .reset__button:hover { background: rgba(31, 20, 16, 0.08); }
+#MainContent .template-search__search { max-width: 640px; margin-left: auto; margin-right: auto; }
+#MainContent .form__message, #MainContent .newsletter-form__message { color: var(--dr-ink); font-family: Inter, sans-serif; }
+#MainContent .form__message svg, #MainContent .icon-error { color: var(--dr-ink); fill: currentColor; }
+
+/* ---------- 7. Primary action (one per page) ---------- */
+#MainContent .template-404 .button,
+#MainContent .cart__checkout-button,
+#MainContent .customer button[type="submit"]:not(.button--secondary),
+#MainContent .customer .button:not(.button--secondary) {
+  position: relative; overflow: hidden; background: var(--dr-rose) !important; color: var(--dr-ink) !important; border: 0 !important; border-radius: 10px !important; box-shadow: none !important;
+  font-family: Inter, sans-serif; font-weight: 700; font-size: 12.8px; letter-spacing: 0.08em; text-transform: uppercase; padding: 14px 28px; min-height: 48px;
+  transition: filter 200ms var(--dr-ease), transform 150ms var(--dr-ease), opacity 200ms var(--dr-ease);
+}
+#MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button, .customer button[type="submit"])::before {
+  content: ""; display: block !important; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none; border: 0; box-shadow: none;
+  background: rgba(251, 241, 229, 0.34); transform: skewX(-20deg) translateX(0); transition: transform 600ms var(--dr-ease); opacity: 0;
+}
+#MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button, .customer button[type="submit"])::after { display: none !important; }
+#MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button, .customer button[type="submit"]):hover { filter: brightness(1.05); }
+#MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button, .customer button[type="submit"]):hover::before { opacity: 1; transform: skewX(-20deg) translateX(480%); }
+#MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button, .customer button[type="submit"]):active { transform: scale(0.97); }
+#MainContent :is(.template-404 .button, .cart__checkout-button)[disabled], #MainContent .cart__checkout-button[aria-disabled="true"] { opacity: 0.4; pointer-events: none; }
+/* newsletter sign-up is the secondary action wherever a primary shares the viewport */
+#MainContent .newsletter__wrapper .field__input { text-align: left; }
+
+/* ---------- 8. Template layout touches ---------- */
+#MainContent .template-404 { margin: 0 auto; padding: 96px 24px; }
+#MainContent .template-404 p:first-child, #MainContent .template-404 .caption-with-letter-spacing { font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-taupe); }
+#MainContent .template-404 .title { margin: 12px 0 28px; }
+.shopify-policy__container { max-width: 720px; margin: 0 auto; padding: 72px 24px 96px; }
+.shopify-policy__title { text-align: left; }
+.shopify-policy__title h1 { font-family: var(--dr-display) !important; font-weight: 400 !important; margin-bottom: 32px; }
+.shopify-policy__body hr { border: 0; border-top: 1px solid var(--dr-hair); }
+.shopify-policy__body :is(h2, h3, h4) { font-family: var(--dr-display); font-weight: 400; color: var(--dr-ink); }
+.shopify-policy__body { font-family: Inter, sans-serif; color: rgba(31, 20, 16, 0.86); }
+.shopify-policy__container, .shopify-policy__body { background: transparent; }
+
+/* cart */
+#MainContent .cart-item, #MainContent .cart__footer { border-color: var(--dr-hair) !important; }
+#MainContent .cart-item__image-container { border: 1px solid var(--dr-hair); border-radius: 10px; background: var(--dr-card) !important; }
+#MainContent .cart-item__name { font-family: var(--dr-display) !important; font-weight: 400 !important; font-size: 20px; }
+#MainContent .totals__subtotal, #MainContent .totals__subtotal-value { font-family: Inter, sans-serif; font-weight: 700; color: var(--dr-ink); }
+#MainContent .quantity { border: 1px solid var(--dr-hair) !important; border-radius: 10px !important; background: var(--dr-surface); box-shadow: none !important; }
+#MainContent .quantity::before, #MainContent .quantity::after { display: none !important; }
+#MainContent .quantity__button { width: 40px; height: 40px; transition: background 200ms var(--dr-ease); }
+#MainContent .quantity__button:hover { background: rgba(31, 20, 16, 0.08); }
+#MainContent .quantity__input { color: var(--dr-ink); font-weight: 700; }
+
+/* blog / article cards */
+#MainContent .article-card-wrapper .card, #MainContent .article-card { background: var(--dr-card) !important; border: 1px solid var(--dr-hair); border-radius: 20px; box-shadow: none !important; }
+#MainContent .article-card__title, #MainContent .article-card .card__heading { font-family: var(--dr-display) !important; font-weight: 400 !important; }
+#MainContent .article-card__info, #MainContent .article-card__footer, #MainContent .article__info { font-family: Inter, sans-serif; color: var(--dr-taupe); }
+
+/* account */
+#MainContent .customer :is(table, th, td) { border-color: var(--dr-hair) !important; color: var(--dr-ink); }
+#MainContent .customer th { font-family: Inter, sans-serif; font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dr-taupe); font-weight: 500; }
+
+/* icon-bar trust cards (catalog + cart) */
+#MainContent .icon-bar-card, #MainContent .icon-bar .icon-bar-card { background: var(--dr-card) !important; border: 1px solid var(--dr-hair) !important; border-radius: 20px !important; box-shadow: none !important; }
+#MainContent .icon-bar h3, #MainContent .icon-bar p, #MainContent .icon-bar-card__icon, #MainContent .icon-bar [class*="icon"] { color: var(--dr-ink) !important; }
+#MainContent .icon-bar h3 { font-family: var(--dr-display) !important; font-weight: 400 !important; font-size: 24px; }
+
+/* ---------- 9. Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  #MainContent .card-wrapper, #MainContent .card-wrapper .card--card, #MainContent .media--hover-effect img,
+  #MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button)::before { transition: none !important; }
+  #MainContent .card-wrapper:hover { transform: none; }
+  #MainContent :is(.template-404 .button, .cart__checkout-button, .customer .button)::before { display: none !important; }
+}

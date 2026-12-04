@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra identity candidate: the twin axis</title>
+<!-- Fonts to embed later: Fraunces (300, 300 italic, opsz 9..144), Jost (300, 400, 500), DM Mono (400) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Fraunces:ital,opsz,wght@0,9..144,300..400;1,9..144,300..400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--carbon:#1D1B19;--porcelain:#FBF9F5;--pumice:#A9A49C;--oat:#E9E0D2;--clay:#B98B6F;--taupe:#7F6F62;--sage:#A4AD9B;--cypress:#2E3B34;--ax:480px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;margin:0 auto;background:var(--porcelain);color:var(--carbon);font:400 16.5px/1.62 Jost,sans-serif;-webkit-font-smoothing:antialiased}
+img{display:block}
+
+/* ---- the device: three primitives ---- */
+/* 1. twin line: two halves meeting on the axis (the script at the foot splits each line at its doubled letter) */
+.tl{display:grid;grid-template-columns:var(--ax) 1fr;white-space:nowrap;font-family:Fraunces,serif;font-weight:300;letter-spacing:-.015em;line-height:1.14}
+.tl>:first-child{justify-self:end}
+.tl b{font-weight:inherit;color:var(--clay)}
+/* 2. supporting text never straddles the axis: it starts on it */
+.hang{margin-left:var(--ax)}
+/* 3. the drawn axis: a hairline through empty space only */
+.rule{display:block;flex:none;width:1px;background:currentColor;opacity:.38;margin-left:calc(var(--ax) - .5px)}
+/* the wordmark stands on the axis by its own rr gap: 567.5 / 829 px = 68.46% */
+.wm{margin-left:var(--ax);transform:translateX(-68.46%)}
+.inv{filter:brightness(0) invert(1);opacity:.94}
+
+.mono{font:400 11px/1.6 "DM Mono",monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--taupe)}
+.wrap{padding:0 80px}
+.top{display:flex;justify-content:space-between;padding:36px 80px}
+section{padding-top:120px}
+.sh h2{font-size:58px}
+.sh .mono{margin-top:14px}
+.panel{margin:56px 80px 0;position:relative}
+
+/* proposal */
+h1{font:300 124px/1 Fraunces,serif;letter-spacing:-.03em;margin-top:18px}
+.lede{font:300 25px/1.45 Jost,sans-serif;max-width:760px;margin-top:30px}
+.spec{display:grid;grid-template-columns:var(--ax) 780px;row-gap:44px;margin-top:64px}
+.spec dt{text-align:right;padding:5px 36px 0 0}
+.spec dd b{font-weight:500}
+.spec ol,.spec ul{padding-left:20px}
+.spec li{margin-bottom:10px;padding-left:6px}
+.spec li::marker{font:400 12px "DM Mono",monospace;color:var(--clay)}
+.big{font:300 30px/1.36 Fraunces,serif;letter-spacing:-.01em}
+
+/* palette */
+.chips{display:grid;grid-template-columns:repeat(8,1fr);gap:12px}
+.chip{height:250px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:var(--porcelain)}
+.chip.l{color:var(--carbon)}
+.chip strong{font:300 25px/1.1 Fraunces,serif}
+.chip .mono{color:inherit;opacity:.8;margin-top:6px}
+.chips p{font-size:13.5px;line-height:1.5;color:var(--taupe);margin-top:14px;padding-right:6px}
+
+/* fonts */
+.fonts{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:12px}
+.fonts>div{background:var(--oat);padding:32px 32px 36px;display:flex;flex-direction:column}
+.fonts .sample{height:190px;display:flex;flex-direction:column;justify-content:center}
+.fonts h3{font:500 17px Jost,sans-serif;margin:8px 0 6px}
+.fonts p{font-size:14.5px;line-height:1.55}
+
+/* device at full size */
+.stage{background:var(--oat);display:flex;flex-direction:column;--ax:560px}
+.stage .tl{font-size:90px}
+.note{position:absolute}
+
+/* lockups */
+.construct{border:1px solid #DDD6CB;--ax:790px;padding:64px 0 56px}
+.construct .line{position:absolute;top:0;bottom:0;left:calc(var(--ax) - .5px);width:1px;background:var(--pumice)}
+.dim{display:flex;margin-top:22px}
+.dim span{border-top:1px solid var(--pumice);border-left:1px solid var(--pumice);padding-top:8px;text-align:center}
+.dim span:last-child{flex:1;border-right:1px solid var(--pumice)}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.tile{height:340px;display:flex;flex-direction:column;--ax:253px}
+.tile .rule{flex:1}
+.tile .tl{font-size:27px;margin-top:18px}
+.tile .mono{margin-top:10px;margin-bottom:18px}
+.dark{color:var(--porcelain)}
+.dark .mono{color:var(--pumice)}
+
+/* surfaces */
+.table{background:var(--sage);padding:70px 56px 34px;display:flex;justify-content:space-between;align-items:center}
+.table figure{display:flex;flex-direction:column;align-items:center;gap:26px}
+.table figcaption{color:var(--cypress)}
+.lift{box-shadow:0 1px 2px rgba(29,27,25,.14),0 22px 36px -18px rgba(29,27,25,.38)}
+.tag{width:230px;height:400px;background:var(--porcelain);border-radius:3px;display:flex;flex-direction:column;position:relative;--ax:149px;padding-bottom:30px}
+.tag::before{content:"";position:absolute;top:20px;left:calc(var(--ax) - 6px);width:12px;height:12px;border-radius:50%;background:var(--sage);box-shadow:inset 0 1px 2px rgba(29,27,25,.3)}
+.tag .tl{font-size:27px}
+.card{width:400px;height:250px;background:var(--cypress);border-radius:3px;display:flex;flex-direction:column;--ax:205px;padding-bottom:30px}
+.card .tl{font-size:31px}
+.tissue{width:280px;height:400px;background:var(--porcelain);position:relative;overflow:hidden;color:#BDB8B0}
+.tissue div{position:absolute;left:0;width:100%}
+.tissue .tl{font-size:16.5px;line-height:25px}
+.avatar{width:170px;height:170px;border-radius:50%;background:var(--carbon);color:var(--porcelain);display:flex;flex-direction:column;overflow:hidden;--ax:105px}
+.avatar .rule{flex:1}
+
+/* web header */
+.site{border:1px solid #DDD6CB;--ax:470px}
+.site nav{height:86px;display:flex;align-items:center;gap:38px;font-size:14.5px;letter-spacing:.02em}
+.site nav img{margin:0 14px 0 calc(var(--ax) - 132px*.6846)}
+.site nav span:last-child{margin-left:auto;padding-right:40px}
+.hero{background:var(--oat);height:540px;display:flex;flex-direction:column;position:relative}
+.hero .tl{font-size:94px}
+.hero p.hang{max-width:400px;margin-top:34px;font-size:17px}
+.btn{display:inline-block;margin:28px 0 30px var(--ax);align-self:flex-start;background:var(--carbon);color:var(--porcelain);padding:13px 30px;font-size:14px;letter-spacing:.06em}
+.hero .rule{flex:1}
+footer{padding:110px 80px 70px}
+</style>
+</head>
+<body>
+
+<div class="top mono"><span>taurra · identity reference v2 · candidate direction</span><span>territory: typography / letterform construction</span></div>
+
+<!-- ================= 1. PROPOSAL ================= -->
+<div style="padding-top:40px">
+  <i class="rule" style="height:90px"></i>
+  <p class="mono hang" style="margin-top:22px">the signature device</p>
+  <h1 class="hang">the twin axis</h1>
+  <p class="lede hang">A law of alignment. Taurra type is never set left, centred or right. Every line hangs from its own doubled letter.</p>
+
+  <dl class="spec">
+    <dt class="mono">the rule</dt>
+    <dd class="big">Every display line contains exactly one doubled letter, a twin: rr, ll, ee, oo, ss, tt, ff. Each line is placed so the gap between its twins lands on one shared vertical axis, and only the twins take Clay.</dd>
+
+    <dt class="mono">why it is taurra's</dt>
+    <dd>The one peculiar thing in the wordmark is its double r. It sits 68.5% of the way across, so the wordmark already hangs off-centre from that point; the axis is simply that gap extended down the surface. The rule also fits the subject: a bath ritual is the same small act done twice, morning and evening, and the language of rest is unusually rich in twins (still, steep, settle, full, feel, sleep, soon, off). The house twin, rr, happens to sit inside the brand's best words: unhurried, tomorrow, surrender, arrive.</dd>
+
+    <dt class="mono">prior art, honestly</dt>
+    <dd>Aligning lines on a letter is not new. John Cage's mesostics (and acrostics before them) run a vertical spine of letters through ragged lines so that the spine spells a name. Accountants align figures on the decimal point. Tschichold's asymmetric typography hangs text from an off-centre axis. Concrete poets have stacked words on a shared letter, and many logos emphasise their own double letter. <b>What differs here:</b> the spine spells nothing and is chosen by a property (two identical adjacent letters), not by content; the axis passes through the gap between two letters rather than through a letter; it is anchored to the wordmark's own twin; and it replaces left, centre and right as the alignment system of a whole identity. I know of no brand or type system that aligns on doubled letters, and a search found none. I cannot prove a negative: the mechanism is sixty years old, the trigger and its use as a brand law are the new part.</dd>
+
+    <dt class="mono">construction</dt>
+    <dd><ol>
+      <li><b>One twin per line.</b> Each display line holds exactly one doubled letter. Rewrite until it does. If two are unavoidable, the one nearer the middle is the twin; rr outranks all others.</li>
+      <li><b>The axis runs through the gap.</b> Everything before the gap sets flush right against the axis, everything after sets flush left from it. Both outer edges stay ragged. Nothing is ever centred.</li>
+      <li><b>The wordmark stands on its own rr.</b> Wherever the wordmark appears, the gap between its two r's (68.46% of its width) defines the axis for the whole surface.</li>
+      <li><b>Twins are Clay, everything else is one ink.</b> Carbon on light grounds, Porcelain on dark. Clay is used for nothing but the wordmark and the twins.</li>
+      <li><b>Lines without a twin start on the axis.</b> Labels, small print and data (Jost or DM Mono) hang flush left from the axis and never straddle it. The axis may be drawn as a hairline, but only through empty space, never through type.</li>
+    </ol></dd>
+
+    <dt class="mono">where it gets awkward</dt>
+    <dd><ul>
+      <li>It is a copywriting constraint. Every headline must be written around a twin, and a name without one (most single earth words) can only appear as supporting text hung from the axis.</li>
+      <li>It is English-shaped. Twin-poor languages and non-Latin scripts would need a fallback.</li>
+      <li>A long line whose twin sits near one end pushes off the surface, so the axis position has to be planned per format. Narrow formats (tape, spines) only take single words.</li>
+      <li>Clay twins on Oat or Porcelain are about 3:1 contrast: display sizes only. Below roughly 24px the twins should stay in ink and the alignment alone carries the device.</li>
+      <li>One isolated line can read as a mistake. The device needs the wordmark or at least two lines to be recognised.</li>
+    </ul></dd>
+  </dl>
+</div>
+
+<!-- ================= 2. PALETTE ================= -->
+<section>
+  <header class="sh"><i class="rule" style="height:56px"></i><h2 class="tl">palette</h2><p class="mono hang">eight colours · one of them reserved</p></header>
+  <div class="panel chips">
+    <div><div class="chip" style="background:var(--carbon)"><strong>Carbon</strong><span class="mono">#1D1B19</span></div><p>The ink. All type on light grounds, and the dark surface for evening. Warm, never blue-black.</p></div>
+    <div><div class="chip l" style="background:var(--porcelain);border:1px solid #DDD6CB"><strong>Porcelain</strong><span class="mono">#FBF9F5</span></div><p>The white of the pair. Primary ground, and all type on dark.</p></div>
+    <div><div class="chip l" style="background:var(--pumice)"><strong>Pumice</strong><span class="mono">#A9A49C</span></div><p>The grey of the pair. Hairlines, the drawn axis, tone-on-tone print.</p></div>
+    <div><div class="chip l" style="background:var(--oat)"><strong>Oat</strong><span class="mono">#E9E0D2</span></div><p>The latte ground. The warm default surface for boxes, panels and screens.</p></div>
+    <div><div class="chip" style="background:var(--clay)"><strong>Clay</strong><span class="mono">#B98B6F</span></div><p>Reserved. The wordmark's colour and the only colour a twin may take. Used for nothing else.</p></div>
+    <div><div class="chip" style="background:var(--taupe)"><strong>Taupe</strong><span class="mono">#7F6F62</span></div><p>The second voice. Captions, labels and notation beside Carbon.</p></div>
+    <div><div class="chip l" style="background:var(--sage)"><strong>Sage</strong><span class="mono">#A4AD9B</span></div><p>Tonal relief. The one cool, calm note: inserts, linings, backdrops.</p></div>
+    <div><div class="chip" style="background:var(--cypress)"><strong>Cypress</strong><span class="mono">#2E3B34</span></div><p>The deep colour. Cards, ribbon, the inside of a lid, where Carbon would be too severe.</p></div>
+  </div>
+</section>
+
+<!-- ================= 3. FONTS ================= -->
+<section>
+  <header class="sh"><i class="rule" style="height:56px"></i><h2 class="tl">letters</h2><p class="mono hang">three families · each with one job</p></header>
+  <div class="panel fonts">
+    <div>
+      <div class="sample"><p class="tl" style="font-size:84px;--ax:200px">unhurried</p></div>
+      <span class="mono">display · fraunces 300 + 300 italic</span>
+      <h3>Fraunces carries the twins</h3>
+      <p>A soft, slightly old-style serif set light and lowercase. Its two r's, l's and e's are never quite mechanical, so a pair reads as two things side by side, which is the point. Warm and womanly without a script in sight, and the opposite texture to the heavy wordmark.</p>
+    </div>
+    <div>
+      <div class="sample"><p style="font:300 34px/1.25 Jost,sans-serif">Morning and evening, the same small ritual.</p></div>
+      <span class="mono">text · jost 300, 400, 500</span>
+      <h3>Jost speaks plainly</h3>
+      <p>A geometric sans with the same round bowls as the wordmark, at a fraction of the weight. Body copy, navigation and anything that hangs from the axis.</p>
+    </div>
+    <div>
+      <div class="sample"><p style="font:400 19px/1.7 'DM Mono',monospace;color:var(--taupe)">rr = 68.46%<br>#B98B6F<br>axis · twin · gap</p></div>
+      <span class="mono">notation · dm mono 400</span>
+      <h3>DM Mono keeps the measure</h3>
+      <p>Small, tracked, uppercase. Hexes, dimensions, batch lines and labels: the quiet technical voice that makes the serif feel deliberate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. DEVICE AT FULL SIZE ================= -->
+<section>
+  <header class="sh"><i class="rule" style="height:56px"></i><h2 class="tl">written large</h2><p class="mono hang">the device on its own · no wordmark</p></header>
+  <div class="panel stage">
+    <span class="mono note" style="top:40px;left:calc(var(--ax) + 16px)">the axis · the only fixed line</span>
+    <span class="mono note" style="left:40px;bottom:36px">left edge ragged</span>
+    <span class="mono note" style="right:40px;bottom:36px">right edge ragged</span>
+    <i class="rule" style="height:110px"></i>
+    <p class="tl">be still</p>
+    <p class="tl">an unhurried hour</p>
+    <p class="tl">off the clock</p>
+    <p class="tl">the door stays closed</p>
+    <p class="tl">tomorrow can wait</p>
+    <p class="tl">keep the quiet</p>
+    <p class="hang" style="max-width:420px;margin-top:40px;color:var(--taupe)">Six lines, one axis. Nothing is centred and nothing is flush. The only fixed thing on the surface is the gap between two identical letters.</p>
+    <i class="rule" style="height:110px;margin-top:30px"></i>
+  </div>
+</section>
+
+<!-- ================= 5. LOCKUP ================= -->
+<section>
+  <header class="sh"><i class="rule" style="height:56px"></i><h2 class="tl">wordmark, attached</h2><p class="mono hang">the real file, untouched · its own rr sets the axis</p></header>
+  <div class="panel construct">
+    <i class="line"></i>
+    <img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:640px">
+    <div class="dim wm mono" style="width:640px"><span style="width:68.46%">68.5%</span><span>31.5%</span></div>
+    <span class="mono note" style="left:64px;top:64px;max-width:250px">construction · the axis passes through the gap between the two r's. In use the hairline stops short of the letters.</span>
+  </div>
+  <div class="wrap tiles">
+    <div class="tile" style="background:var(--oat)">
+      <i class="rule"></i>
+      <img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:236px">
+      <p class="mono hang" style="margin-top:16px">bath · body</p>
+      <i class="rule"></i>
+    </div>
+    <div class="tile dark" style="background:var(--carbon)">
+      <i class="rule"></i>
+      <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:236px">
+      <p class="tl">an unhurried hour</p>
+      <i class="rule" style="margin-top:22px"></i>
+    </div>
+    <div class="tile dark" style="background:var(--cypress)">
+      <i class="rule"></i>
+      <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:236px">
+      <p class="tl">off the clock</p>
+      <p class="mono hang">twice daily</p>
+      <i class="rule"></i>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 6. SURFACES ================= -->
+<section>
+  <header class="sh"><i class="rule" style="height:56px"></i><h2 class="tl">surfaces, dressed</h2><p class="mono hang">tag · card · tissue · avatar</p></header>
+  <div class="panel table">
+    <figure>
+      <div class="tag lift">
+        <i class="rule" style="height:54px;margin-top:44px"></i>
+        <p class="tl" style="margin-top:14px">be still</p>
+        <p class="tl">unhurried</p>
+        <p class="tl">all day</p>
+        <i class="rule" style="flex:1;margin:18px 0 18px calc(var(--ax) - .5px)"></i>
+        <img class="wm" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:182px">
+      </div>
+      <figcaption class="mono">hang tag · hole punched on the axis</figcaption>
+    </figure>
+    <figure>
+      <div class="card lift dark">
+        <i class="rule" style="height:38px"></i>
+        <p class="tl" style="margin-top:12px">tomorrow can wait</p>
+        <p class="mono hang" style="margin-top:8px">with thanks</p>
+        <i class="rule" style="flex:1;margin:14px 0 16px calc(var(--ax) - .5px)"></i>
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:150px">
+      </div>
+      <figcaption class="mono">note card</figcaption>
+    </figure>
+    <figure>
+      <div class="tissue lift"></div>
+      <figcaption class="mono">tissue · three axes, staggered</figcaption>
+    </figure>
+    <figure>
+      <div class="avatar">
+        <i class="rule"></i>
+        <img class="wm inv" src="../../redesign-assets/logo-real.png" alt="taurra" style="width:112px;margin-top:9px;margin-bottom:9px">
+        <i class="rule"></i>
+      </div>
+      <figcaption class="mono">avatar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= 7. WEB HEADER ================= -->
+<section>
+  <header class="sh"><i class="rule" style="height:56px"></i><h2 class="tl">on screen</h2><p class="mono hang">site header · no photography</p></header>
+  <div class="panel site">
+    <nav><img src="../../redesign-assets/logo-real.png" alt="taurra" style="width:132px"><span>rituals</span><span>journal</span><span>about</span><span>bag (0)</span></nav>
+    <div class="hero">
+      <i class="rule" style="height:64px"></i>
+      <p class="tl" style="margin-top:14px">an unhurried hour,</p>
+      <p class="tl">all yours.</p>
+      <p class="hang">Taurra is for the quiet part of the day. Morning and evening, the same small ritual, set with care.</p>
+      <span class="btn">begin</span>
+      <i class="rule"></i>
+      <span class="mono note" style="left:40px;bottom:32px">morning · evening</span>
+    </div>
+  </div>
+</section>
+
+<footer class="mono">twin axis · candidate for review · wordmark file used as supplied, never redrawn or recoloured</footer>
+
+<script>
+// Tissue pattern: three staggered columns of single-twin words.
+const words='still unhurried steep tomorrow soon off all settle arrive less deep full feel surrender sleep cool keep mellow dwell bloom'.split(' ');
+document.querySelectorAll('.tissue').forEach(t=>[30,140,250].forEach((x,c)=>t.insertAdjacentHTML('beforeend',
+  `<div style="--ax:${x}px;top:${-c*12}px">`+Array.from({length:18},(_,r)=>`<p class="tl">${words[(r*3+c*7)%words.length]}</p>`).join('')+'</div>')));
+
+// The setter: splits every .tl line at its doubled letter. Self-check: outlines any line that breaks rule 1 (exactly one twin).
+document.querySelectorAll('.tl').forEach(el=>{
+  const s=el.textContent.trim(), m=[...s.matchAll(/([a-z])\1/g)];
+  if(m.length!==1){el.style.outline='2px solid red';console.warn('twin axis: line needs exactly one twin:',s)}
+  if(!m.length)return;
+  const i=m[0].index;
+  el.innerHTML=`<span>${s.slice(0,i)}<b>${s[i]}</b></span><span><b>${s[i+1]}</b>${s.slice(i+2)}</span>`;
+});
+</script>
+</body>
+</html>

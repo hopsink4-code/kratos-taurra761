@@ -1,0 +1,557 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product page mockup v1 — The Polish | Body Scrubber · Taurra (mockup)</title>
+<link rel="stylesheet" href="redesign-assets/fonts-v1.css">
+<style>
+/* Product page mockup v1: Concept A r2 structure on the BRAND.md system (the lull palette, Newsreader / Hanken Grotesk / DM Mono). */
+:root{
+  --chalk:#F9F7F2; --oat:#E8E0D4; --obsidian:#201F22; --clay:#B98B6F;
+  --carbon:#1E1C1A; --basalt:#9B9D99; --umber:#6A5446; --pumice:#9D988F;
+  /* hairline: Pumice thinned onto Chalk; Pumice at full strength reads too heavy as a rule */
+  --line:color-mix(in srgb,var(--pumice) 45%,var(--chalk));
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk',system-ui,'Helvetica Neue',Arial,sans-serif;
+  --mono:'DM Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --wrap:1320px; --gut:40px;
+  --tint:none;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--chalk);color:var(--carbon);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body.f-gray{--tint:grayscale(1) brightness(.8) contrast(1.05)}
+body.f-black{--tint:grayscale(1) brightness(.2) contrast(1.3)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--carbon);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--gut)}
+.mono{font:400 11px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+/* Umber, not Pumice, for secondary text: Pumice on Chalk is under 3:1 */
+.dim{color:var(--umber)}
+.link{color:inherit;text-decoration:underline;text-decoration-color:var(--clay);text-underline-offset:3px;text-decoration-thickness:1px}
+.wm{display:block}
+.obj{filter:var(--tint);transition:filter .25s cubic-bezier(.16,1,.3,1)}
+h2{font:400 32px/1.12 var(--serif);letter-spacing:-.01em}
+section{border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:200px 1fr;gap:var(--gut);padding:30px 0 0}
+.sec-head .mono{padding-top:10px}
+
+/* mockup-only annotations: not part of the design */
+.note{font:400 11px/1.5 var(--mono);color:#7a4b00;background:#FFF4D6;border:1px dashed #C99A2E;padding:8px 12px;margin:16px 0 0;border-radius:2px}
+.note b{font-weight:500}
+.tag-ai{position:absolute;left:10px;bottom:10px;font:400 10px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;background:var(--chalk);border:1px solid var(--line);padding:4px 8px;color:var(--umber)}
+
+/* utility line + header */
+.util{background:var(--carbon);color:var(--oat)}
+.util .wrap{display:flex;justify-content:space-between;gap:24px;padding-top:9px;padding-bottom:9px}
+header .wrap{display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:var(--gut);padding-top:18px;padding-bottom:18px}
+header .wm{width:104px}
+header nav{display:flex;gap:28px}
+header nav a{text-decoration:none}
+header nav a[aria-current]{border-bottom:1px solid var(--clay)}
+.cart{display:flex;gap:20px}
+
+/* hero */
+.hero{border-top:1px solid var(--carbon)}
+.crumb{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:var(--gut);align-items:start;padding:var(--gut) 0 57px}
+.plate{position:relative;background:radial-gradient(120% 90% at 50% 38%,var(--chalk) 0%,var(--oat) 78%);aspect-ratio:1/1;max-height:760px;width:100%;display:grid;place-items:center;overflow:hidden;border:1px solid var(--line)}
+.plate .shot{grid-area:1/1;display:none;width:100%;height:100%}
+.plate .shot.on{display:grid;place-items:center}
+.plate .shot img.cut{height:76%;width:auto;filter:var(--tint) drop-shadow(0 34px 30px rgba(30,28,26,.2))}
+.plate .corner{position:absolute;padding:14px 16px}
+.corner.tl{top:0;left:0}.corner.tr{top:0;right:0;text-align:right}.corner.bl{bottom:0;left:0}.corner.br{bottom:0;right:0;text-align:right}
+.scale{display:inline-block;width:76px;border-top:1px solid var(--carbon);margin-top:6px;position:relative}
+.scale:before,.scale:after{content:"";position:absolute;top:-4px;height:7px;border-left:1px solid var(--carbon)}
+.scale:after{right:0}
+.reel{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:8px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel img{height:260px;width:auto;max-width:none;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--line)}
+
+.buy{position:sticky;top:24px}
+.lockup{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--carbon);padding-bottom:14px}
+.lockup h1{font:400 46px/1 var(--serif);letter-spacing:-.015em}
+.lockup .price{font:500 24px/1 var(--sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{display:flex;justify-content:space-between;padding:10px 0 0}
+.tagline{font:italic 300 22px/1.35 var(--serif);margin:22px 0 26px;max-width:30ch}
+.field{border-top:1px solid var(--line);padding:15px 0 15px}
+.field-h{display:flex;justify-content:space-between;margin-bottom:9px}
+.finishes{display:flex;gap:9px}
+.finishes button{width:68px;height:68px;background:var(--chalk);border:1px solid var(--line);display:grid;place-items:center;border-radius:4px}
+.finishes button img{height:50px}
+.finishes button[aria-pressed=true]{border-color:var(--carbon);box-shadow:inset 0 0 0 1px var(--carbon)}
+.finishes .g img{filter:grayscale(1) brightness(.8)}
+.finishes .k img{filter:grayscale(1) brightness(.2) contrast(1.3)}
+.qty{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.qty button{text-align:left;padding:12px 14px;background:var(--chalk);border:1px solid var(--line);border-radius:4px}
+.qty button[aria-pressed=true]{border-color:var(--carbon);box-shadow:inset 0 0 0 1px var(--carbon)}
+.qty b{display:block;font:500 16px/1.2 var(--sans)}
+.qty .mono{display:block;margin-top:6px;color:var(--umber)}
+.cta{display:flex;justify-content:space-between;align-items:center;width:100%;height:56px;padding:0 20px;background:var(--obsidian);color:var(--chalk);font:500 14px/1 var(--sans);letter-spacing:.02em;border-radius:4px;transition:transform .15s cubic-bezier(.16,1,.3,1),background .25s}
+.cta:hover{background:var(--carbon)}.cta:active{transform:scale(.985)}
+.cta [data-cta-price]{font-variant-numeric:tabular-nums}
+.express{display:block;text-align:center;margin-top:12px}
+.assure{margin-top:16px;color:var(--umber);font-size:14px}
+.assure b{color:var(--carbon);font-weight:500}
+
+/* statement: the one Obsidian surface */
+.statement{background:var(--obsidian);color:var(--chalk);border-top:0}
+.statement .wrap{display:grid;grid-template-columns:200px minmax(0,1.5fr) minmax(0,1fr);gap:var(--gut);padding-top:96px;padding-bottom:96px;align-items:end}
+.statement h2{font:italic 300 clamp(48px,6.2vw,90px)/1 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+.statement p{font-size:17px;line-height:1.55;color:var(--oat);max-width:40ch}
+.statement .mono{color:var(--basalt)}
+
+/* drawing */
+.drawing{display:grid;grid-template-columns:200px minmax(0,1fr) 360px;gap:var(--gut);padding:30px 0 81px}
+.sheet{background:var(--chalk);border:1px solid var(--line);padding:30px}
+.sheet svg{width:100%;height:auto;display:block}
+.parts{list-style:none;border-top:1px solid var(--carbon)}
+.parts li{display:grid;grid-template-columns:36px 1fr;gap:9px;padding:15px 0;border-bottom:1px solid var(--line)}
+.parts li b{font:400 19px/1.25 var(--serif);display:block;margin-bottom:3px}
+.parts li p{color:var(--umber);font-size:14px}
+.key{font:500 12px/1 var(--mono);width:22px;height:22px;border:1px solid var(--umber);color:var(--umber);border-radius:50%;display:grid;place-items:center;margin-top:3px}
+
+/* proof rows */
+.rows{padding-bottom:15px}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:var(--gut);padding:42px 0;border-top:1px solid var(--line);align-items:center}
+.row:first-of-type{border-top:0}
+.row .fig{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--oat)}
+.row .fig img{width:100%;height:100%;object-fit:cover}
+.row h3{font:400 38px/1.05 var(--serif);letter-spacing:-.015em;margin-bottom:15px}
+.row p{font-size:16px;max-width:44ch}
+.row .num{font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--umber)}
+
+/* use + expect */
+.use{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:var(--gut);padding:30px 0 81px}
+.expect{background:var(--oat);padding:30px}
+.expect ul{list-style:none}
+.expect li{padding:12px 0;border-top:1px solid rgba(106,84,70,.22)}
+.expect li:first-child{border-top:0;padding-top:0}
+.use .shot{position:relative;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.use .shot img{width:100%;height:100%;object-fit:cover}
+
+/* tables */
+.tbl-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--gut);padding:30px 0 81px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+thead th{font:400 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--umber);border-bottom:1px solid var(--carbon)}
+tbody th{font:400 11px/1.9 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--umber);width:190px}
+.cmp td:last-child,.cmp th:last-child{background:var(--oat);border-left:1px solid var(--carbon);border-right:1px solid var(--carbon)}
+.cmp thead th:last-child{color:var(--carbon);border-top:1px solid var(--carbon)}
+.cmp tbody tr:last-child td:last-child{border-bottom:1px solid var(--carbon)}
+.concede{color:var(--umber)}
+.concede:before{content:"↓ ";font-family:var(--mono)}
+.spec{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--gut);padding:30px 0 81px;align-items:start}
+.spec .sheet{position:sticky;top:24px}
+.fn{margin-top:15px;color:var(--umber);font-size:13px}
+
+/* lead time */
+.lead{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:0 var(--gut);padding:30px 0 81px}
+.lead .cell{border-top:1px solid var(--carbon);padding-top:15px}
+.lead .cell b{display:block;font:400 32px/1.05 var(--serif);letter-spacing:-.01em;margin:12px 0 9px}
+.lead .cell p{color:var(--umber);font-size:14px}
+
+/* questions */
+.qa{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--gut);padding:30px 0 87px;align-items:start}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--carbon)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:18px 0;font:400 20px/1.3 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 18px/1 var(--mono);color:var(--umber)}
+details[open] summary:after{content:"–"}
+details p{padding:0 40px 21px 0;color:var(--umber);max-width:60ch}
+
+/* reviews: on Oat, the warm secondary ground */
+#reviews{background:var(--oat);border-top:0}
+.rv-top{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:var(--gut);padding:30px 0 45px;align-items:start}
+.rv-top blockquote{font:400 clamp(40px,4.6vw,64px)/1.02 var(--serif);letter-spacing:-.02em}
+.rv-top blockquote em{font-style:italic;font-weight:300;text-decoration:underline;text-decoration-color:var(--clay);text-decoration-thickness:2px;text-underline-offset:9px}
+.bars div{display:grid;grid-template-columns:20px 1fr 20px;gap:12px;align-items:center;padding:7px 0;font:400 12px var(--mono)}
+.bars i{height:4px;background:rgba(106,84,70,.2);position:relative}
+.bars i:after{content:"";position:absolute;inset:0;width:var(--w);background:var(--carbon)}
+.bars span:last-child{text-align:right}
+.rv-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--gut);padding-bottom:81px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+.chips button{padding:9px 14px;border:1px solid rgba(106,84,70,.3);border-radius:4px;background:var(--chalk);font:inherit;letter-spacing:inherit;text-transform:inherit}
+.chips button[aria-pressed=true]{background:var(--obsidian);color:var(--chalk);border-color:var(--obsidian)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:21px;align-items:start}
+.card{background:var(--chalk);border:1px solid rgba(106,84,70,.18);padding:21px 21px 24px}
+.card[hidden]{display:none}
+.card .meta{display:flex;justify-content:space-between;margin-bottom:12px}
+.card h3{font:400 22px/1.15 var(--serif);margin-bottom:9px}
+.card p{font-size:15px;color:var(--umber)}
+.card cite{display:block;margin-top:15px;font-style:normal}
+
+/* footer */
+footer{background:var(--carbon);color:var(--chalk);border-top:0}
+footer .wrap{padding-top:57px;padding-bottom:36px}
+.join{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:var(--gut);align-items:center;padding-bottom:39px;margin-bottom:39px;border-bottom:1px solid rgba(157,152,143,.3)}
+.join b{font:italic 300 36px/1 var(--serif);font-weight:300}
+.join form{display:flex;gap:9px}
+.join input{width:300px;height:48px;padding:0 16px;background:transparent;border:1px solid var(--umber);border-radius:4px;color:var(--chalk);font:400 14px var(--sans)}
+.join input::placeholder{color:var(--pumice)}
+.join form button{height:48px;padding:0 18px;background:var(--oat);color:var(--carbon);border-radius:4px}
+.fgrid{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr)) 1.4fr;gap:var(--gut)}
+.fgrid a{display:block;text-decoration:none;padding:4px 0;color:var(--oat)}
+.fgrid .mono{color:var(--pumice);margin-bottom:9px}
+/* the brand mark: dune, Umber ink on Oat ground, per BRAND.md section 5 */
+.dune{background:var(--oat);margin-top:21px;padding:15px 15px 0;width:168px;border-radius:2px}
+.dune img{width:100%}
+footer .wm{width:100%;margin-top:72px}
+.legal{display:flex;justify-content:space-between;margin-top:27px;color:var(--pumice)}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--chalk);border-top:1px solid var(--carbon);transform:translateY(102%);transition:transform .3s cubic-bezier(.16,1,.3,1);z-index:20}
+.bar.on{transform:none}
+.bar .wrap{display:flex;align-items:center;gap:21px;height:64px}
+.bar img{height:44px}
+.bar b{font:400 19px/1 var(--serif)}
+.bar .cta{width:300px;height:44px;margin-left:auto}
+
+@media (max-width:980px){
+  :root{--gut:20px}
+  .hero-grid,.drawing,.use,.spec,.qa,.tbl-wrap,.sec-head,.row,.statement .wrap,.rv-top,.rv-body,.join{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:1fr}
+  .buy,.spec .sheet{position:static}
+  .lead{grid-template-columns:1fr 1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  header .wrap{grid-template-columns:1fr auto}header nav{display:none}
+  .util .wrap span:nth-child(n+2){display:none}
+  .tbl-wrap{overflow-x:auto}
+  .join form{flex-wrap:wrap}.join input{width:100%}
+  .bar .cta{width:auto;flex:1}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="f-pink">
+
+<div class="util"><div class="wrap mono">
+  <span>Free tracked shipping on every order</span>
+  <span>Canada 10–20 business days · US 8–15</span>
+  <span>30-day returns, refunded in full</span>
+</div></div>
+
+<header><div class="wrap">
+  <a href="#" aria-label="Taurra home"><img class="wm" src="redesign-assets/logo-real.png" alt="taurra"></a>
+  <nav class="mono"><a href="#" aria-current="page">The Polish</a><a href="#spec">Specification</a><a href="#lead">Shipping &amp; returns</a><a href="#qa">Questions</a><a href="#">About</a></nav>
+  <div class="cart mono"><a href="#">Account</a><a href="#">Cart (0)</a></div>
+</div></header>
+
+<main>
+<!-- 1 · HERO: hero-scale object + compact buy column -->
+<section class="hero"><div class="wrap">
+  <div class="crumb mono"><span>Shop / The Polish / Body Scrubber</span><span class="dim">Finish: <span data-finish-name>Pink</span></span></div>
+  <div class="hero-grid">
+    <div>
+      <div class="plate" id="plate">
+        <div class="shot on" data-shot="0"><img class="cut" src="redesign-assets/polish-back.png" alt="The Polish, back view: chevron ridges and a raised grip pad with the Taurra wordmark"></div>
+        <div class="corner tl mono">Back view</div>
+        <div class="corner tr mono dim">125 × 93 mm</div>
+        <div class="corner bl mono dim">20 mm<br><span class="scale"></span></div>
+        <div class="corner br mono dim">Shown in <span data-finish-name>Pink</span></div>
+      </div>
+      <div class="reel" aria-label="Product images, scroll sideways">
+        <img src="redesign-assets/face-warm.jpg" alt="The Polish, bristle face">
+        <img src="redesign-assets/overlap-warm.jpg" alt="Two scrubbers, back and bristle face">
+        <span style="position:relative;flex:0 0 auto"><img src="redesign-assets/inhand.jpg" alt="The Polish held in one hand against a tiled wall"><span class="tag-ai">Placeholder (AI-generated)</span></span>
+        <img src="redesign-assets/macro-grip-warm.jpg" alt="The grip pad, close">
+        <img src="redesign-assets/macro-texture-warm.jpg" alt="The bristles, close">
+      </div>
+    </div>
+
+    <div class="buy">
+      <div class="lockup"><h1>The Polish</h1><span class="price">CA$24.99</span></div>
+      <div class="sub mono"><span>Body Scrubber</span><span class="dim">Silicone, one piece</span></div>
+      <p class="tagline">One piece of non-porous silicone. Nothing to soak in, nothing to hold.</p>
+
+      <div class="field">
+        <div class="field-h mono"><span>Finish</span><span class="dim" data-finish-name>Pink</span></div>
+        <div class="finishes">
+          <button class="p" aria-pressed="true" data-finish="pink" aria-label="Pink"><img src="redesign-assets/polish-back.png" alt=""></button>
+          <button class="g" aria-pressed="false" data-finish="gray" aria-label="Gray"><img src="redesign-assets/polish-back.png" alt=""></button>
+          <button class="k" aria-pressed="false" data-finish="black" aria-label="Black"><img src="redesign-assets/polish-back.png" alt=""></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-h mono"><span>How many</span><span class="dim">Per piece</span></div>
+        <div class="qty">
+          <button aria-pressed="true" data-qty="1" data-price="24.99"><b>One</b><span class="mono">$24.99</span></button>
+          <button aria-pressed="false" data-qty="2" data-price="37.49"><b>Two</b><span class="mono">$37.49 · $18.75 each</span></button>
+        </div>
+        <p class="mono dim" style="margin-top:8px">Two saves $12.49 against two singles.</p>
+      </div>
+
+      <button class="cta" id="cta"><span>Add to cart</span><span data-cta-price>CA$24.99 →</span></button>
+      <a class="express mono link" href="#">Or check out with Shop Pay</a>
+
+      <p class="assure"><b>Arrives in Canada between Dec 14 and Dec 30.</b> Free tracked shipping. 30-day returns, refunded in full. <a class="link" href="#lead">Shipping and returns</a></p>
+
+      <p class="note"><b>Mockup note:</b> v1 keeps the approved Concept A r2 structure and copy, re-skinned to BRAND.md: Chalk and Oat grounds, Obsidian as the one bold surface, Clay wordmark, Newsreader / Hanken Grotesk / DM Mono. Gray and Black are CSS-tinted stand-ins of the pink cut-out. The arrival range is computed from the published policy for an order placed Nov 27 (1–3 business days dispatch + 10–20 business days transit).</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 2 · STATEMENT -->
+<section class="statement"><div class="wrap">
+  <span class="mono">Fig. 0<br>The idea</span>
+  <h2>One part. Nothing to soak in.</h2>
+  <p>A loofah is plant fibre. A pouf is layers of mesh tied in a knot. The Polish is a single moulding of silicone: a bristle face, a ridged back and a grip pad. Water runs off it.</p>
+</div></section>
+
+<!-- 3 · ANATOMY DRAWING -->
+<section><div class="wrap">
+  <div class="drawing">
+    <div class="mono">Fig. 1<br><span class="dim">Drawing, back and face<br>Dimensions in mm</span></div>
+    <div class="sheet">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Line drawing of The Polish, back and face views, with dimensions 125 by 93 millimetres">
+        <defs>
+          <path id="o" d="M19.5 0H73.5C79 0 82 3 83 8C88 28 93 46 93 64C93 86 88 106 80 118C77 123 73 125 68 125H25C20 125 16 123 13 118C5 106 0 86 0 64C0 46 5 28 10 8C11 3 14 0 19.5 0Z"/>
+          <path id="h" d="M31 6H62C63.5 6 64 7 63 8.2L58 13.2C57.3 13.8 56.5 14 55.5 14H37.5C36.5 14 35.7 13.8 35 13.2L30 8.2C29 7 29.5 6 31 6Z"/>
+          <clipPath id="c"><use href="#o"/></clipPath>
+          <pattern id="rl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1E1C1A" stroke-width=".45"/></pattern>
+          <pattern id="rr" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1E1C1A" stroke-width=".45"/></pattern>
+          <pattern id="dots" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".55" fill="#1E1C1A"/></pattern>
+        </defs>
+        <g font-family="DM Mono, monospace" font-size="7.2" fill="#1E1C1A" letter-spacing=".4">
+          <!-- back view -->
+          <g transform="translate(70 40) scale(2)">
+            <g clip-path="url(#c)"><rect x="0" y="0" width="46.5" height="125" fill="url(#rl)"/><rect x="46.5" y="0" width="46.5" height="125" fill="url(#rr)"/></g>
+            <use href="#o" fill="none" stroke="#1E1C1A" stroke-width=".8"/>
+            <use href="#h" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/>
+            <path d="M22 66C22 58 26 54 33 53H60C67 54 71 58 71 66C71 74 67 78 60 79H33C26 78 22 74 22 66Z" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".8"/>
+            <text x="46.5" y="68.3" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="7" letter-spacing=".2">taurra</text>
+          </g>
+          <!-- face view -->
+          <g transform="translate(330 40) scale(2)">
+            <g clip-path="url(#c)"><rect x="3" y="16" width="87" height="106" fill="url(#dots)"/></g>
+            <use href="#o" fill="none" stroke="#1E1C1A" stroke-width=".8"/>
+            <use href="#h" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/>
+          </g>
+          <!-- dimension lines -->
+          <g stroke="#6A5446" stroke-width=".8" fill="none">
+            <path d="M70 306H256M70 301v10M256 301v10"/>
+            <path d="M40 40V290M35 40h10M35 290h10"/>
+            <path d="M109 24H217M109 19v10M217 19v10"/>
+          </g>
+          <g fill="#6A5446"><text x="163" y="322" text-anchor="middle">93</text><text x="30" y="168" text-anchor="middle" transform="rotate(-90 30 168)">125</text><text x="163" y="16" text-anchor="middle">70</text></g>
+          <!-- leaders -->
+          <g stroke="#1E1C1A" stroke-width=".6" fill="none"><path d="M163 172L286 132"/><path d="M228 232L286 204"/><path d="M423 200L536 200"/></g>
+          <g>
+            
+            <circle cx="293" cy="132" r="8" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/><text x="293" y="134.6" text-anchor="middle">B</text>
+            <circle cx="293" cy="204" r="8" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/><text x="293" y="206.6" text-anchor="middle">C</text>
+            <circle cx="543" cy="200" r="8" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/><text x="543" y="202.6" text-anchor="middle">D</text>
+          </g>
+          <text x="70" y="328" fill="#6A5446" font-size="6.4" text-anchor="start" dy="-22" dx="200"></text>
+          <text x="163" y="300" text-anchor="middle" fill="#6A5446" font-size="6.4" dy="-6"></text>
+          <text x="423" y="306" text-anchor="middle" fill="#6A5446">FACE</text>
+          <text x="163" y="296" text-anchor="middle" fill="#6A5446" dy="-2"></text>
+          <text x="300" y="322" text-anchor="start" fill="#6A5446">BACK (LEFT) · FACE (RIGHT) · NOT TO SCALE</text>
+        </g>
+      </svg>
+    </div>
+    <ul class="parts">
+      <li><span class="key">B</span><div><b>Grip pad</b><p>A raised pad at the centre of the back. Your fingers tuck under its edge.</p></div></li>
+      <li><span class="key">C</span><div><b>Ridged back</b><p>Chevron ridges run out from the centre line.</p></div></li>
+      <li><span class="key">D</span><div><b>Bristle face</b><p>Fine, flexible silicone bristles across the whole working side.</p></div></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 4 · PROOF ROWS: one image per noun -->
+<section><div class="wrap rows">
+  <div class="row">
+    <span class="num">01 / Face</span>
+    <div><h3>Bristles, not fibres.</h3><p>The working side is a field of fine silicone bristles. They flex under light pressure. There is no weave, mesh or sponge for water to sit in.</p></div>
+    <div class="fig"><img src="redesign-assets/face-warm.jpg" alt="Close view of the bristle face" style="object-position:50% 46%;transform:scale(1.9)"></div>
+  </div>
+  <div class="row">
+    <span class="num">02 / Back</span>
+    <div><h3>Something solid to hold.</h3><p>A raised grip pad sits in the middle of the ridged back. It gives soapy hands something solid to hold, and it carries the only branding on the object.</p></div>
+    <div class="fig"><img src="redesign-assets/macro-grip-warm.jpg" alt="Close view of the grip pad with the debossed wordmark"></div>
+  </div>
+</div></section>
+
+<!-- 5 · USE + WHAT TO EXPECT -->
+<section><div class="wrap">
+  <div class="use">
+    <div class="mono">Fig. 2<br><span class="dim">Expectations</span></div>
+    <div>
+      <h2 style="margin-bottom:22px">What you are getting.</h2>
+      <div class="expect" style="margin-top:0">
+        <ul>
+          <li>It lathers best with liquid body wash. With bar soap the lather is more modest.</li>
+          <li>It feels firmer than a pouf and softer than a bristle brush.</li>
+          <li>It is a palm-sized pad, not a long-handled brush. It reaches what your hand reaches.</li>
+          <li>Delivery takes 10–20 business days to Canada. If you need it this week, this is not the one.</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="shot"><img src="redesign-assets/inhand.jpg" alt="The Polish held in one hand"><span class="tag-ai">Placeholder image (AI-generated). Replace with a real in-hand photograph for scale.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 6 · HONEST COMPARISON -->
+<section><div class="wrap">
+  <div class="sec-head"><span class="mono">Table 1<br><span class="dim">Compared</span></span><h2>Next to what is already in your shower.</h2></div>
+  <div class="tbl-wrap">
+    <span></span>
+    <div>
+    <table class="cmp">
+      <thead><tr><th></th><th>Natural loofah</th><th>Mesh pouf</th><th>Washcloth</th><th>The Polish</th></tr></thead>
+      <tbody>
+        <tr><th>What it is</th><td>Dried plant fibre</td><td>Gathered nylon mesh</td><td>Woven cotton</td><td>One moulding of silicone</td></tr>
+        <tr><th>Takes up water</th><td>Yes, into the fibre</td><td>Between the layers</td><td>Yes, into the weave</td><td>No. Silicone is non-porous</td></tr>
+        <tr><th>Lather, body wash</th><td>High</td><td>Highest</td><td>Good</td><td class="concede">Good, less than a pouf</td></tr>
+        <tr><th>Lather, bar soap</th><td>Good</td><td>Good</td><td>Good</td><td class="concede">Modest</td></tr>
+        <tr><th>After use</th><td>Rinse, dry, replace regularly</td><td>Rinse, dry, replace regularly</td><td>Launder</td><td>Rinse and let it dry. Replace when the bristles show wear</td></tr>
+        <tr><th>Price</th><td>Low</td><td>Lowest</td><td>Low</td><td class="concede">$24.99, the most of the four</td></tr>
+      </tbody>
+    </table>
+    <p class="fn">Rows marked ↓ are where the alternative does better. Natural loofahs have been shown to carry bacteria between uses (Bottone, Perez and Oeser, <i>Journal of Clinical Microbiology</i>, 1994). We have not tested The Polish against them, so we make no comparison beyond the material facts above.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 · SPECIFICATION -->
+<section id="spec"><div class="wrap">
+  <div class="sec-head"><span class="mono">Table 2<br><span class="dim">Specification</span></span><h2>Everything there is to know about it.</h2></div>
+  <div class="spec">
+    <span></span>
+    <div>
+      <table>
+        <tbody>
+          <tr><th>Name</th><td>The Polish | Body Scrubber</td></tr>
+          <tr><th>Material</th><td>Silicone, single moulding. No seams, cords or inserts</td></tr>
+          <tr><th>Height × width</th><td>125 × 93 mm (4.9 × 3.7 in). 70 mm across the top edge</td></tr>
+          <tr><th>Thickness</th><td>4 mm at the edge †</td></tr>
+          <tr><th>Weight</th><td>00 g †</td></tr>
+          <tr><th>Face</th><td>Fine silicone bristles</td></tr>
+          <tr><th>Back</th><td>Chevron ridges, raised grip pad with debossed wordmark</td></tr>
+          <tr><th>Finishes</th><td>Pink, Gray, Black</td></tr>
+          <tr><th>Care</th><td>Rinse after use and let it dry. Dishwasher: to be confirmed †</td></tr>
+          <tr><th>Works with</th><td>Body wash, bar soap, exfoliating scrubs</td></tr>
+          <tr><th>In the box</th><td>One scrubber, or two</td></tr>
+          <tr><th>Returns</th><td>30 days. Full refund on return, free return shipping, no restocking fee</td></tr>
+          <tr><th>Lead time</th><td>Dispatch 1–3 business days. Canada 10–20, US 8–15 business days in transit</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><b>Mockup note:</b> values marked † are placeholders until measured or confirmed with the supplier. Height and width follow the supplier's dimension drawing (12.5 × 9.3 cm).</p>
+    </div>
+    <div class="sheet">
+      <div style="display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 38%,var(--chalk),var(--oat))"><img class="obj" src="redesign-assets/polish-back.png" alt="" style="height:78%;transform:rotate(-8deg);filter:var(--tint) drop-shadow(0 24px 22px rgba(30,28,26,.2))"></div>
+      <div class="mono dim" style="display:flex;justify-content:space-between;margin-top:12px"><span>The Polish / <span data-finish-name>Pink</span></span><span>1 : 1 at 125 mm</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 8 · LEAD TIME + RETURNS -->
+<section id="lead"><div class="wrap">
+  <div class="sec-head"><span class="mono">Fig. 3<br><span class="dim">Order to door</span></span><h2>How long it takes, and what happens if you change your mind.</h2></div>
+  <div class="lead">
+    <span></span>
+    <div class="cell"><span class="mono dim">Day 0</span><b>Order</b><p>Shipping is free on every order. The price you see is the price you pay.</p></div>
+    <div class="cell"><span class="mono dim">+ 1–3 business days</span><b>Dispatch</b><p>A tracking number is emailed when it leaves the warehouse.</p></div>
+    <div class="cell"><span class="mono dim">+ 10–20 business days</span><b>Delivery</b><p>To Canada. 8–15 business days to the United States.</p></div>
+    <div class="cell"><span class="mono dim">Within 30 days</span><b>Returns</b><p>Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.</p></div>
+  </div>
+</div></section>
+
+<!-- 9a · REVIEWS: modelled on the live section (pull quote, distribution, pick-your-question, cards) -->
+<section id="reviews"><div class="wrap">
+  <div class="rv-top">
+    <div class="mono">Reviews<br><span class="dim">All twelve</span></div>
+    <div><blockquote>“Switched from a loofah and I'm <em>never going back.</em>”</blockquote><p class="mono dim" style="margin-top:16px">W.S · five stars · switched from a loofah</p></div>
+    <div>
+      <div class="mono" style="display:flex;justify-content:space-between;border-bottom:1px solid var(--carbon);padding-bottom:10px"><span>Average 4.8 / 5</span><span class="dim">12 reviews</span></div>
+      <div class="bars">
+        <div><span>5</span><i style="--w:83.3%"></i><span>10</span></div>
+        <div><span>4</span><i style="--w:8.3%"></i><span>1</span></div>
+        <div><span>3</span><i style="--w:8.3%"></i><span>1</span></div>
+        <div><span>2</span><i style="--w:0%"></i><span>0</span></div>
+        <div><span>1</span><i style="--w:0%"></i><span>0</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="rv-body"><span></span><div>
+    <p>Pick your question. Read what people said about it.</p>
+    <div class="chips mono" role="group" aria-label="Filter reviews by question">
+      <button aria-pressed="true" data-topic="all">All</button><button aria-pressed="false" data-topic="loofah">Leaving the loofah</button><button aria-pressed="false" data-topic="lather">Does it lather</button><button aria-pressed="false" data-topic="rough">Rough on skin</button><button aria-pressed="false" data-topic="clean">Keeping it clean</button><button aria-pressed="false" data-topic="price">Worth the price</button>
+    </div>
+    <p class="mono dim">All twelve are here. Nothing filtered out, the three-star included.</p>
+    <div class="cards">
+      <article class="card" data-topics="loofah lather clean price"><div class="meta mono"><span>5 / 5</span><span class="dim">Feb 2024</span></div><h3>Never going back</h3><p>“Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.”</p><cite class="mono">W.S</cite></article>
+      <article class="card" data-topics="rough clean loofah"><div class="meta mono"><span>5 / 5</span><span class="dim">Sep 2026</span></div><h3>Firm but not scratchy</h3><p>“Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.”</p><cite class="mono">Brad</cite></article>
+      <article class="card" data-topics="price clean"><div class="meta mono"><span>5 / 5</span><span class="dim">Sep 2026</span></div><h3>The quality is clearly better</h3><p>“A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.”</p><cite class="mono">Sascha T.</cite></article>
+      <article class="card" data-topics="lather loofah"><div class="meta mono"><span>3 / 5</span><span class="dim">Aug 2026</span></div><h3>Limited lather</h3><p>“Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.”</p><cite class="mono">Jack Harvey</cite></article>
+      <article class="card" data-topics="rough clean"><div class="meta mono"><span>4 / 5</span><span class="dim">Aug 2024</span></div><h3>Gentle enough for daily use</h3><p>“Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.”</p><cite class="mono">Mayco</cite></article>
+      <article class="card" data-topics="clean price"><div class="meta mono"><span>5 / 5</span><span class="dim">Aug 2026</span></div><h3>Buy it</h3><p>“Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.”</p><cite class="mono">Y. Edwards</cite></article>
+    </div>
+    <p style="margin-top:20px"><a class="link" href="#">Show all twelve</a></p>
+    <p class="note"><b>Mockup note:</b> structure follows the live review section. Quotes are the rows of judgeme-import.csv, unedited. No “Verified” label, no reviewer faces. Six of twelve cards are drawn.</p>
+  </div></div>
+</div></section>
+
+<!-- 9b · QUESTIONS -->
+<section id="qa"><div class="wrap">
+  <div class="qa">
+    <div class="mono">Questions<br><span class="dim">Answered plainly</span></div>
+    <div>
+      <details open><summary>How long will it last?</summary><p>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</p></details>
+      <details><summary>Does it lather?</summary><p>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</p></details>
+      <details><summary>How firm is it?</summary><p>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</p></details>
+      <details><summary>How do I clean it?</summary><p>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</p></details>
+      <details><summary>Why does delivery take 10–20 business days?</summary><p>The Polish ships from our fulfilment partner, not from a local warehouse. Dispatch takes 1–3 business days and tracked delivery to Canada takes 10–20 more. The estimate beside the button is calculated from those figures.</p></details>
+      <details><summary>Is it a good gift?</summary><p>Two cost $37.49, which is $18.75 each. You can choose a different finish for each one.</p></details>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="join"><span class="mono" style="color:var(--pumice)">Stay in the loop</span><b>Join the list</b><form onsubmit="return false"><input type="email" placeholder="Email" aria-label="Email"><button class="mono" aria-label="Sign up">Sign up →</button></form></div>
+  <div class="fgrid">
+    <div><span class="mono">Taurra<br>Bath objects</span><div class="dune"><img src="redesign-assets/landform-dune-umber.png" alt="The dune, Taurra's brand mark"></div></div>
+    <div><div class="mono">Catalogue</div><a href="#">The Polish</a><a href="#">The Polish, two</a></div>
+    <div><div class="mono">Service</div><a href="#">Shipping</a><a href="#">Returns</a><a href="#">Contact</a></div>
+    <div><div class="mono">Company</div><a href="#">About</a><a href="#">Care guide</a></div>
+    <p style="color:var(--oat);max-width:38ch">Silicone essentials for the bathroom, described exactly. One object so far. More when they are ready.</p>
+  </div>
+  <img class="wm" src="redesign-assets/logo-real.png" alt="taurra">
+  <div class="legal mono"><span>© 2026 Taurra</span><span>Privacy · Terms · Refund policy</span></div>
+</div></footer>
+
+<div class="bar" id="bar"><div class="wrap">
+  <img class="obj" src="redesign-assets/polish-back.png" alt="">
+  <div><b>The Polish</b><div class="mono dim"><span data-finish-name>Pink</span> · <span data-qty-name>One</span></div></div>
+  <button class="cta"><span>Add to cart</span><span data-cta-price>CA$24.99 →</span></button>
+</div></div>
+
+<script>
+// mockup interactions only: finish, quantity, view tabs, sticky bar
+const $=(s,r=document)=>[...r.querySelectorAll(s)];
+$('[data-finish]').forEach(b=>b.onclick=()=>{
+  $('[data-finish]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.body.className='f-'+b.dataset.finish;
+  $('[data-finish-name]').forEach(e=>e.textContent=b.getAttribute('aria-label'));
+});
+$('[data-qty]').forEach(b=>b.onclick=()=>{
+  $('[data-qty]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('[data-cta-price]').forEach(e=>e.textContent='CA$'+b.dataset.price+' →');
+  $('[data-qty-name]').forEach(e=>e.textContent=b.dataset.qty==='2'?'Two':'One');
+});
+$('[data-topic]').forEach(b=>b.onclick=()=>{
+  $('[data-topic]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  $('.card').forEach(c=>c.hidden=b.dataset.topic!=='all'&&!c.dataset.topics.split(' ').includes(b.dataset.topic));
+});
+new IntersectionObserver(([e])=>document.getElementById('bar').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)).observe(document.getElementById('cta'));
+</script>
+</body>
+</html>

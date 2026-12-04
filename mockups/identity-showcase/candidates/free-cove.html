@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra signature device candidate: The Cove</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;src:url(../../redesign-assets/fonts/HankenGrotesk-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:normal;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-normal.woff2) format('woff2')}
+@font-face{font-family:'Newsreader';font-style:italic;font-weight:200 800;src:url(../../redesign-assets/fonts/Newsreader-italic.woff2) format('woff2')}
+
+:root{
+  --bone:#EFE9DF; --bone-wet:#D9CEBE; --umber:#2E2622; --mark:#B98B6F; --light:#FBF6F0;
+  --pink:#EFD3CE; --pink-wet:#9A5A61;
+  --gray:#D5D2CD; --gray-wet:#6F6C68;
+  --onyx:#5A5753; --onyx-wet:#23211F;
+  --sand:#E2D3BC; --sand-wet:#846A48;
+  --clay:#E0BFA9; --clay-wet:#935E40;
+  --sienna:#D9A483; --sienna-wet:#85462A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;background:var(--bone);color:var(--umber);font:400 15px/1.55 'Hanken Grotesk',sans-serif;position:relative;padding:0 56px 72px;-webkit-font-smoothing:antialiased}
+h1{font:300 76px/1 'Newsreader',serif;letter-spacing:-.02em}
+h2{font:600 11px/1 'Hanken Grotesk',sans-serif;letter-spacing:.16em;text-transform:uppercase;margin-bottom:20px}
+.serif{font-family:'Newsreader',serif}
+.cap{font-size:12.5px;line-height:1.5;color:#6B5F57;margin-top:14px;max-width:44em}
+section{margin-top:72px}
+
+/* ---------- THE COVE: the whole device is these few rules ---------- */
+/* An element in the wet tone (--c) joined to a surface; --r is the cove radius (1u). */
+.cv{position:absolute;background:var(--c);color:var(--light)}
+.cv::before,.cv::after{content:"";position:absolute;width:var(--r);height:var(--r)}
+.on-b::before{right:100%;bottom:0;background:radial-gradient(circle at 0 0,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-b::after{left:100%;bottom:0;background:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-t::before{right:100%;top:0;background:radial-gradient(circle at 0 100%,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-t::after{left:100%;top:0;background:radial-gradient(circle at 100% 100%,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-l::before{left:0;bottom:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-l::after{left:0;top:100%;background:radial-gradient(circle at 100% 100%,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-r::before{right:0;bottom:100%;background:radial-gradient(circle at 0 0,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.on-r::after{right:0;top:100%;background:radial-gradient(circle at 0 100%,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+/* wall + floor bands and the cove where they meet */
+.wall{position:absolute;left:0;top:0;bottom:0;width:var(--r);background:var(--c)}
+.floor{position:absolute;left:0;right:0;bottom:0;height:var(--f);background:var(--c);color:var(--light)}
+.corner{position:absolute;left:var(--r);bottom:var(--f);width:var(--r);height:var(--r);background:radial-gradient(circle at 100% 0,transparent calc(var(--r) - .5px),var(--c) calc(var(--r) + .5px))}
+.piece{position:relative;overflow:hidden;background:var(--g)}
+
+/* ---------- page furniture ---------- */
+.tag{left:56px;top:0;height:44px;padding:0 18px;display:flex;align-items:center;font:600 11px/1 'Hanken Grotesk';letter-spacing:.16em;text-transform:uppercase;--c:var(--umber);--r:16px}
+header{padding-top:108px;display:flex;justify-content:space-between;align-items:flex-end}
+header img{height:44px;display:block}
+header p{font-size:17px;max-width:30em;margin-top:18px;color:#5A4E46}
+
+.hero{display:grid;grid-template-columns:640px 1fr;gap:56px;margin-top:48px}
+.hero svg{display:block;background:#E7DFD2}
+.hero svg text{font-family:'Hanken Grotesk',sans-serif}
+.logic p{margin-bottom:14px}
+.logic ol{list-style:none;counter-reset:r;margin-top:22px;border-top:1px solid var(--umber)}
+.logic li{counter-increment:r;padding:11px 0 11px 44px;border-bottom:1px solid #CFC4B4;position:relative;font-size:14px;line-height:1.45}
+.logic li::before{content:counter(r);position:absolute;left:0;top:7px;font:300 26px/1 'Newsreader',serif}
+.logic b{font-weight:600}
+
+.frags{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.frags .piece{height:216px}
+
+.apps{display:grid;grid-template-columns:470px 1fr;gap:48px;align-items:start}
+.site-head{height:56px;background:var(--bone);position:relative;border:1px solid #D8CDBD;border-bottom:0;--c:var(--umber);--r:14px}
+.site-head img{height:28px;position:absolute;left:20px;top:14px}
+.site-head a{position:absolute;top:20px;font-size:13px;color:var(--umber)}
+.card{height:504px;--g:var(--pink);--c:var(--pink-wet);--r:14px;--f:70px}
+.card .shot{position:absolute;left:50%;top:60px;height:280px;transform:translateX(-50%);filter:drop-shadow(0 16px 22px rgba(120,60,60,.18))}
+.lbl{font:600 10px/1 'Hanken Grotesk';letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.chip{display:inline-block;width:16px;height:16px;margin-right:6px;outline:1px solid rgba(251,246,240,.75)}
+
+.pack{display:flex;gap:22px;align-items:flex-start}
+.box{width:290px;height:406px;--g:var(--pink);--c:var(--pink-wet);--r:14px;--f:42px;box-shadow:0 24px 40px -22px rgba(60,40,30,.45)}
+.spines{display:flex;gap:8px}
+.spine{width:50px;height:406px;--r:14px;--f:42px}
+.spine-cap{width:50px;font-size:10px;line-height:1.3;margin-top:8px;text-align:left}
+
+.icons{display:flex;gap:28px;align-items:flex-end}
+.iconset{display:flex;gap:12px;align-items:flex-end}
+.iconset figure{font-size:10px;text-align:left}
+.iconset figure span{color:#6B5F57}
+.iconset svg{display:block;margin-bottom:6px}
+.tabbar{background:#D6D0C7;padding:8px 10px 0;width:240px}
+.tabbar div{background:#F6F2EC;height:32px;width:190px;display:flex;align-items:center;gap:8px;padding:0 10px;font-size:12px}
+
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.sw{height:150px;--r:12px;--f:56px;font-size:10.5px;line-height:1.35}
+.sw .floor{padding:9px 10px}
+.sw .dry{position:absolute;left:10px;top:9px}
+.sw .cv{right:14px;bottom:var(--f);height:24px;padding:0 9px;display:flex;align-items:center;font-weight:600}
+</style>
+</head>
+<body>
+
+<div class="cv on-t tag">Signature device &middot; candidate &middot; free exploration</div>
+
+<header>
+  <div>
+    <h1>The Cove</h1>
+    <p>Taurra rounds only the inside of its joints. Never the outside of its shapes.</p>
+  </div>
+  <img src="../../redesign-assets/logo-real.png" alt="taurra">
+</header>
+
+<!-- 1. THE DEVICE -->
+<div class="hero">
+  <svg width="640" height="520" viewBox="0 0 640 520" role="img" aria-label="The Cove construction">
+    <path fill="#2E2622" d="M0,0H40V110A40,40 0 0 0 80,150H210A40,40 0 0 0 250,110V70H340V110A40,40 0 0 0 380,150H420V230H80A40,40 0 0 0 40,270V440A40,40 0 0 0 80,480H400A40,40 0 0 0 440,440V320H560V440A40,40 0 0 0 600,480H640V520H0Z"/>
+    <g fill="none" stroke="#B98B6F" stroke-width="1.5" stroke-dasharray="2 5" stroke-linecap="round">
+      <circle cx="80" cy="110" r="40"/><circle cx="80" cy="270" r="40"/><circle cx="400" cy="440" r="40"/>
+    </g>
+    <g stroke="#B98B6F" stroke-width="1.5"><path d="M80,110H40M80,270V230M400,440V480"/></g>
+    <g fill="#B98B6F"><circle cx="80" cy="110" r="3"/><circle cx="80" cy="270" r="3"/><circle cx="400" cy="440" r="3"/></g>
+    <g font-size="13" fill="#2E2622">
+      <text x="130" y="100">r = 1u</text>
+      <text x="130" y="296">r = 1u</text>
+      <text x="350" y="432" text-anchor="end">r = 1u</text>
+      <text x="436" y="186">outside corners</text>
+      <text x="436" y="203">stay square</text>
+      <text x="52" y="22">wall = 1u</text>
+    </g>
+    <g font-size="10" font-weight="600" letter-spacing="1.6" fill="#FBF6F0">
+      <text x="100" y="194">A LEDGE, JOINED TO THE WALL</text>
+      <text x="295" y="118" text-anchor="middle">HELD</text>
+      <text x="500" y="404" text-anchor="middle">HELD</text>
+      <text x="100" y="505">THE FLOOR</text>
+    </g>
+  </svg>
+
+  <div class="logic">
+    <h2>Why it is Taurra&rsquo;s</h2>
+    <p>In a bathroom, nothing meets anything else with a bare corner. Tub and tile, basin and wall, floor and wall: every joint is closed with a concave bead of <b>silicone</b>, and wet-room tile turns the corner with a cove. Taurra makes silicone objects and holds things to walls <b>by contact</b>, without drilling. The cove is that fact, drawn: the shape two surfaces make when they are joined rather than pierced.</p>
+    <p>It is also the opposite of the usual brand habit. Most identities round the <i>outside</i> of their boxes. Taurra keeps every outside corner square, like tile, and puts the curve only where two things touch. Any crop that contains one joint is recognisable.</p>
+    <ol>
+      <li><b>Nothing floats, nothing overlaps.</b> Every label, tab, button and price is attached to an edge of its surface (a wall) or to another element.</li>
+      <li><b>Outside corners are square. Inside corners at a joint are a concave quarter-circle of radius 1u.</b> No other radius exists in the system.</li>
+      <li><b>u = half the height of the wordmark on that piece</b> (two of its stems). With no wordmark, u = a quarter of the short side.</li>
+      <li><b>Two tones, one hue.</b> The wall is the dry tone; what is held to it is the wet tone, the same colour darkened as stone, clay and silicone darken under water. The hue is the finish.</li>
+    </ol>
+  </div>
+</div>
+
+<section>
+  <h2>Fragment test &middot; uncaptioned crops, five finishes</h2>
+  <div class="frags">
+    <div class="piece" style="--g:var(--pink);--c:var(--pink-wet);--r:36px"><div class="wall"></div><div class="cv on-l" style="left:36px;top:66px;width:112px;height:72px"></div></div>
+    <div class="piece" style="--g:var(--sand);--c:var(--sand-wet);--r:36px;--f:54px"><div class="floor"></div><div class="cv on-b" style="left:118px;bottom:54px;width:140px;height:96px"></div></div>
+    <div class="piece" style="--g:var(--sienna);--c:var(--sienna-wet);--r:36px"><div class="cv on-t" style="left:56px;top:0;width:66px;height:138px"></div></div>
+    <div class="piece" style="--g:var(--gray);--c:var(--gray-wet);--r:72px;--f:60px"><div class="wall" style="width:60px"></div><div class="floor"></div><div class="corner" style="left:60px"></div></div>
+    <div class="piece" style="--g:var(--onyx);--c:var(--onyx-wet);--r:36px;--f:36px"><div class="floor"></div><div class="cv on-r" style="right:0;top:52px;width:150px;height:54px"></div></div>
+  </div>
+</section>
+
+<!-- 2. APPLICATIONS -->
+<section>
+  <div class="apps">
+    <div>
+      <h2>Application 1 &middot; website corner and product card</h2>
+      <div class="site-head">
+        <img src="../../redesign-assets/logo-real.png" alt="taurra">
+        <a style="right:232px">Shop</a>
+        <div class="cv on-t" style="right:96px;top:0;height:40px;padding:0 16px;display:flex;align-items:center;font-size:13px">The Polish</div>
+        <a style="right:26px">Care</a>
+      </div>
+      <div class="piece card">
+        <img class="shot" src="../../redesign-assets/polish-back.png" alt="The Polish, back, Pink">
+        <!-- finish: left wall -->
+        <div class="cv on-l" style="left:0;top:88px;width:104px;height:56px;padding:11px 0 0 14px">
+          <div><span class="chip" style="background:var(--pink)"></span><span class="chip" style="background:var(--gray)"></span><span class="chip" style="background:var(--onyx-wet)"></span></div>
+          <div class="lbl" style="margin-top:7px">Finish &middot; Pink</div>
+        </div>
+        <!-- quantity: right wall; the selected option throws further -->
+        <div class="cv on-r" style="right:0;top:88px;width:126px;height:56px;padding:12px 14px 0">
+          <div class="lbl">One</div><div style="font-size:15px;font-weight:600;margin-top:5px">CA$24.99</div>
+        </div>
+        <div class="cv on-r" style="right:0;top:186px;width:92px;height:56px;padding:12px 12px 0">
+          <div class="lbl">Two</div><div style="font-size:13px;margin-top:6px;opacity:.85">CA$37.49</div>
+        </div>
+        <!-- name: floor; action: tab off the floor -->
+        <div class="floor" style="padding:13px 20px">
+          <div class="serif" style="font-size:27px;line-height:1">The Polish</div>
+          <div style="font-size:11.5px;margin-top:6px;opacity:.85">Silicone body scrubber &middot; 125 &times; 93 mm</div>
+        </div>
+        <div class="cv on-b" style="right:30px;bottom:70px;height:42px;padding:0 20px;display:flex;align-items:center;font-size:13.5px;font-weight:600">Add to bag &rarr;</div>
+      </div>
+      <p class="cap">u = 14px (wordmark 28px). Everything clings to an edge; the product is alone in the middle. Selection is shown by throw: the chosen option reaches further off the wall.</p>
+    </div>
+
+    <div>
+      <h2>Application 2 &middot; box face and shelf edge</h2>
+      <div class="pack">
+        <div>
+          <div class="piece box">
+            <div class="wall"></div><div class="floor" style="padding:15px 0 0 30px;font-size:11px;letter-spacing:.04em">Pink &middot; silicone &middot; 125 &times; 93 mm</div><div class="corner"></div>
+            <div class="cv on-l" style="left:14px;top:16px;width:144px;height:42px"><img src="../../redesign-assets/logo-real.png" alt="taurra" style="height:28px;position:absolute;left:8px;top:7px;filter:brightness(0) invert(1)"></div>
+            <div class="serif" style="position:absolute;left:36px;top:104px;font-size:46px;line-height:1;color:var(--pink-wet)">The<br>Polish</div>
+            <div style="position:absolute;left:38px;top:206px;font-size:12px;color:var(--pink-wet)">Body scrubber</div>
+            <img src="../../redesign-assets/polish-back.png" alt="" style="position:absolute;right:22px;bottom:42px;height:150px">
+          </div>
+        </div>
+        <div>
+          <div class="spines">
+            <div class="piece spine" style="--g:var(--pink);--c:var(--pink-wet)"><div class="wall"></div><div class="floor"></div><div class="corner"></div><div class="cv on-l" style="left:14px;top:16px;width:24px;height:42px"></div></div>
+            <div class="piece spine" style="--g:var(--gray);--c:var(--gray-wet)"><div class="wall"></div><div class="floor"></div><div class="corner"></div><div class="cv on-l" style="left:14px;top:16px;width:24px;height:42px"></div></div>
+            <div class="piece spine" style="--g:var(--onyx);--c:var(--onyx-wet)"><div class="wall"></div><div class="floor"></div><div class="corner"></div><div class="cv on-l" style="left:14px;top:16px;width:24px;height:42px"></div></div>
+            <div class="piece spine" style="--g:var(--sand);--c:var(--sand-wet)"><div class="wall"></div><div class="floor"></div><div class="corner"></div><div class="cv on-l" style="left:14px;top:62px;width:24px;height:42px"></div></div>
+            <div class="piece spine" style="--g:var(--clay);--c:var(--clay-wet)"><div class="wall"></div><div class="floor"></div><div class="corner"></div><div class="cv on-l" style="left:14px;top:108px;width:24px;height:42px"></div></div>
+            <div class="piece spine" style="--g:var(--sienna);--c:var(--sienna-wet)"><div class="wall"></div><div class="floor"></div><div class="corner"></div><div class="cv on-l" style="left:14px;top:154px;width:24px;height:42px"></div></div>
+          </div>
+          <div class="spines">
+            <div class="spine-cap">Polish<br>Pink</div><div class="spine-cap">Polish<br>Gray</div><div class="spine-cap">Polish<br>Black</div><div class="spine-cap">Ledge<br>Sand</div><div class="spine-cap">Grip<br>Clay</div><div class="spine-cap">Pool<br>Sienna</div>
+          </div>
+        </div>
+      </div>
+      <p class="cap">u = 14px (wordmark 28px, reversed to light on the wet tone). Colour as information: the hue is the finish; the height of the ledge on the box edge is the product, one of seven fixed positions. A shelf of boxes reads as a staircase by product and a band by finish.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Application 3 &middot; icon and favicon</h2>
+  <svg width="0" height="0" style="position:absolute"><symbol id="cove" viewBox="0 0 32 32"><path fill="currentColor" d="M0,0H8V4A8,8 0 0 0 16,12H28V20H16A8,8 0 0 0 8,28V32H0Z"/></symbol></svg>
+  <div class="icons">
+    <div class="iconset" style="color:#2E2622">
+      <figure><svg width="128" height="128" style="background:#E2D8C9"><use href="#cove"/></svg><span>128</span></figure>
+      <figure><svg width="64" height="64" style="background:#E2D8C9"><use href="#cove"/></svg><span>64</span></figure>
+      <figure><svg width="32" height="32" style="background:#E2D8C9"><use href="#cove"/></svg><span>32</span></figure>
+      <figure><svg width="16" height="16" style="background:#E2D8C9"><use href="#cove"/></svg><span>16</span></figure>
+    </div>
+    <div class="iconset" style="color:#FBF6F0">
+      <figure><svg width="128" height="128" style="background:#B98B6F"><use href="#cove"/></svg><span>128</span></figure>
+      <figure><svg width="64" height="64" style="background:#B98B6F"><use href="#cove"/></svg><span>64</span></figure>
+      <figure><svg width="32" height="32" style="background:#B98B6F"><use href="#cove"/></svg><span>32</span></figure>
+      <figure><svg width="16" height="16" style="background:#B98B6F"><use href="#cove"/></svg><span>16</span></figure>
+    </div>
+    <div class="iconset" style="color:#B98B6F">
+      <figure><svg width="128" height="128" style="background:#2E2622"><use href="#cove"/></svg><span>128</span></figure>
+      <figure><svg width="64" height="64" style="background:#2E2622"><use href="#cove"/></svg><span>64</span></figure>
+      <figure><svg width="32" height="32" style="background:#2E2622"><use href="#cove"/></svg><span>32</span></figure>
+      <figure><svg width="16" height="16" style="background:#2E2622"><use href="#cove"/></svg><span>16</span></figure>
+    </div>
+    <div>
+      <div class="tabbar"><div><svg width="16" height="16" style="background:#B98B6F;color:#FBF6F0;flex:none"><use href="#cove"/></svg>The Polish &middot; Taurra</div></div>
+      <div class="tabbar" style="background:#3A3532;margin-top:10px"><div style="background:#57504B;color:#F1ECE5"><svg width="16" height="16" style="background:#B98B6F;color:#FBF6F0;flex:none"><use href="#cove"/></svg>The Polish &middot; Taurra</div></div>
+    </div>
+  </div>
+  <p class="cap">One wall, one ledge, two coves; u = a quarter of the side. The left edge of the tile is the wall. At 16px the wall and ledge are 4px and each cove is a 4px quarter-circle. On the dark tile the figure takes the wordmark colour, because a light figure merges with a light page.</p>
+</section>
+
+<!-- 3. PALETTE -->
+<section>
+  <h2>Palette &middot; dry / wet pairs</h2>
+  <div class="pal">
+    <div class="piece sw" style="--g:#EFE9DF;--c:#2E2622;outline:1px solid #D8CDBD"><span class="dry">Bone<br>#EFE9DF</span><div class="floor">Umber<br>#2E2622</div><div class="cv on-b">House</div></div>
+    <div class="piece sw" style="--g:#FBF6F0;--c:#B98B6F;outline:1px solid #D8CDBD"><span class="dry">Light<br>#FBF6F0</span><div class="floor">Mark<br>#B98B6F</div><div class="cv on-b">Wordmark</div></div>
+    <div class="piece sw" style="--g:#EFD3CE;--c:#9A5A61"><span class="dry">Pink dry<br>#EFD3CE</span><div class="floor">Pink wet<br>#9A5A61</div><div class="cv on-b">Pink</div></div>
+    <div class="piece sw" style="--g:#D5D2CD;--c:#6F6C68"><span class="dry">Gray dry<br>#D5D2CD</span><div class="floor">Gray wet<br>#6F6C68</div><div class="cv on-b">Gray</div></div>
+    <div class="piece sw" style="--g:#5A5753;--c:#23211F;color:#FBF6F0"><span class="dry">Black dry<br>#5A5753</span><div class="floor">Black wet<br>#23211F</div><div class="cv on-b">Black</div></div>
+    <div class="piece sw" style="--g:#E2D3BC;--c:#846A48"><span class="dry">Sand dry<br>#E2D3BC</span><div class="floor">Sand wet<br>#846A48</div><div class="cv on-b">Sand</div></div>
+    <div class="piece sw" style="--g:#E0BFA9;--c:#935E40"><span class="dry">Clay dry<br>#E0BFA9</span><div class="floor">Clay wet<br>#935E40</div><div class="cv on-b">Clay</div></div>
+    <div class="piece sw" style="--g:#D9A483;--c:#85462A"><span class="dry">Sienna dry<br>#D9A483</span><div class="floor">Sienna wet<br>#85462A</div><div class="cv on-b">Sienna</div></div>
+  </div>
+  <p class="cap">Type: Newsreader (product names) and Hanken Grotesk (everything else). Page ground #EFE9DF, text #2E2622. Sand, Clay and Sienna are placeholders for the planned earth-toned line, not confirmed product colours.</p>
+</section>
+
+</body>
+</html>

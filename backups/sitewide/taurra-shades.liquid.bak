@@ -1,0 +1,461 @@
+{%- comment -%}
+  Taurra Shades — pick your shade showcase band
+  Three shade cards (circular product image + color name) in a row with a
+  price line and one large clay pill CTA. Follows the same header pattern as
+  the other Taurra Pro sections: pill badge plus a two-tone heading (DM Sans
+  bold + italic DM Serif Display accent). Shade images are image_picker
+  settings so the files can be wired from Shopify Files after push. All
+  styles are scoped to .tsd--{{ section.id }} so instances cannot clash.
+{%- endcomment -%}
+
+{%- liquid
+  assign tsd_bg = section.settings.section_bg
+  if tsd_bg == blank
+    assign tsd_bg = '#FAF7F2'
+  endif
+
+  assign tsd_link = section.settings.cta_link
+  if tsd_link == blank
+    assign tsd_link = '#'
+  endif
+-%}
+
+{%- capture tsd_scope -%}.tsd--{{ section.id }}{%- endcapture -%}
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+  {{ tsd_scope }} {
+    --tsd-clay: #b98b6f;
+    --tsd-clay-dark: #a67b60;
+    --tsd-clay-deeper: #97705a;
+    --tsd-onyx: #26241f;
+    --tsd-bone: #faf7f2;
+    background-color: {{ tsd_bg }};
+    display: block;
+    overflow: hidden;
+    overflow: clip;
+  }
+
+  {{ tsd_scope }} .tsd__inner {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tsd_scope }} .tsd__inner {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+
+  {{ tsd_scope }} .tsd__head {
+    margin: 0 0 27px;
+    text-align: center;
+  }
+  {{ tsd_scope }} .tsd__badge {
+    display: inline-block;
+    margin: 0 0 12px;
+    padding: 6px 15px;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    border-radius: 999px;
+    background-color: rgba(185, 139, 111, 0.09);
+    color: var(--tsd-clay);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+  {{ tsd_scope }} .tsd__heading {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 3.4vw, 42px);
+    line-height: 1.14;
+    letter-spacing: -0.01em;
+    color: var(--tsd-onyx);
+  }
+  {{ tsd_scope }} .tsd__heading-accent {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--tsd-clay);
+  }
+
+  {{ tsd_scope }} .tsd__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0;
+    list-style: none;
+  }
+  {{ tsd_scope }} .tsd__card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 21px 15px;
+    background-color: #ffffff;
+    border: 1px solid rgba(185, 139, 111, 0.2);
+    border-radius: 18px;
+    box-shadow: 0 8px 24px -14px rgba(38, 36, 31, 0.15);
+    text-decoration: none;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease,
+      border-color 0.18s ease;
+  }
+  {{ tsd_scope }} .tsd__card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(185, 139, 111, 0.4);
+    box-shadow: 0 14px 30px -14px rgba(38, 36, 31, 0.22);
+  }
+  {{ tsd_scope }} .tsd__card:focus-visible {
+    outline: 2px solid var(--tsd-clay);
+    outline-offset: 3px;
+  }
+
+  {{ tsd_scope }} .tsd__swatch {
+    display: block;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(185, 139, 111, 0.35);
+    background-color: rgba(185, 139, 111, 0.06);
+  }
+  {{ tsd_scope }} .tsd__swatch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  {{ tsd_scope }} .tsd__name {
+    margin: 0;
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--tsd-onyx);
+  }
+  {{ tsd_scope }} .tsd__card-cta {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--tsd-clay);
+  }
+
+  {{ tsd_scope }} .tsd__price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px 12px;
+    margin: 27px 0 0;
+  }
+  {{ tsd_scope }} .tsd__price-value {
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--tsd-onyx);
+  }
+  {{ tsd_scope }} .tsd__price-note {
+    font-size: 12.5px;
+    color: rgba(38, 36, 31, 0.6);
+  }
+
+  {{ tsd_scope }} .tsd__cta {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 15px 36px;
+    border-radius: 999px;
+    background-color: var(--tsd-clay);
+    color: var(--tsd-bone);
+    font-family: 'DM Sans', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 14.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  {{ tsd_scope }} .tsd__cta:hover {
+    background-color: var(--tsd-clay-dark);
+    color: var(--tsd-bone);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px -8px rgba(166, 123, 96, 0.6);
+  }
+  {{ tsd_scope }} .tsd__cta:active {
+    background-color: var(--tsd-clay-deeper);
+    color: var(--tsd-bone);
+    transform: translateY(1px);
+    box-shadow: none;
+  }
+  {{ tsd_scope }} .tsd__cta:focus-visible {
+    outline: 2px solid var(--tsd-clay);
+    outline-offset: 3px;
+  }
+
+  {{ tsd_scope }} .tsd__foot {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 750px) {
+    {{ tsd_scope }} .tsd__grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+  }
+
+  @media screen and (max-width: 749px) {
+    {{ tsd_scope }} .tsd__head {
+      margin-bottom: 21px;
+    }
+    {{ tsd_scope }} .tsd__heading {
+      font-size: clamp(26px, 7vw, 34px);
+    }
+    {{ tsd_scope }} .tsd__swatch {
+      width: 88px;
+      height: 88px;
+    }
+    {{ tsd_scope }} .tsd__price {
+      margin-top: 21px;
+    }
+    {{ tsd_scope }} .tsd__cta {
+      width: 100%;
+      max-width: 340px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    {{ tsd_scope }} .tsd__card,
+    {{ tsd_scope }} .tsd__cta {
+      transition: none;
+    }
+    {{ tsd_scope }} .tsd__card:hover,
+    {{ tsd_scope }} .tsd__cta:hover,
+    {{ tsd_scope }} .tsd__cta:active {
+      transform: none;
+    }
+  }
+</style>
+
+<div class="tsd tsd--{{ section.id }}">
+  <div class="page-width tsd__inner">
+    {%- if section.settings.badge_text != blank or section.settings.heading_main != blank or section.settings.heading_accent != blank -%}
+      <div class="tsd__head">
+        {%- if section.settings.badge_text != blank -%}
+          <span class="tsd__badge">{{ section.settings.badge_text | escape }}</span>
+        {%- endif -%}
+        <h2 class="tsd__heading">{% if section.settings.heading_main != blank %}<span class="tsd__heading-main">{{ section.settings.heading_main | escape }}</span> {% endif %}{% if section.settings.heading_accent != blank %}<span class="tsd__heading-accent">{{ section.settings.heading_accent | escape }}</span>{% endif %}</h2>
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="tsd__grid">
+        {%- for block in section.blocks -%}
+          <li class="tsd__grid-item">
+            <a class="tsd__card" href="{{ block.settings.link | default: tsd_link }}" {{ block.shopify_attributes }}>
+              <span class="tsd__swatch-wrap">
+                {%- if block.settings.image != blank -%}
+                  {%- assign tsd_image_height = block.settings.image.width | divided_by: block.settings.image.aspect_ratio -%}
+                  {{
+                    block.settings.image
+                    | image_url: width: 240
+                    | image_tag:
+                      loading: 'lazy',
+                      width: block.settings.image.width,
+                      height: tsd_image_height,
+                      class: 'tsd__swatch',
+                      widths: '120, 240, 360',
+                      sizes: '(min-width: 750px) 120px, 88px'
+                  }}
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'tsd__swatch' }}
+                {%- endif -%}
+              </span>
+              {%- if block.settings.name != blank -%}
+                <span class="tsd__name">{{ block.settings.name | escape }}</span>
+              {%- endif -%}
+              <span class="tsd__card-cta">Shop &rarr;</span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if section.settings.price != blank or section.settings.price_note != blank -%}
+      <p class="tsd__price">
+        {%- if section.settings.price != blank -%}
+          <span class="tsd__price-value">{{ section.settings.price | escape }}</span>
+        {%- endif -%}
+        {%- if section.settings.price_note != blank -%}
+          <span class="tsd__price-note">{{ section.settings.price_note | escape }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="tsd__foot">
+        <a class="tsd__cta" href="{{ tsd_link }}">{{ section.settings.cta_label | escape }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Taurra Shades",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge",
+      "default": "PICK YOUR SHADE"
+    },
+    {
+      "type": "text",
+      "id": "heading_main",
+      "label": "Heading",
+      "default": "The Polish."
+    },
+    {
+      "type": "text",
+      "id": "heading_accent",
+      "label": "Heading accent",
+      "default": "In three colors.",
+      "info": "Shown after the heading in italic serif with the clay accent color."
+    },
+    {
+      "type": "header",
+      "content": "Price and CTA"
+    },
+    {
+      "type": "text",
+      "id": "price",
+      "label": "Price",
+      "default": "$24.99"
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Price note",
+      "default": "Free shipping"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop The Polish — $24.99"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#FAF7F2"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "shade",
+      "name": "Shade",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Shade link",
+          "info": "Per-shade URL, e.g. product page with ?variant=ID to land on that color."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Product image",
+          "info": "Shown as a circular swatch. Wire the Shopify Files packshots here after push."
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Shade name",
+          "default": "Pink"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Taurra Shades",
+      "blocks": [
+        {
+          "type": "shade",
+          "settings": {
+            "name": "Pink"
+          }
+        },
+        {
+          "type": "shade",
+          "settings": {
+            "name": "Gray"
+          }
+        },
+        {
+          "type": "shade",
+          "settings": {
+            "name": "Black"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  }
+}
+{% endschema %}

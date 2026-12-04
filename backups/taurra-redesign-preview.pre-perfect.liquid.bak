@@ -1,0 +1,532 @@
+{%- comment -%}
+  Taurra redesign preview (design preview section, NOT a replacement).
+  Ported from mockups/redesign_concept_a_r2.html (BRAND.md system) and placed ABOVE the
+  existing live PDP content. Every section below it is untouched.
+  Isolation: all classes/ids are prefixed trp-, all CSS (incl. custom properties) is scoped to
+  #shopify-section-{{ section.id }}, JS is an IIFE that only queries inside this section.
+  The CTA does not add to cart; it scrolls to the real buy box further down the page.
+{%- endcomment -%}
+{%- liquid
+  assign s = '#shopify-section-' | append: section.id
+  assign img_pink = images['final-01-hero.png']
+  assign img_gray = images['polish-variant-grey.png']
+  assign img_black = images['polish-variant-black.png']
+  assign img_overlap = images['9b565d038f168fe8df6fd96c61e05309.png']
+  assign img_trio = images['polish-colorstory-square.png']
+  assign img_wall = images['final-08-lifestyle.png']
+  assign img_grip = images['final-06-material.png']
+  assign img_cut = images['polish-cutout-clean.png']
+  if product
+    assign trp_price = product.price | money
+  else
+    assign trp_price = '$24.99'
+  endif
+-%}
+{%- comment -%} Brand fonts are not theme assets; Google Fonts is the only host for them (spec requirement). {%- endcomment -%}
+{%- # theme-check-disable-next-line RemoteAsset -%}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap">
+{% style %}
+{{ s }}{
+  --trp-chalk:#F9F7F2; --trp-oat:#E8E0D4; --trp-obsidian:#201F22; --trp-clay:#B98B6F;
+  --trp-carbon:#1E1C1A; --trp-basalt:#9B9D99; --trp-umber:#6A5446; --trp-pumice:#9D988F;
+  --trp-line:color-mix(in srgb,var(--trp-pumice) 45%,var(--trp-chalk));
+  --trp-line-oat:rgba(106,84,70,.22);
+  --trp-serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --trp-sans:'Hanken Grotesk',system-ui,'Helvetica Neue',Arial,sans-serif;
+  --trp-mono:'DM Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --trp-ease:cubic-bezier(.16,1,.3,1);
+  --trp-wrap:1320px; --trp-gut:39px;
+}
+{{ s }} .trp-root{background:var(--trp-chalk);color:var(--trp-carbon);font:400 15px/1.55 var(--trp-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;letter-spacing:normal;text-align:left}
+{{ s }} .trp-root *,{{ s }} .trp-root *:before,{{ s }} .trp-root *:after{box-sizing:border-box;margin:0;padding:0}
+{{ s }} .trp-root img{display:block;max-width:100%}
+{{ s }} .trp-root a{color:inherit}
+{{ s }} .trp-root button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:inherit;text-transform:inherit;min-height:0;box-shadow:none}
+{{ s }} .trp-root :focus-visible{outline:2px solid var(--trp-carbon);outline-offset:3px}
+{{ s }} .trp-statement :focus-visible,{{ s }} .trp-foot :focus-visible{outline-color:var(--trp-oat)}
+{{ s }} .trp-wrap{max-width:var(--trp-wrap);margin:0 auto;padding:0 var(--trp-gut)}
+{{ s }} .trp-mono{font:400 11px/1.5 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase}
+{{ s }} .trp-label{font:500 11px/1.5 var(--trp-sans);letter-spacing:.09em;text-transform:uppercase}
+{{ s }} .trp-dim{color:var(--trp-umber)}
+{{ s }} .trp-link{color:inherit;text-decoration:underline;text-decoration-color:var(--trp-clay);text-underline-offset:3px;text-decoration-thickness:1px;transition:text-decoration-color .25s var(--trp-ease)}
+{{ s }} .trp-link:hover{text-decoration-color:currentColor}
+{{ s }} .trp-h2{font:400 33px/1.12 var(--trp-serif);letter-spacing:-.012em;text-wrap:balance;color:inherit;text-transform:none}
+{{ s }} .trp-sec{border-top:1px solid var(--trp-line)}
+{{ s }} .trp-sec-head{display:grid;grid-template-columns:200px 1fr;gap:var(--trp-gut);padding:30px 0 0}
+{{ s }} .trp-sec-head .trp-mono{padding-top:12px}
+{{ s }} .trp-tag-ai{position:absolute;left:9px;bottom:9px;font:400 10px/1.4 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase;background:var(--trp-chalk);border:1px solid var(--trp-line);padding:3px 9px;color:var(--trp-umber)}
+
+/* hero */
+{{ s }} .trp-hero{border-top:1px solid var(--trp-carbon)}
+{{ s }} .trp-crumb{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--trp-line)}
+{{ s }} .trp-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:var(--trp-gut);align-items:start;padding:var(--trp-gut) 0 57px}
+{{ s }} .trp-plate{position:relative;background:var(--trp-oat);aspect-ratio:1/1;max-height:760px;width:100%;overflow:hidden;border:1px solid var(--trp-line)}
+{{ s }} .trp-shot{position:absolute;inset:0;display:none}
+{{ s }} .trp-shot.trp-on{display:block}
+{{ s }} .trp-shot img{width:100%;height:100%;object-fit:cover}
+{{ s }} .trp-corner{position:absolute;margin:12px;padding:3px 9px;background:color-mix(in srgb,var(--trp-chalk) 88%,transparent)}
+{{ s }} .trp-tl{top:0;left:0}{{ s }} .trp-tr{top:0;right:0;text-align:right}{{ s }} .trp-bl{bottom:0;left:0}{{ s }} .trp-br{bottom:0;right:0;text-align:right}
+{{ s }} .trp-scale{display:block;width:76px;border-top:1px solid var(--trp-umber);margin:6px 0 3px;position:relative}
+{{ s }} .trp-scale:before,{{ s }} .trp-scale:after{content:"";position:absolute;top:-4px;height:7px;border-left:1px solid var(--trp-umber)}
+{{ s }} .trp-scale:after{right:0}
+{{ s }} .trp-reel{display:flex;gap:9px;overflow-x:auto;scroll-snap-type:x proximity;margin-top:9px;scrollbar-width:none}
+{{ s }} .trp-reel::-webkit-scrollbar{display:none}
+{{ s }} .trp-reel img{height:260px;width:auto;max-width:none;flex:0 0 auto;scroll-snap-align:start;border:1px solid var(--trp-line)}
+
+{{ s }} .trp-buy{position:sticky;top:24px}
+{{ s }} .trp-lockup{display:flex;justify-content:space-between;align-items:baseline;gap:15px;border-bottom:1px solid var(--trp-carbon);padding-bottom:15px}
+{{ s }} .trp-title{font:400 48px/1 var(--trp-serif);letter-spacing:-.018em;color:inherit;text-transform:none}
+{{ s }} .trp-price{font:500 24px/1 var(--trp-sans);font-variant-numeric:tabular-nums;white-space:nowrap}
+{{ s }} .trp-subline{display:flex;justify-content:space-between;padding:12px 0 0}
+{{ s }} .trp-tagline{font:italic 300 23px/1.32 var(--trp-serif);margin:24px 0 27px;max-width:28ch;text-wrap:pretty}
+{{ s }} .trp-field{border-top:1px solid var(--trp-line);padding:15px 0}
+{{ s }} .trp-field-h{display:flex;justify-content:space-between;margin-bottom:9px}
+{{ s }} .trp-finishes{display:flex;gap:9px}
+{{ s }} .trp-finishes button{width:69px;height:69px;padding:6px;background:var(--trp-chalk);border:1px solid var(--trp-line);border-radius:4px;overflow:hidden;transition:border-color .15s var(--trp-ease)}
+{{ s }} .trp-finishes button:hover{border-color:var(--trp-umber)}
+{{ s }} .trp-finishes button img{width:100%;height:100%;object-fit:cover;border-radius:2px}
+{{ s }} .trp-finishes button[aria-pressed=true]{border-color:var(--trp-carbon);box-shadow:inset 0 0 0 1px var(--trp-carbon)}
+{{ s }} a.trp-cta{display:flex;justify-content:space-between;align-items:center;width:100%;height:57px;padding:0 21px;background:var(--trp-obsidian);color:var(--trp-chalk);font:500 15px/1 var(--trp-sans);letter-spacing:.01em;border-radius:4px;text-decoration:none;transition:transform .15s var(--trp-ease),background .25s var(--trp-ease)}
+{{ s }} a.trp-cta:hover{background:var(--trp-carbon);color:var(--trp-chalk)}
+{{ s }} .trp-cta:active{transform:scale(.985)}
+{{ s }} .trp-assure{margin-top:18px;color:var(--trp-umber);font-size:14px}
+{{ s }} .trp-assure b{color:var(--trp-carbon);font-weight:500}
+
+/* statement: the one Obsidian surface */
+{{ s }} .trp-statement{background:var(--trp-obsidian);color:var(--trp-chalk);border-top:0}
+{{ s }} .trp-statement .trp-wrap{display:grid;grid-template-columns:200px minmax(0,1.5fr) minmax(0,1fr);gap:var(--trp-gut);padding-top:99px;padding-bottom:99px;align-items:end}
+{{ s }} .trp-statement .trp-h2{font:italic 300 clamp(48px,6.2vw,90px)/1 var(--trp-serif);letter-spacing:-.02em;color:var(--trp-chalk)}
+{{ s }} .trp-statement p{font-size:17px;line-height:1.6;color:var(--trp-oat);max-width:40ch}
+{{ s }} .trp-statement .trp-mono{color:var(--trp-basalt)}
+
+/* drawing */
+{{ s }} .trp-drawing{display:grid;grid-template-columns:200px minmax(0,1fr) 360px;gap:var(--trp-gut);padding:30px 0 81px}
+{{ s }} .trp-sheet{background:var(--trp-chalk);border:1px solid var(--trp-line);padding:30px}
+{{ s }} .trp-sheet svg{width:100%;height:auto;display:block}
+{{ s }} .trp-parts{list-style:none;border-top:1px solid var(--trp-carbon)}
+{{ s }} .trp-parts li{display:grid;grid-template-columns:36px 1fr;gap:9px;padding:15px 0;border-bottom:1px solid var(--trp-line)}
+{{ s }} .trp-parts li b{font:400 20px/1.25 var(--trp-serif);display:block;margin-bottom:3px}
+{{ s }} .trp-parts li p{color:var(--trp-umber);font-size:14px}
+{{ s }} .trp-key{font:500 11px/1 var(--trp-mono);width:22px;height:22px;border:1px solid var(--trp-umber);color:var(--trp-umber);border-radius:50%;display:grid;place-items:center;margin-top:3px}
+
+/* proof rows */
+{{ s }} .trp-rows{padding-bottom:15px}
+{{ s }} .trp-row{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:var(--trp-gut);padding:42px 0;border-top:1px solid var(--trp-line);align-items:center}
+{{ s }} .trp-row:first-child{border-top:0}
+{{ s }} .trp-fig{aspect-ratio:4/3;overflow:hidden;border:1px solid var(--trp-line);background:var(--trp-oat)}
+{{ s }} .trp-fig img{width:100%;height:100%;object-fit:cover}
+{{ s }} .trp-row h3{font:400 39px/1.05 var(--trp-serif);letter-spacing:-.015em;margin-bottom:15px;color:inherit;text-transform:none}
+{{ s }} .trp-row p{font-size:16px;max-width:44ch}
+
+/* expectations */
+{{ s }} .trp-use{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--trp-gut);padding:30px 0 81px}
+{{ s }} .trp-expect{background:var(--trp-oat);padding:30px;max-width:760px}
+{{ s }} .trp-expect ul{list-style:none}
+{{ s }} .trp-expect li{padding:12px 0;border-top:1px solid var(--trp-line-oat)}
+{{ s }} .trp-expect li:first-child{border-top:0;padding-top:0}
+
+/* tables */
+{{ s }} .trp-tbl-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--trp-gut);padding:30px 0 81px}
+{{ s }} .trp-root table{width:100%;border-collapse:collapse;font-size:14px;border:0;table-layout:auto}
+{{ s }} .trp-root th,{{ s }} .trp-root td{text-align:left;vertical-align:top;padding:13px 15px;border:0;border-bottom:1px solid var(--trp-line);background:none}
+{{ s }} .trp-root thead th{font:500 11px/1.4 var(--trp-sans);letter-spacing:.09em;text-transform:uppercase;color:var(--trp-umber);border-bottom:1px solid var(--trp-carbon)}
+{{ s }} .trp-root tbody th{font:400 11px/1.9 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--trp-umber);width:190px}
+{{ s }} .trp-cmp td:last-child,{{ s }} .trp-cmp th:last-child{background:var(--trp-oat);border-left:1px solid var(--trp-carbon);border-right:1px solid var(--trp-carbon)}
+{{ s }} .trp-cmp thead th:last-child{color:var(--trp-carbon);border-top:1px solid var(--trp-carbon)}
+{{ s }} .trp-cmp tbody tr:last-child td:last-child{border-bottom:1px solid var(--trp-carbon)}
+{{ s }} .trp-concede{color:var(--trp-umber)}
+{{ s }} .trp-concede:before{content:"↓ ";font-family:var(--trp-mono)}
+{{ s }} .trp-spec{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--trp-gut);padding:30px 0 81px;align-items:start}
+{{ s }} .trp-spec .trp-sheet{position:sticky;top:24px}
+{{ s }} .trp-spec-plate{display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 38%,var(--trp-chalk),var(--trp-oat))}
+{{ s }} .trp-spec-plate img{height:78%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 22px rgba(30,28,26,.2))}
+{{ s }} .trp-spec-cap{display:flex;justify-content:space-between;margin-top:12px}
+{{ s }} .trp-fn{margin-top:15px;color:var(--trp-umber);font-size:13px;max-width:80ch}
+
+/* lead time */
+{{ s }} .trp-lead{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:0 var(--trp-gut);padding:30px 0 81px}
+{{ s }} .trp-cell{border-top:1px solid var(--trp-carbon);padding-top:15px}
+{{ s }} .trp-cell b{display:block;font:400 33px/1.05 var(--trp-serif);letter-spacing:-.01em;margin:12px 0 9px}
+{{ s }} .trp-cell p{color:var(--trp-umber);font-size:14px}
+
+/* questions */
+{{ s }} .trp-qa{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--trp-gut);padding:30px 0 87px;align-items:start}
+{{ s }} .trp-qa details{border:0;border-bottom:1px solid var(--trp-line)}
+{{ s }} .trp-qa details:first-child{border-top:1px solid var(--trp-carbon)}
+{{ s }} .trp-qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:15px;padding:18px 0;font:400 21px/1.3 var(--trp-serif)}
+{{ s }} .trp-qa summary::-webkit-details-marker{display:none}
+{{ s }} .trp-qa summary:after{content:"+";font:400 18px/1 var(--trp-mono);color:var(--trp-umber)}
+{{ s }} .trp-qa details[open] summary:after{content:"–"}
+{{ s }} .trp-qa details p{padding:0 39px 21px 0;color:var(--trp-umber);max-width:60ch}
+
+/* reviews on Oat */
+{{ s }} .trp-reviews{background:var(--trp-oat);border-top:0}
+{{ s }} .trp-rv-top{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:var(--trp-gut);padding:42px 0 45px;align-items:start}
+{{ s }} .trp-rv-top blockquote{font:400 clamp(40px,4.6vw,64px)/1.02 var(--trp-serif);letter-spacing:-.02em;text-wrap:balance;border:0;color:inherit}
+{{ s }} .trp-rv-top blockquote em{font-style:italic;font-weight:300;text-decoration:underline;text-decoration-color:var(--trp-clay);text-decoration-thickness:2px;text-underline-offset:9px}
+{{ s }} .trp-avg{display:flex;justify-content:space-between;border-bottom:1px solid var(--trp-carbon);padding-bottom:10px}
+{{ s }} .trp-bars div{display:grid;grid-template-columns:21px 1fr 21px;gap:12px;align-items:center;padding:6px 0;font:400 12px var(--trp-mono)}
+{{ s }} .trp-bars i{height:4px;background:var(--trp-line-oat);position:relative}
+{{ s }} .trp-bars i:after{content:"";position:absolute;inset:0;width:var(--trp-w);background:var(--trp-carbon)}
+{{ s }} .trp-bars span:last-child{text-align:right}
+{{ s }} .trp-rv-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--trp-gut);padding-bottom:81px}
+{{ s }} .trp-chips{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}
+{{ s }} .trp-chips button{padding:9px 15px;border:1px solid rgba(106,84,70,.3);border-radius:4px;background:var(--trp-chalk);transition:border-color .15s var(--trp-ease)}
+{{ s }} .trp-chips button:hover{border-color:var(--trp-umber)}
+{{ s }} .trp-chips button[aria-pressed=true]{background:var(--trp-obsidian);color:var(--trp-chalk);border-color:var(--trp-obsidian)}
+{{ s }} .trp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:21px;align-items:start}
+{{ s }} .trp-card{background:var(--trp-chalk);border:1px solid rgba(106,84,70,.18);padding:21px 21px 24px}
+{{ s }} .trp-card[hidden]{display:none}
+{{ s }} .trp-meta{display:flex;justify-content:space-between;margin-bottom:12px}
+{{ s }} .trp-card h3{font:400 22px/1.15 var(--trp-serif);margin-bottom:9px;color:inherit;text-transform:none}
+{{ s }} .trp-card p{font-size:15px;color:var(--trp-umber)}
+{{ s }} .trp-card cite{display:block;margin-top:15px;font-style:normal}
+
+/* join (newsletter) on Carbon */
+{{ s }} .trp-foot{background:var(--trp-carbon);color:var(--trp-chalk);border-top:0}
+{{ s }} .trp-foot .trp-wrap{padding-top:57px;padding-bottom:57px}
+{{ s }} .trp-join{display:grid;grid-template-columns:200px minmax(0,1fr) auto;gap:var(--trp-gut);align-items:center}
+{{ s }} .trp-join .trp-label{color:var(--trp-pumice)}
+{{ s }} .trp-join b{font:italic 300 36px/1 var(--trp-serif)}
+{{ s }} .trp-join form{display:flex;gap:9px;margin:0}
+{{ s }} .trp-join input{width:300px;height:48px;padding:0 15px;background:transparent;border:1px solid var(--trp-umber);border-radius:4px;color:var(--trp-chalk);font:400 14px var(--trp-sans);box-shadow:none}
+{{ s }} .trp-join input::placeholder{color:var(--trp-pumice)}
+{{ s }} .trp-join form button{height:48px;padding:0 18px;background:var(--trp-oat);color:var(--trp-carbon);border-radius:4px;transition:background .25s var(--trp-ease)}
+{{ s }} .trp-join form button:hover{background:var(--trp-chalk)}
+{{ s }} .trp-join-msg{color:var(--trp-oat)}
+
+@media (max-width:980px){
+  {{ s }}{--trp-gut:21px}
+  {{ s }} .trp-hero-grid,{{ s }} .trp-drawing,{{ s }} .trp-use,{{ s }} .trp-spec,{{ s }} .trp-qa,{{ s }} .trp-tbl-wrap,{{ s }} .trp-sec-head,{{ s }} .trp-row,{{ s }} .trp-statement .trp-wrap,{{ s }} .trp-rv-top,{{ s }} .trp-rv-body,{{ s }} .trp-join{grid-template-columns:minmax(0,1fr)}
+  {{ s }} .trp-cards{grid-template-columns:1fr}
+  {{ s }} .trp-buy,{{ s }} .trp-spec .trp-sheet{position:static}
+  {{ s }} .trp-lead{grid-template-columns:1fr 1fr;gap:24px var(--trp-gut)}
+  {{ s }} .trp-tbl-wrap > div{overflow-x:auto}
+  {{ s }} .trp-cmp{min-width:640px}
+  {{ s }} .trp-join form{flex-wrap:wrap}
+  {{ s }} .trp-join input{width:100%}
+  {{ s }} .trp-statement .trp-wrap{padding-top:66px;padding-bottom:66px}
+  {{ s }} .trp-title{font-size:39px}
+  {{ s }} .trp-tl,{{ s }} .trp-tr{display:none}
+  {{ s }} .trp-root tbody th{width:auto}
+  {{ s }} .trp-wrap > div > span:empty,{{ s }} .trp-wrap > span:empty,{{ s }} .trp-rv-body > span:empty{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  {{ s }} .trp-root *{transition:none!important}
+}
+{% endstyle %}
+
+<div class="trp-root">
+
+<!-- 1 · HERO -->
+<div class="trp-sec trp-hero"><div class="trp-wrap">
+  <div class="trp-crumb trp-label"><span>The Polish / Body Scrubber</span><span class="trp-dim">Finish: <span data-trp-finish-name>Pink</span></span></div>
+  <div class="trp-hero-grid">
+    <div>
+      <div class="trp-plate" id="trp-plate-{{ section.id }}">
+        {%- if img_pink -%}<div class="trp-shot trp-on" data-trp-shot="pink">{{ img_pink | image_url: width: 1400 | image_tag: alt: 'The Polish in Pink, back view: chevron ridges and a raised grip pad with the Taurra wordmark', sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
+        {%- if img_gray -%}<div class="trp-shot" data-trp-shot="gray">{{ img_gray | image_url: width: 1400 | image_tag: alt: 'The Polish in Gray', loading: 'lazy', sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
+        {%- if img_black -%}<div class="trp-shot" data-trp-shot="black">{{ img_black | image_url: width: 1400 | image_tag: alt: 'The Polish in Black', loading: 'lazy', sizes: '(min-width: 990px) 60vw, 100vw', widths: '600, 900, 1200, 1400' }}</div>{%- endif -%}
+        <div class="trp-corner trp-tl trp-mono">Back view</div>
+        <div class="trp-corner trp-tr trp-mono trp-dim">125 × 93 mm</div>
+        <div class="trp-corner trp-bl trp-mono trp-dim">20 mm<span class="trp-scale"></span></div>
+        <div class="trp-corner trp-br trp-mono trp-dim">Shown in <span data-trp-finish-name>Pink</span></div>
+      </div>
+      <div class="trp-reel" aria-label="Product images, scroll sideways">
+        {%- if img_overlap -%}{{ img_overlap | image_url: width: 600 | image_tag: alt: 'Two scrubbers, back and bristle face', loading: 'lazy' }}{%- endif -%}
+        {%- if img_trio -%}{{ img_trio | image_url: width: 600 | image_tag: alt: 'The Polish in Pink, Gray and Black', loading: 'lazy' }}{%- endif -%}
+        {%- if img_wall -%}{{ img_wall | image_url: width: 600 | image_tag: alt: 'The Polish hanging to dry on a wall hook', loading: 'lazy' }}{%- endif -%}
+      </div>
+    </div>
+
+    <div class="trp-buy">
+      <div class="trp-lockup"><h2 class="trp-title">The Polish</h2><span class="trp-price">{{ trp_price }}</span></div>
+      <div class="trp-subline trp-label"><span>Silicone body scrubber</span><span class="trp-dim">One piece</span></div>
+      <p class="trp-tagline">One piece of non-porous silicone. Nothing to soak in, nothing to hold.</p>
+
+      <div class="trp-field">
+        <div class="trp-field-h trp-label"><span>Finish</span><span class="trp-dim" data-trp-finish-name>Pink</span></div>
+        <div class="trp-finishes">
+          {%- if img_pink -%}<button type="button" aria-pressed="true" data-trp-finish="pink" aria-label="Pink">{{ img_pink | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
+          {%- if img_gray -%}<button type="button" aria-pressed="false" data-trp-finish="gray" aria-label="Gray">{{ img_gray | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
+          {%- if img_black -%}<button type="button" aria-pressed="false" data-trp-finish="black" aria-label="Black">{{ img_black | image_url: width: 140 | image_tag: alt: '' }}</button>{%- endif -%}
+        </div>
+      </div>
+
+      <a class="trp-cta" id="trp-cta-{{ section.id }}" href="#MainContent" data-trp-cta><span>See it below</span><span>{{ trp_price }} ↓</span></a>
+
+      <p class="trp-assure"><b>Arrives in Canada 10–20 business days after dispatch.</b> Free tracked shipping. 30-day returns, refunded in full. <a class="trp-link" href="#trp-lead-{{ section.id }}">Shipping and returns</a></p>
+    </div>
+  </div>
+</div></div>
+
+<!-- 2 · STATEMENT -->
+<div class="trp-sec trp-statement"><div class="trp-wrap">
+  <span class="trp-mono">Fig. 0<br>The idea</span>
+  <h2 class="trp-h2">One part. Nothing to soak in.</h2>
+  <p>A loofah is plant fibre. A pouf is layers of mesh tied in a knot. The Polish is a single moulding of silicone: a bristle face, a ridged back and a grip pad. Water runs off it.</p>
+</div></div>
+
+<!-- 3 · ANATOMY DRAWING -->
+<div class="trp-sec"><div class="trp-wrap">
+  <div class="trp-drawing">
+    <div class="trp-mono">Fig. 1<br><span class="trp-dim">Drawing, back and face<br>Dimensions in mm</span></div>
+    <div class="trp-sheet">
+      <svg viewBox="0 0 560 330" role="img" aria-label="Line drawing of The Polish, back and face views, with dimensions 125 by 93 millimetres">
+        <defs>
+          <path id="trp-o-{{ section.id }}" d="M19.5 0H73.5C79 0 82 3 83 8C88 28 93 46 93 64C93 86 88 106 80 118C77 123 73 125 68 125H25C20 125 16 123 13 118C5 106 0 86 0 64C0 46 5 28 10 8C11 3 14 0 19.5 0Z"/>
+          <path id="trp-h-{{ section.id }}" d="M31 6H62C63.5 6 64 7 63 8.2L58 13.2C57.3 13.8 56.5 14 55.5 14H37.5C36.5 14 35.7 13.8 35 13.2L30 8.2C29 7 29.5 6 31 6Z"/>
+          <clipPath id="trp-c-{{ section.id }}"><use href="#trp-o-{{ section.id }}"/></clipPath>
+          <pattern id="trp-rl-{{ section.id }}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1E1C1A" stroke-width=".45"/></pattern>
+          <pattern id="trp-rr-{{ section.id }}" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#1E1C1A" stroke-width=".45"/></pattern>
+          <pattern id="trp-dots-{{ section.id }}" width="3.2" height="3.2" patternUnits="userSpaceOnUse"><circle cx="1.6" cy="1.6" r=".55" fill="#1E1C1A"/></pattern>
+        </defs>
+        <g font-family="DM Mono, monospace" font-size="7.2" fill="#1E1C1A" letter-spacing=".4">
+          <g transform="translate(70 40) scale(2)">
+            <use href="#trp-o-{{ section.id }}" fill="#E8E0D4"/>
+            <g clip-path="url(#trp-c-{{ section.id }})"><rect x="0" y="0" width="46.5" height="125" fill="url(#trp-rl-{{ section.id }})"/><rect x="46.5" y="0" width="46.5" height="125" fill="url(#trp-rr-{{ section.id }})"/></g>
+            <use href="#trp-o-{{ section.id }}" fill="none" stroke="#1E1C1A" stroke-width=".8"/>
+            <use href="#trp-h-{{ section.id }}" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/>
+            <path d="M22 66C22 58 26 54 33 53H60C67 54 71 58 71 66C71 74 67 78 60 79H33C26 78 22 74 22 66Z" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".8"/>
+            <text x="46.5" y="68.3" text-anchor="middle" font-family="Hanken Grotesk, sans-serif" font-size="7" letter-spacing=".2">taurra</text>
+          </g>
+          <g transform="translate(330 40) scale(2)">
+            <use href="#trp-o-{{ section.id }}" fill="#E8E0D4"/>
+            <g clip-path="url(#trp-c-{{ section.id }})"><rect x="3" y="16" width="87" height="106" fill="url(#trp-dots-{{ section.id }})"/></g>
+            <use href="#trp-o-{{ section.id }}" fill="none" stroke="#1E1C1A" stroke-width=".8"/>
+            <use href="#trp-h-{{ section.id }}" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/>
+          </g>
+          <g stroke="#6A5446" stroke-width=".8" fill="none">
+            <path d="M70 306H256M70 301v10M256 301v10"/>
+            <path d="M40 40V290M35 40h10M35 290h10"/>
+            <path d="M109 24H217M109 19v10M217 19v10"/>
+          </g>
+          <g fill="#6A5446"><text x="163" y="322" text-anchor="middle">93</text><text x="30" y="168" text-anchor="middle" transform="rotate(-90 30 168)">125</text><text x="163" y="16" text-anchor="middle">70</text></g>
+          <g stroke="#1E1C1A" stroke-width=".6" fill="none"><path d="M213 164L286 132"/><path d="M228 232L286 204"/><path d="M423 200L536 200"/></g>
+          <g>
+            <circle cx="293" cy="132" r="8" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/><text x="293" y="134.6" text-anchor="middle">A</text>
+            <circle cx="293" cy="204" r="8" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/><text x="293" y="206.6" text-anchor="middle">B</text>
+            <circle cx="543" cy="200" r="8" fill="#F9F7F2" stroke="#1E1C1A" stroke-width=".7"/><text x="543" y="202.6" text-anchor="middle">C</text>
+          </g>
+          <text x="423" y="306" text-anchor="middle" fill="#6A5446">FACE</text>
+          <text x="300" y="322" text-anchor="start" fill="#6A5446">BACK (LEFT) · FACE (RIGHT) · NOT TO SCALE</text>
+        </g>
+      </svg>
+    </div>
+    <ul class="trp-parts">
+      <li><span class="trp-key">A</span><div><b>Grip pad</b><p>A raised pad at the centre of the back. Your fingers tuck under its edge.</p></div></li>
+      <li><span class="trp-key">B</span><div><b>Ridged back</b><p>Chevron ridges run out from the centre line.</p></div></li>
+      <li><span class="trp-key">C</span><div><b>Bristle face</b><p>Fine, flexible silicone bristles across the whole working side.</p></div></li>
+    </ul>
+  </div>
+</div></div>
+
+<!-- 4 · PROOF ROWS -->
+<div class="trp-sec"><div class="trp-wrap trp-rows">
+  <div class="trp-row">
+    <span class="trp-mono trp-dim">01 / Face</span>
+    <div><h3>Bristles, not fibres.</h3><p>The working side is a field of fine silicone bristles. They flex under light pressure. There is no weave, mesh or sponge for water to sit in.</p></div>
+    <div class="trp-fig">{%- if img_overlap -%}{{ img_overlap | image_url: width: 1200 | image_tag: alt: 'Close view of the bristle face', loading: 'lazy', style: 'object-position:78% 50%;transform:scale(1.7);transform-origin:72% 50%' }}{%- endif -%}</div>
+  </div>
+  <div class="trp-row">
+    <span class="trp-mono trp-dim">02 / Back</span>
+    <div><h3>Something solid to hold.</h3><p>A raised grip pad sits in the middle of the ridged back. It gives soapy hands something solid to hold, and it carries the only branding on the object.</p></div>
+    <div class="trp-fig">{%- if img_grip -%}{{ img_grip | image_url: width: 1200 | image_tag: alt: 'Close view of the grip pad with the debossed wordmark', loading: 'lazy', style: 'object-position:50% 100%' }}{%- endif -%}</div>
+  </div>
+</div></div>
+
+<!-- 5 · WHAT TO EXPECT -->
+<div class="trp-sec"><div class="trp-wrap">
+  <div class="trp-use">
+    <div class="trp-mono">Fig. 2<br><span class="trp-dim">Expectations</span></div>
+    <div>
+      <h2 class="trp-h2" style="margin-bottom:21px">What you are getting.</h2>
+      <div class="trp-expect">
+        <ul>
+          <li>It lathers best with liquid body wash. With bar soap the lather is more modest.</li>
+          <li>It feels firmer than a pouf and softer than a bristle brush.</li>
+          <li>It is a palm-sized pad, not a long-handled brush. It reaches what your hand reaches.</li>
+          <li>Delivery takes 10–20 business days to Canada. If you need it this week, this is not the one.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 6 · COMPARISON -->
+<div class="trp-sec"><div class="trp-wrap">
+  <div class="trp-sec-head"><span class="trp-mono">Table 1<br><span class="trp-dim">Compared</span></span><h2 class="trp-h2">Next to what is already in your shower.</h2></div>
+  <div class="trp-tbl-wrap">
+    <span></span>
+    <div>
+    <table class="trp-cmp">
+      <thead><tr><th></th><th>Natural loofah</th><th>Mesh pouf</th><th>Washcloth</th><th>The Polish</th></tr></thead>
+      <tbody>
+        <tr><th>What it is</th><td>Dried plant fibre</td><td>Gathered nylon mesh</td><td>Woven cotton</td><td>One moulding of silicone</td></tr>
+        <tr><th>Takes up water</th><td>Yes, into the fibre</td><td>Between the layers</td><td>Yes, into the weave</td><td>No. Silicone is non-porous</td></tr>
+        <tr><th>Lather, body wash</th><td>High</td><td>Highest</td><td>Good</td><td class="trp-concede">Good, less than a pouf</td></tr>
+        <tr><th>Lather, bar soap</th><td>Good</td><td>Good</td><td>Good</td><td class="trp-concede">Modest</td></tr>
+        <tr><th>After use</th><td>Rinse, dry, replace regularly</td><td>Rinse, dry, replace regularly</td><td>Launder</td><td>Rinse and let it dry. Replace when the bristles show wear</td></tr>
+        <tr><th>Price</th><td>Low</td><td>Lowest</td><td>Low</td><td class="trp-concede">{{ trp_price }}, the most of the four</td></tr>
+      </tbody>
+    </table>
+    <p class="trp-fn">Rows marked ↓ are where the alternative does better. Natural loofahs have been shown to carry bacteria between uses (Bottone, Perez and Oeser, <i>Journal of Clinical Microbiology</i>, 1994). We have not tested The Polish against them, so we make no comparison beyond the material facts above.</p>
+    </div>
+  </div>
+</div></div>
+
+<!-- 7 · SPECIFICATION -->
+<div class="trp-sec" id="trp-spec-{{ section.id }}"><div class="trp-wrap">
+  <div class="trp-sec-head"><span class="trp-mono">Table 2<br><span class="trp-dim">Specification</span></span><h2 class="trp-h2">Everything there is to know about it.</h2></div>
+  <div class="trp-spec">
+    <span></span>
+    <div>
+      <table>
+        <tbody>
+          <tr><th>Name</th><td>The Polish | Body Scrubber</td></tr>
+          <tr><th>Material</th><td>Silicone, single moulding. No seams, cords or inserts</td></tr>
+          <tr><th>Height × width</th><td>125 × 93 mm (4.9 × 3.7 in). 70 mm across the top edge</td></tr>
+          <tr><th>Face</th><td>Fine silicone bristles</td></tr>
+          <tr><th>Back</th><td>Chevron ridges, raised grip pad with debossed wordmark</td></tr>
+          <tr><th>Finishes</th><td>Pink, Gray, Black</td></tr>
+          <tr><th>Care</th><td>Rinse after use and let it dry</td></tr>
+          <tr><th>Works with</th><td>Body wash, bar soap, exfoliating scrubs</td></tr>
+          <tr><th>In the box</th><td>One scrubber</td></tr>
+          <tr><th>Returns</th><td>30 days. Full refund on return, free return shipping, no restocking fee</td></tr>
+          <tr><th>Lead time</th><td>Dispatch 1–3 business days. Canada 10–20, US 8–15 business days in transit</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="trp-sheet">
+      <div class="trp-spec-plate">{%- if img_cut -%}{{ img_cut | image_url: width: 800 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</div>
+      <div class="trp-spec-cap trp-mono trp-dim"><span>The Polish / Pink</span><span>Height 125 mm</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- 8 · LEAD TIME + RETURNS -->
+<div class="trp-sec" id="trp-lead-{{ section.id }}"><div class="trp-wrap">
+  <div class="trp-sec-head"><span class="trp-mono">Fig. 3<br><span class="trp-dim">Order to door</span></span><h2 class="trp-h2">How long it takes, and what happens if you change your mind.</h2></div>
+  <div class="trp-lead">
+    <span></span>
+    <div class="trp-cell"><span class="trp-mono trp-dim">Day 0</span><b>Order</b><p>Shipping is free on every order. The price you see is the price you pay.</p></div>
+    <div class="trp-cell"><span class="trp-mono trp-dim">+ 1–3 business days</span><b>Dispatch</b><p>A tracking number is emailed when it leaves the warehouse.</p></div>
+    <div class="trp-cell"><span class="trp-mono trp-dim">+ 10–20 business days</span><b>Delivery</b><p>To Canada. 8–15 business days to the United States.</p></div>
+    <div class="trp-cell"><span class="trp-mono trp-dim">Within 30 days</span><b>Returns</b><p>Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.</p></div>
+  </div>
+</div></div>
+
+<!-- 9a · REVIEWS -->
+<div class="trp-sec trp-reviews"><div class="trp-wrap">
+  <div class="trp-rv-top">
+    <div class="trp-mono">Reviews<br><span class="trp-dim">Twelve so far</span></div>
+    <div><blockquote>“Switched from a loofah and I'm <em>never going back.</em>”</blockquote><p class="trp-mono trp-dim" style="margin-top:15px">W.S · five stars · switched from a loofah</p></div>
+    <div>
+      <div class="trp-mono trp-avg"><span>Average 4.8 / 5</span><span class="trp-dim">12 reviews</span></div>
+      <div class="trp-bars">
+        <div><span>5</span><i style="--trp-w:83.3%"></i><span>10</span></div>
+        <div><span>4</span><i style="--trp-w:8.3%"></i><span>1</span></div>
+        <div><span>3</span><i style="--trp-w:8.3%"></i><span>1</span></div>
+        <div><span>2</span><i style="--trp-w:0%"></i><span>0</span></div>
+        <div><span>1</span><i style="--trp-w:0%"></i><span>0</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="trp-rv-body"><span></span><div>
+    <p>Pick your question. Read what people said about it.</p>
+    <div class="trp-chips trp-label" role="group" aria-label="Filter reviews by question">
+      <button type="button" aria-pressed="true" data-trp-topic="all">All</button><button type="button" aria-pressed="false" data-trp-topic="loofah">Leaving the loofah</button><button type="button" aria-pressed="false" data-trp-topic="lather">Does it lather</button><button type="button" aria-pressed="false" data-trp-topic="rough">Rough on skin</button><button type="button" aria-pressed="false" data-trp-topic="clean">Keeping it clean</button><button type="button" aria-pressed="false" data-trp-topic="price">Worth the price</button>
+    </div>
+    <p class="trp-mono trp-dim">Six of the twelve, the three-star included.</p>
+    <div class="trp-cards">
+      <article class="trp-card" data-trp-topics="loofah lather clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Feb 2024</span></div><h3>Never going back</h3><p>“Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.”</p><cite class="trp-mono">W.S</cite></article>
+      <article class="trp-card" data-trp-topics="rough clean loofah"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>Firm but not scratchy</h3><p>“Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.”</p><cite class="trp-mono">Brad</cite></article>
+      <article class="trp-card" data-trp-topics="price clean"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>The quality is clearly better</h3><p>“A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.”</p><cite class="trp-mono">Sascha T.</cite></article>
+      <article class="trp-card" data-trp-topics="lather loofah"><div class="trp-meta trp-mono"><span>3 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Limited lather</h3><p>“Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.”</p><cite class="trp-mono">Jack Harvey</cite></article>
+      <article class="trp-card" data-trp-topics="rough clean"><div class="trp-meta trp-mono"><span>4 / 5</span><span class="trp-dim">Aug 2024</span></div><h3>Gentle enough for daily use</h3><p>“Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.”</p><cite class="trp-mono">Mayco</cite></article>
+      <article class="trp-card" data-trp-topics="clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Buy it</h3><p>“Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.”</p><cite class="trp-mono">Y. Edwards</cite></article>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- 9b · QUESTIONS -->
+<div class="trp-sec"><div class="trp-wrap">
+  <div class="trp-qa">
+    <div class="trp-mono">Questions<br><span class="trp-dim">Answered plainly</span></div>
+    <div>
+      <details open><summary>How long will it last?</summary><p>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</p></details>
+      <details><summary>Does it lather?</summary><p>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</p></details>
+      <details><summary>How firm is it?</summary><p>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</p></details>
+      <details><summary>How do I clean it?</summary><p>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</p></details>
+      <details><summary>Why does delivery take 10–20 business days?</summary><p>The Polish ships from our fulfilment partner, not from a local warehouse. Dispatch takes 1–3 business days and tracked delivery to Canada takes 10–20 more.</p></details>
+    </div>
+  </div>
+</div></div>
+
+<!-- 10 · JOIN -->
+<div class="trp-sec trp-foot"><div class="trp-wrap">
+  <div class="trp-join">
+    <span class="trp-label">Stay in the loop</span><b>Join the list</b>
+    {%- form 'customer', id: 'trp-join-form', class: 'trp-join-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="trp-join-msg trp-label">You are on the list.</p>
+      {%- else -%}
+        <input type="email" name="contact[email]" placeholder="Email" aria-label="Email" autocomplete="email" required>
+        <button type="submit" class="trp-label">Sign up →</button>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div></div>
+
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var all = function (sel) { return Array.prototype.slice.call(root.querySelectorAll(sel)); };
+
+    all('[data-trp-finish]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-trp-finish');
+        all('[data-trp-finish]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        all('[data-trp-shot]').forEach(function (s) { s.classList.toggle('trp-on', s.getAttribute('data-trp-shot') === f); });
+        all('[data-trp-finish-name]').forEach(function (e) { e.textContent = b.getAttribute('aria-label'); });
+      });
+    });
+
+    all('[data-trp-topic]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var t = b.getAttribute('data-trp-topic');
+        all('[data-trp-topic]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        all('.trp-card').forEach(function (c) {
+          c.hidden = t !== 'all' && c.getAttribute('data-trp-topics').split(' ').indexOf(t) === -1;
+        });
+      });
+    });
+
+    /* CTA: scroll to the real buy box (same target as taurra-versus); href #MainContent is the no-JS fallback */
+    var cta = root.querySelector('[data-trp-cta]');
+    if (cta) {
+      cta.addEventListener('click', function (e) {
+        var form = document.querySelector('product-form[data-main="true"]');
+        var target = form && (form.closest('.product__info-wrapper') || form);
+        if (!target) return;
+        e.preventDefault();
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      });
+    }
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Taurra redesign preview",
+  "tag": "section",
+  "class": "trp-section",
+  "settings": [],
+  "presets": [{ "name": "Taurra redesign preview" }]
+}
+{% endschema %}

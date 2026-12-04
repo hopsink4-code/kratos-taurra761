@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taurra identity candidate: The Lull</title>
+<meta name="viewport" content="width=1440">
+<!-- Fonts to embed later: Newsreader (300, 400, 300 italic, 400 italic; optical size axis), Hanken Grotesk (400, 500, 600), DM Mono (400, 500) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --carbon:#1E1C1A; --chalk:#F9F7F2; --pumice:#9D988F; --oat:#E8E0D4;
+  --clay:#B98B6F; --umber:#6A5446; --sage:#A8B09D; --bay:#4E5A4B;
+  --serif:"Newsreader",Georgia,serif; --sans:"Hanken Grotesk",system-ui,sans-serif; --mono:"DM Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1440px;background:var(--chalk);color:var(--carbon);font:400 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+section{padding:88px 72px;border-top:1px solid rgba(30,28,26,.12)}
+.mono{font:400 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--umber)}
+h1{font:300 148px/.92 var(--serif);letter-spacing:-.03em}
+h2{font:300 46px/1.05 var(--serif);letter-spacing:-.015em;margin:10px 0 44px}
+h3{font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+p+p{margin-top:10px}
+em{font-family:var(--serif);font-style:italic;font-size:1.08em}
+.lull{height:var(--h,1em);width:auto;fill:currentColor;display:block;flex:none;overflow:visible}
+/* the lull as punctuation: x-height tall, sits on the baseline where the full stop would */
+.stop{display:inline-block;height:.455em;margin-left:.2em;vertical-align:baseline;color:var(--clay)}
+.wm{display:block;height:var(--h,40px);width:auto}
+.wm.light{filter:brightness(0) invert(1)}
+
+/* masthead */
+.mast{display:flex;justify-content:space-between;padding:22px 72px}
+.hero{border-top:1px solid rgba(30,28,26,.12);padding:72px 72px 88px;display:grid;grid-template-columns:560px 1fr;gap:76px;align-items:start}
+.hero .sub{font:300 italic 30px/1.25 var(--serif);margin:26px 0 30px}
+.rule{font:400 19px/1.55 var(--serif);border-left:2px solid var(--clay);padding-left:20px}
+.fig{position:relative;width:660px;height:440px;margin:18px 0 0 auto}
+.fig img{position:absolute;left:0;top:40px;width:640px}
+.fig svg{position:absolute;inset:0;overflow:visible}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding:0 72px 88px}
+.cols li{margin:0 0 9px 0;list-style:none;padding-left:16px;position:relative}
+.cols li:before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;background:var(--clay)}
+.cols ol li{counter-increment:n;padding-left:24px}.cols ol{counter-reset:n}
+.cols ol li:before{content:counter(n,decimal-leading-zero);background:none;top:.28em;width:auto;height:auto;font:400 10px var(--mono);color:var(--umber)}
+.cols b{font-weight:600}
+
+/* palette */
+.pal{display:grid;grid-template-columns:repeat(8,1fr);gap:14px}
+.sw{height:236px;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
+.sw .lull{--h:58px}
+.sw b{display:block;font:400 26px/1 var(--serif)}
+.sw span{font:400 11px var(--mono);letter-spacing:.06em}
+.pal p{font-size:13px;line-height:1.45;margin-top:12px;color:rgba(30,28,26,.78)}
+
+/* type */
+.type{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:56px}
+.type>div{border-top:1px solid var(--carbon);padding-top:18px}
+.type .spec{height:190px;display:flex;align-items:flex-end;margin-bottom:22px}
+.type p{font-size:14px}
+
+/* mockups */
+.cap{display:flex;justify-content:space-between;margin:14px 0 0}
+.grid-a{display:grid;grid-template-columns:560px 1fr;gap:18px}
+.mark{background:var(--oat);height:620px;position:relative;color:var(--clay)}
+.mark svg.cons{position:absolute;inset:0}
+.locks{display:grid;grid-template-rows:1fr 1fr 150px;gap:18px;height:620px}
+.lock{display:flex;align-items:flex-end;justify-content:center;padding-bottom:calc((100% - 0px)*0);align-content:center}
+.lock{align-items:center}
+.lock .row{display:flex;align-items:flex-end}
+.lock .row .lull{--h:61.4px;margin:0 0 1.65px 61.4px}        /* x-height of an 80px wordmark; one x-height clear */
+.avs{display:flex;gap:18px;align-items:stretch}
+.avs>div{flex:1;display:flex;align-items:center;justify-content:center;gap:22px;background:var(--chalk);border:1px solid rgba(30,28,26,.12)}
+.av{width:108px;height:108px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.av.sq{border-radius:24px}
+.wrap{height:520px;position:relative;overflow:hidden;background:var(--oat)}
+.seal{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px;border-radius:50%;background:var(--chalk);display:flex;align-items:center;justify-content:center;color:var(--bay);box-shadow:0 1px 2px rgba(30,28,26,.12),0 10px 24px rgba(30,28,26,.08)}
+.grid-b{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tapes{height:520px;background:var(--chalk);border:1px solid rgba(30,28,26,.12);display:flex;flex-direction:column;justify-content:center;gap:44px;overflow:hidden}
+.tape{height:64px;width:112%;margin-left:-6%;box-shadow:0 1px 2px rgba(30,28,26,.14),0 8px 18px rgba(30,28,26,.07)}
+.tape:nth-child(2){transform:rotate(-2.2deg)}
+.grid-c{display:grid;grid-template-columns:540px 1fr;gap:18px}
+.table{background:var(--oat);height:440px;display:flex;align-items:center;justify-content:center}
+.card{width:400px;height:250px;background:var(--chalk);padding:30px 32px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 2px rgba(30,28,26,.1),0 14px 30px rgba(30,28,26,.1)}
+.card q{quotes:none;font:300 italic 31px/1.2 var(--serif)}
+.tags{background:var(--sage);height:440px;display:flex;align-items:center;justify-content:center;gap:22px}
+.tag{width:124px;height:300px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:54px 0 18px;box-shadow:0 1px 2px rgba(30,28,26,.12),0 12px 24px rgba(30,28,26,.12)}
+.tag:before{content:"";position:absolute;top:16px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--sage);box-shadow:inset 0 1px 2px rgba(30,28,26,.35)}
+.tag .lull{--h:112px}
+.tag small{font:400 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75;margin-top:14px}
+.site{margin-top:18px;background:var(--oat);height:560px;position:relative;overflow:hidden;border:1px solid rgba(30,28,26,.12)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:24px 44px;font:500 13px var(--sans);letter-spacing:.02em;border-bottom:1px solid rgba(30,28,26,.12)}
+.nav div{display:flex;gap:34px}
+.site h4{font:300 84px/1 var(--serif);letter-spacing:-.025em;margin:70px 0 0 44px;width:700px}
+.site p{margin:26px 0 0 44px;width:400px;font-size:16px}
+.site a{display:inline-block;margin:30px 0 0 44px;font:500 13px var(--sans);letter-spacing:.04em;color:var(--carbon);text-decoration:none;border-bottom:1px solid var(--carbon);padding-bottom:5px}
+.site .band{position:absolute;right:-280px;bottom:0;display:flex;align-items:flex-end;gap:77px;color:#DCD1C1}
+.site .band .lull{--h:240px}
+.site .band .lull.on{color:var(--clay)}
+.note{max-width:760px;font-size:14px;color:rgba(30,28,26,.78);margin-top:14px}
+</style>
+</head>
+<body>
+
+<!-- The five lulls, cast from logo-real.png: x-height band rows 41 to 190, stem 48 px, arcs least-squares fitted. Units are wordmark pixels. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="ta" d="M40 0V40H0V91A16.77 16.77 0 0 0 9.73 108H40V149H127.33A82.31 82.31 0 0 1 128.96 0Z"/>
+    <path id="au" d="M0 0V149H82.83A57.4 57.4 0 0 1 48 100V0Z"/>
+    <path id="ur" d="M0 0H48V149H0Z"/>
+    <path id="rr" d="M51 0V42H19A31.62 31.62 0 0 0 0 73V149H99V0Z"/>
+    <path id="ra" d="M51 0V42H19A31.62 31.62 0 0 0 0 73V149H138.44A82.31 82.31 0 0 1 140.07 0Z"/>
+    <!-- a row: the wordmark's order, one stem (48) apart; repeat = 739 -->
+    <g id="row"><use href="#ta"/><use href="#au" x="177"/><use href="#ur" x="308"/><use href="#rr" x="404"/><use href="#ra" x="551"/></g>
+    <pattern id="wrap" width="739" height="500" patternUnits="userSpaceOnUse" patternTransform="scale(.27)" fill="#D9CCBA">
+      <use href="#row"/><use href="#row" x="-369.5" y="250"/><use href="#row" x="369.5" y="250"/>
+    </pattern>
+    <pattern id="tape-bay" width="739" height="320" patternUnits="userSpaceOnUse" patternTransform="scale(.2)" fill="#E8E0D4"><use href="#row" y="85"/></pattern>
+    <pattern id="tape-oat" width="739" height="320" patternUnits="userSpaceOnUse" patternTransform="scale(.2)" fill="#6A5446"><use href="#row" y="85"/></pattern>
+    <pattern id="tape-clay" width="739" height="320" patternUnits="userSpaceOnUse" patternTransform="scale(.2)" fill="#F9F7F2"><use href="#row" y="85"/></pattern>
+  </defs>
+</svg>
+
+<div class="mast mono"><span>Taurra identity / candidate direction</span><span>Territory: a mark system generated by a rule</span><span>Device: the lull</span></div>
+
+<!-- 1. PROPOSAL -->
+<div class="hero">
+  <div>
+    <h1>The Lull</h1>
+    <p class="sub">The space between our letters, cast solid.</p>
+    <p class="rule"><b style="font-weight:400;font-style:italic">The rule.</b> Take two neighbouring letters of the real wordmark and slide them apart until the narrowest point between them is exactly one stem wide. Fill the space between them, from baseline to x-height, and throw the letters away. What remains is a lull. The wordmark yields five; the one between the double r is the brand mark, and it is also the brand's own punctuation: it closes a line that should end quietly.</p>
+  </div>
+  <div class="fig">
+    <img src="../../redesign-assets/logo-real.png" alt="taurra wordmark, unaltered">
+    <svg viewBox="0 0 660 440" fill="none" stroke="#1E1C1A" stroke-width="1">
+      <!-- gap positions measured on the wordmark: 14.96, 35.6, 55.25, 68.46, 80.3 percent of its width -->
+      <g>
+        <path d="M95.7 12V34M227.8 12V34M353.6 12V34M438.1 12V34M513.9 12V34"/>
+        <path d="M95.7 198V214L64 246V262M227.8 198V214L192 246V262M353.6 198V214L320 246V262M438.1 198V214L448 246V262M513.9 198V214L576 246V262" stroke="#9D988F"/>
+        <path d="M0 270H660M0 385H660" stroke="#9D988F" stroke-dasharray="2 4"/>
+      </g>
+      <g fill="#B98B6F" stroke="none" transform="translate(0 270) scale(.7718)">
+        <use href="#ta" x="18.4"/><use href="#au" x="207.3"/><use href="#ur" x="390.6"/><use href="#rr" x="531"/><use href="#ra" x="676.3"/>
+      </g>
+      <!-- one-stem dimension on r·r -->
+      <path d="M449.2 262V256H486.2V262" stroke="#1E1C1A"/>
+      <g fill="#6A5446" stroke="none" font-family="DM Mono, monospace" font-size="10" letter-spacing=".8" text-anchor="middle">
+        <text x="64" y="410">T·A</text><text x="192" y="410">A·U</text><text x="320" y="410">U·R</text><text x="448" y="410">R·R</text><text x="576" y="410">R·A</text>
+        <text x="448" y="426" fill="#1E1C1A">THE BRAND MARK</text>
+        <text x="500" y="250" text-anchor="start" fill="#1E1C1A">1 STEM</text>
+        <text x="660" y="266" text-anchor="end">X-HEIGHT</text><text x="660" y="398" text-anchor="end">BASELINE</text>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="cols">
+  <div>
+    <h3>Why it is Taurra's</h3>
+    <ul>
+      <li>The shapes are cast from the inside of this wordmark and no other. Nobody else can arrive at them; change one letter and the family changes.</li>
+      <li>Taurra makes things for the pause in the day. A lull is a pause. The mark is not a picture of water or of an object: it is the brand's own quiet, made solid.</li>
+      <li>The name already lingers on its double r. The brand mark is taken from exactly there.</li>
+      <li>The voice rule, no exclamation marks, gains a positive form. Where another brand raises its voice, Taurra sets a lull.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Prior art, honestly</h3>
+    <ul>
+      <li><b>Figure-ground logos</b> (FedEx's arrow between E and x, the Kiss between K and I in Hershey's Kisses). They hide one picture in one gap and leave it inside the logo. The lull lifts every gap out and uses the gaps as the glyph set, with no picture.</li>
+      <li><b>Counter-form typography.</b> Typographers have long drawn "the white of the word", and there are posters and display faces built from counters. Those use the holes inside letters; none that I know normalises the space between letters to one stem and runs an identity on it.</li>
+      <li><b>Invented punctuation</b> (interrobang 1962, Bazin's marks 1966, the SarcMark 2010) and music's fermata. New marks with meanings, but none cast from a brand's own name.</li>
+      <li>Two searches found no identity built this way. I cannot prove nobody has. The geometry family (blocks with circular bites) is familiar from modular Bauhaus shapes; the new part is the rule and the source.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Construction rules</h3>
+    <ol>
+      <li><b>Source.</b> Only the real wordmark. Left edge is the right-hand profile of the left letter; right edge is the left-hand profile of the right letter; flat at x-height and baseline. Never from a font, never freehand.</li>
+      <li><b>One stem.</b> The narrowest point is always one stem (0.32 of the x-height). Solid only. No stretch, rotation, mirror, outline or rounding.</li>
+      <li><b>Order.</b> In a row, lulls keep the wordmark's order, one stem apart, on one baseline. A row is the wordmark with its letters removed. Rows only; never scattered.</li>
+      <li><b>Beside the wordmark.</b> Same baseline, same x-height, one x-height clear, and never in the wordmark's colour, so it cannot read as a seventh letter.</li>
+      <li><b>In copy.</b> The r·r lull stands where the full stop would, once per block, at x-height. It replaces emphasis.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>How it varies</h3>
+    <ul>
+      <li>One lull per collection, each with its own ground colour (see the tags below). Five native lulls; pairing any two wordmark letters gives an extended set of twelve.</li>
+    </ul>
+    <h3 style="margin-top:22px">Where it fails</h3>
+    <ul>
+      <li>a·u and u·r are close to plain bars. Only t·a, r·r and r·a can stand alone.</li>
+      <li>r·r can read as a blocky lowercase letter beside the wordmark; rule 04 exists because of this.</li>
+      <li>Below about 12 px high the profile is lost and it becomes a rectangle.</li>
+      <li>More than two colours, or a scatter, and it drifts toward generic geometric blocks.</li>
+      <li>As punctuation it needs a custom glyph; in plain-text channels it falls back to a full stop.</li>
+      <li>If the wordmark is ever redrawn, every lull must be recast.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 2. PALETTE -->
+<section>
+  <div class="mono">02 / Palette</div>
+  <h2>Eight colours, warm to cool</h2>
+  <div class="pal">
+    <div><div class="sw" style="background:var(--carbon);color:var(--chalk)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--clay)"><use href="#rr"/></svg><div><b>Carbon</b><span>#1E1C1A</span></div></div><p>Text and the darkest ground. Warm, never pure black.</p></div>
+    <div><div class="sw" style="background:var(--chalk);box-shadow:inset 0 0 0 1px rgba(30,28,26,.14)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--carbon)"><use href="#rr"/></svg><div><b>Chalk</b><span>#F9F7F2</span></div></div><p>The white. Paper, cards, the page behind long copy.</p></div>
+    <div><div class="sw" style="background:var(--pumice)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--chalk)"><use href="#rr"/></svg><div><b>Pumice</b><span>#9D988F</span></div></div><p>The grey, paired with Chalk. Hairlines, captions, construction marks.</p></div>
+    <div><div class="sw" style="background:var(--oat)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--umber)"><use href="#rr"/></svg><div><b>Oat</b><span>#E8E0D4</span></div></div><p>The everyday ground: wrap, boxes, web sections. Latte warmth.</p></div>
+    <div><div class="sw" style="background:var(--clay)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--chalk)"><use href="#rr"/></svg><div><b>Clay</b><span>#B98B6F</span></div></div><p>The wordmark colour, fixed. A lull wears it only when the wordmark is absent or light.</p></div>
+    <div><div class="sw" style="background:var(--umber);color:var(--chalk)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--clay)"><use href="#rr"/></svg><div><b>Umber</b><span>#6A5446</span></div></div><p>Depth for Clay. Tonal lulls, small labels, the darker tape.</p></div>
+    <div><div class="sw" style="background:var(--sage)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--bay)"><use href="#rr"/></svg><div><b>Sage</b><span>#A8B09D</span></div></div><p>The cool note. Soft grounds; the calm counterweight to Clay.</p></div>
+    <div><div class="sw" style="background:var(--bay);color:var(--chalk)"><svg class="lull" viewBox="0 0 99 149" style="color:var(--oat)"><use href="#rr"/></svg><div><b>Bay</b><span>#4E5A4B</span></div></div><p>Deep green. The one bolder colour; premium dark ground for seals and lids.</p></div>
+  </div>
+</section>
+
+<!-- 3. TYPE -->
+<section>
+  <div class="mono">03 / Font pairing</div>
+  <h2>Three families against one heavy wordmark</h2>
+  <div class="type">
+    <div>
+      <div class="spec" style="font:300 86px/.98 var(--serif);letter-spacing:-.02em"><span>A quiet hour, <i>kept</i><svg class="lull stop" viewBox="0 0 99 149"><use href="#rr"/></svg></span></div>
+      <h3>Newsreader / 300, 400, italics</h3>
+      <p><b style="font-weight:600">Voice.</b> Headlines, sentences on packaging, anything that speaks. A light, literate serif with a soft italic gives the feminine note through character, not ornament, and its thin strokes let the heavy wordmark and the solid lulls stay the only weight on the page.</p>
+    </div>
+    <div>
+      <div class="spec" style="font:500 30px/1.25 var(--sans)">Care notes, prices, navigation, everything that has to be read fast.</div>
+      <h3>Hanken Grotesk / 400, 500, 600</h3>
+      <p><b style="font-weight:600">Information.</b> Body copy, interface, labels. A plain warm grotesk that never competes with the wordmark's geometric letters.</p>
+    </div>
+    <div>
+      <div class="spec" style="font:400 24px/1.45 var(--mono);letter-spacing:.02em">R·R / 0.32 X<br>NO. 04 OF 05<br>#B98B6F</div>
+      <h3>DM Mono / 400, 500</h3>
+      <p><b style="font-weight:600">Notation.</b> Lull names, batch and collection numbers, colour codes. The system is a measured one, and the mono says so quietly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4a. MARK + LOCKUP -->
+<section>
+  <div class="mono">04 / Sketch A</div>
+  <h2>The mark, the lockup, the avatar</h2>
+  <div class="grid-a">
+    <div class="mark">
+      <svg class="cons" viewBox="0 0 560 620" fill="none">
+        <path d="M40 131H520M40 489H520" stroke="#9D988F" stroke-dasharray="2 4"/>
+        <g fill="currentColor" transform="translate(161 131) scale(2.4027)"><use href="#rr"/></g>
+        <path d="M283.5 115V105H398.9V115" stroke="#1E1C1A"/>
+        <g fill="#6A5446" font-family="DM Mono, monospace" font-size="10" letter-spacing=".8">
+          <text x="341" y="96" text-anchor="middle" fill="#1E1C1A">1 STEM</text>
+          <text x="40" y="122">X-HEIGHT</text><text x="40" y="507">BASELINE</text>
+          <text x="520" y="507" text-anchor="end">R·R, CAST FROM THE DOUBLE R</text>
+          <text x="150" y="238" text-anchor="end">ARM OF</text><text x="150" y="252" text-anchor="end">THE FIRST R</text>
+          <text x="410" y="300">STEM OF</text><text x="410" y="314">THE SECOND R</text>
+        </g>
+      </svg>
+    </div>
+    <div class="locks">
+      <div class="lock" style="background:var(--chalk);border:1px solid rgba(30,28,26,.12)"><div class="row"><img class="wm" style="--h:80px" src="../../redesign-assets/logo-real.png" alt="taurra"><svg class="lull" viewBox="0 0 99 149" style="color:var(--carbon)"><use href="#rr"/></svg></div></div>
+      <div class="lock" style="background:var(--bay)"><div class="row"><img class="wm light" style="--h:80px" src="../../redesign-assets/logo-real.png" alt="taurra"><svg class="lull" viewBox="0 0 99 149" style="color:var(--clay)"><use href="#rr"/></svg></div></div>
+      <div class="avs">
+        <div><div class="av" style="background:var(--bay);color:var(--oat)"><svg class="lull" viewBox="0 0 99 149" style="--h:50px"><use href="#rr"/></svg></div><div class="av sq" style="background:var(--clay);color:var(--chalk)"><svg class="lull" viewBox="0 0 99 149" style="--h:54px"><use href="#rr"/></svg></div></div>
+        <div style="align-items:flex-end;padding-bottom:42px"><svg class="lull" viewBox="0 0 99 149" style="--h:64px"><use href="#rr"/></svg><svg class="lull" viewBox="0 0 99 149" style="--h:32px"><use href="#rr"/></svg><svg class="lull" viewBox="0 0 99 149" style="--h:16px"><use href="#rr"/></svg><svg class="lull" viewBox="0 0 99 149" style="--h:12px"><use href="#rr"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <div class="cap mono"><span>Primary mark with construction</span><span>Lockup on Chalk and on Bay; avatars; 64, 32, 16 and 12 px</span></div>
+  <p class="note">The wordmark is the supplied file, untouched; on Bay it is the same image turned light. The lull follows the name the way a full stop would, one x-height away, in a colour the wordmark is not.</p>
+</section>
+
+<!-- 4b. PATTERN -->
+<section>
+  <div class="mono">04 / Sketch B</div>
+  <h2>A row is the name with its letters removed</h2>
+  <div class="grid-b">
+    <div class="wrap">
+      <svg width="100%" height="100%"><rect width="100%" height="100%" fill="url(#wrap)"/></svg>
+      <div class="seal"><svg class="lull" viewBox="0 0 99 149" style="--h:52px"><use href="#rr"/></svg></div>
+    </div>
+    <div class="tapes">
+      <svg class="tape" style="background:var(--bay)"><rect width="100%" height="100%" fill="url(#tape-bay)"/></svg>
+      <svg class="tape" style="background:var(--oat)"><rect width="100%" height="100%" fill="url(#tape-oat)"/></svg>
+      <svg class="tape" style="background:var(--clay)"><rect width="100%" height="100%" fill="url(#tape-clay)"/></svg>
+    </div>
+  </div>
+  <div class="cap mono"><span>Tissue wrap, tone on tone, with a Chalk seal</span><span>Tape in Bay, Oat and Clay</span></div>
+</section>
+
+<!-- 4c. SURFACES -->
+<section>
+  <div class="mono">04 / Sketch C</div>
+  <h2>Blank surfaces, and the lull as punctuation</h2>
+  <div class="grid-c">
+    <div class="table">
+      <div class="card">
+        <q>Thank you. Take your time<svg class="lull stop" viewBox="0 0 99 149"><use href="#rr"/></svg></q>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end"><img class="wm" style="--h:19px" src="../../redesign-assets/logo-real.png" alt="taurra"><span class="mono" style="font-size:9px">Made for the pause in the day</span></div>
+      </div>
+    </div>
+    <div class="tags">
+      <div class="tag" style="background:var(--chalk);color:var(--umber)"><div><svg class="lull" viewBox="0 0 129 149"><use href="#ta"/></svg></div><div style="text-align:center"><img class="wm" style="--h:13px;margin:auto" src="../../redesign-assets/logo-real.png" alt="taurra"><small style="display:block">t·a / no. 01</small></div></div>
+      <div class="tag" style="background:var(--oat);color:var(--bay)"><div><svg class="lull" viewBox="0 0 83 149"><use href="#au"/></svg></div><div style="text-align:center"><img class="wm" style="--h:13px;margin:auto" src="../../redesign-assets/logo-real.png" alt="taurra"><small style="display:block">a·u / no. 02</small></div></div>
+      <div class="tag" style="background:var(--clay);color:var(--chalk)"><div><svg class="lull" viewBox="0 0 48 149"><use href="#ur"/></svg></div><div style="text-align:center"><img class="wm light" style="--h:13px;margin:auto" src="../../redesign-assets/logo-real.png" alt="taurra"><small style="display:block">u·r / no. 03</small></div></div>
+      <div class="tag" style="background:var(--bay);color:var(--oat)"><div><svg class="lull" viewBox="0 0 99 149"><use href="#rr"/></svg></div><div style="text-align:center"><img class="wm light" style="--h:13px;margin:auto" src="../../redesign-assets/logo-real.png" alt="taurra"><small style="display:block">r·r / no. 04</small></div></div>
+      <div class="tag" style="background:var(--carbon);color:var(--clay)"><div><svg class="lull" viewBox="0 0 140.1 149"><use href="#ra"/></svg></div><div style="text-align:center"><img class="wm light" style="--h:13px;margin:auto" src="../../redesign-assets/logo-real.png" alt="taurra"><small style="display:block;color:var(--chalk)">r·a / no. 05</small></div></div>
+    </div>
+  </div>
+  <div class="cap mono"><span>Note card: the lull stands where the full stop would</span><span>Hang tags: one lull and one ground per collection</span></div>
+
+  <div class="site">
+    <div class="nav"><img class="wm" style="--h:22px" src="../../redesign-assets/logo-real.png" alt="taurra"><div><span>Shop</span><span>Rituals</span><span>Journal</span><span>About</span></div><div><span>Search</span><span>Bag (0)</span></div></div>
+    <h4>Warm water, and nothing to do<svg class="lull stop" viewBox="0 0 99 149"><use href="#rr"/></svg></h4>
+    <p>Objects for the bath and the body, made for the unhurried part of the day.</p>
+    <a>Explore the collection</a>
+    <div class="band">
+      <svg class="lull" viewBox="0 0 129 149"><use href="#ta"/></svg><svg class="lull" viewBox="0 0 83 149"><use href="#au"/></svg><svg class="lull" viewBox="0 0 48 149"><use href="#ur"/></svg><svg class="lull on" viewBox="0 0 99 149"><use href="#rr"/></svg><svg class="lull" viewBox="0 0 140.1 149"><use href="#ra"/></svg>
+    </div>
+  </div>
+  <div class="cap mono"><span>Website header, no photography</span><span>The row runs off the edge; only r·r is lit</span></div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Taurra — Signature Device: The Mount Mark (basic concept)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+  :root{
+    --bench:#EEEEEB; --plate:#FAFAF8; --scribe:#CDCDC8;
+    --graphite:#5C5C58; --carbon:#151514; --signal:#1C3FD1;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bench);font-family:'Archivo',sans-serif;color:var(--carbon);padding:40px;}
+  h1{font-size:20px;font-weight:600;margin:0 0 4px;}
+  .sub{font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--graphite);margin-bottom:40px;}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;max-width:1100px;}
+  .card{background:var(--plate);position:relative;padding:32px;min-height:260px;}
+  .label{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--graphite);margin-bottom:16px;}
+
+  /* THE MOUNT MARK — corner registration crosshairs */
+  .mark{position:absolute;width:18px;height:18px;}
+  .mark::before,.mark::after{content:'';position:absolute;background:var(--signal);}
+  .mark::before{width:18px;height:1px;top:50%;left:0;transform:translateY(-50%);}
+  .mark::after{width:1px;height:18px;left:50%;top:0;transform:translateX(-50%);}
+  .mark.tl{top:10px;left:10px;}
+  .mark.tr{top:10px;right:10px;}
+  .mark.bl{bottom:10px;left:10px;}
+  .mark.br{bottom:10px;right:10px;}
+
+  /* Card 1: product plate */
+  .plate-photo{background:radial-gradient(circle at 50% 40%, #F7F7F4, #E2E2DD);height:140px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative;}
+  .plate-photo .dot{width:70px;height:70px;border-radius:50%;background:#D9A5A0;box-shadow:inset 0 2px 8px rgba(0,0,0,.08);}
+  .plate-caption{font-family:'Geist Mono',monospace;font-size:10px;color:var(--graphite);display:flex;justify-content:space-between;}
+
+  /* Card 2: packaging corner */
+  .pack{background:var(--carbon);color:var(--plate);height:220px;position:relative;border-radius:2px;display:flex;align-items:flex-end;padding:20px;}
+  .pack .mark::before,.pack .mark::after{background:var(--plate);}
+  .pack-word{font-size:22px;font-weight:600;letter-spacing:-0.01em;}
+  .pack-part{font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em;color:#9A9A95;margin-top:4px;}
+
+  /* Card 3: favicon / app tile grid */
+  .tiles{display:flex;gap:10px;align-items:center;}
+  .tile{width:46px;height:46px;background:var(--carbon);border-radius:4px;position:relative;}
+  .tile .mark{width:10px;height:10px;}
+  .tile .mark::before{width:10px;}
+  .tile .mark::after{height:10px;}
+  .tile.lg{width:72px;height:72px;}
+  .tile.lg .mark{width:14px;height:14px;}
+  .tile.lg .mark::before{width:14px;}
+  .tile.lg .mark::after{height:14px;}
+
+  /* Card 4: web hero corner + measurement line */
+  .hero{height:220px;position:relative;background:var(--bench);border:1px solid var(--scribe);display:flex;align-items:center;justify-content:center;}
+  .hero .dim-line{position:absolute;bottom:40px;left:60px;right:60px;height:1px;background:var(--signal);}
+  .hero .dim-line::before,.hero .dim-line::after{content:'';position:absolute;width:1px;height:8px;background:var(--signal);top:-3.5px;}
+  .hero .dim-line::before{left:0;}
+  .hero .dim-line::after{right:0;}
+  .hero .dim-label{position:absolute;bottom:52px;left:0;right:0;text-align:center;font-family:'Geist Mono',monospace;font-size:10px;color:var(--signal);}
+  .hero-obj{width:90px;height:90px;border-radius:50%;background:#D9A5A0;}
+</style>
+</head>
+<body>
+
+<h1>The Mount Mark — a signature device, basic pass</h1>
+<div class="sub">Not final. Fonts/colors per approved identity (Archivo, Geist Mono, Signal #1C3FD1, Carbon). Four touchpoints shown.</div>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="label">01 — Product plate (website)</div>
+    <div class="mark tl"></div><div class="mark tr"></div><div class="mark bl"></div><div class="mark br"></div>
+    <div class="plate-photo"><div class="dot"></div></div>
+    <div class="plate-caption"><span>PLATE 01</span><span>125 × 93 MM</span></div>
+  </div>
+
+  <div class="card pack">
+    <div class="mark tl"></div><div class="mark tr"></div><div class="mark bl"></div><div class="mark br"></div>
+    <div>
+      <div class="pack-word">taurra</div>
+      <div class="pack-part">TR-01 · THE POLISH · PACKAGING FACE</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">02 — App tile / favicon scale test</div>
+    <div class="mark tl"></div><div class="mark tr"></div><div class="mark bl"></div><div class="mark br"></div>
+    <div class="tiles">
+      <div class="tile"><div class="mark tl"></div><div class="mark br"></div></div>
+      <div class="tile lg"><div class="mark tl"></div><div class="mark br"></div></div>
+      <div class="tile" style="width:96px;height:96px;"><div class="mark" style="width:18px;height:18px;"></div><div class="mark br" style="width:18px;height:18px;"></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">03 — Web hero (dimension line variant)</div>
+    <div class="mark tl"></div><div class="mark tr"></div><div class="mark bl"></div><div class="mark br"></div>
+    <div class="hero">
+      <div class="hero-obj"></div>
+      <div class="dim-line"></div>
+      <div class="dim-label">125 MM</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

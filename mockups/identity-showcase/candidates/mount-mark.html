@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Taurra — signature device candidate: the mount mark</title>
+<style>
+@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:100 900;font-display:block;
+  src:url(../../redesign-assets/fonts/HankenGrotesk-normal.woff2) format('woff2');}
+:root{
+  --bench:#EEEEEB; --plate:#FAFAF8; --scribe:#CDCDC8; --graphite:#5C5C58; --carbon:#151514;
+  --tan:#B98B6F;
+  --pink:#E2A6A8; --gray:#A3A3A0; --black:#232322;
+}
+*{box-sizing:border-box;}
+body{margin:0;width:1280px;background:var(--bench);color:var(--carbon);
+  font-family:'Hanken Grotesk',sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+p{margin:0;}
+h1{font-size:38px;font-weight:600;letter-spacing:-.02em;line-height:1.05;margin:0 0 10px;}
+h2{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0 0 4px;}
+h3{font-size:17px;font-weight:600;line-height:1.25;margin:0;}
+.sm{font-size:12.5px;line-height:1.45;color:var(--graphite);}
+.dark .sm{color:#A9A9A4;}
+b{font-weight:600;}
+
+/* ---------- THE DEVICE ----------
+   --s  peg width.  Peg is 46:41, the t's ascender measured off logo-real.png (829x194):
+        stem x 36..81 (46 px), ascender y 0..40 (41 px), x-height line at y 41.
+   --y  height of the level line on the surface.
+   --x  left edge of the thing being placed.                                        */
+.surf{position:relative;overflow:hidden;background:var(--plate);color:var(--carbon);}
+.surf,.row{--h:calc(var(--s)*41/46);--ln:max(1px,calc(var(--s)/20));}
+.row{position:absolute;inset:0;}
+.rail{position:absolute;left:0;right:0;top:calc(var(--y) - var(--ln)/2);height:var(--ln);background:currentColor;}
+.peg{position:absolute;left:var(--x);top:calc(var(--y) - var(--h));width:var(--s);height:var(--h);background:var(--c,var(--tan));}
+.wm{position:absolute;display:block;left:var(--x);top:calc(var(--y) - var(--h));width:calc(var(--s)*829/46);}
+.hang{position:absolute;left:var(--x);top:calc(var(--y) + var(--h));}
+.plumb{position:absolute;left:calc(var(--x) + var(--s)/2);width:max(1px,calc(var(--ln)/3));transform:translateX(-50%);
+  top:var(--y);height:var(--len);background:currentColor;}
+.tick{position:absolute;left:calc(var(--x) + var(--s)/2);width:1px;top:calc(var(--y) - var(--h));height:calc(var(--h)*2);background:currentColor;}
+.dark{background:var(--carbon);color:var(--plate);}
+.dark .wm{filter:brightness(0) invert(1);}
+.dark .peg{background:var(--c,var(--plate));}
+.prod{position:absolute;display:block;fill:currentColor;aspect-ratio:97/125;}
+.prod.ghost{fill:none;stroke:var(--scribe);stroke-width:.6;}
+
+.wrap{margin:0 64px;}
+.sec{background:transparent;height:128px;--s:12px;--y:44px;}
+.note{position:absolute;width:210px;}
+.note b{display:block;font-size:13px;}
+.cap{position:absolute;text-align:center;}
+ul.limits{margin:0;padding:0;list-style:none;columns:2;column-gap:56px;}
+ul.limits li{break-inside:avoid;margin:0 0 14px;padding-left:18px;position:relative;}
+ul.limits li::before{content:'';position:absolute;left:0;top:.5em;width:8px;height:7px;background:var(--tan);}
+.tile{display:block;}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="pol" viewBox="-2 0 97 125">
+    <path fill-rule="evenodd" d="M14,0H79C86,0 89,4 90,11C94,45 94,80 90,114C89,121 86,125 79,125H14C7,125 4,121 3,114C-1,80 -1,45 3,11C4,4 7,0 14,0Z M35,7H58Q60,7 59,9L54,16Q53,18 51,18H42Q40,18 39,16L34,9Q33,7 35,7Z"/>
+  </symbol>
+  <!-- favicon master, 16 px grid: 6x5 peg, 1 px line -->
+  <symbol id="ico16" viewBox="0 0 16 16"><rect x="3" y="4" width="6" height="5" fill="var(--p)"/><rect x="0" y="9" width="16" height="1" fill="var(--l)"/></symbol>
+  <!-- large-size master, true 46:41 -->
+  <symbol id="ico64" viewBox="0 0 64 64"><rect x="13" y="16.6" width="23" height="20.5" fill="var(--p)"/><rect x="0" y="36.5" width="64" height="1.6" fill="var(--l)"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="surf" style="--s:18px;--y:84px;height:236px;background:transparent">
+  <i class="rail"></i>
+  <img class="wm" style="--x:64px" src="../../redesign-assets/logo-real.png" alt="taurra">
+  <div class="hang" style="--x:560px;width:640px">
+    <p class="sm">Identity exploration · signature device candidate</p>
+    <h1>The mount mark</h1>
+    <p>One level line. One peg standing on it. Everything else hangs.</p>
+  </div>
+</header>
+
+<!-- ============ 1. THE DEVICE ============ -->
+<div class="surf sec"><i class="rail"></i><i class="peg" style="--x:64px"></i>
+  <div class="hang" style="--x:64px"><h2>1 · The device</h2></div></div>
+
+<div class="wrap">
+  <div class="surf" style="--s:92px;--y:160px;height:560px">
+    <i class="rail"></i>
+    <i class="peg" style="--x:150px"></i>
+    <i class="plumb" style="--x:150px;--len:107px"></i>
+    <svg class="prod ghost" style="left:99px;top:242px;width:194px"><use href="#pol"/></svg>
+
+    <div class="note sm" style="left:268px;top:84px;width:300px"><b>Peg · 46 × 41</b>The part of the t that stands above the x-height, measured off the wordmark. Not a square.</div>
+    <div class="note sm" style="left:330px;top:176px"><b>Level line · 1/20 of the peg</b>Runs off both edges of every surface. It is the wall, not the object.</div>
+    <div class="note sm" style="left:330px;top:270px"><b>Plumb · one peg of clearance</b>Drawn only when a product hangs. It ends in the product's own slot.</div>
+
+    <div class="hang" style="--x:620px;width:468px">
+      <h3 style="margin-bottom:12px">Why it is Taurra's</h3>
+      <p style="margin-bottom:12px">A no-drill mount goes up in three moves: mark the spot, level it, press. Registration marks and viewfinder crosshairs stop at the first move, which is why four thin plus signs in four corners belong to everybody.</p>
+      <p style="margin-bottom:12px">The mount mark keeps all three. A hairline, dead level, runs off both edges. One solid peg stands on it. The peg is not drawn, it is measured: 46 × 41, the exact piece of the wordmark's t that rises above the x-height. Put the line behind the wordmark and the t is already the peg. Nothing is added.</p>
+      <p>Everything else hangs below with one peg of clearance, the way The Polish hangs by its slot. Nothing but a peg ever stands above the line.</p>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:24px;margin-top:24px">
+    <div class="surf" style="--s:40px;--y:96px;height:300px;width:816px;flex:none">
+      <i class="rail"></i>
+      <img class="wm" style="--x:48px" src="../../redesign-assets/logo-real.png" alt="taurra">
+      <i style="position:absolute;left:calc(48px + 36px*40/46 - 5px);top:calc(96px - 40px*41/46 - 5px);width:50px;height:calc(40px*41/46 + 5px);border:1px dashed var(--carbon);border-bottom:0"></i>
+      <p class="sm" style="position:absolute;left:48px;top:246px;width:700px">The real wordmark file, untouched, with the line behind it at x-height. Only the top of the t breaks the line (dashed). That piece is the peg, at whatever size the wordmark is set.</p>
+    </div>
+    <div class="surf" style="flex:1;height:300px">
+      <div class="row" style="--s:34px;--y:112px">
+        <i class="tick" style="--x:32px"></i>
+        <i class="rail" style="left:118px;right:118px"></i><i class="tick" style="--x:139px"></i>
+        <i class="rail" style="left:224px;right:10px"></i><i class="peg" style="--x:245px"></i>
+        <p class="sm cap" style="left:12px;top:168px;width:74px"><b>1 Mark</b><br>available</p>
+        <p class="sm cap" style="left:118px;top:168px;width:76px"><b>2 Level</b><br>in focus</p>
+        <p class="sm cap" style="left:224px;top:168px;width:78px"><b>3 Press</b><br>held, selected</p>
+      </div>
+      <p class="sm" style="position:absolute;left:20px;right:20px;top:232px">The three moves double as the three interface states.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 2. APPLICATIONS ============ -->
+<div class="surf sec" style="margin-top:40px"><i class="rail"></i><i class="peg" style="--x:64px"></i>
+  <div class="hang" style="--x:64px"><h2>2 · Three applications</h2></div></div>
+
+<div class="wrap">
+  <!-- A. website corner -->
+  <p class="sm" style="margin-bottom:10px"><b>A · Website corner.</b> Header and product row. One line per row of hung things; the peg takes the finish colour and sits over the slot.</p>
+  <div class="surf" style="height:560px">
+    <div class="row" style="--s:10px;--y:50px">
+      <i class="rail"></i>
+      <img class="wm" style="--x:40px" src="../../redesign-assets/logo-real.png" alt="taurra">
+      <div class="hang" style="left:auto;right:40px;display:flex;gap:36px;font-size:14px"><span>Shop</span><span>Mounting guide</span><span>About</span><span>Cart</span></div>
+    </div>
+    <div class="row" style="--s:22px;--y:176px">
+      <i class="rail"></i>
+      <i class="peg" style="--x:219px;--c:var(--pink)"></i><i class="plumb" style="--x:219px;--len:38px"></i>
+      <svg class="prod" style="left:152px;top:calc(176px + 22px*41/46);width:156px;color:var(--pink)"><use href="#pol"/></svg>
+      <i class="peg" style="--x:565px;--c:var(--gray)"></i><i class="plumb" style="--x:565px;--len:38px"></i>
+      <svg class="prod" style="left:498px;top:calc(176px + 22px*41/46);width:156px;color:var(--gray)"><use href="#pol"/></svg>
+      <i class="peg" style="--x:911px;--c:var(--black)"></i><i class="plumb" style="--x:911px;--len:38px"></i>
+      <svg class="prod" style="left:844px;top:calc(176px + 22px*41/46);width:156px;color:var(--black)"><use href="#pol"/></svg>
+
+      <div class="cap" style="left:100px;top:424px;width:260px"><h3>The Polish</h3><p class="sm">Silicone body scrubber · 125 × 93 mm</p><p style="margin-top:6px">Pink · CA$24.99</p></div>
+      <div class="cap" style="left:446px;top:424px;width:260px"><h3>The Polish</h3><p class="sm">Silicone body scrubber · 125 × 93 mm</p><p style="margin-top:6px">Gray · CA$24.99</p></div>
+      <div class="cap" style="left:792px;top:424px;width:260px"><h3>The Polish</h3><p class="sm">Silicone body scrubber · 125 × 93 mm</p><p style="margin-top:6px">Black · CA$24.99</p></div>
+    </div>
+  </div>
+
+  <!-- B. packaging -->
+  <p class="sm" style="margin:32px 0 10px"><b>B · Packaging.</b> The line sits at one height on every face and every box, so boxes on a shelf join up. Front, side, a second box in the light state, and a swing tag.</p>
+  <div style="display:flex;align-items:flex-start">
+    <div class="surf dark" style="--s:20px;--y:150px;width:400px;height:500px;flex:none">
+      <i class="rail"></i>
+      <img class="wm" style="--x:20px" src="../../redesign-assets/logo-real.png" alt="taurra">
+      <div style="position:absolute;left:20px;top:262px"><h3>The Polish</h3><p class="sm">Silicone body scrubber</p></div>
+      <p class="sm" style="position:absolute;left:20px;bottom:20px">125 × 93 mm</p>
+    </div>
+    <div class="surf" style="--s:20px;--y:150px;width:170px;height:500px;flex:none;background:#DFDFDA">
+      <i class="rail"></i><i class="peg" style="--x:20px;--c:var(--pink)"></i>
+      <div class="hang" style="--x:20px">
+        <p class="sm">Finish</p><p style="margin-bottom:10px">Pink</p>
+        <p class="sm">Material</p><p style="margin-bottom:10px">Silicone</p>
+        <p class="sm">Size</p><p>125 × 93 mm</p>
+      </div>
+    </div>
+    <div class="surf" style="--s:20px;--y:150px;width:400px;height:500px;flex:none;margin-left:28px">
+      <i class="rail"></i>
+      <img class="wm" style="--x:20px" src="../../redesign-assets/logo-real.png" alt="taurra">
+      <div style="position:absolute;left:20px;top:262px"><h3>The Polish</h3><p class="sm">Silicone body scrubber</p></div>
+      <p class="sm" style="position:absolute;left:20px;bottom:20px">125 × 93 mm</p>
+    </div>
+    <div class="surf" style="--s:5.5px;--y:150px;width:126px;height:300px;flex:none;margin-left:28px">
+      <i class="rail"></i>
+      <img class="wm" style="--x:10px" src="../../redesign-assets/logo-real.png" alt="taurra">
+      <div style="position:absolute;left:10px;top:190px"><p style="font-weight:600;font-size:13px">The Polish</p><p class="sm">Gray</p><p class="sm">CA$24.99</p></div>
+    </div>
+  </div>
+
+  <!-- C. icons -->
+  <p class="sm" style="margin:32px 0 10px"><b>C · Icon and favicon.</b> Peg and line only, peg left of centre where the t sits. Rendered at true pixel sizes.</p>
+  <div class="surf" style="height:250px">
+    <div style="position:absolute;left:40px;top:36px;display:flex;gap:20px;align-items:flex-end;--p:var(--tan);--l:var(--carbon)">
+      <div><svg class="tile" width="128" height="128" style="background:var(--bench)"><use href="#ico64"/></svg><p class="sm">128</p></div>
+      <div><svg class="tile" width="64" height="64" style="background:var(--bench)"><use href="#ico64"/></svg><p class="sm">64</p></div>
+      <div><svg class="tile" width="32" height="32" shape-rendering="crispEdges" style="background:var(--bench)"><use href="#ico16"/></svg><p class="sm">32</p></div>
+      <div><svg class="tile" width="16" height="16" shape-rendering="crispEdges" style="background:var(--bench)"><use href="#ico16"/></svg><p class="sm">16</p></div>
+    </div>
+    <div style="position:absolute;left:380px;top:36px;display:flex;gap:20px;align-items:flex-end;--p:var(--plate);--l:var(--plate)">
+      <div><svg class="tile" width="128" height="128" style="background:var(--carbon)"><use href="#ico64"/></svg><p class="sm">128</p></div>
+      <div><svg class="tile" width="64" height="64" style="background:var(--carbon)"><use href="#ico64"/></svg><p class="sm">64</p></div>
+      <div><svg class="tile" width="32" height="32" shape-rendering="crispEdges" style="background:var(--carbon)"><use href="#ico16"/></svg><p class="sm">32</p></div>
+      <div><svg class="tile" width="16" height="16" shape-rendering="crispEdges" style="background:var(--carbon)"><use href="#ico16"/></svg><p class="sm">16</p></div>
+    </div>
+    <!-- browser tab -->
+    <div style="position:absolute;left:730px;top:36px;width:380px">
+      <div style="background:var(--bench);border-radius:8px 8px 0 0;padding:9px 12px;display:flex;gap:8px;align-items:center;width:230px;font-size:12px;--p:var(--tan);--l:var(--carbon)">
+        <svg class="tile" width="16" height="16" shape-rendering="crispEdges" style="background:var(--plate);flex:none"><use href="#ico16"/></svg>
+        <span>The Polish · taurra</span>
+      </div>
+      <div style="height:1px;background:var(--scribe)"></div>
+      <p class="sm" style="margin-top:14px">At 16 px the peg is 6 × 5 px on a 1 px line: the ratio rounds, the off-centre position holds. It survives as pixels. It does not explain itself without the rest of the system.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. PALETTE ============ -->
+<div class="surf sec" style="margin-top:40px"><i class="rail"></i><i class="peg" style="--x:64px"></i>
+  <div class="hang" style="--x:64px"><h2>3 · Palette</h2></div></div>
+
+<div class="wrap">
+  <div class="surf" style="--s:64px;--y:104px;height:250px;background:transparent">
+    <i class="rail"></i>
+    <i class="peg" style="--x:0px;--c:var(--bench);box-shadow:inset 0 0 0 1px var(--scribe)"></i>
+    <i class="peg" style="--x:126px;--c:var(--plate);box-shadow:inset 0 0 0 1px var(--scribe)"></i>
+    <i class="peg" style="--x:252px;--c:var(--scribe)"></i>
+    <i class="peg" style="--x:378px;--c:var(--graphite)"></i>
+    <i class="peg" style="--x:504px;--c:var(--carbon)"></i>
+    <i class="peg" style="--x:630px;--c:var(--tan)"></i>
+    <i class="peg" style="--x:756px;--c:var(--pink)"></i>
+    <i class="peg" style="--x:882px;--c:var(--gray)"></i>
+    <i class="peg" style="--x:1008px;--c:var(--black)"></i>
+    <p class="hang sm" style="--x:0px"><b>Bench</b><br>#EEEEEB<br>ground</p>
+    <p class="hang sm" style="--x:126px"><b>Plate</b><br>#FAFAF8<br>surface</p>
+    <p class="hang sm" style="--x:252px"><b>Scribe</b><br>#CDCDC8<br>construction</p>
+    <p class="hang sm" style="--x:378px"><b>Graphite</b><br>#5C5C58<br>small text</p>
+    <p class="hang sm" style="--x:504px"><b>Carbon</b><br>#151514<br>line, text</p>
+    <p class="hang sm" style="--x:630px"><b>Wordmark</b><br>#B98B6F<br>default peg</p>
+    <p class="hang sm" style="--x:756px"><b>Pink</b><br>#E2A6A8<br>finish peg</p>
+    <p class="hang sm" style="--x:882px"><b>Gray</b><br>#A3A3A0<br>finish peg</p>
+    <p class="hang sm" style="--x:1008px"><b>Black</b><br>#232322<br>finish peg</p>
+  </div>
+  <p class="sm" style="margin-top:-8px;width:820px">Bench neutrals kept. Signal blue #1C3FD1 is retired: the only colour outside the neutrals is the wordmark's own, plus whichever finish is hanging. Finish values are approximations taken from product photography. Type is Hanken Grotesk throughout, no mono, so the catalogue voice goes with the blue.</p>
+
+  <!-- honest limits -->
+  <div class="surf" style="margin:40px 0 64px;padding:36px 40px 26px">
+    <h3 style="margin-bottom:18px">Where it is still generic, and where it breaks</h3>
+    <ul class="limits">
+      <li>It is no longer a crosshair. Four corner marks stayed generic at any weight, so only the level and the plumb remain, with one arm made solid.</li>
+      <li>A rule with a block on it sits near a tab indicator or a slider handle. Out of system, a lone peg is a small rectangle.</li>
+      <li>46 × 41 is close enough to square that nobody will recognise the proportion by eye. It is a discipline, not a shape.</li>
+      <li>The lockup puts a line in contact with the wordmark and the line shows through the open top of the u. The file is untouched, but this needs a ruling. Fallback: break the line for the width of the wordmark.</li>
+      <li>The default peg is #B98B6F. Sand, clay and sienna finishes will sit close to it, so the peg stops working as a finish swatch once the line goes earth-toned.</li>
+      <li>On dark grounds a Black finish peg disappears and Gray is weak, so the peg falls back to near-white there and stops carrying the finish.</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>
