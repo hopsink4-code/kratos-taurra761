@@ -205,18 +205,29 @@
 {{ s }} .trp-fn{margin-top:15px;color:var(--trp-umber);font-size:13px;max-width:80ch}
 
 /* the facts: ONE key/value table in three row groups (object / order to door / in use) replaces the
-   old spec table + 4-col timeline + accordion. Group heads are the only new element; rows reuse the
-   shared .trp-root th/td rules. The sticky photo plate rides beside the whole table. */
-{{ s }} .trp-facts{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--trp-gut);padding:30px 0 81px;align-items:start}
+   old spec table + 4-col timeline + accordion. Group heads are the only new element; rows use a
+   denser override of the shared .trp-root th/td padding (spec: spec_compact_facts_section.md).
+   2.3 "In use" collapses to native <details> (first open) to avoid 4 always-expanded answers —
+   reuses the exact disclosure markup/CSS pattern the pre-merge .trp-otd-qs accordion used. The
+   sticky photo plate rides beside the whole table. */
+{{ s }} .trp-facts{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--trp-gut);padding:30px 0 54px;align-items:start}
 {{ s }} .trp-facts .trp-sheet{position:sticky;top:24px}
 {{ s }} .trp-spec-plate{display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 38%,var(--trp-chalk),var(--trp-oat))}
 {{ s }} .trp-spec-plate img{height:78%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 22px color-mix(in srgb,var(--trp-carbon) 20%,transparent))}
 {{ s }} .trp-spec-cap{display:flex;justify-content:space-between;margin-top:12px}
-{{ s }} .trp-root .trp-facts-h th{width:auto;padding:45px 15px 12px;border-bottom:1px solid var(--trp-carbon);font:400 21px/1.3 var(--trp-serif);letter-spacing:-.005em;text-transform:none;color:var(--trp-carbon)}
+{{ s }} .trp-facts th,{{ s }} .trp-facts td{padding:9px 12px}
+{{ s }} .trp-root .trp-facts-h th{width:auto;padding:27px 12px 9px;border-bottom:1px solid var(--trp-carbon);font:400 21px/1.3 var(--trp-serif);letter-spacing:-.005em;text-transform:none;color:var(--trp-carbon)}
 {{ s }} .trp-root tbody:first-child .trp-facts-h th{padding-top:0}
 {{ s }} .trp-facts-h .trp-mono{display:block;margin-bottom:6px;color:var(--trp-umber)}
 {{ s }} .trp-when{display:block;margin-top:3px;font:400 11px/1.5 var(--trp-mono);letter-spacing:.06em;color:var(--trp-carbon)}
-{{ s }} .trp-root .trp-facts-q tr:not(.trp-facts-h) th{width:auto;font:400 17px/1.4 var(--trp-serif);letter-spacing:-.005em;text-transform:none;color:var(--trp-carbon)}
+{{ s }} .trp-facts-q td{padding:0;border-bottom:0}
+{{ s }} .trp-facts-q details{border-bottom:1px solid var(--trp-line)}
+{{ s }} .trp-facts-q details:last-child{border-bottom:0}
+{{ s }} .trp-facts-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:9px 12px;font:400 17px/1.4 var(--trp-serif);letter-spacing:-.005em;color:var(--trp-carbon)}
+{{ s }} .trp-facts-q summary::-webkit-details-marker{display:none}
+{{ s }} .trp-facts-q summary:after{content:"+";font:400 16px/1 var(--trp-mono);color:var(--trp-umber)}
+{{ s }} .trp-facts-q details[open] summary:after{content:"–"}
+{{ s }} .trp-facts-q details p{padding:0 12px 9px;color:var(--trp-umber);max-width:60ch}
 
 /* reviews on Oat */
 {{ s }} .trp-reviews{position:relative;background:var(--trp-oat);border-top:0}
@@ -751,10 +762,10 @@
         </tbody>
         <tbody class="trp-facts-q">
           <tr class="trp-facts-h"><th colspan="2" scope="rowgroup"><span class="trp-mono">2.3</span>In use, the first 30 days</th></tr>
-          <tr><th>How firm is it?</th><td>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</td></tr>
-          <tr><th>Does it lather?</th><td>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</td></tr>
-          <tr><th>How do I clean it?</th><td>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</td></tr>
-          <tr><th>How long will it last?</th><td>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</td></tr>
+          <tr><td colspan="2"><details open><summary>How firm is it?</summary><p>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</p></details></td></tr>
+          <tr><td colspan="2"><details><summary>Does it lather?</summary><p>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</p></details></td></tr>
+          <tr><td colspan="2"><details><summary>How do I clean it?</summary><p>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</p></details></td></tr>
+          <tr><td colspan="2"><details><summary>How long will it last?</summary><p>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</p></details></td></tr>
         </tbody>
       </table>
     </div>
