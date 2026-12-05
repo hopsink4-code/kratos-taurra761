@@ -338,34 +338,28 @@
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-vs-card,{{ s }} .trp-vs-play,{{ s }} .trp-vs-cta{transition:none}
 }
-/* 11 · feature carousel v2: alternating chalk/obsidian bands, image side flips, line icons, segmented progress (photos pending) */
-{{ s }} .trp-fc{padding:15px 0 45px;overflow:hidden}
-{{ s }} .trp-fc-viewport{margin-top:30px}
-{{ s }} .trp-fc-track{position:relative;display:flex;gap:18px;transition:transform .4s var(--trp-ease);will-change:transform;touch-action:pan-y}
-{{ s }} .trp-fc-slide{flex:0 0 84%;min-width:0;display:grid;grid-template-columns:58fr 42fr;border-radius:6px;overflow:hidden;background:var(--trp-chalk);color:var(--trp-carbon);box-shadow:inset 0 0 0 1px var(--trp-line);transform-origin:left center;transition:transform .4s var(--trp-ease)}
-{{ s }} .trp-fc-slide:not(.is-active){transform:scale(.96);cursor:pointer}
-{{ s }} .trp-fc-slide.is-flip .trp-fc-media{order:2}
-{{ s }} .trp-fc-slide.is-dark{background:var(--trp-obsidian);color:var(--trp-chalk);box-shadow:none}
-{{ s }} .trp-fc-media{position:relative;aspect-ratio:4/3;background:var(--trp-oat);display:flex;align-items:flex-end;padding:18px 21px}
+/* 11 · feature carousel v3: one full-bleed plate per slide, all stacked in one grid cell. The incoming slide dissolves in on top while the outgoing one holds, then hides: no peek, no zoom, no horizontal travel. Caption card overlays a plate corner. */
+{{ s }} .trp-fc{padding:15px 0 45px}
+{{ s }} .trp-fc-stage{position:relative;display:grid;margin-top:30px;aspect-ratio:2/1;border-radius:6px;overflow:hidden;background:var(--trp-oat);touch-action:pan-y;user-select:none}
+{{ s }} .trp-fc-slide{grid-area:1/1;position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 0s .4s,visibility 0s .4s}
+{{ s }} .trp-fc-slide.is-active{z-index:2;opacity:1;visibility:visible;transition:opacity .4s var(--trp-ease),visibility 0s}
+{{ s }} .trp-fc-media{position:absolute;inset:0;padding:21px 24px;background:var(--trp-oat)}
 {{ s }} .trp-fc-slide.is-dark .trp-fc-media{background:color-mix(in srgb,var(--trp-chalk) 7%,var(--trp-obsidian))}
 {{ s }} .trp-fc-cap{color:var(--trp-umber)}
 {{ s }} .trp-fc-slide.is-dark .trp-fc-cap{color:var(--trp-basalt)}
-{{ s }} .trp-fc-copy{display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:42px 45px}
-{{ s }} .trp-fc-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--trp-line);display:flex;align-items:center;justify-content:center}
-{{ s }} .trp-fc-slide.is-dark .trp-fc-ic{border-color:color-mix(in srgb,var(--trp-chalk) 22%,var(--trp-obsidian))}
-{{ s }} .trp-fc-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-{{ s }} .trp-fc-k{display:block;color:var(--trp-umber);margin-bottom:15px}
-{{ s }} .trp-fc-slide.is-dark .trp-fc-k{color:var(--trp-basalt)}
-{{ s }} .trp-fc-h{font-size:clamp(27px,2.8vw,39px);line-height:1.06;letter-spacing:-.018em;text-wrap:balance;margin-bottom:15px}
+{{ s }} .trp-fc-card{position:absolute;left:24px;bottom:24px;width:min(360px,calc(100% - 48px));padding:24px 27px 27px;border-radius:4px;background:var(--trp-chalk);color:var(--trp-carbon)}
+{{ s }} .trp-fc-slide.is-flip .trp-fc-card{left:auto;right:24px}
+{{ s }} .trp-fc-k{display:flex;align-items:center;gap:9px;padding-bottom:15px;margin-bottom:18px;border-bottom:1px solid var(--trp-line);color:var(--trp-umber)}
+{{ s }} .trp-fc-k svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+{{ s }} .trp-fc-h{font-size:clamp(27px,2.5vw,36px);line-height:1.06;letter-spacing:-.018em;text-wrap:balance;margin-bottom:12px}
 {{ s }} .trp-root .trp-fc-h em{font-style:italic;font-weight:300}
-{{ s }} .trp-fc-p{font:400 15px/1.6 var(--trp-sans);max-width:34ch;color:var(--trp-umber)}
-{{ s }} .trp-fc-slide.is-dark .trp-fc-p{color:color-mix(in srgb,var(--trp-chalk) 72%,var(--trp-obsidian))}
-/* active-slide text reveal: 12px rise, 70ms stagger (MOTION.md scene entrance 400ms) */
-{{ s }} .trp-fc-txt>*{opacity:0;transform:translateY(12px);transition:opacity .4s var(--trp-ease),transform .4s var(--trp-ease)}
-{{ s }} .trp-fc-slide.is-active .trp-fc-txt>*{opacity:1;transform:none}
-{{ s }} .trp-fc-slide.is-active .trp-fc-txt>:nth-child(2){transition-delay:70ms}
-{{ s }} .trp-fc-slide.is-active .trp-fc-txt>:nth-child(3){transition-delay:140ms}
-{{ s }} .trp-fc-nav{display:flex;align-items:center;gap:24px;margin-top:30px}
+{{ s }} .trp-fc-p{font:400 14px/1.55 var(--trp-sans);max-width:34ch;color:var(--trp-umber)}
+/* copy settles in after the plate starts dissolving */
+{{ s }} .trp-fc-card>*{opacity:0;transform:translateY(12px);transition:opacity .3s var(--trp-ease),transform .3s var(--trp-ease)}
+{{ s }} .trp-fc-slide.is-active .trp-fc-card>*{opacity:1;transform:none;transition-duration:.4s;transition-delay:120ms}
+{{ s }} .trp-fc-slide.is-active .trp-fc-card>:nth-child(2){transition-delay:190ms}
+{{ s }} .trp-fc-slide.is-active .trp-fc-card>:nth-child(3){transition-delay:260ms}
+{{ s }} .trp-fc-nav{display:flex;align-items:center;gap:24px;margin-top:24px}
 {{ s }} .trp-fc-count{min-width:60px;color:var(--trp-umber)}
 {{ s }} .trp-fc-count b{font-weight:500;color:var(--trp-carbon)}
 {{ s }} .trp-fc-bar{flex:1;display:flex;gap:6px}
@@ -377,23 +371,27 @@
 {{ s }} .trp-fc-arrows{display:flex;gap:9px}
 {{ s }} .trp-root .trp-fc-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--trp-pumice);background:transparent;color:var(--trp-carbon);display:flex;align-items:center;justify-content:center;transition:background-color .25s var(--trp-ease),border-color .25s var(--trp-ease),color .25s var(--trp-ease),transform .15s var(--trp-ease)}
 {{ s }} .trp-fc-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--trp-ease)}
-{{ s }} .trp-root .trp-fc-btn:hover:not(:disabled){background:var(--trp-clay);border-color:var(--trp-clay);color:var(--trp-chalk)}
-{{ s }} .trp-fc-btn[data-trp-fc-next]:hover:not(:disabled) svg{transform:translateX(3px)}
-{{ s }} .trp-fc-btn[data-trp-fc-prev]:hover:not(:disabled) svg{transform:translateX(-3px)}
-{{ s }} .trp-root .trp-fc-btn:active:not(:disabled){transform:scale(.96)}
-{{ s }} .trp-root .trp-fc-btn:disabled{opacity:.3;cursor:default}
+{{ s }} .trp-root .trp-fc-btn:hover{background:var(--trp-clay);border-color:var(--trp-clay);color:var(--trp-chalk)}
+{{ s }} .trp-fc-btn[data-trp-fc-next]:hover svg{transform:translateX(3px)}
+{{ s }} .trp-fc-btn[data-trp-fc-prev]:hover svg{transform:translateX(-3px)}
+{{ s }} .trp-root .trp-fc-btn:active{transform:scale(.96)}
+@media (max-width:1099px){
+  {{ s }} .trp-fc-stage{aspect-ratio:3/2}
+}
 @media (max-width:749px){
-  {{ s }} .trp-fc-slide{flex-basis:88%;grid-template-columns:minmax(0,1fr)}
-  {{ s }} .trp-fc-slide.is-flip .trp-fc-media{order:0}
-  {{ s }} .trp-fc-copy{padding:24px 21px 27px;gap:21px}
-  {{ s }} .trp-fc-ic{width:42px;height:42px}
+  {{ s }} .trp-fc-stage{aspect-ratio:4/5}
+  {{ s }} .trp-fc-media{padding:15px 18px}
+  {{ s }} .trp-fc-card,{{ s }} .trp-fc-slide.is-flip .trp-fc-card{left:12px;right:12px;bottom:12px;width:auto;padding:15px 18px 18px}
+  {{ s }} .trp-fc-k{padding-bottom:9px;margin-bottom:9px}
+  {{ s }} .trp-fc-h{font-size:24px;margin-bottom:0}
+  /* shortcut: body line hidden on phones to keep the plate ~80% visible; restore if the owner wants it below the plate */
+  {{ s }} .trp-fc-p{display:none}
   {{ s }} .trp-fc-nav{gap:15px}
   {{ s }} .trp-root .trp-fc-btn{width:42px;height:42px}
 }
 @media (prefers-reduced-motion:reduce){
-  {{ s }} .trp-fc-track,{{ s }} .trp-fc-slide,{{ s }} .trp-fc-txt>*,{{ s }} .trp-fc-seg:before,{{ s }} .trp-fc-seg:after,{{ s }} .trp-root .trp-fc-btn,{{ s }} .trp-fc-btn svg{transition:none}
-  {{ s }} .trp-fc-slide:not(.is-active){transform:none}
-  {{ s }} .trp-fc-txt>*{opacity:1;transform:none}
+  {{ s }} .trp-fc-slide,{{ s }} .trp-fc-slide.is-active,{{ s }} .trp-fc-card>*,{{ s }} .trp-fc-slide.is-active .trp-fc-card>*,{{ s }} .trp-fc-seg:before,{{ s }} .trp-fc-seg:after,{{ s }} .trp-root .trp-fc-btn,{{ s }} .trp-fc-btn svg{transition:none}
+  {{ s }} .trp-fc-card>*{opacity:1;transform:none}
 }
 {% endstyle %}
 
@@ -895,55 +893,41 @@
   })();
 </script>
 
-<!-- 11 · FEATURE CAROUSEL v2 (4 bands: chalk/obsidian alternation, image side flips, placeholders pending real photos) -->
+<!-- 11 · FEATURE CAROUSEL v3 (4 stacked full-bleed plates, dissolve transition, caption card overlay; placeholders pending real photos) -->
 <div class="trp-sec trp-fc" id="trp-fc-{{ section.id }}" role="region" aria-roledescription="carousel" aria-label="Features">
   <div class="trp-wrap">
     <div class="trp-sec-head"><span class="trp-mono">Fig. 4<br><span class="trp-label trp-dim">In the shower</span></span><h2 class="trp-h2">Polish, better.</h2></div>
-    <div class="trp-fc-viewport">
-      <div class="trp-fc-track" data-trp-fc-track>
-        <div class="trp-fc-slide is-active" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
-          <div class="trp-fc-media" role="img" aria-label="Placeholder: macro shot of the silicone tips"><span class="trp-fc-cap trp-mono">Fig. 4.1 · Silicone tips, macro</span></div>
-          <div class="trp-fc-copy">
-            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="9.5" cy="9.5" r="1.25"/><circle cx="14.5" cy="9.5" r="1.25"/><circle cx="9.5" cy="14.5" r="1.25"/><circle cx="14.5" cy="14.5" r="1.25"/></svg></span>
-            <div class="trp-fc-txt">
-              <span class="trp-fc-k trp-mono">4.1 · Texture</span>
-              <h3 class="trp-fc-h">Polish, <em>not scratch.</em></h3>
-              <p class="trp-fc-p">Rounded silicone tips lift dead skin without micro-tears. Smoother after the first shower.</p>
-            </div>
-          </div>
+    <div class="trp-fc-stage" data-trp-fc-stage>
+      <div class="trp-fc-slide is-active" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
+        <div class="trp-fc-media" role="img" aria-label="Placeholder: macro shot of the silicone tips"><span class="trp-fc-cap trp-mono">Fig. 4.1 · Silicone tips, macro</span></div>
+        <div class="trp-fc-card">
+          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="9.5" cy="9.5" r="1.25"/><circle cx="14.5" cy="9.5" r="1.25"/><circle cx="9.5" cy="14.5" r="1.25"/><circle cx="14.5" cy="14.5" r="1.25"/></svg>4.1 · Texture</span>
+          <h3 class="trp-fc-h">Polish, <em>not scratch.</em></h3>
+          <p class="trp-fc-p">Rounded silicone tips lift dead skin without micro-tears. Smoother after the first shower.</p>
         </div>
-        <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
-          <div class="trp-fc-media" role="img" aria-label="Placeholder: lather close-up"><span class="trp-fc-cap trp-mono">Fig. 4.2 · Lather, close</span></div>
-          <div class="trp-fc-copy">
-            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="14.5" r="5"/><circle cx="16.5" cy="8" r="3.5"/><circle cx="17.5" cy="17" r="2"/></svg></span>
-            <div class="trp-fc-txt">
-              <span class="trp-fc-k trp-mono">4.2 · Lather</span>
-              <h3 class="trp-fc-h">Lathers in <em>seconds.</em></h3>
-              <p class="trp-fc-p">Bristle channels whip any body wash into a rich foam. Less product, more lather.</p>
-            </div>
-          </div>
+      </div>
+      <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
+        <div class="trp-fc-media" role="img" aria-label="Placeholder: lather close-up"><span class="trp-fc-cap trp-mono">Fig. 4.2 · Lather, close</span></div>
+        <div class="trp-fc-card">
+          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="14.5" r="5"/><circle cx="16.5" cy="8" r="3.5"/><circle cx="17.5" cy="17" r="2"/></svg>4.2 · Lather</span>
+          <h3 class="trp-fc-h">Lathers in <em>seconds.</em></h3>
+          <p class="trp-fc-p">Bristle channels whip any body wash into a rich foam. Less product, more lather.</p>
         </div>
-        <div class="trp-fc-slide" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
-          <div class="trp-fc-media" role="img" aria-label="Placeholder: scrubber drying on its hook"><span class="trp-fc-cap trp-mono">Fig. 4.3 · Rinsed, drying</span></div>
-          <div class="trp-fc-copy">
-            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
-            <div class="trp-fc-txt">
-              <span class="trp-fc-k trp-mono">4.3 · Hygiene</span>
-              <h3 class="trp-fc-h">Clean that <em>stays clean.</em></h3>
-              <p class="trp-fc-p">Non-porous silicone rinses dry in moments. No soggy loofah, no lingering odour.</p>
-            </div>
-          </div>
+      </div>
+      <div class="trp-fc-slide" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
+        <div class="trp-fc-media" role="img" aria-label="Placeholder: scrubber drying on its hook"><span class="trp-fc-cap trp-mono">Fig. 4.3 · Rinsed, drying</span></div>
+        <div class="trp-fc-card">
+          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>4.3 · Hygiene</span>
+          <h3 class="trp-fc-h">Clean that <em>stays clean.</em></h3>
+          <p class="trp-fc-p">Non-porous silicone rinses dry in moments. No soggy loofah, no lingering odour.</p>
         </div>
-        <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
-          <div class="trp-fc-media" role="img" aria-label="Placeholder: handle and hanging loop"><span class="trp-fc-cap trp-mono">Fig. 4.4 · Handle, hanging</span></div>
-          <div class="trp-fc-copy">
-            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3.5h8"/><path d="M12 3.5v7"/><path d="M12 10.5a4.5 4.5 0 1 1-4.5 4.5"/></svg></span>
-            <div class="trp-fc-txt">
-              <span class="trp-fc-k trp-mono">4.4 · Reach</span>
-              <h3 class="trp-fc-h">Built for <em>real showers.</em></h3>
-              <p class="trp-fc-p">No-drill mount, hangs anywhere. Full reach across your back without contorting.</p>
-            </div>
-          </div>
+      </div>
+      <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
+        <div class="trp-fc-media" role="img" aria-label="Placeholder: handle and hanging loop"><span class="trp-fc-cap trp-mono">Fig. 4.4 · Handle, hanging</span></div>
+        <div class="trp-fc-card">
+          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3.5h8"/><path d="M12 3.5v7"/><path d="M12 10.5a4.5 4.5 0 1 1-4.5 4.5"/></svg>4.4 · Reach</span>
+          <h3 class="trp-fc-h">Built for <em>real showers.</em></h3>
+          <p class="trp-fc-p">No-drill mount, hangs anywhere. Full reach across your back without contorting.</p>
         </div>
       </div>
     </div>
@@ -962,13 +946,12 @@
     </div>
   </div>
 </div>
-
 <script>
-  /* 11 · feature carousel v2: translateX track + peek, segmented progress, arrows, swipe, arrow keys */
+  /* 11 · feature carousel v3: stacked dissolve (CSS does the motion), looping, segmented progress, arrows, swipe, arrow keys */
   (function () {
     var root = document.getElementById('trp-fc-{{ section.id }}');
     if (!root) return;
-    var track = root.querySelector('[data-trp-fc-track]');
+    var stage = root.querySelector('[data-trp-fc-stage]');
     var slides = Array.prototype.slice.call(root.querySelectorAll('[data-trp-fc-slide]'));
     var segs = Array.prototype.slice.call(root.querySelectorAll('.trp-fc-seg'));
     var count = root.querySelector('[data-trp-fc-count]');
@@ -977,9 +960,7 @@
     var i = 0, n = slides.length;
     function pad(x) { return (x < 10 ? '0' : '') + x; }
     function go(k) {
-      i = Math.max(0, Math.min(n - 1, k));
-      /* offsetLeft ignores the inactive-slide scale(), so the step stays exact */
-      track.style.transform = 'translateX(' + (-slides[i].offsetLeft) + 'px)';
+      i = (k + n) % n;
       slides.forEach(function (s, j) {
         s.classList.toggle('is-active', j === i);
         s.setAttribute('aria-hidden', j === i ? 'false' : 'true');
@@ -989,8 +970,6 @@
         if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
       });
       count.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(n);
-      prev.disabled = i === 0;
-      next.disabled = i === n - 1;
     }
     prev.addEventListener('click', function () { go(i - 1); });
     next.addEventListener('click', function () { go(i + 1); });
@@ -999,16 +978,13 @@
       if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); }
       else if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
     });
-    /* clicking the peeking neighbour advances to it */
-    slides.forEach(function (s, j) { s.addEventListener('click', function () { if (j !== i) go(j); }); });
     var sx = null;
-    track.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    stage.addEventListener('pointerdown', function (e) { sx = e.clientX; });
     window.addEventListener('pointerup', function (e) {
       if (sx === null) return;
       var dx = e.clientX - sx; sx = null;
       if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
     });
-    window.addEventListener('resize', function () { go(i); });
     go(0);
   })();
 </script>
