@@ -306,8 +306,12 @@
   {{ s }} .trp-tl,{{ s }} .trp-tr{display:none}
   {{ s }} .trp-root tbody th{width:auto}
   {{ s }} .trp-wrap > div > span:empty,{{ s }} .trp-wrap > span:empty,{{ s }} .trp-rv-body > span:empty{display:none}
-  {{ s }} .trp-bar-cta{width:auto;flex:1 1 auto}
-  {{ s }} .trp-bar b{font-size:16px}
+  {{ s }} .trp-bar-cta{width:auto;flex:none;height:39px;padding:0 15px;gap:6px;justify-content:flex-start;font-size:13px}
+  {{ s }} .trp-bar-cta [data-trp-cta-price]{font-variant-numeric:tabular-nums}
+  {{ s }} .trp-bar-shot-wrap{height:36px;width:36px}
+  {{ s }} .trp-bar-obj{height:36px;width:36px}
+  {{ s }} .trp-bar b{font-size:15px}
+  {{ s }} .trp-bar-info{font-size:12px}
 }
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-root *{transition:none!important}
