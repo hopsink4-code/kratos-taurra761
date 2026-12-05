@@ -156,7 +156,9 @@
 {{ s }} .trp-bar-obj{position:absolute;inset:0;height:45px;width:45px;object-fit:cover;border-radius:3px;display:none}
 {{ s }} .trp-bar-obj.trp-on{display:block}
 {{ s }} .trp-bar b{font:400 20px/1 var(--trp-serif)}
-{{ s }} .trp-bar-cta{width:auto;min-width:198px;height:45px;gap:21px;margin-left:auto}
+{{ s }} .trp-bar-info{min-width:0;overflow:hidden}
+{{ s }} .trp-bar-info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+{{ s }} .trp-bar-cta{width:auto;min-width:198px;height:45px;gap:21px;margin-left:auto;flex:none}
 {{ s }} .trp-assure{margin-top:18px;color:var(--trp-umber);font-size:14px}
 {{ s }} .trp-assure b{color:var(--trp-carbon);font-weight:500}
 
@@ -1056,7 +1058,7 @@
       {%- if img_gray -%}<img class="trp-bar-obj" data-trp-shot="gray" src="{{ img_gray | image_url: width: 90 }}" width="45" height="45" alt="">{%- endif -%}
       {%- if img_black -%}<img class="trp-bar-obj" data-trp-shot="black" src="{{ img_black | image_url: width: 90 }}" width="45" height="45" alt="">{%- endif -%}
     </span>
-    <div><b>{{ trp_name }}</b><div class="trp-mono trp-dim"><span data-trp-finish-name>{{ trp_finishes.first }}</span> · <span data-trp-qty-name>One</span></div></div>
+    <div class="trp-bar-info"><b>{{ trp_name }}</b><div class="trp-mono trp-dim"><span data-trp-finish-name>{{ trp_finishes.first }}</span> · <span data-trp-qty-name>One</span></div></div>
     <a class="trp-cta trp-bar-cta" href="{{ trp_p.url }}" data-trp-cta><span>Add to cart</span><span data-trp-cta-price>{{ trp_price }} →</span></a>
   </div>
 </div>
