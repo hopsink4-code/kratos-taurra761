@@ -209,21 +209,29 @@
 {{ s }} .trp-spec-cap{display:flex;justify-content:space-between;margin-top:12px}
 {{ s }} .trp-fn{margin-top:15px;color:var(--trp-umber);font-size:13px;max-width:80ch}
 
-/* lead time */
-{{ s }} .trp-lead{display:grid;grid-template-columns:200px repeat(4,minmax(0,1fr));gap:0 var(--trp-gut);padding:30px 0 81px}
-{{ s }} .trp-cell{border-top:1px solid var(--trp-carbon);padding-top:15px}
-{{ s }} .trp-cell b{display:block;font:400 33px/1.05 var(--trp-serif);letter-spacing:-.01em;margin:12px 0 9px}
-{{ s }} .trp-cell p{color:var(--trp-umber);font-size:14px}
-
-/* questions */
-{{ s }} .trp-qa{display:grid;grid-template-columns:200px minmax(0,1fr) 380px;gap:var(--trp-gut);padding:30px 0 87px;align-items:start}
-{{ s }} .trp-qa details{border:0;border-bottom:1px solid var(--trp-line)}
-{{ s }} .trp-qa details:first-child{border-top:1px solid var(--trp-carbon)}
-{{ s }} .trp-qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:15px;padding:18px 0;font:400 21px/1.3 var(--trp-serif)}
-{{ s }} .trp-qa summary::-webkit-details-marker{display:none}
-{{ s }} .trp-qa summary:after{content:"+";font:400 18px/1 var(--trp-mono);color:var(--trp-umber)}
-{{ s }} .trp-qa details[open] summary:after{content:"–"}
-{{ s }} .trp-qa details p{padding:0 39px 21px 0;color:var(--trp-umber);max-width:60ch}
+/* order to door: one continuous timeline rule (the spine), then the in-use questions hang off its
+   back half (under Delivery + Returns), so logistics and FAQ read as one sequence, not two blocks */
+{{ s }} .trp-otd{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--trp-gut);padding:30px 0 81px}
+{{ s }} .trp-otd-line,{{ s }} .trp-otd-use{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 var(--trp-gut);list-style:none}
+{{ s }} .trp-otd-line{border-top:1px solid var(--trp-carbon)}
+{{ s }} .trp-otd-line li{position:relative;padding-top:21px}
+{{ s }} .trp-otd-line li:before{content:"";position:absolute;top:-4px;left:0;width:7px;height:7px;border-radius:50%;background:var(--trp-carbon)}
+{{ s }} .trp-otd-line li:last-child:before{background:var(--trp-chalk);box-shadow:inset 0 0 0 1px var(--trp-carbon)}
+{{ s }} .trp-otd-line b{display:block;font:400 33px/1.05 var(--trp-serif);letter-spacing:-.01em;margin:12px 0 9px}
+{{ s }} .trp-otd-line p{color:var(--trp-umber);font-size:14px}
+{{ s }} .trp-otd-use{margin-top:60px;align-items:start}
+{{ s }} .trp-otd-lede{grid-column:1/3;padding-top:18px}
+{{ s }} .trp-otd-lede p{font:italic 300 27px/1.2 var(--trp-serif);letter-spacing:-.01em;margin-top:12px;max-width:18ch;text-wrap:balance}
+{{ s }} .trp-otd-qs{grid-column:3/5;counter-reset:trp-q}
+{{ s }} .trp-otd-qs details{border-bottom:1px solid var(--trp-line);counter-increment:trp-q}
+{{ s }} .trp-otd-qs details:first-child{border-top:1px solid var(--trp-carbon)}
+{{ s }} .trp-otd-qs summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:baseline;gap:9px;padding:18px 0;font:400 21px/1.3 var(--trp-serif)}
+{{ s }} .trp-otd-qs summary::-webkit-details-marker{display:none}
+{{ s }} .trp-otd-qs summary:before{content:counter(trp-q,decimal-leading-zero);font:400 11px/1 var(--trp-mono);letter-spacing:.06em;color:var(--trp-umber)}
+{{ s }} .trp-otd-qs summary:after{content:"+";font:400 18px/1 var(--trp-mono);color:var(--trp-umber);transition:color .15s var(--trp-ease)}
+{{ s }} .trp-otd-qs summary:hover:after,{{ s }} .trp-otd-qs details[open] summary:after{color:var(--trp-carbon)}
+{{ s }} .trp-otd-qs details[open] summary:after{content:"–"}
+{{ s }} .trp-otd-qs details p{padding:0 39px 21px 39px;color:var(--trp-umber);max-width:60ch}
 
 /* reviews on Oat */
 {{ s }} .trp-reviews{position:relative;background:var(--trp-oat);border-top:0}
@@ -287,10 +295,14 @@
 
 @media (max-width:980px){
   {{ s }}{--trp-gut:21px}
-  {{ s }} .trp-hero-grid,{{ s }} .trp-drawing,{{ s }} .trp-use,{{ s }} .trp-spec,{{ s }} .trp-qa,{{ s }} .trp-tbl-wrap,{{ s }} .trp-sec-head,{{ s }} .trp-row,{{ s }} .trp-statement .trp-wrap,{{ s }} .trp-rv-top,{{ s }} .trp-rv-body{grid-template-columns:minmax(0,1fr)}
+  {{ s }} .trp-hero-grid,{{ s }} .trp-drawing,{{ s }} .trp-use,{{ s }} .trp-spec,{{ s }} .trp-otd,{{ s }} .trp-tbl-wrap,{{ s }} .trp-sec-head,{{ s }} .trp-row,{{ s }} .trp-statement .trp-wrap,{{ s }} .trp-rv-top,{{ s }} .trp-rv-body{grid-template-columns:minmax(0,1fr)}
   {{ s }} .trp-cards{grid-template-columns:1fr}
   {{ s }} .trp-buy,{{ s }} .trp-spec .trp-sheet{position:static}
-  {{ s }} .trp-lead{grid-template-columns:1fr 1fr;gap:24px var(--trp-gut)}
+  {{ s }} .trp-otd-line{grid-template-columns:1fr 1fr;gap:24px var(--trp-gut);border-top:0}
+  {{ s }} .trp-otd-line li{border-top:1px solid var(--trp-carbon)}
+  {{ s }} .trp-otd-use{grid-template-columns:minmax(0,1fr);margin-top:42px}
+  {{ s }} .trp-otd-lede,{{ s }} .trp-otd-qs{grid-column:1/-1}
+  {{ s }} .trp-otd-qs{margin-top:21px}
   {{ s }} .trp-tbl-wrap > div{overflow-x:auto}
   {{ s }} .trp-cmp{min-width:640px}
   {{ s }} .trp-statement .trp-wrap{padding-top:66px;padding-bottom:66px}
@@ -760,15 +772,28 @@
   </div>
 </div></div>
 
-<!-- 8 · LEAD TIME + RETURNS -->
+<!-- 8 · ORDER TO DOOR + QUESTIONS (merged lead time, returns and FAQ; spec: leadtime_faq_merge_spec.md). id kept: hero "Shipping and returns" link targets it -->
 <div class="trp-sec" id="trp-lead-{{ section.id }}"><div class="trp-wrap">
-  <div class="trp-sec-head"><span class="trp-mono">Fig. 3<br><span class="trp-label trp-dim">Order to door</span></span><h2 class="trp-h2">How long it takes, and what happens if you change your mind.</h2></div>
-  <div class="trp-lead">
+  <div class="trp-sec-head"><span class="trp-mono">Fig. 3<br><span class="trp-label trp-dim">Order to door</span></span><h2 class="trp-h2">When it arrives, what it is like to use, and what happens if you change your mind.</h2></div>
+  <div class="trp-otd">
     <span></span>
-    <div class="trp-cell"><span class="trp-mono trp-dim">Day 0</span><b>Order</b><p>Shipping is free on every order. The price you see is the price you pay.</p></div>
-    <div class="trp-cell"><span class="trp-mono trp-dim">+ 1–3 business days</span><b>Dispatch</b><p>A tracking number is emailed when it leaves the warehouse.</p></div>
-    <div class="trp-cell"><span class="trp-mono trp-dim">+ 10–20 business days</span><b>Delivery</b><p>To Canada. 8–15 business days to the United States.</p></div>
-    <div class="trp-cell"><span class="trp-mono trp-dim">Within 30 days</span><b>Returns</b><p>Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.</p></div>
+    <div>
+      <ol class="trp-otd-line">
+        <li><span class="trp-mono trp-dim">Day 0</span><b>Order</b><p>Shipping is free on every order. The price you see is the price you pay. Buying for someone else, two cost {{ trp_two_cents | money }}, which is {{ trp_each_cents | money }} each, and each can be a different finish.</p></li>
+        <li><span class="trp-mono trp-dim">+ 1–3 business days</span><b>Dispatch</b><p>A tracking number is emailed when it leaves our fulfilment partner.</p></li>
+        <li><span class="trp-mono trp-dim">+ 10–20 business days</span><b>Delivery</b><p>To Canada. 8–15 business days to the United States. It ships tracked from our fulfilment partner rather than a local warehouse, which is where the time goes.</p></li>
+        <li><span class="trp-mono trp-dim">Within 30 days</span><b>Returns</b><p>Try the polish for 30 days. If you don't love it, start a return and we'll refund your order. Free returns, no restocking fee.</p></li>
+      </ol>
+      <div class="trp-otd-use">
+        <div class="trp-otd-lede"><span class="trp-mono trp-dim">Fig. 3.1 · The 30 days</span><p>What people ask while they try it.</p></div>
+        <div class="trp-otd-qs">
+          <details open><summary>How firm is it?</summary><p>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</p></details>
+          <details><summary>Does it lather?</summary><p>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</p></details>
+          <details><summary>How do I clean it?</summary><p>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</p></details>
+          <details><summary>How long will it last?</summary><p>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</p></details>
+        </div>
+      </div>
+    </div>
   </div>
 </div></div>
 
@@ -805,21 +830,7 @@
   </div></div>
 </div></div>
 
-<!-- 9b · QUESTIONS -->
-<div class="trp-sec"><div class="trp-wrap">
-  <div class="trp-qa">
-    <div class="trp-label">Questions<br><span class="trp-dim">Answered plainly</span></div>
-    <div>
-      <details open><summary>How long will it last?</summary><p>We have not run a lifespan test, so we will not put a number on it. Silicone does not fray or shed the way fibre does. Replace it when the bristles show wear.</p></details>
-      <details><summary>Does it lather?</summary><p>Yes with liquid body wash. Less so with bar soap, where it helps to work the bar across the bristles first. A mesh pouf will always make more foam.</p></details>
-      <details><summary>How firm is it?</summary><p>The bristles are soft and flexible. Use light pressure and small circles. If your skin is easily irritated, start gently and see how it feels.</p></details>
-      <details><summary>How do I clean it?</summary><p>Rinse it under warm water after each use and let it dry. Like anything that lives in a shower, it stays fresh when it is rinsed and allowed to dry.</p></details>
-      <details><summary>Why does delivery take 10–20 business days?</summary><p>The Polish ships from our fulfilment partner, not from a local warehouse. Dispatch takes 1–3 business days and tracked delivery to Canada takes 10–20 more.</p></details>
-      <details><summary>Is it a good gift?</summary><p>Two cost {{ trp_two_cents | money }}, which is {{ trp_each_cents | money }} each. You can choose a different finish for each one.</p></details>
-    </div>
-  </div>
-</div></div>
-
+<!-- 9b · QUESTIONS: merged into 8 above -->
 
 <!-- 10 · VIDEO STORIES (ported from live PDP taurra-video-stories, recolored to preview tokens) -->
 <div class="trp-sec trp-vs"><div class="trp-wrap">
