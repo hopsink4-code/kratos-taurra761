@@ -20,6 +20,15 @@
     On the standalone page template there is no `product` in scope, so fall back to the real PDP product.
   endcomment
   assign trp_p = product | default: all_products['silicone-body-scrubber-taurra']
+  comment
+    Rotation/360 product video: reuse the real PDP's uploaded product video (first VIDEO media on the product).
+  endcomment
+  assign trp_video = nil
+  for media in trp_p.media
+    if media.media_type == 'video' and trp_video == nil
+      assign trp_video = media
+    endif
+  endfor
   assign trp_title = trp_p.title | default: 'The Polish | Silicone Body Scrubber'
   assign trp_parts = trp_title | split: '|'
   assign trp_name = trp_parts.first | strip
@@ -188,6 +197,7 @@
 {{ s }} .trp-facts .trp-sheet{position:sticky;top:24px}
 {{ s }} .trp-spec-plate{display:grid;place-items:center;aspect-ratio:1/1;background:radial-gradient(120% 90% at 50% 38%,var(--trp-chalk),var(--trp-oat))}
 {{ s }} .trp-spec-plate img{height:78%;width:auto;transform:rotate(-8deg);filter:drop-shadow(0 24px 22px color-mix(in srgb,var(--trp-carbon) 20%,transparent))}
+{{ s }} .trp-spec-plate video{height:92%;width:auto;max-width:92%;object-fit:contain;border-radius:3px}
 {{ s }} .trp-spec-cap{display:flex;justify-content:space-between;margin-top:12px}
 {{ s }} .trp-facts th,{{ s }} .trp-facts td{padding:6px 12px}
 {{ s }} .trp-root .trp-facts-h th{width:auto;padding:18px 12px 6px;border-bottom:1px solid var(--trp-carbon);font:400 18px/1.3 var(--trp-serif);letter-spacing:-.005em;text-transform:none;color:var(--trp-carbon)}
@@ -638,7 +648,7 @@
       </table>
     </div>
     <div class="trp-sheet">
-      <div class="trp-spec-plate">{%- if img_cut -%}{{ img_cut | image_url: width: 800 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</div>
+      <div class="trp-spec-plate">{%- if trp_video -%}<video autoplay muted loop playsinline preload="metadata" poster="{%- if img_cut -%}{{ img_cut | image_url: width: 800 }}{%- endif -%}">{%- for source in trp_video.sources -%}{%- if source.format == 'mp4' -%}<source src="{{ source.url }}" type="video/mp4">{%- endif -%}{%- endfor -%}</video>{%- elsif img_cut -%}{{ img_cut | image_url: width: 800 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</div>
       <div class="trp-spec-cap trp-mono trp-dim"><span>{{ trp_name }} / {{ trp_finishes.first }}</span><span>Height 125 mm</span></div>
     </div>
   </div>
