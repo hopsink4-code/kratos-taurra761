@@ -338,32 +338,62 @@
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-vs-card,{{ s }} .trp-vs-play,{{ s }} .trp-vs-cta{transition:none}
 }
-/* 11 · feature carousel — 4 slides, peek, clay arrows + dots (photos pending) */
-{{ s }} .trp-fc{padding:45px 0 48px;overflow:hidden}
-{{ s }} .trp-fc-head{text-align:center;margin:0 0 30px}
-{{ s }} .trp-fc-viewport{overflow:visible;margin:0 auto;max-width:1080px}
-{{ s }} .trp-fc-track{display:flex;gap:24px;transition:transform .55s var(--trp-ease);will-change:transform}
-{{ s }} .trp-fc-slide{flex:0 0 78%;min-width:0;text-align:center;padding:0 15px}
-{{ s }} .trp-fc-media{width:100%;aspect-ratio:4/3;background:var(--trp-oat);border-radius:6px;margin-bottom:21px}
-{{ s }} .trp-fc-h{font-family:var(--trp-serif);font-weight:500;font-size:clamp(21px,2.4vw,27px);letter-spacing:-.01em;color:var(--trp-carbon);margin:0 0 9px}
-{{ s }} .trp-fc-p{font-family:var(--trp-sans);font-size:15px;line-height:1.55;color:var(--trp-umber);max-width:420px;margin:0 auto}
-{{ s }} .trp-fc-slide:not(.is-active) .trp-fc-media{opacity:.55}
-{{ s }} .trp-fc-slide:not(.is-active) .trp-fc-h,.trp-fc-slide:not(.is-active) .trp-fc-p{opacity:.5}
-{{ s }} .trp-fc-slide{transition:opacity .55s var(--trp-ease)}
-{{ s }} .trp-fc-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:30px}
-{{ s }} .trp-root .trp-fc-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--trp-clay);background:var(--trp-clay);color:var(--trp-chalk);font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .3s var(--trp-ease),transform .3s var(--trp-ease)}
-{{ s }} .trp-root .trp-fc-btn:hover{background:var(--trp-umber);border-color:var(--trp-umber);transform:scale(1.05)}
-{{ s }} .trp-root .trp-fc-btn:disabled{opacity:.35;cursor:default;transform:none}
-{{ s }} .trp-fc-dots{display:flex;gap:9px}
-{{ s }} .trp-root .trp-fc-dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--trp-clay);background:transparent;padding:0;cursor:pointer;transition:background .3s var(--trp-ease)}
-{{ s }} .trp-root .trp-fc-dot.is-active{background:var(--trp-clay)}
-{{ s }} .trp-root .trp-fc-dot:hover{background:color-mix(in srgb,var(--trp-clay) 45%,transparent)}
+/* 11 · feature carousel v2: alternating chalk/obsidian bands, image side flips, line icons, segmented progress (photos pending) */
+{{ s }} .trp-fc{padding:15px 0 45px;overflow:hidden}
+{{ s }} .trp-fc-viewport{margin-top:30px}
+{{ s }} .trp-fc-track{position:relative;display:flex;gap:18px;transition:transform .4s var(--trp-ease);will-change:transform;touch-action:pan-y}
+{{ s }} .trp-fc-slide{flex:0 0 84%;min-width:0;display:grid;grid-template-columns:58fr 42fr;border-radius:6px;overflow:hidden;background:var(--trp-chalk);color:var(--trp-carbon);box-shadow:inset 0 0 0 1px var(--trp-line);transform-origin:left center;transition:transform .4s var(--trp-ease)}
+{{ s }} .trp-fc-slide:not(.is-active){transform:scale(.96);cursor:pointer}
+{{ s }} .trp-fc-slide.is-flip .trp-fc-media{order:2}
+{{ s }} .trp-fc-slide.is-dark{background:var(--trp-obsidian);color:var(--trp-chalk);box-shadow:none}
+{{ s }} .trp-fc-media{position:relative;aspect-ratio:4/3;background:var(--trp-oat);display:flex;align-items:flex-end;padding:18px 21px}
+{{ s }} .trp-fc-slide.is-dark .trp-fc-media{background:color-mix(in srgb,var(--trp-chalk) 7%,var(--trp-obsidian))}
+{{ s }} .trp-fc-cap{color:var(--trp-umber)}
+{{ s }} .trp-fc-slide.is-dark .trp-fc-cap{color:var(--trp-basalt)}
+{{ s }} .trp-fc-copy{display:flex;flex-direction:column;justify-content:space-between;gap:30px;padding:42px 45px}
+{{ s }} .trp-fc-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--trp-line);display:flex;align-items:center;justify-content:center}
+{{ s }} .trp-fc-slide.is-dark .trp-fc-ic{border-color:color-mix(in srgb,var(--trp-chalk) 22%,var(--trp-obsidian))}
+{{ s }} .trp-fc-ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+{{ s }} .trp-fc-k{display:block;color:var(--trp-umber);margin-bottom:15px}
+{{ s }} .trp-fc-slide.is-dark .trp-fc-k{color:var(--trp-basalt)}
+{{ s }} .trp-fc-h{font-size:clamp(27px,2.8vw,39px);line-height:1.06;letter-spacing:-.018em;text-wrap:balance;margin-bottom:15px}
+{{ s }} .trp-root .trp-fc-h em{font-style:italic;font-weight:300}
+{{ s }} .trp-fc-p{font:400 15px/1.6 var(--trp-sans);max-width:34ch;color:var(--trp-umber)}
+{{ s }} .trp-fc-slide.is-dark .trp-fc-p{color:color-mix(in srgb,var(--trp-chalk) 72%,var(--trp-obsidian))}
+/* active-slide text reveal: 12px rise, 70ms stagger (MOTION.md scene entrance 400ms) */
+{{ s }} .trp-fc-txt>*{opacity:0;transform:translateY(12px);transition:opacity .4s var(--trp-ease),transform .4s var(--trp-ease)}
+{{ s }} .trp-fc-slide.is-active .trp-fc-txt>*{opacity:1;transform:none}
+{{ s }} .trp-fc-slide.is-active .trp-fc-txt>:nth-child(2){transition-delay:70ms}
+{{ s }} .trp-fc-slide.is-active .trp-fc-txt>:nth-child(3){transition-delay:140ms}
+{{ s }} .trp-fc-nav{display:flex;align-items:center;gap:24px;margin-top:30px}
+{{ s }} .trp-fc-count{min-width:60px;color:var(--trp-umber)}
+{{ s }} .trp-fc-count b{font-weight:500;color:var(--trp-carbon)}
+{{ s }} .trp-fc-bar{flex:1;display:flex;gap:6px}
+{{ s }} .trp-root .trp-fc-seg{flex:1;height:24px;position:relative;background:transparent}
+{{ s }} .trp-fc-seg:before,{{ s }} .trp-fc-seg:after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--trp-line);transition:background .25s var(--trp-ease)}
+{{ s }} .trp-fc-seg:after{background:var(--trp-clay);transform:scaleX(0);transform-origin:left center;transition:transform .4s var(--trp-ease)}
+{{ s }} .trp-fc-seg:hover:before{background:var(--trp-pumice)}
+{{ s }} .trp-fc-seg.is-active:after{transform:scaleX(1)}
+{{ s }} .trp-fc-arrows{display:flex;gap:9px}
+{{ s }} .trp-root .trp-fc-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--trp-pumice);background:transparent;color:var(--trp-carbon);display:flex;align-items:center;justify-content:center;transition:background-color .25s var(--trp-ease),border-color .25s var(--trp-ease),color .25s var(--trp-ease),transform .15s var(--trp-ease)}
+{{ s }} .trp-fc-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--trp-ease)}
+{{ s }} .trp-root .trp-fc-btn:hover:not(:disabled){background:var(--trp-clay);border-color:var(--trp-clay);color:var(--trp-chalk)}
+{{ s }} .trp-fc-btn[data-trp-fc-next]:hover:not(:disabled) svg{transform:translateX(3px)}
+{{ s }} .trp-fc-btn[data-trp-fc-prev]:hover:not(:disabled) svg{transform:translateX(-3px)}
+{{ s }} .trp-root .trp-fc-btn:active:not(:disabled){transform:scale(.96)}
+{{ s }} .trp-root .trp-fc-btn:disabled{opacity:.3;cursor:default}
 @media (max-width:749px){
-  {{ s }} .trp-fc-slide{flex-basis:88%}
-  {{ s }} .trp-fc-media{aspect-ratio:1/1}
+  {{ s }} .trp-fc-slide{flex-basis:88%;grid-template-columns:minmax(0,1fr)}
+  {{ s }} .trp-fc-slide.is-flip .trp-fc-media{order:0}
+  {{ s }} .trp-fc-copy{padding:24px 21px 27px;gap:21px}
+  {{ s }} .trp-fc-ic{width:42px;height:42px}
+  {{ s }} .trp-fc-nav{gap:15px}
+  {{ s }} .trp-root .trp-fc-btn{width:42px;height:42px}
 }
 @media (prefers-reduced-motion:reduce){
-  {{ s }} .trp-fc-track,{{ s }} .trp-fc-slide,{{ s }} .trp-fc-btn,{{ s }} .trp-root .trp-fc-dot{transition:none}
+  {{ s }} .trp-fc-track,{{ s }} .trp-fc-slide,{{ s }} .trp-fc-txt>*,{{ s }} .trp-fc-seg:before,{{ s }} .trp-fc-seg:after,{{ s }} .trp-root .trp-fc-btn,{{ s }} .trp-fc-btn svg{transition:none}
+  {{ s }} .trp-fc-slide:not(.is-active){transform:none}
+  {{ s }} .trp-fc-txt>*{opacity:1;transform:none}
 }
 {% endstyle %}
 
@@ -865,74 +895,112 @@
   })();
 </script>
 
-<!-- 11 · FEATURE CAROUSEL (4 slides, peek + arrows + dots — placeholders pending real photos) -->
-<div class="trp-sec trp-fc" id="trp-fc-{{ section.id }}">
-  <div class="trp-wrap trp-fc-head">
-    <h2 class="trp-h2">Polish, better.</h2>
-  </div>
-  <div class="trp-fc-viewport">
-    <div class="trp-fc-track" data-trp-fc-track>
-      <div class="trp-fc-slide is-active" data-trp-fc-slide>
-        <div class="trp-fc-media" role="img" aria-label="Placeholder — macro texture shot">&nbsp;</div>
-        <h3 class="trp-fc-h">Polish, not scratch.</h3>
-        <p class="trp-fc-p">Rounded silicone tips lift dead skin without micro-tears — smoother after the first shower.</p>
-      </div>
-      <div class="trp-fc-slide" data-trp-fc-slide>
-        <div class="trp-fc-media" role="img" aria-label="Placeholder — lather close-up">&nbsp;</div>
-        <h3 class="trp-fc-h">Lathers in seconds.</h3>
-        <p class="trp-fc-p">Bristle channels whip any body wash into a rich foam — less product, more lather.</p>
-      </div>
-      <div class="trp-fc-slide" data-trp-fc-slide>
-        <div class="trp-fc-media" role="img" aria-label="Placeholder — drying shot">&nbsp;</div>
-        <h3 class="trp-fc-h">Clean that stays clean.</h3>
-        <p class="trp-fc-p">Non-porous silicone rinses dry in moments. No soggy loofah, no lingering odour.</p>
-      </div>
-      <div class="trp-fc-slide" data-trp-fc-slide>
-        <div class="trp-fc-media" role="img" aria-label="Placeholder — grip or handle shot">&nbsp;</div>
-        <h3 class="trp-fc-h">Built for real showers.</h3>
-        <p class="trp-fc-p">No-drill mount, hangs anywhere. Full reach across your back without contorting.</p>
+<!-- 11 · FEATURE CAROUSEL v2 (4 bands: chalk/obsidian alternation, image side flips, placeholders pending real photos) -->
+<div class="trp-sec trp-fc" id="trp-fc-{{ section.id }}" role="region" aria-roledescription="carousel" aria-label="Features">
+  <div class="trp-wrap">
+    <div class="trp-sec-head"><span class="trp-mono">Fig. 4<br><span class="trp-label trp-dim">In the shower</span></span><h2 class="trp-h2">Polish, better.</h2></div>
+    <div class="trp-fc-viewport">
+      <div class="trp-fc-track" data-trp-fc-track>
+        <div class="trp-fc-slide is-active" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="1 of 4">
+          <div class="trp-fc-media" role="img" aria-label="Placeholder: macro shot of the silicone tips"><span class="trp-fc-cap trp-mono">Fig. 4.1 · Silicone tips, macro</span></div>
+          <div class="trp-fc-copy">
+            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="9.5" cy="9.5" r="1.25"/><circle cx="14.5" cy="9.5" r="1.25"/><circle cx="9.5" cy="14.5" r="1.25"/><circle cx="14.5" cy="14.5" r="1.25"/></svg></span>
+            <div class="trp-fc-txt">
+              <span class="trp-fc-k trp-mono">4.1 · Texture</span>
+              <h3 class="trp-fc-h">Polish, <em>not scratch.</em></h3>
+              <p class="trp-fc-p">Rounded silicone tips lift dead skin without micro-tears. Smoother after the first shower.</p>
+            </div>
+          </div>
+        </div>
+        <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
+          <div class="trp-fc-media" role="img" aria-label="Placeholder: lather close-up"><span class="trp-fc-cap trp-mono">Fig. 4.2 · Lather, close</span></div>
+          <div class="trp-fc-copy">
+            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="14.5" r="5"/><circle cx="16.5" cy="8" r="3.5"/><circle cx="17.5" cy="17" r="2"/></svg></span>
+            <div class="trp-fc-txt">
+              <span class="trp-fc-k trp-mono">4.2 · Lather</span>
+              <h3 class="trp-fc-h">Lathers in <em>seconds.</em></h3>
+              <p class="trp-fc-p">Bristle channels whip any body wash into a rich foam. Less product, more lather.</p>
+            </div>
+          </div>
+        </div>
+        <div class="trp-fc-slide" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
+          <div class="trp-fc-media" role="img" aria-label="Placeholder: scrubber drying on its hook"><span class="trp-fc-cap trp-mono">Fig. 4.3 · Rinsed, drying</span></div>
+          <div class="trp-fc-copy">
+            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></span>
+            <div class="trp-fc-txt">
+              <span class="trp-fc-k trp-mono">4.3 · Hygiene</span>
+              <h3 class="trp-fc-h">Clean that <em>stays clean.</em></h3>
+              <p class="trp-fc-p">Non-porous silicone rinses dry in moments. No soggy loofah, no lingering odour.</p>
+            </div>
+          </div>
+        </div>
+        <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
+          <div class="trp-fc-media" role="img" aria-label="Placeholder: handle and hanging loop"><span class="trp-fc-cap trp-mono">Fig. 4.4 · Handle, hanging</span></div>
+          <div class="trp-fc-copy">
+            <span class="trp-fc-ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 3.5h8"/><path d="M12 3.5v7"/><path d="M12 10.5a4.5 4.5 0 1 1-4.5 4.5"/></svg></span>
+            <div class="trp-fc-txt">
+              <span class="trp-fc-k trp-mono">4.4 · Reach</span>
+              <h3 class="trp-fc-h">Built for <em>real showers.</em></h3>
+              <p class="trp-fc-p">No-drill mount, hangs anywhere. Full reach across your back without contorting.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="trp-fc-nav">
-    <button class="trp-fc-btn" type="button" data-trp-fc-prev aria-label="Previous slide">←</button>
-    <div class="trp-fc-dots" data-trp-fc-dots role="tablist" aria-label="Slide position">
-      <button class="trp-fc-dot is-active" type="button" aria-label="Go to slide 1"></button>
-      <button class="trp-fc-dot" type="button" aria-label="Go to slide 2"></button>
-      <button class="trp-fc-dot" type="button" aria-label="Go to slide 3"></button>
-      <button class="trp-fc-dot" type="button" aria-label="Go to slide 4"></button>
+    <div class="trp-fc-nav">
+      <span class="trp-fc-count trp-mono" data-trp-fc-count aria-live="polite"><b>01</b> / 04</span>
+      <div class="trp-fc-bar" aria-label="Choose slide">
+        <button class="trp-fc-seg is-active" type="button" aria-label="Slide 1: Texture" aria-current="true"></button>
+        <button class="trp-fc-seg" type="button" aria-label="Slide 2: Lather"></button>
+        <button class="trp-fc-seg" type="button" aria-label="Slide 3: Hygiene"></button>
+        <button class="trp-fc-seg" type="button" aria-label="Slide 4: Reach"></button>
+      </div>
+      <div class="trp-fc-arrows">
+        <button class="trp-fc-btn" type="button" data-trp-fc-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button class="trp-fc-btn" type="button" data-trp-fc-next aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </div>
     </div>
-    <button class="trp-fc-btn" type="button" data-trp-fc-next aria-label="Next slide">→</button>
   </div>
 </div>
 
 <script>
-  /* 11 · feature carousel: translateX track, peek, arrows + dots, swipe */
+  /* 11 · feature carousel v2: translateX track + peek, segmented progress, arrows, swipe, arrow keys */
   (function () {
     var root = document.getElementById('trp-fc-{{ section.id }}');
     if (!root) return;
     var track = root.querySelector('[data-trp-fc-track]');
     var slides = Array.prototype.slice.call(root.querySelectorAll('[data-trp-fc-slide]'));
-    var dots = Array.prototype.slice.call(root.querySelectorAll('.trp-fc-dot'));
+    var segs = Array.prototype.slice.call(root.querySelectorAll('.trp-fc-seg'));
+    var count = root.querySelector('[data-trp-fc-count]');
     var prev = root.querySelector('[data-trp-fc-prev]');
     var next = root.querySelector('[data-trp-fc-next]');
     var i = 0, n = slides.length;
+    function pad(x) { return (x < 10 ? '0' : '') + x; }
     function go(k) {
       i = Math.max(0, Math.min(n - 1, k));
-      var step = slides[0].getBoundingClientRect().width;
-      var gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 0;
-      track.style.transform = 'translateX(' + (-i * (step + gap)) + 'px)';
-      slides.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });
-      dots.forEach(function (d, j) {
-        d.classList.toggle('is-active', j === i);
-        d.setAttribute('aria-current', j === i ? 'true' : 'false');
+      /* offsetLeft ignores the inactive-slide scale(), so the step stays exact */
+      track.style.transform = 'translateX(' + (-slides[i].offsetLeft) + 'px)';
+      slides.forEach(function (s, j) {
+        s.classList.toggle('is-active', j === i);
+        s.setAttribute('aria-hidden', j === i ? 'false' : 'true');
       });
+      segs.forEach(function (d, j) {
+        d.classList.toggle('is-active', j === i);
+        if (j === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      count.innerHTML = '<b>' + pad(i + 1) + '</b> / ' + pad(n);
       prev.disabled = i === 0;
       next.disabled = i === n - 1;
     }
     prev.addEventListener('click', function () { go(i - 1); });
     next.addEventListener('click', function () { go(i + 1); });
-    dots.forEach(function (d, j) { d.addEventListener('click', function () { go(j); }); });
+    segs.forEach(function (d, j) { d.addEventListener('click', function () { go(j); }); });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); }
+    });
+    /* clicking the peeking neighbour advances to it */
+    slides.forEach(function (s, j) { s.addEventListener('click', function () { if (j !== i) go(j); }); });
     var sx = null;
     track.addEventListener('pointerdown', function (e) { sx = e.clientX; });
     window.addEventListener('pointerup', function (e) {
