@@ -307,42 +307,63 @@
   {{ ps }} .trp-promo-track{transition:none!important}
 }
 
-/* 10 · video stories (ported from live PDP, recolored to redesign-preview tokens: umber for rose accent, clay for CTA) */
-{{ s }} .trp-vs{overflow:hidden;padding:45px 0}
-{{ s }} .trp-vs-head{text-align:center;margin:0 auto 24px}
-{{ s }} .trp-vs .trp-h2{font-size:clamp(24px,4vw,33px)}
-{{ s }} .trp-vs-stat,{{ s }} .trp-vs-hl{color:var(--trp-umber)}
+/* 10 · video stories v2: house section head (label column + italic pairing), track aligned to the wrap, flat ring play button, segmented progress shared with the feature carousel (trp-fc-nav/seg/btn classes, scoped JS) */
+{{ s }} .trp-vs{--trp-vs-pad:max(var(--trp-gut),calc((100% - var(--trp-wrap)) / 2 + var(--trp-gut)));overflow:hidden;padding:0 0 57px}
+{{ s }} .trp-vs .trp-sec-head{padding-bottom:36px}
+{{ s }} .trp-vs .trp-h2{font-size:clamp(30px,3.6vw,45px);line-height:1.04;letter-spacing:-.018em}
+{{ s }} .trp-vs-stat{font-variant-numeric:lining-nums;letter-spacing:-.03em}
+{{ s }} .trp-vs-hl{font-style:italic;font-weight:300}
 /* beats both store-wide #MainContent :is(h1,h2,h3[,.title]) :is(span,em,strong) ink !important locks —
    the second lock's :is(...,.title) list raises its specificity via the class argument, so a single
    extra ID+class isn't enough; doubling the class here (two selectors, same effect) wins the tie */
-#shopify-section-{{ section.id }} .trp-vs-stat.trp-vs-stat,
-#shopify-section-{{ section.id }} .trp-vs-hl.trp-vs-hl{color:var(--trp-umber)!important}
-{{ s }} .trp-vs-sub{margin:9px 0 0;font:400 14px/1.5 var(--trp-sans);color:var(--trp-carbon);opacity:.7}
-{{ s }} .trp-vs-track{display:flex;gap:15px;padding:3px var(--trp-gut) 0;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#shopify-section-{{ section.id }} .trp-vs-stat.trp-vs-stat{color:var(--trp-carbon)!important}
+#shopify-section-{{ section.id }} .trp-vs-hl.trp-vs-hl{color:var(--trp-umber)!important;font-style:italic!important;font-weight:300!important}
+{{ s }} .trp-vs-sub{max-width:42ch;margin:15px 0 0;font:400 15px/1.55 var(--trp-sans);color:var(--trp-umber)}
+{{ s }} .trp-vs-track{display:flex;gap:18px;padding:3px var(--trp-vs-pad) 6px;scroll-padding-inline:var(--trp-vs-pad);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 {{ s }} .trp-vs-track::-webkit-scrollbar{display:none}
-{{ s }} .trp-vs-card{position:relative;flex:0 0 62vw;min-width:0;aspect-ratio:9/16;border:1px solid var(--trp-line);border-radius:12px;background-color:var(--trp-oat);overflow:hidden;scroll-snap-align:start;transition:translate .2s var(--trp-ease)}
+{{ s }} .trp-vs-card{position:relative;flex:0 0 62vw;min-width:0;aspect-ratio:9/16;border:1px solid var(--trp-line);border-radius:6px;background-color:var(--trp-oat);overflow:hidden;scroll-snap-align:start;transition:translate .25s var(--trp-ease),border-color .25s var(--trp-ease)}
 {{ s }} .trp-vs-media{display:block;width:100%;height:100%;object-fit:cover}
-{{ s }} .trp-vs-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:56px;height:56px;margin:auto;padding:0;border:0;border-radius:50%;background-color:var(--trp-obsidian);color:var(--trp-chalk);cursor:pointer;transition:transform .2s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
-{{ s }} .trp-vs-play svg{display:block;width:18px;height:18px;margin-left:3px}
-{{ s }} .trp-vs-cta{position:absolute;left:50%;bottom:18px;display:inline-flex;align-items:center;justify-content:center;min-height:45px;max-width:calc(100% - 36px);padding:12px 24px;border:0;border-radius:4px;background-color:var(--trp-clay);color:var(--trp-carbon);font:500 14px/1.2 var(--trp-sans);text-decoration:none;white-space:nowrap;transform:translateX(-50%);transition:filter .2s var(--trp-ease),transform .15s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
-{{ s }} .trp-vs-cta:active{transform:translateX(-50%) scale(.97)}
-{{ s }} .trp-vs-sound{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background-color:color-mix(in srgb,var(--trp-obsidian) 65%,transparent);color:var(--trp-chalk);cursor:pointer}
+{{ s }} .trp-vs-cap{position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);padding:6px 9px;border-radius:4px;background-color:var(--trp-chalk);color:var(--trp-carbon);font-size:10px;line-height:1.4;pointer-events:none;transition:opacity .15s var(--trp-ease),visibility .15s}
+{{ s }} .trp-vs-cap b{font-weight:500;color:var(--trp-umber)}
+/* (1,2,0) beats .trp-root button{background:none} (1,1,1) */
+{{ s }} .trp-vs .trp-vs-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;width:66px;height:66px;margin:auto;padding:0;border:0;border-radius:50%;background-color:var(--trp-chalk);color:var(--trp-carbon);cursor:pointer;transition:transform .25s var(--trp-ease),background-color .15s var(--trp-ease),color .15s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
+/* halo: flat 1px chalk ring, no blur; widens on hover */
+{{ s }} .trp-vs-play:before{content:"";position:absolute;inset:-9px;border:1px solid color-mix(in srgb,var(--trp-chalk) 70%,transparent);border-radius:50%;transition:inset .25s var(--trp-ease),border-color .25s var(--trp-ease)}
+{{ s }} .trp-vs-play svg{display:block;width:21px;height:21px;margin-left:3px}
+{{ s }} .trp-vs .trp-vs-play:active{transform:scale(.94)}
+{{ s }} .trp-vs .trp-vs-cta{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;min-height:45px;padding:12px 15px;border:0;border-radius:4px;background-color:var(--trp-clay);color:var(--trp-carbon);font:500 14px/1.2 var(--trp-sans);text-decoration:none;white-space:nowrap;transition:background-color .15s var(--trp-ease),transform .15s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
+{{ s }} .trp-vs-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--trp-ease)}
+{{ s }} .trp-vs .trp-vs-cta:active{transform:scale(.98)}
+{{ s }} .trp-vs-card:has(.trp-vs-sound) .trp-vs-cta{right:63px}
+{{ s }} .trp-vs .trp-vs-sound{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;width:39px;height:39px;margin:0;padding:0;border:1px solid color-mix(in srgb,var(--trp-chalk) 45%,transparent);border-radius:50%;background-color:color-mix(in srgb,var(--trp-obsidian) 65%,transparent);color:var(--trp-chalk);cursor:pointer;transition:background-color .15s var(--trp-ease)}
 {{ s }} .trp-vs-sound svg{width:18px;height:18px}
 {{ s }} .trp-vs-i-vol,{{ s }} .trp-vs-sound.is-unmuted .trp-vs-i-mute{display:none}
 {{ s }} .trp-vs-sound.is-unmuted .trp-vs-i-vol{display:block}
-{{ s }} .trp-vs-card.is-started .trp-vs-play,{{ s }} .trp-vs-card.is-started .trp-vs-cta{opacity:0;visibility:hidden}
-{{ s }} .trp-vs-progress{width:180px;max-width:calc(100% - 3rem);height:3px;margin:24px auto 0;border-radius:3px;background-color:var(--trp-line)}
-{{ s }} .trp-vs-bar{position:relative;display:block;width:33%;min-width:12px;height:100%;border-radius:3px;background-color:var(--trp-clay)}
+{{ s }} .trp-vs-card.is-started .trp-vs-play,{{ s }} .trp-vs-card.is-started .trp-vs-cta,{{ s }} .trp-vs-card.is-started .trp-vs-cap{opacity:0;visibility:hidden}
+{{ s }} .trp-vs .trp-fc-nav{margin-top:27px}
+{{ s }} .trp-vs .trp-vs-progress[hidden]{display:none}
+{{ s }} .trp-vs .trp-fc-count{min-width:84px}
+{{ s }} .trp-vs .trp-fc-bar{gap:3px}
+{{ s }} .trp-root .trp-vs .trp-fc-btn:disabled{opacity:.35;cursor:default;pointer-events:none}
 @media (hover:hover){
-  {{ s }} .trp-vs-card:hover{translate:0 -2px}
-  {{ s }} .trp-vs-card:hover .trp-vs-play{transform:scale(1.06)}
-  {{ s }} .trp-vs-cta:hover{filter:brightness(1.05)}
+  {{ s }} .trp-vs-card:hover{translate:0 -3px;border-color:var(--trp-pumice)}
+  {{ s }} .trp-vs-card:hover .trp-vs-play:before{inset:-15px;border-color:var(--trp-chalk)}
+  {{ s }} .trp-vs .trp-vs-play:hover{background-color:var(--trp-clay);color:var(--trp-chalk)}
+  {{ s }} .trp-vs .trp-vs-cta:hover{background-color:var(--trp-chalk)}
+  {{ s }} .trp-vs-cta:hover svg{transform:translateX(3px)}
+  {{ s }} .trp-vs .trp-vs-sound:hover{background-color:var(--trp-obsidian)}
 }
 @media screen and (min-width:750px){
   {{ s }} .trp-vs-card{flex-basis:min(22vw,240px)}
 }
+@media (max-width:749px){
+  {{ s }} .trp-vs .trp-sec-head{padding-bottom:24px}
+  {{ s }} .trp-vs .trp-vs-play{width:60px;height:60px}
+  {{ s }} .trp-vs .trp-fc-count{min-width:66px}
+  {{ s }} .trp-vs .trp-fc-arrows{display:none}
+}
 @media (prefers-reduced-motion:reduce){
-  {{ s }} .trp-vs-card,{{ s }} .trp-vs-play,{{ s }} .trp-vs-cta{transition:none}
+  {{ s }} .trp-vs-card,{{ s }} .trp-vs .trp-vs-play,{{ s }} .trp-vs-play:before,{{ s }} .trp-vs .trp-vs-cta,{{ s }} .trp-vs-cta svg,{{ s }} .trp-vs-cap,{{ s }} .trp-vs .trp-vs-sound{transition:none}
 }
 /* 11 · feature carousel v3: one full-bleed plate per slide, all stacked in one grid cell. The incoming slide dissolves in on top while the outgoing one holds, then hides: no peek, no zoom, no horizontal travel. Caption card overlays a plate corner. */
 {{ s }} .trp-fc{padding:15px 0 45px}
@@ -800,9 +821,11 @@
 
 
 <!-- 10 · VIDEO STORIES (ported from live PDP taurra-video-stories, recolored to preview tokens) -->
-<div class="trp-sec trp-vs"><div class="trp-wrap trp-vs-head">
-  <h2 class="trp-h2"><span class="trp-vs-stat">5K+</span> happy customers.<br><span class="trp-vs-hl">Watch it in real hands.</span></h2>
-  <p class="trp-vs-sub">Tap play to watch real customers use {{ trp_name }}.</p>
+<div class="trp-sec trp-vs"><div class="trp-wrap">
+  <div class="trp-sec-head"><span class="trp-mono">Reel<br><span class="trp-label trp-dim">From customers</span></span><div>
+    <h2 class="trp-h2"><span class="trp-vs-stat">5K+</span> happy customers.<br><span class="trp-vs-hl">Watch it in real hands.</span></h2>
+    <p class="trp-vs-sub">Tap play to watch real customers use {{ trp_name }}.</p>
+  </div></div>
 </div>
 <div class="trp-vs-track" role="region" aria-label="5K+ happy customers." tabindex="0">
   {%- liquid
@@ -822,13 +845,14 @@
       assign has_audio = trp_vs_audio[vi]
     -%}
     <div class="trp-vs-card" style="--trp-vs-i:{{ vi }}">
+      <span class="trp-vs-cap trp-mono" aria-hidden="true"><b>{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</b> · {{ caption | escape }}</span>
       <video class="trp-vs-media" playsinline muted loop preload="metadata" aria-label="{{ caption | escape }}" {% if poster_img %}poster="{{ poster_img | image_url: width: 720 }}"{% endif %} data-trp-vs-video data-trp-vs-speed="{{ speed }}">
         <source src="{{ src | escape }}">
       </video>
       <button type="button" class="trp-vs-play" aria-label="Play video: {{ caption | escape }}" data-trp-vs-play>
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.5v13l11-6.5z"/></svg>
       </button>
-      <a class="trp-vs-cta" href="{{ trp_p.url }}" data-trp-cta>Shop Now</a>
+      <a class="trp-vs-cta" href="{{ trp_p.url }}" data-trp-cta>Shop Now<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       {%- if has_audio == '1' -%}
         <button type="button" class="trp-vs-sound" aria-label="Unmute" aria-pressed="false" data-trp-vs-sound>
           <svg class="trp-vs-i-mute" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6m0-6l-5 6"/></svg>
@@ -838,7 +862,18 @@
     </div>
   {%- endfor -%}
 </div>
-<div class="trp-vs-progress" aria-hidden="true"><span class="trp-vs-bar"></span></div>
+<div class="trp-wrap"><div class="trp-fc-nav trp-vs-progress">
+  <span class="trp-fc-count trp-mono" aria-hidden="true" data-trp-vs-count><b>01</b> / {{ trp_vs_videos.size }}</span>
+  <div class="trp-fc-bar" aria-label="Jump to video">
+    {%- for src in trp_vs_videos -%}
+      <button class="trp-fc-seg" type="button" aria-label="Video {{ forloop.index }}: {{ trp_vs_captions[forloop.index0] | escape }}" data-trp-vs-seg></button>
+    {%- endfor -%}
+  </div>
+  <div class="trp-fc-arrows">
+    <button class="trp-fc-btn" type="button" data-trp-vs-prev aria-label="Previous videos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button class="trp-fc-btn" type="button" data-trp-vs-next aria-label="Next videos"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+</div></div>
 </div>
 <script>
   (function () {
@@ -846,16 +881,42 @@
     if (!vsRoot) return;
     var track = vsRoot.querySelector('.trp-vs-track');
     var progress = vsRoot.querySelector('.trp-vs-progress');
-    var pbar = vsRoot.querySelector('.trp-vs-bar');
     var vids = vsRoot.querySelectorAll('[data-trp-vs-video]');
+    var cards = Array.prototype.slice.call(vsRoot.querySelectorAll('.trp-vs-card'));
+    var segs = Array.prototype.slice.call(vsRoot.querySelectorAll('[data-trp-vs-seg]'));
+    var count = vsRoot.querySelector('[data-trp-vs-count]');
+    var prevBtn = vsRoot.querySelector('[data-trp-vs-prev]');
+    var nextBtn = vsRoot.querySelector('[data-trp-vs-next]');
+    var first = 0;
+    function pad(x) { return (x < 10 ? '0' : '') + x; }
 
+    /* segments light up for every card at least half in view; the count reads that range */
     function vsSync() {
       var scrollable = track.scrollWidth - track.clientWidth > 1;
       progress.hidden = !scrollable;
-      if (scrollable) {
-        pbar.style.width = Math.min(1, (track.scrollLeft + track.clientWidth) / track.scrollWidth) * 100 + '%';
-      }
+      if (!scrollable) return;
+      var tr = track.getBoundingClientRect(), lo = -1, hi = -1;
+      cards.forEach(function (c, j) {
+        var r = c.getBoundingClientRect();
+        var on = Math.min(r.right, tr.right) - Math.max(r.left, tr.left) >= r.width / 2;
+        segs[j].classList.toggle('is-active', on);
+        if (on) { if (lo < 0) lo = j; hi = j; }
+      });
+      if (lo < 0) return;
+      first = lo;
+      count.innerHTML = '<b>' + pad(lo + 1) + (hi > lo ? '–' + pad(hi + 1) : '') + '</b> / ' + pad(cards.length);
+      prevBtn.disabled = track.scrollLeft < 2;
+      nextBtn.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 2;
     }
+    function vsGo(j) {
+      j = Math.max(0, Math.min(cards.length - 1, j));
+      var pl = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+      var smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollBy({ left: cards[j].getBoundingClientRect().left - track.getBoundingClientRect().left - pl, behavior: smooth ? 'smooth' : 'auto' });
+    }
+    segs.forEach(function (d, j) { d.addEventListener('click', function () { vsGo(j); }); });
+    prevBtn.addEventListener('click', function () { vsGo(first - 1); });
+    nextBtn.addEventListener('click', function () { vsGo(first + 1); });
     track.addEventListener('scroll', vsSync, { passive: true });
     window.addEventListener('resize', vsSync);
     vsSync();
