@@ -216,6 +216,7 @@
 /* reviews on Oat */
 {{ s }} .trp-reviews{position:relative;background:var(--trp-oat);border-top:0}
 {{ s }} .trp-reviews::before{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:url('{{ "trp-reviews-dune-umber.png" | asset_url }}') repeat-x bottom left/auto 100%;opacity:.5;pointer-events:none}
+{{ s }} .trp-reviews::after{content:"";position:absolute;left:0;right:0;bottom:120px;height:90px;background:url('{{ "trp-reviews-cloud-umber.png" | asset_url }}') repeat-x bottom left/auto 100%;opacity:.4;pointer-events:none}
 {{ s }} .trp-reviews > .trp-wrap{position:relative;z-index:1}
 {{ s }} .trp-rv-top{display:grid;grid-template-columns:200px minmax(0,1.3fr) minmax(0,1fr);gap:var(--trp-gut);padding:42px 0 45px;align-items:start}
 {{ s }} .trp-rv-top blockquote{font:400 clamp(40px,4.6vw,64px)/1.02 var(--trp-serif);letter-spacing:-.02em;text-wrap:balance;border:0;color:inherit}
@@ -843,17 +844,17 @@
       <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="2 of 4">
         <div class="trp-fc-media" role="img" aria-label="Placeholder: lather close-up"><span class="trp-fc-cap trp-mono">Fig. 1.2 · Lather, close</span></div>
         <div class="trp-fc-card">
-          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="14.5" r="5"/><circle cx="16.5" cy="8" r="3.5"/><circle cx="17.5" cy="17" r="2"/></svg>1.2 · Lather</span>
-          <h3 class="trp-fc-h">Lathers in <em>seconds.</em></h3>
-          <p class="trp-fc-p">Bristle channels whip any body wash into a rich foam. Less product, more lather.</p>
+          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="14.5" r="5"/><circle cx="16.5" cy="8" r="3.5"/><circle cx="17.5" cy="17" r="2"/></svg>1.2 · Hygiene</span>
+          <h3 class="trp-fc-h">Antibacterial. <em>Always.</em></h3>
+          <p class="trp-fc-p">100% antibacterial, food-grade silicone. Nothing left behind for bacteria to feed on.</p>
         </div>
       </div>
       <div class="trp-fc-slide" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="3 of 4">
         <div class="trp-fc-media" role="img" aria-label="Placeholder: scrubber drying on its hook"><span class="trp-fc-cap trp-mono">Fig. 1.3 · Rinsed, drying</span></div>
         <div class="trp-fc-card">
-          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>1.3 · Hygiene</span>
-          <h3 class="trp-fc-h">Clean that <em>stays clean.</em></h3>
-          <p class="trp-fc-p">Non-porous silicone rinses dry in moments. No soggy loofah, no lingering odour.</p>
+          <span class="trp-fc-k trp-mono"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5c3 3.6 5.5 6.9 5.5 10a5.5 5.5 0 0 1-11 0c0-3.1 2.5-6.4 5.5-10z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg>1.3 · Comfort</span>
+          <h3 class="trp-fc-h">Fewer bumps, <em>better reach.</em></h3>
+          <p class="trp-fc-p">Lengthened silicone bristles lift away dead skin and buildup, helping reduce ingrown hairs without the scratch.</p>
         </div>
       </div>
       <div class="trp-fc-slide is-dark is-flip" data-trp-fc-slide role="group" aria-roledescription="slide" aria-label="4 of 4">
@@ -869,8 +870,8 @@
       <span class="trp-fc-count trp-mono" data-trp-fc-count aria-live="polite"><b>01</b> / 04</span>
       <div class="trp-fc-bar" aria-label="Choose slide">
         <button class="trp-fc-seg is-active" type="button" aria-label="Slide 1: Texture" aria-current="true"></button>
-        <button class="trp-fc-seg" type="button" aria-label="Slide 2: Lather"></button>
-        <button class="trp-fc-seg" type="button" aria-label="Slide 3: Hygiene"></button>
+        <button class="trp-fc-seg" type="button" aria-label="Slide 2: Antibacterial"></button>
+        <button class="trp-fc-seg" type="button" aria-label="Slide 3: Comfort"></button>
         <button class="trp-fc-seg" type="button" aria-label="Slide 4: Reach"></button>
       </div>
       <div class="trp-fc-arrows">
