@@ -186,6 +186,10 @@
     .hero-{{ section.id }} .button--primary { animation: none; }
   }
 @media (max-width: 749px) { .hero-slide__bg-video, .hero-slide__scrim { display: none !important; } }
+  {% if section.id contains 'taurra_hero_v2' %}
+    /* Brand ink: base.css pins these to the old #26241F; Carbon here */
+    #shopify-section-{{ section.id }} :is(.hero-pro-check, .hero-pro-check svg, .hero-pro-check svg path, [class*="guarantee"]) { color: #1E1C1A !important; stroke: #1E1C1A; }
+  {% endif %}
 {%- endstyle -%}
 
 <div

@@ -211,6 +211,15 @@
   }
   .tba--{{ section.id }} .tba__cta:hover { background: var(--tba-sand); }
   .tba--{{ section.id }} .tba__cta:active { transform: scale(0.97); }
+
+  /* Brand CTA: solid Clay fill (never a text link or outline); #MainContent + !important outranks the taurra-desert skin */
+  #MainContent .tba--{{ section.id }} .tba__cta {
+    display: inline-block; background: var(--trp-clay, #B98B6F) !important; color: var(--trp-carbon, #1E1C1A) !important; border: 0 !important; border-radius: 10px !important;
+    box-shadow: none !important; text-decoration: none !important; padding: 14px 28px; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; transition: filter 200ms ease;
+  }
+  #MainContent .tba--{{ section.id }} .tba__cta:hover { background: var(--trp-clay, #B98B6F) !important; color: var(--trp-carbon, #1E1C1A) !important; filter: brightness(1.05); }
+  #MainContent .tba--{{ section.id }} .tba__cta::before, #MainContent .tba--{{ section.id }} .tba__cta::after { display: none !important; }
   .tba--{{ section.id }} .tba__cta:focus-visible { outline: 2px solid var(--tba-ink); outline-offset: 3px; }
 
   /* ---- carousel: native scroll-snap, manual only (pattern from taurra-testimonials-pro) ---- */

@@ -57,6 +57,14 @@
     --inactive-border-opacity: {{ section.settings.facets_pills_inactive_border_opacity | divided_by: 100.0 }};
     --radius-ratio: {{ section.settings.facets_pills_radius | divided_by: 100.0 }};
   }
+  /* Brand CTA: solid Clay fill (never a text link or outline); #MainContent + !important outranks the taurra-desert skin */
+  #MainContent #shopify-section-{{ section.id }} .quick-add__submit {
+    display: inline-block; background: var(--trp-clay, #B98B6F) !important; color: var(--trp-carbon, #1E1C1A) !important; border: 0 !important; border-radius: 10px !important;
+    box-shadow: none !important; text-decoration: none !important; padding: 14px 28px; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; transition: filter 200ms ease; display: inline-flex; padding: 12px 18px; font-size: 12.8px;
+  }
+  #MainContent #shopify-section-{{ section.id }} .quick-add__submit:hover { background: var(--trp-clay, #B98B6F) !important; color: var(--trp-carbon, #1E1C1A) !important; filter: brightness(1.05); }
+  #MainContent #shopify-section-{{ section.id }} .quick-add__submit::before, #MainContent #shopify-section-{{ section.id }} .quick-add__submit::after { display: none !important; }
 {%- endstyle -%}
 
 <div class="section-{{ section.id }}-padding animate-section animate--hidden">

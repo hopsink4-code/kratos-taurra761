@@ -36,6 +36,13 @@
   {% if section.settings.pattern_bg != 'none' %}
     {% render 'pattern-background' %}
   {% endif %}
+  /* Brand remap for taurra-animated-icon SVGs: Desert Rose presentation attributes -> Clay / Carbon / Oat */
+  #shopify-section-{{ section.id }} .tai [stroke="#D97B5A"] { stroke: #B98B6F; }
+  #shopify-section-{{ section.id }} .tai [fill="#D97B5A"] { fill: #B98B6F; }
+  #shopify-section-{{ section.id }} .tai [stroke="#1F1410"] { stroke: #1E1C1A; }
+  #shopify-section-{{ section.id }} .tai [fill="#1F1410"] { fill: #1E1C1A; }
+  #shopify-section-{{ section.id }} .tai [stroke="#EAD9C4"] { stroke: #E8E0D4; }
+  #shopify-section-{{ section.id }} .tai [fill="#EAD9C4"] { fill: #E8E0D4; }
 {%- endstyle -%}
 
 <div class="color-scheme-{{ section.id }} color-{{ section.settings.color_scheme }} gradient content-for-grouping animate-section animate--hidden {{ section.settings.visibility }}">

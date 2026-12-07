@@ -248,6 +248,14 @@
       transform: none;
     }
   }
+  /* Brand CTA: solid Clay fill (never a text link or outline); #MainContent + !important outranks the taurra-desert skin */
+  #MainContent {{ tsd_scope }} .tsd__card-cta {
+    display: inline-block; background: var(--trp-clay, #B98B6F) !important; color: var(--trp-carbon, #1E1C1A) !important; border: 0 !important; border-radius: 10px !important;
+    box-shadow: none !important; text-decoration: none !important; padding: 14px 28px; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; transition: filter 200ms ease; padding: 6px 15px; font-size: 12px;
+  }
+  #MainContent {{ tsd_scope }} .tsd__card-cta:hover { background: var(--trp-clay, #B98B6F) !important; color: var(--trp-carbon, #1E1C1A) !important; filter: brightness(1.05); }
+  #MainContent {{ tsd_scope }} .tsd__card-cta::before, #MainContent {{ tsd_scope }} .tsd__card-cta::after { display: none !important; }
 </style>
 
 <div class="tsd tsd--{{ section.id }}">
