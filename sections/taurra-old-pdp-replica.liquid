@@ -1,0 +1,142 @@
+{% comment %}
+  Static visual replica of the pre-migration PDP top (gallery + title + price + buy bullets).
+  Lives on templates/page.redesign-preview.json as the first section, so the old product-page
+  look is preserved when "Design Preview" is opened. A Page template cannot host a functional
+  buy box (Shopify renders `product` only on product templates and main-product has no product
+  picker), so the CTA links to the live product page instead of adding to cart.
+{% endcomment %}
+
+{% liquid
+  assign s = '#shopify-section-' | append: section.id
+  assign trp_p = all_products['silicone-body-scrubber-taurra']
+%}
+
+<style>
+  {{ s }} {display:block;background:var(--color-base-background-1, #F9F7F2)}
+  {{ s }} {--trpr-clay:#B98B6F;--trpr-carbon:#201F22}
+  {{ s }} .trpr-wrap{max-width:1240px;margin:0 auto;padding:39px 24px 45px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:39px;align-items:start}
+  {{ s }} .trpr-gallery{display:grid;grid-template-columns:minmax(0,64px) minmax(0,1fr);gap:9px}
+  {{ s }} .trpr-thumbs{display:flex;flex-direction:column;gap:9px}
+  {{ s }} .trpr-thumb{width:64px;height:64px;border:1px solid var(--color-base-accent-2, #201F22);border-radius:6px;overflow:hidden;cursor:pointer;background:var(--color-base-background-1, #F9F7F2);padding:0}
+  {{ s }} .trpr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  {{ s }} .trpr-thumb.is-active{border-width:2px;border-color:var(--trpr-clay)}
+  {{ s }} .trpr-main{position:relative;border-radius:12px;overflow:hidden;background:#F5E6D8;aspect-ratio:1/1}
+  {{ s }} .trpr-main img{width:100%;height:100%;object-fit:cover;display:block}
+  {{ s }} .trpr-badges{position:absolute;top:12px;left:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  {{ s }} .trpr-badge{display:inline-block;padding:6px 12px;border-radius:20px;font:500 13px/1 'Hanken Grotesk',sans-serif}
+  {{ s }} .trpr-badge--best{background:#DFF3E3;color:#1E7A3C}
+  {{ s }} .trpr-badge--cust{background:#F7EFE0;color:#8A6A45}
+  {{ s }} .trpr-info{padding-top:6px}
+  {{ s }} .trpr-rating{display:flex;align-items:center;gap:6px;margin-bottom:9px;font:400 13px/1 'Hanken Grotesk',sans-serif;color:#8A6A45}
+  {{ s }} .trpr-stars{color:#E5A84B;letter-spacing:1px;font-size:15px}
+  {{ s }} .trpr-title{font:400 39px/1.1 'Newsreader',Georgia,serif;color:var(--color-base-text, #201F22);margin:0 0 12px}
+  {{ s }} .trpr-bullets{list-style:none;margin:0 0 15px;padding:0;display:flex;flex-direction:column;gap:6px}
+  {{ s }} .trpr-bullets li{font:400 15px/1.4 'Hanken Grotesk',sans-serif;color:#565656}
+  {{ s }} .trpr-price-row{display:flex;align-items:baseline;gap:9px;margin:0 0 15px}
+  {{ s }} .trpr-price{font:500 25px/1 'Hanken Grotesk',sans-serif;color:var(--trpr-clay)}
+  {{ s }} .trpr-compare{font:400 16px/1 'Hanken Grotesk',sans-serif;color:#8A8A8A;text-decoration:line-through}
+  {{ s }} .trpr-sale{display:inline-block;padding:6px 12px;border-radius:20px;background:var(--color-base-accent-2, #201F22);color:#F9F7F2;font:500 12px/1 'Hanken Grotesk',sans-serif;text-transform:uppercase;letter-spacing:.05em}
+  {{ s }} .trpr-cta{display:flex;justify-content:center;align-items:center;width:100%;height:57px;background:var(--trpr-clay);color:#F9F7F2;font:500 15px/1 'Hanken Grotesk',sans-serif;letter-spacing:.01em;border-radius:4px;text-decoration:none;transition:background-color .25s ease,transform .15s ease}
+  {{ s }} .trpr-cta:hover{background:var(--trpr-carbon, #201F22)}
+  {{ s }} .trpr-cta:active{transform:scale(.97)}
+  {{ s }} .trpr-note{margin-top:12px;font:400 13px/1.4 'Hanken Grotesk',sans-serif;color:#8A8A8A;text-align:center}
+  {{ s }} .trpr-swatches{display:flex;gap:9px;margin:0 0 15px}
+  {{ s }} .trpr-swatch{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;position:relative}
+  {{ s }} .trpr-swatch.is-active{border-color:var(--trpr-clay)}
+  {{ s }} .trpr-swatch--pink{background:#F5C9D4}
+  {{ s }} .trpr-swatch--black{background:#26241F}
+  {{ s }} .trpr-swatch--gray{background:#9A9A9A}
+  @media (max-width: 989px){
+    {{ s }} .trpr-wrap{grid-template-columns:1fr;gap:27px;padding-top:27px}
+    {{ s }} .trpr-title{font-size:28px;text-align:center}
+    {{ s }} .trpr-rating{justify-content:center}
+    {{ s }} .trpr-bullets li{text-align:center}
+    {{ s }} .trpr-price-row{justify-content:center}
+    {{ s }} .trpr-thumbs{display:none}
+    {{ s }} .trpr-gallery{grid-template-columns:1fr}
+  }
+</style>
+
+<div class="trpr-root">
+  <div class="trpr-wrap">
+    <div class="trpr-gallery">
+      <div class="trpr-thumbs">
+        {% for i in (1..4) %}
+          <button class="trpr-thumb{% if i == 1 %} is-active{% endif %}" data-trpr-i="{{ i }}" aria-label="View image {{ i }}">
+            {% case i %}
+              {% when 1 %}<img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/9b565d038f168fe8df6fd96c61e05309.png?v=1795752058&width=128" alt="" loading="lazy" width="64" height="64">
+              {% when 2 %}<img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ceb698ba1063631fba8311fd490162d3.jpg?v=1793721670&width=128" alt="" loading="lazy" width="64" height="64">
+              {% when 3 %}<img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/8c9171c6234f1f3850bacccbc5424f3e.jpg?v=1793758585&width=128" alt="" loading="lazy" width="64" height="64">
+              {% when 4 %}<img src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/f7575f237cc5047c6c668d36a06304ff.jpg?v=1793859090&width=128" alt="" loading="lazy" width="64" height="64">
+            {% endcase %}
+          </button>
+        {% endfor %}
+      </div>
+      <div class="trpr-main">
+        <div class="trpr-badges">
+          <span class="trpr-badge trpr-badge--best">BEST SELLER</span>
+          <span class="trpr-badge trpr-badge--cust">5,000+ Happy Customers</span>
+        </div>
+        <img id="trpr-main-img-{{ section.id }}" src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/9b565d038f168fe8df6fd96c61e05309.png?v=1795752058&width=1200" alt="{{ trp_p.featured_image.alt | default: 'The Polish silicone body scrubber by Taurra' }}" width="1200" height="1200">
+      </div>
+    </div>
+    <div class="trpr-info">
+      <div class="trpr-rating">
+        <span class="trpr-stars">★★★★★</span>
+        <span>4.8/5 — 12 reviews</span>
+      </div>
+      <h1 class="trpr-title">The Polish | Silicone Body Scrubber</h1>
+      <ul class="trpr-bullets">
+        <li>Anti-mold silicone that never smells</li>
+        <li>Gentle exfoliation, rinses in seconds</li>
+        <li>No bristles to trap gunk, hygienic by design</li>
+        <li>Free tracked shipping · 30-day returns</li>
+      </ul>
+      <div class="trpr-price-row">
+        <span class="trpr-price">$24.99</span>
+        <span class="trpr-compare">$34.99</span>
+        <span class="trpr-sale">Sale</span>
+      </div>
+      <div class="trpr-swatches" role="presentation">
+        <span class="trpr-swatch trpr-swatch--pink is-active" title="Pink"></span>
+        <span class="trpr-swatch trpr-swatch--black" title="Black"></span>
+        <span class="trpr-swatch trpr-swatch--gray" title="Gray"></span>
+      </div>
+      <a class="trpr-cta" href="/products/silicone-body-scrubber-taurra">
+        <span>Buy The Polish</span>
+        <span>→</span>
+      </a>
+      <p class="trpr-note">Checkout happens on the product page — this is the archived design preview.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var root = document.getElementById('shopify-section-{{ section.id }}');
+    if (!root) return;
+    var main = root.querySelector('.trpr-main img');
+    var thumbs = root.querySelectorAll('.trpr-thumb');
+    var full = [
+      'https://cdn.shopify.com/s/files/1/0996/9267/5442/files/9b565d038f168fe8df6fd96c61e05309.png?v=1795752058&width=1200',
+      'https://cdn.shopify.com/s/files/1/0996/9267/5442/files/ceb698ba1063631fba8311fd490162d3.jpg?v=1793721670&width=1200',
+      'https://cdn.shopify.com/s/files/1/0996/9267/5442/files/8c9171c6234f1f3850bacccbc5424f3e.jpg?v=1793758585&width=1200',
+      'https://cdn.shopify.com/s/files/1/0996/9267/5442/files/f7575f237cc5047c6c668d36a06304ff.jpg?v=1793859090&width=1200'
+    ];
+    thumbs.forEach(function (t, i) {
+      t.addEventListener('click', function () {
+        thumbs.forEach(function (o) { o.classList.remove('is-active'); });
+        t.classList.add('is-active');
+        if (main) main.src = full[i];
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Old PDP replica",
+  "settings": [],
+  "presets": [{ "name": "Old PDP replica" }]
+}
+{% endschema %}
