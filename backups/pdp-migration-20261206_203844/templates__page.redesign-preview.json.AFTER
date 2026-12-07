@@ -1,0 +1,607 @@
+{
+  "sections": {
+    "taurra_video_stories": {
+      "type": "taurra-video-stories",
+      "blocks": {
+        "vs_1": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/scrubbing-in-shower.mp4?v=1794716901",
+            "image": "shopify://shop_images/final-01-hero.png",
+            "caption": "The Polish \u2014 Pink",
+            "cta_label": "Shop Now",
+            "cta_link": "/products/silicone-body-scrubber-taurra"
+          }
+        },
+        "vs_2": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/dec638cff5b144a19959ea5992ab6705/dec638cff5b144a19959ea5992ab6705.SD-480p-1.5Mbps-101465973.mp4",
+            "image": "shopify://shop_images/final-08-lifestyle.png",
+            "caption": "Real baths. Real scrubbing.",
+            "cta_label": "Shop Now"
+          }
+        },
+        "vs_3": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1.SD-480p-1.2Mbps-101482969.mp4",
+            "image": "shopify://shop_images/hf_s2.png",
+            "caption": "Part of the routine",
+            "cta_label": "Shop Now"
+          }
+        },
+        "vs_4": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4",
+            "image": "shopify://shop_images/hf_s4.png",
+            "caption": "Why she switched",
+            "cta_label": "Shop Now",
+            "playback_speed": "0.7"
+          }
+        },
+        "vs_5": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4",
+            "image": "shopify://shop_images/polish-poster-vs5.jpg",
+            "caption": "Built for daily use",
+            "cta_label": "Shop Now",
+            "playback_speed": "0.7"
+          }
+        },
+        "vs_6": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4",
+            "image": "shopify://shop_images/polish-poster-vs6.jpg",
+            "caption": "Fully soaped up, still doesn't slip",
+            "cta_label": "Shop Now",
+            "has_audio": true
+          }
+        },
+        "vs_7": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/feaa5c68ca9743548d216fb52b6957cc/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4",
+            "image": "shopify://shop_images/polish-poster-vs7.jpg",
+            "caption": "Why she left the loofah behind",
+            "cta_label": "Shop Now",
+            "has_audio": true
+          }
+        },
+        "vs_8": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/7f174996e9c24ba49ce2db605a8e7bec/7f174996e9c24ba49ce2db605a8e7bec.SD-480p-1.5Mbps-101577018.mp4",
+            "image": "shopify://shop_images/polish-poster-vs8.jpg",
+            "caption": "One material, nothing to hide",
+            "cta_label": "Shop Now",
+            "has_audio": true
+          }
+        },
+        "vs_9": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/542268e406ac420b9016a75b783efd81/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4",
+            "image": "shopify://shop_images/polish-poster-vs9.jpg",
+            "caption": "The reaction says it all",
+            "cta_label": "Shop Now"
+          }
+        },
+        "vs_10": {
+          "type": "video_card",
+          "settings": {
+            "video_url": "https://cdn.shopify.com/videos/c/vp/c54bdd824938410e874909592fce877f/c54bdd824938410e874909592fce877f.SD-480p-1.5Mbps-101636312.mp4",
+            "image": "shopify://shop_images/polish-poster-vs10.jpg",
+            "caption": "Bathroom routine, upgraded",
+            "cta_label": "Shop Now"
+          }
+        }
+      },
+      "block_order": [
+        "vs_1",
+        "vs_2",
+        "vs_3",
+        "vs_4",
+        "vs_5",
+        "vs_6",
+        "vs_7",
+        "vs_8",
+        "vs_9",
+        "vs_10"
+      ],
+      "settings": {
+        "heading_main": "5K+ happy customers.",
+        "heading_highlight": "Watch it in real hands.",
+        "subheading": "Tap play to watch real customers use The Polish.",
+        "background": "background-1",
+        "padding_top": 45,
+        "padding_bottom": 45
+      }
+    },
+    "taurra_problem": {
+      "type": "taurra-problem",
+      "settings": {
+        "label": "THE PROBLEM",
+        "heading": "Your loofah is alive.",
+        "text": "Loofah fibers hold onto water long after you step out. The Polish is non-porous silicone, so nothing soaks in. Rinse it, hang it, done.",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "taurra_hotspot": {
+      "type": "taurra-hotspot",
+      "blocks": {
+        "h_1": {
+          "type": "feature",
+          "settings": {
+            "title": "Hanging Hook",
+            "description": "Rinse clean, hang to dry. Never sits in a wet puddle.",
+            "hotspot_x": 50,
+            "hotspot_y": 8
+          }
+        },
+        "h_2": {
+          "type": "feature",
+          "settings": {
+            "title": "Center Grip Pad",
+            "description": "Soft-touch grip stays secure even with soapy hands.",
+            "hotspot_x": 37,
+            "hotspot_y": 50
+          }
+        },
+        "h_3": {
+          "type": "feature",
+          "settings": {
+            "title": "Textured Chevron Pattern",
+            "description": "Raised V-pattern bristles exfoliate without irritation.",
+            "hotspot_x": 68,
+            "hotspot_y": 74
+          }
+        },
+        "h_4": {
+          "type": "feature",
+          "settings": {
+            "title": "Medical-Grade Silicone",
+            "description": "Body-safe, hygienic, and gentle on skin.",
+            "hotspot_x": 9,
+            "hotspot_y": 33
+          }
+        }
+      },
+      "block_order": [
+        "h_1",
+        "h_2",
+        "h_3",
+        "h_4"
+      ],
+      "disabled": true,
+      "settings": {
+        "badge_text": "WHY IT'S BETTER",
+        "heading_main": "Explore The Polish.",
+        "heading_accent": "Feature by feature.",
+        "main_image": "shopify://shop_images/polish-cutout-clean.png",
+        "section_bg": "#FFFFFF"
+      }
+    },
+    "taurra_orbit_skinreset": {
+      "type": "taurra-orbit",
+      "blocks": {
+        "sr1": {
+          "type": "feature",
+          "settings": {
+            "title": "Silicone",
+            "text": "One non-porous material throughout, so nothing soaks in."
+          }
+        },
+        "sr2": {
+          "type": "feature",
+          "settings": {
+            "title": "Bristles",
+            "text": "Soft silicone bristles lift loose, dry skin from the surface."
+          }
+        },
+        "sr3": {
+          "type": "feature",
+          "settings": {
+            "title": "Grip",
+            "text": "A center grip pad stays secure, even in soapy hands."
+          }
+        },
+        "sr4": {
+          "type": "feature",
+          "settings": {
+            "title": "Touch",
+            "text": "Made for light, gentle circles rather than hard scrubbing."
+          }
+        }
+      },
+      "block_order": [
+        "sr1",
+        "sr2",
+        "sr3",
+        "sr4"
+      ],
+      "settings": {
+        "kicker": "How it works",
+        "heading": "A reset for your skin, every time",
+        "highlight": "reset",
+        "poster": "https://cdn.shopify.com/s/files/1/0996/9267/5442/files/polish-skinreset-poster.jpg?v=1794925262",
+        "video_1080": "https://cdn.shopify.com/videos/c/vp/af25c6e1f853486199434e6ead7f673a/af25c6e1f853486199434e6ead7f673a.HD-1080p-7.2Mbps-101704024.mp4",
+        "video_720": "https://cdn.shopify.com/videos/c/vp/af25c6e1f853486199434e6ead7f673a/af25c6e1f853486199434e6ead7f673a.HD-720p-4.5Mbps-101704024.mp4",
+        "padding_top": 60,
+        "padding_bottom": 60
+      }
+    },
+    "taurra_versus": {
+      "type": "taurra-versus",
+      "blocks": {
+        "comp_1": {
+          "type": "competitor",
+          "settings": {
+            "label": "Loofah",
+            "image": "shopify://shop_images/cmp-cut-loofah.png"
+          }
+        },
+        "comp_2": {
+          "type": "competitor",
+          "settings": {
+            "label": "Plastic Pouf",
+            "image": "shopify://shop_images/cmp-cut-pouf.png"
+          }
+        },
+        "comp_3": {
+          "type": "competitor",
+          "settings": {
+            "label": "Washcloth",
+            "image": "shopify://shop_images/cmp-cut-washcloth.png"
+          }
+        },
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "label": "Anti-mold by design",
+            "us_text": "Non-porous silicone. Rinse it, hang it, done.",
+            "c1_type": "cross",
+            "c1_text": "Traps bacteria, stays damp",
+            "c2_type": "cross",
+            "c2_text": "Traps bacteria, stays damp",
+            "c3_type": "cross",
+            "c3_text": "Traps bacteria, stays damp"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "label": "Rinses clean in seconds",
+            "us_text": "Nothing gets in, nothing grows.",
+            "c1_type": "cross",
+            "c1_text": "Holds water and soap scum",
+            "c2_type": "cross",
+            "c2_text": "Holds water and soap scum",
+            "c3_type": "cross",
+            "c3_text": "Holds water and soap scum"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "label": "Hangs to dry with built-in hook",
+            "us_text": "Tag-hole hangs anywhere.",
+            "c1_type": "partial",
+            "c1_text": "Lies wet on the shelf",
+            "c2_type": "cross",
+            "c2_text": "Lies wet on the shelf",
+            "c3_type": "cross",
+            "c3_text": "Lies wet on the shelf"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "label": "Gentle on sensitive skin",
+            "us_text": "Soft bristles, no scratching.",
+            "c1_type": "partial",
+            "c1_text": "Can be rough",
+            "c2_type": "check",
+            "c2_text": "Soft but sheds",
+            "c3_type": "cross",
+            "c3_text": "Rubs skin raw"
+          }
+        },
+        "row_5": {
+          "type": "row",
+          "settings": {
+            "label": "Lasts for years",
+            "us_text": "One Polish. Years of showers.",
+            "c1_type": "partial",
+            "c1_text": "Months, not years",
+            "c2_type": "cross",
+            "c2_text": "Replace every month",
+            "c3_type": "cross",
+            "c3_text": "Replace every month"
+          }
+        },
+        "row_6": {
+          "type": "row",
+          "settings": {
+            "label": "Works with any wash",
+            "us_text": "Any soap, less of it.",
+            "c1_type": "check",
+            "c1_text": "Any wash",
+            "c2_type": "cross",
+            "c2_text": "Needs its own soap",
+            "c3_type": "cross",
+            "c3_text": "Needs its own soap"
+          }
+        },
+        "row_7": {
+          "type": "row",
+          "settings": {
+            "label": "No microplastic shedding",
+            "us_text": "Pure silicone. Zero shedding.",
+            "c1_type": "cross",
+            "c1_text": "Sheds into waterways",
+            "c2_type": "cross",
+            "c2_text": "Sheds into waterways",
+            "c3_type": "check",
+            "c3_text": "No shedding"
+          }
+        }
+      },
+      "block_order": [
+        "comp_1",
+        "comp_2",
+        "comp_3",
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4",
+        "row_5",
+        "row_6",
+        "row_7"
+      ],
+      "settings": {
+        "us_image": "shopify://shop_images/cmp-cut-polish.png",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "disabled": true,
+      "settings": {
+        "display_id": false,
+        "title": "You may also like",
+        "title_highlight_1": "solid-color",
+        "title_highlight_1_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+        "title_highlight_1_bg-color": "#f9efff",
+        "title_highlight_1_color": "#6d388b",
+        "highlighted-1_border_radius": 8,
+        "highlighted-1_border_width": 0,
+        "highlighted-1_border": "solid",
+        "highlighted-1_border_color": "#6d388b",
+        "highlighted-1_padding-block": 0.3,
+        "highlighted-1_padding-inline": 0.3,
+        "title_highlight_1_underline-thickness": 2,
+        "title_highlight_1_underline-color": "#6d388b",
+        "title_highlight_1_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+        "title_highlight_1_underline-color-position": 25,
+        "title_highlight_1_handwritten-color": "#6d388b",
+        "title_highlight_1_handwritten-stroke-width": 3,
+        "title_highlight_1_handwritten-position": 60,
+        "title_highlight_2": "none",
+        "title_highlight_2_gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+        "title_highlight_2_bg-color": "#f9efff",
+        "title_highlight_2_color": "#6d388b",
+        "highlighted-2_border_radius": 8,
+        "highlighted-2_border_width": 0,
+        "highlighted-2_border": "solid",
+        "highlighted-2_border_color": "#6d388b",
+        "highlighted-2_padding-block": 0.3,
+        "highlighted-2_padding-inline": 0.3,
+        "title_highlight_2_underline-thickness": 2,
+        "title_highlight_2_underline-color": "#6d388b",
+        "title_highlight_2_underline-color--gradient": "linear-gradient(57deg, rgba(249, 119, 255, 1) 8%, rgba(54, 212, 255, 1) 47%, rgba(43, 252, 135, 1) 83%)",
+        "title_highlight_2_underline-color-position": 25,
+        "title_highlight_2_handwritten-color": "#6d388b",
+        "title_highlight_2_handwritten-stroke-width": 3,
+        "title_highlight_2_handwritten-position": 60,
+        "heading_size": "h2",
+        "custom_desktop_size": 39,
+        "custom_mobile_size": 28,
+        "products_to_show": 4,
+        "stretch_cards": false,
+        "columns_desktop": 4,
+        "color_scheme": "background-1",
+        "image_ratio": "adapt",
+        "show_secondary_image": false,
+        "show_vendor": false,
+        "show_rating": false,
+        "enable_quick_add": false,
+        "button_funcionality": "add-to-cart",
+        "button_label": "Go to product",
+        "columns_mobile": "2",
+        "padding_top": 36,
+        "padding_bottom": 24
+      }
+    },
+    "taurra_face_reviews": {
+      "type": "taurra-face-reviews",
+      "blocks": {
+        "r1": {
+          "type": "review",
+          "settings": {
+            "name": "W.S",
+            "rating": 5,
+            "title": "Never going back",
+            "quote": "Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.",
+            "photo": "shopify://shop_images/polish-review-photo-1.jpg",
+            "date_shown": "Feb 2024",
+            "topics": "loofah lather clean price"
+          }
+        },
+        "r2": {
+          "type": "review",
+          "settings": {
+            "name": "Brad",
+            "rating": 5,
+            "title": "Firm but not scratchy",
+            "quote": "Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.",
+            "photo": "shopify://shop_images/polish-review-photo-3.jpg",
+            "date_shown": "Sep 2026",
+            "topics": "loofah skin last"
+          }
+        },
+        "r9": {
+          "type": "review",
+          "settings": {
+            "name": "Sascha T.",
+            "rating": 5,
+            "title": "The quality is clearly better",
+            "quote": "A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.",
+            "date_shown": "Sep 2026",
+            "topics": "loofah clean price"
+          }
+        },
+        "r7": {
+          "type": "review",
+          "settings": {
+            "name": "Jack Harvey",
+            "rating": 3,
+            "title": "A bit limited with bar soap",
+            "quote": "Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.",
+            "date_shown": "Aug 2026",
+            "topics": "loofah lather"
+          }
+        },
+        "r3": {
+          "type": "review",
+          "settings": {
+            "name": "Mayco",
+            "rating": 4,
+            "title": "Gentle enough for daily use",
+            "quote": "Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.",
+            "photo": "shopify://shop_images/polish-review-photo-4.jpg",
+            "date_shown": "Aug 2024",
+            "topics": "skin clean"
+          }
+        },
+        "r12": {
+          "type": "review",
+          "settings": {
+            "name": "Sophie",
+            "rating": 5,
+            "title": "A month of daily showers with zero wear",
+            "quote": "5/5 durable product. Survived a month of daily showers with zero wear. The silicone is thick and the texture hasn't softened at all. Will buy again as a gift.",
+            "date_shown": "Aug 2026",
+            "topics": "last"
+          }
+        },
+        "r4": {
+          "type": "review",
+          "settings": {
+            "name": "Amazon Customer",
+            "rating": 5,
+            "title": "A good lather with any body wash",
+            "quote": "Makes for a noticeably better shower. The bristles create a good lather with any body wash and it's way more hygienic than a pouf. Easy to clean and it looks good hanging in the shower.",
+            "photo": "shopify://shop_images/polish-review-photo-2.jpg",
+            "date_shown": "Sep 2026",
+            "topics": "loofah lather clean"
+          }
+        },
+        "r10": {
+          "type": "review",
+          "settings": {
+            "name": "Rocky Tkalcic",
+            "rating": 5,
+            "title": "Smoother skin after the first week",
+            "quote": "Noticeably smoother skin after the first week. The exfoliation level is spot on \u2014 enough to make a difference without being harsh. Excellent quality silicone.",
+            "date_shown": "Apr 2026",
+            "topics": "skin last"
+          }
+        },
+        "r5": {
+          "type": "review",
+          "settings": {
+            "name": "Videogamefan",
+            "rating": 5,
+            "title": "Real but gentle",
+            "quote": "Stop using your hands \u2014 buy this instead. Your body will thank you. The exfoliation is real but gentle, and it works with any body wash. Cleaning it takes five seconds. Should have bought one sooner.",
+            "date_shown": "Apr 2026",
+            "topics": "lather skin clean price"
+          }
+        },
+        "r8": {
+          "type": "review",
+          "settings": {
+            "name": "Y. Edwards",
+            "rating": 5,
+            "title": "Simple as that",
+            "quote": "Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.",
+            "date_shown": "Aug 2026",
+            "topics": "clean price"
+          }
+        },
+        "r6": {
+          "type": "review",
+          "settings": {
+            "name": "G. M.",
+            "rating": 5,
+            "title": "The hanging hook is smart",
+            "quote": "A really nice and hygienic body scrubber. Non-porous silicone means no bacteria buildup like a regular loofah. It feels well made and the hanging hook is smart. Very happy with it.",
+            "date_shown": "Mar 2023",
+            "topics": "loofah clean last"
+          }
+        },
+        "r11": {
+          "type": "review",
+          "settings": {
+            "name": "Joshua",
+            "rating": 5,
+            "title": "Works exactly as described",
+            "quote": "Good product. Feels well made and works exactly as described. Very happy with it.",
+            "date_shown": "Sep 2025",
+            "topics": "last"
+          }
+        }
+      },
+      "block_order": [
+        "r1",
+        "r2",
+        "r9",
+        "r7",
+        "r3",
+        "r12",
+        "r4",
+        "r10",
+        "r5",
+        "r8",
+        "r6",
+        "r11"
+      ],
+      "settings": {
+        "eyebrow": "What customers say",
+        "headline_quote": "Switched from a loofah and I'm never going back.",
+        "headline_highlight": "never going back",
+        "headline_attribution": "W.S \u00b7 five stars \u00b7 switched from a loofah",
+        "chip_prompt": "Pick your question. Read what customers said about it.",
+        "credibility_line": "All twelve reviews are here. Nothing filtered out, the three-star included.",
+        "expand_label": "Show all twelve",
+        "padding_top": 45,
+        "padding_bottom": 45
+      }
+    }
+  },
+  "order": [
+    "taurra_video_stories",
+    "taurra_problem",
+    "taurra_hotspot",
+    "taurra_orbit_skinreset",
+    "taurra_versus",
+    "related-products",
+    "taurra_face_reviews"
+  ]
+}
