@@ -152,9 +152,14 @@
 {{ s }} .trp-qty button b{font:500 15px/1 var(--trp-sans)}
 {{ s }} .trp-qty button span{font:400 13px/1 var(--trp-mono);color:var(--trp-umber)}
 {{ s }} .trp-qty-note{font:400 13px/1 var(--trp-mono);color:var(--trp-umber);margin-top:9px}
-{{ s }} a.trp-cta{display:flex;justify-content:space-between;align-items:center;width:100%;height:57px;padding:0 21px;background:var(--trp-obsidian);color:var(--trp-chalk);font:500 15px/1 var(--trp-sans);letter-spacing:.01em;border-radius:4px;text-decoration:none;transition:transform .15s var(--trp-ease),background .25s var(--trp-ease)}
+{{ s }} a.trp-cta{display:flex;justify-content:space-between;align-items:center;width:100%;height:57px;padding:0 21px;background:var(--trp-obsidian);color:var(--trp-chalk);font:500 15px/1 var(--trp-sans);letter-spacing:.01em;border-radius:4px;text-decoration:none;position:relative;overflow:hidden;transition:transform .15s cubic-bezier(.25,1,.5,1),background-color .35s var(--trp-ease)}
 {{ s }} a.trp-cta:hover{background:var(--trp-carbon);color:var(--trp-chalk)}
-{{ s }} .trp-cta:active{transform:scale(.985)}
+{{ s }} .trp-cta:active{transform:scale(.97)}
+/* shine sweep: a flat translucent chalk band (brand law: no gradients, no glow); sweeps once per hover, snaps back off-canvas */
+{{ s }} .trp-cta:after,{{ s }} .trp-vs .trp-vs-cta:after{content:"";position:absolute;top:0;bottom:0;left:0;width:36%;background-color:var(--trp-chalk);opacity:.12;transform:translateX(-150%) skewX(-18deg);pointer-events:none}
+@media (hover:hover){
+  {{ s }} .trp-cta:hover:after,{{ s }} .trp-vs .trp-vs-cta:hover:after{transform:translateX(330%) skewX(-18deg);transition:transform .7s cubic-bezier(.25,1,.5,1)}
+}
 {{ s }} .trp-express{display:block;text-align:center;margin-top:12px;font:400 13px/1 var(--trp-sans);text-decoration:underline;color:var(--trp-umber)}
 {{ s }} .trp-express:hover{color:var(--trp-carbon)}
 {{ s }} .trp-bar{position:fixed;left:0;right:0;bottom:0;background:var(--trp-chalk);border-top:1px solid var(--trp-carbon);transform:translateY(102%);transition:transform .3s var(--trp-ease);z-index:20}
@@ -292,8 +297,14 @@
   {{ s }} .trp-bar b{font-size:15px}
   {{ s }} .trp-bar-info{font-size:12px}
 }
+/* scroll reveal: JS adds .trp-rv (hidden) then .is-in; animation (not transition) so element hover/press transitions stay intact */
+{{ s }} .trp-rv{opacity:0}
+{{ s }} .trp-rv.is-in{opacity:1;animation:trp-rise-{{ section.id }} .4s cubic-bezier(.25,1,.5,1) calc(var(--trp-rv-i,0) * 70ms) backwards}
+@keyframes trp-rise-{{ section.id }}{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   {{ s }} .trp-root *{transition:none!important}
+  {{ s }} .trp-rv{opacity:1;animation:none!important}
+  {{ s }} .trp-cta:after,{{ s }} .trp-vs .trp-vs-cta:after{display:none}
   /* frozen: label + slide-1 text visible, no autoplay motion (counter + toggle hidden by the inline script) */
   {{ ps }} .trp-promo-track{transition:none!important}
 }
@@ -324,7 +335,8 @@
 {{ s }} .trp-vs .trp-vs-play:active{transform:scale(.94)}
 {{ s }} .trp-vs .trp-vs-cta{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;justify-content:space-between;min-height:45px;padding:12px 15px;border:0;border-radius:4px;background-color:var(--trp-clay);color:var(--trp-carbon);font:500 14px/1.2 var(--trp-sans);text-decoration:none;white-space:nowrap;transition:background-color .15s var(--trp-ease),transform .15s var(--trp-ease),opacity .15s var(--trp-ease),visibility .15s}
 {{ s }} .trp-vs-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s var(--trp-ease)}
-{{ s }} .trp-vs .trp-vs-cta:active{transform:scale(.98)}
+{{ s }} .trp-vs .trp-vs-cta{overflow:hidden}
+{{ s }} .trp-vs .trp-vs-cta:active{transform:scale(.97)}
 {{ s }} .trp-vs-card:has(.trp-vs-sound) .trp-vs-cta{right:63px}
 {{ s }} .trp-vs .trp-vs-sound{position:absolute;right:12px;bottom:12px;display:flex;align-items:center;justify-content:center;width:39px;height:39px;margin:0;padding:0;border:1px solid color-mix(in srgb,var(--trp-chalk) 45%,transparent);border-radius:50%;background-color:color-mix(in srgb,var(--trp-obsidian) 65%,transparent);color:var(--trp-chalk);cursor:pointer;transition:background-color .15s var(--trp-ease)}
 {{ s }} .trp-vs-sound svg{width:18px;height:18px}
@@ -396,7 +408,7 @@
 {{ s }} .trp-root .trp-fc-btn:hover{background:var(--trp-clay);border-color:var(--trp-clay);color:var(--trp-chalk)}
 {{ s }} .trp-fc-btn[data-trp-fc-next]:hover svg{transform:translateX(3px)}
 {{ s }} .trp-fc-btn[data-trp-fc-prev]:hover svg{transform:translateX(-3px)}
-{{ s }} .trp-root .trp-fc-btn:active{transform:scale(.96)}
+{{ s }} .trp-root .trp-fc-btn:active{transform:scale(.97)}
 @media (max-width:1099px){
   {{ s }} .trp-fc-stage{aspect-ratio:3/2}
 }
@@ -995,6 +1007,23 @@
         target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     });
+
+    /* scroll reveal: fade + rise once per block; items entering together cascade 70ms apart (capped). Skipped entirely under reduced motion. */
+    if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      var rv = new IntersectionObserver(function (entries) {
+        var k = 0;
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.style.setProperty('--trp-rv-i', Math.min(k++, 6));
+          e.target.classList.add('is-in');
+          rv.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -8% 0px' });
+      all('.trp-hero-grid > *, .trp-statement .trp-wrap > *, .trp-sec-head, .trp-facts tr, .trp-sheet, .trp-rv-top, .trp-chips, .trp-card, .trp-vs-track, .trp-fc-stage, .trp-fc-nav').forEach(function (el) {
+        el.classList.add('trp-rv');
+        rv.observe(el);
+      });
+    }
 
     /* sticky buy bar: appears once the hero CTA scrolls out of view */
     var bar = document.getElementById('trp-bar-{{ section.id }}');
