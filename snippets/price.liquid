@@ -83,14 +83,14 @@
     </div>
     <div class="price__sale {% if price_second %} price__sale--price-second{% endif %}">
       <span class="visually-hidden visually-hidden--inline compare-price-label">
-        {{- 'products.product.price.regular_price' | t -}}
+        {{- 'products.product.price.sale_price' | t -}}
       </span>
       <span class="price-item price-item--sale price-item--last{% if main_price %} main-price accent-color-{{ block.settings.price_color }}{% endif %}">
         {{ money_price }}
       </span>
       {%- unless product.price_varies == false and product.compare_at_price_varies %}
         <span class="visually-hidden visually-hidden--inline regular-price-label">
-          {{- 'products.product.price.sale_price' | t -}}
+          {{- 'products.product.price.regular_price' | t -}}
         </span>
         <span class="price__compare-price">
           <s class="price-item price-item--regular{% if main_price %} main-comapre-price accent-color-{{ block.settings.compare_price_color }}{% endif %}">
