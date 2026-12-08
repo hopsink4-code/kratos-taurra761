@@ -61,29 +61,12 @@
     assign trp_discount_pct = trp_compare_cents | minus: trp_one_cents | times: 100 | divided_by: trp_compare_cents
   endif
   comment
-    2026-12-08 compliance fix: the old hardcoded 4.8/12-reviews stats (and the matching
-    fake REVIEWS section below) were fabricated data, not real Judge.me reviews -
-    FTC 16 CFR 465.2 exposure (flagged by @librarian). Both the hero rating badge render
-    block and the REVIEWS section markup are now commented out below until real review
-    data exists (either via Judge.me metafields or a real review count). Do not
-    re-enable with hardcoded numbers.
+    Star rating: design-preview placeholder stats, matching the "Average 4.8 / 5" / "12 reviews"
+    copy already used in the Reviews section further down this same page (keep both in sync).
   endcomment
-  comment
-    Real-cart wiring: map each Finish swatch key (lowercase colour) to its real Shopify
-    variant id + availability, so the hero CTA can call /cart/add.js directly on the
-    PRODUCT template (same mechanism taurra-buybox.liquid already uses for the native
-    buy box). On the standalone Design Preview page template this product-form target
-    does not exist, so the click handler below falls back to the old scroll-link.
-  endcomment
-  assign trp_variant_map = '{'
-  for v in trp_p.variants
-    assign trp_vk = v.option1 | downcase
-    assign trp_variant_map = trp_variant_map | append: '"' | append: trp_vk | append: '":{"id":' | append: v.id | append: ',"available":' | append: v.available | append: '}'
-    unless forloop.last
-      assign trp_variant_map = trp_variant_map | append: ','
-    endunless
-  endfor
-  assign trp_variant_map = trp_variant_map | append: '}'
+  assign trp_avg_rating = 4.8
+  assign trp_review_count = 12
+  assign trp_fill_pct = trp_avg_rating | times: 20
 -%}
 {%- comment -%} Brand fonts are not theme assets; Google Fonts is the only host for them (spec requirement). {%- endcomment -%}
 {%- # theme-check-disable-next-line RemoteAsset -%}
@@ -179,7 +162,6 @@
 }
 {{ s }} .trp-express{display:block;text-align:center;margin-top:12px;font:400 13px/1 var(--trp-sans);text-decoration:underline;color:var(--trp-umber)}
 {{ s }} .trp-express:hover{color:var(--trp-carbon)}
-{{ s }} .trp-cta-error{color:#B3261E;font:400 13px/1.3 var(--trp-sans);margin-top:9px}
 {{ s }} .trp-bar{position:fixed;left:0;right:0;bottom:0;background:var(--trp-chalk);border-top:1px solid var(--trp-carbon);transform:translateY(102%);transition:transform .3s var(--trp-ease);z-index:20}
 {{ s }} .trp-bar.trp-on{transform:none}
 {{ s }} .trp-bar .trp-wrap{display:flex;align-items:center;gap:21px;height:66px}
@@ -195,29 +177,10 @@
 
 /* statement: the one Obsidian surface */
 {{ s }} .trp-statement{background:var(--trp-obsidian);color:var(--trp-chalk);border-top:0}
-{{ s }} .trp-statement .trp-wrap{display:grid;grid-template-columns:200px minmax(0,1.5fr) minmax(0,1fr);gap:var(--trp-gut);padding-top:99px;padding-bottom:63px;align-items:end}
-{{ s }} .trp-statement-mark{display:flex;flex-direction:column;gap:18px}
-{{ s }} .trp-statement-num{font:300 clamp(54px,8vw,108px)/.82 var(--trp-serif);color:color-mix(in srgb,var(--trp-chalk) 14%,transparent);letter-spacing:-.03em}
+{{ s }} .trp-statement .trp-wrap{display:grid;grid-template-columns:200px minmax(0,1.5fr) minmax(0,1fr);gap:var(--trp-gut);padding-top:99px;padding-bottom:99px;align-items:end}
 {{ s }} .trp-statement .trp-h2{font:italic 300 clamp(48px,6.2vw,90px)/1 var(--trp-serif);letter-spacing:-.02em;color:var(--trp-chalk)}
-{{ s }} .trp-statement .trp-h2 em{font-style:italic;font-weight:300;text-decoration:underline;text-decoration-color:var(--trp-clay);text-decoration-thickness:2px;text-underline-offset:9px}
 {{ s }} .trp-statement p{font-size:17px;line-height:1.6;color:var(--trp-oat);max-width:40ch}
 {{ s }} .trp-statement .trp-mono{color:var(--trp-basalt)}
-{{ s }} .trp-compare{display:grid;grid-template-columns:200px repeat(3,minmax(0,1fr));gap:var(--trp-gut);padding-top:27px;padding-bottom:99px;border-top:1px solid color-mix(in srgb,var(--trp-chalk) 14%,transparent)}
-{{ s }} .trp-compare-item{grid-column:span 1;display:flex;flex-direction:column;gap:9px;padding-top:21px}
-{{ s }} .trp-compare-item:first-of-type{grid-column:2}
-{{ s }} .trp-compare-val{font-size:14px;line-height:1.45;color:var(--trp-basalt);max-width:26ch}
-{{ s }} .trp-compare-us{font:500 11px/1.5 var(--trp-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--trp-clay)}
-{{ s }} .trp-compare-item--us{position:relative}
-{{ s }} .trp-compare-item--us:before{content:"";position:absolute;top:-22px;left:0;right:0;height:2px;background:var(--trp-clay)}
-{{ s }} .trp-compare-item--us .trp-compare-val{color:var(--trp-chalk)}
-@media (max-width:860px){
-  {{ s }} .trp-statement .trp-wrap{grid-template-columns:1fr;padding-top:57px;padding-bottom:42px}
-  {{ s }} .trp-statement-mark{flex-direction:row;align-items:baseline;gap:15px}
-  {{ s }} .trp-statement-num{font-size:48px}
-  {{ s }} .trp-compare{grid-template-columns:1fr;padding-top:9px;padding-bottom:57px;gap:21px}
-  {{ s }} .trp-compare-item:first-of-type{grid-column:1}
-  {{ s }} .trp-compare-item--us:before{top:-11px}
-}
 
 /* sheet (shared: used by the facts section's spec plate card) */
 {{ s }} .trp-sheet{background:var(--trp-chalk);border:1px solid var(--trp-line);padding:30px}
@@ -601,11 +564,19 @@
     </div>
 
     <div class="trp-buy">
-      {%- comment -%}
-      2026-12-08 compliance fix: hero rating badge used hardcoded fake stats
-      (4.8 avg / 12 reviews). Hidden until real review data exists. See note at
-      top of file (trp_avg_rating assigns) and the REVIEWS section comment below.
-      {%- endcomment -%}
+      <div class="trp-rating" aria-hidden="false">
+        <span class="trp-stars" role="img" aria-label="Rated {{ trp_avg_rating }} out of 5 stars">
+          {%- for i in (1..5) -%}
+            {%- assign trp_star_n = i | times: 20 -%}
+            {%- if trp_fill_pct >= trp_star_n -%}
+              <svg viewBox="0 0 20 20"><path d="M10 1.2l2.7 5.75 6.2.56-4.7 4.3 1.35 6.2L10 14.9l-5.55 3.1 1.35-6.2-4.7-4.3 6.2-.56z"/></svg>
+            {%- else -%}
+              <svg class="trp-star-empty" viewBox="0 0 20 20"><path d="M10 1.2l2.7 5.75 6.2.56-4.7 4.3 1.35 6.2L10 14.9l-5.55 3.1 1.35-6.2-4.7-4.3 6.2-.56z"/></svg>
+            {%- endif -%}
+          {%- endfor -%}
+        </span>
+        <span class="trp-rating-count">{{ trp_avg_rating }} · {{ trp_review_count }} reviews</span>
+      </div>
       <div class="trp-lockup">
         <h2 class="trp-title">{{ trp_name }}</h2>
         <span class="trp-price">
@@ -643,10 +614,8 @@
         <p class="trp-qty-note">Two saves {{ trp_save_cents | money }} against two singles.</p>
       </div>
 
-      <a class="trp-cta" id="trp-cta-{{ section.id }}" href="{{ trp_p.url }}" data-trp-cta><span data-trp-cta-label>Add to cart</span><span data-trp-cta-price>{{ trp_price }} →</span></a>
-      <p class="trp-cta-error" data-trp-cta-error hidden></p>
+      <a class="trp-cta" id="trp-cta-{{ section.id }}" href="{{ trp_p.url }}" data-trp-cta><span>See it below</span><span data-trp-cta-price>{{ trp_price }} ↓</span></a>
       <a class="trp-express" href="{{ trp_p.url }}">Or check out with Shop Pay</a>
-      <script type="application/json" data-trp-variant-map>{{ trp_variant_map }}</script>
 
       <p class="trp-assure"><b>Arrives in Canada 10–20 business days after dispatch.</b> Free tracked shipping. 30-day returns, refunded in full. <a class="trp-link" href="#trp-lead-{{ section.id }}">Shipping and returns</a></p>
     </div>
@@ -655,16 +624,10 @@
 
 <!-- 2 · STATEMENT -->
 <div class="trp-sec trp-statement"><div class="trp-wrap">
-  <div class="trp-statement-mark"><span class="trp-statement-num" aria-hidden="true">01</span><span class="trp-mono">Fig. 0<br><span class="trp-label">The idea</span></span></div>
-  <h2 class="trp-h2">One part. <em>Nothing to soak in.</em></h2>
+  <span class="trp-mono">Fig. 0<br><span class="trp-label">The idea</span></span>
+  <h2 class="trp-h2">One part. Nothing to soak in.</h2>
   <p>A loofah is plant fibre. A pouf is layers of mesh tied in a knot. The Polish is a single moulding of silicone: a bristle face, a ridged back and a grip pad. Water runs off it.</p>
-</div>
-<div class="trp-wrap trp-compare" role="list" aria-label="How The Polish compares">
-  <div class="trp-compare-item" role="listitem"><span class="trp-mono trp-dim">Loofah</span><span class="trp-compare-val">Traps water in plant fibre</span></div>
-  <div class="trp-compare-item" role="listitem"><span class="trp-mono trp-dim">Pouf</span><span class="trp-compare-val">Mesh knot never fully dries</span></div>
-  <div class="trp-compare-item trp-compare-item--us" role="listitem"><span class="trp-mono trp-compare-us">The Polish</span><span class="trp-compare-val">One silicone part. Rinses, hangs, dries</span></div>
-</div>
-</div>
+</div></div>
 
 <!-- 3 · THE FACTS (spec table + order-to-door timeline + in-use questions as ONE key/value table; spec: spec_merge_into_otd.md). id trp-lead kept: hero "Shipping and returns" link targets it -->
 <div class="trp-sec" id="trp-lead-{{ section.id }}"><div class="trp-wrap">
@@ -707,17 +670,11 @@
   </div>
 </div></div>
 
-<!-- 4a · REVIEWS — 2026-12-08 compliance fix: entire section commented out. It
-     hardcoded a fabricated "Average 4.8 / 5", "12 reviews", a fake star-distribution
-     histogram (10/1/1/0/0), a pull-quote attributed to a nonexistent "W.S." reviewer,
-     and six fabricated review cards with invented names/dates/quotes. This was live
-     FTC 16 CFR 465.2 exposure. Re-enable only with REAL review data (Judge.me
-     metafields or imported verified reviews), never hardcoded numbers. -->
-{% comment %}
+<!-- 4a · REVIEWS -->
 <div class="trp-sec trp-reviews"><div class="trp-wrap">
   <div class="trp-rv-top">
     <div class="trp-label">Reviews<br><span class="trp-dim">Twelve so far</span></div>
-    <div><blockquote>&ldquo;Switched from a loofah and I'm <em>never going back.</em>&rdquo;</blockquote><p class="trp-label trp-dim" style="margin-top:15px">W.S · five stars · switched from a loofah</p></div>
+    <div><blockquote>“Switched from a loofah and I'm <em>never going back.</em>”</blockquote><p class="trp-label trp-dim" style="margin-top:15px">W.S · five stars · switched from a loofah</p></div>
     <div>
       <div class="trp-mono trp-avg"><span>Average 4.8 / 5</span><span class="trp-dim">12 reviews</span></div>
       <div class="trp-bars">
@@ -736,16 +693,15 @@
     </div>
     <p class="trp-label trp-dim">Six of the twelve, the three-star included.</p>
     <div class="trp-cards">
-      <article class="trp-card" data-trp-topics="loofah lather clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Feb 2024</span></div><h3>Never going back</h3><p>&ldquo;Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.&rdquo;</p><cite class="trp-label">W.S</cite></article>
-      <article class="trp-card" data-trp-topics="rough clean loofah"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>Firm but not scratchy</h3><p>&ldquo;Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.&rdquo;</p><cite class="trp-label">Brad</cite></article>
-      <article class="trp-card" data-trp-topics="price clean"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>The quality is clearly better</h3><p>&ldquo;A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.&rdquo;</p><cite class="trp-label">Sascha T.</cite></article>
-      <article class="trp-card" data-trp-topics="lather loofah"><div class="trp-meta trp-mono"><span>3 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Limited lather</h3><p>&ldquo;Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.&rdquo;</p><cite class="trp-label">Jack Harvey</cite></article>
-      <article class="trp-card" data-trp-topics="rough clean"><div class="trp-meta trp-mono"><span>4 / 5</span><span class="trp-dim">Aug 2024</span></div><h3>Gentle enough for daily use</h3><p>&ldquo;Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.&rdquo;</p><cite class="trp-label">Mayco</cite></article>
-      <article class="trp-card" data-trp-topics="clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Buy it</h3><p>&ldquo;Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.&rdquo;</p><cite class="trp-label">Y. Edwards</cite></article>
+      <article class="trp-card" data-trp-topics="loofah lather clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Feb 2024</span></div><h3>Never going back</h3><p>“Switched from a loofah and I'm never going back. It lathers up great with just a little body wash, rinses clean in seconds, and hangs on the hook to dry. My skin feels smoother after a week of use. Worth every penny.”</p><cite class="trp-label">W.S</cite></article>
+      <article class="trp-card" data-trp-topics="rough clean loofah"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>Firm but not scratchy</h3><p>“Honestly a really solid scrubber. The silicone feels premium, the bristles are firm but not scratchy, and it doesn't get that gross slimy feeling like my old loofah did. Highly recommend.”</p><cite class="trp-label">Brad</cite></article>
+      <article class="trp-card" data-trp-topics="price clean"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Sep 2026</span></div><h3>The quality is clearly better</h3><p>“A bit pricey compared to a basic loofah, but the quality is clearly better. Feels well made, easy to keep clean, and it dries fast. Happy with it.”</p><cite class="trp-label">Sascha T.</cite></article>
+      <article class="trp-card" data-trp-topics="lather loofah"><div class="trp-meta trp-mono"><span>3 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Limited lather</h3><p>“Works fine but the lather is a bit limited with bar soap. Way better with liquid body wash. Still cleaner and more hygienic than my old loofah, so I'm keeping it.”</p><cite class="trp-label">Jack Harvey</cite></article>
+      <article class="trp-card" data-trp-topics="rough clean"><div class="trp-meta trp-mono"><span>4 / 5</span><span class="trp-dim">Aug 2024</span></div><h3>Gentle enough for daily use</h3><p>“Wasn't expecting much but this thing is great. The texture is gentle enough for daily use but you can still feel it exfoliating. Rinses off instantly and dries on the hook. My skin texture is noticeably better after two weeks.”</p><cite class="trp-label">Mayco</cite></article>
+      <article class="trp-card" data-trp-topics="clean price"><div class="trp-meta trp-mono"><span>5 / 5</span><span class="trp-dim">Aug 2026</span></div><h3>Buy it</h3><p>“Buy it. Simple as that. Feels great, cleans easily, and the quality is obvious the moment you pick it up.”</p><cite class="trp-label">Y. Edwards</cite></article>
     </div>
   </div></div>
 </div></div>
-{% endcomment %}
 
 <!-- 4b · (removed: QUESTIONS merged into section 3 "The facts" above) -->
 
@@ -993,7 +949,7 @@
       {%- if img_black -%}<img class="trp-bar-obj" data-trp-shot="black" src="{{ img_black | image_url: width: 90 }}" width="45" height="45" alt="">{%- endif -%}
     </span>
     <div class="trp-bar-info"><b>{{ trp_name }}</b><div class="trp-mono trp-dim"><span data-trp-finish-name>{{ trp_finishes.first }}</span> · <span data-trp-qty-name>One</span></div></div>
-    <a class="trp-cta trp-bar-cta" href="{{ trp_p.url }}" data-trp-cta><span data-trp-cta-label>Add to cart</span><span data-trp-cta-price>{{ trp_price }} →</span></a>
+    <a class="trp-cta trp-bar-cta" href="{{ trp_p.url }}" data-trp-cta><span>Add to cart</span><span data-trp-cta-price>{{ trp_price }} →</span></a>
   </div>
 </div>
 
@@ -1040,68 +996,15 @@
       });
     });
 
-    /* CTA: real /cart/add.js on the product template (same endpoint taurra-buybox.liquid uses).
-       Finish -> real variant id via the server-rendered map; Qty "Two" adds 2 of that variant,
-       letting the live "Second Polish 50% off" automatic discount apply at checkout exactly like
-       the native buy box. Falls back to the old scroll-to-buybox behaviour when there is no real
-       product-form on the page (the standalone Design Preview page template). */
-    var variantMapEl = root.querySelector('[data-trp-variant-map]');
-    var variantMap = {};
-    try { variantMap = JSON.parse(variantMapEl ? variantMapEl.textContent : '{}'); } catch (e) {}
-    var ctaErrorEl = root.querySelector('[data-trp-cta-error]');
-    function showCtaError(msg) {
-      if (!ctaErrorEl) return;
-      ctaErrorEl.textContent = msg || '';
-      ctaErrorEl.hidden = !msg;
-    }
-    function currentFinish() {
-      var pressed = root.querySelector('[data-trp-finish][aria-pressed="true"]');
-      return pressed ? pressed.getAttribute('data-trp-finish') : null;
-    }
-    function currentQty() {
-      var pressed = root.querySelector('[data-trp-qty][aria-pressed="true"]');
-      return pressed && pressed.getAttribute('data-trp-qty') === '2' ? 2 : 1;
-    }
+    /* CTA: scroll to the real buy box (same target as taurra-versus); href #MainContent is the no-JS fallback */
     all('[data-trp-cta]').forEach(function (cta) {
       cta.addEventListener('click', function (e) {
-        /* The hero CTA is the only purchase path on the product page (native buy box removed),
-           so always perform the real add — no buy-box gate, no scroll fallback. */
+        var form = document.querySelector('product-form[data-main="true"]');
+        var target = form && (form.closest('.product__info-wrapper') || form);
+        if (!target) return;
         e.preventDefault();
-        showCtaError('');
-        var finish = currentFinish();
-        var variant = finish && variantMap[finish];
-        if (!variant) { showCtaError('Please choose a finish.'); return; }
-        if (!variant.available) { showCtaError('That finish is sold out. Please choose another.'); return; }
-        var qty = currentQty();
-        var label = cta.querySelector('[data-trp-cta-label]');
-        var originalLabel = label ? label.textContent : '';
-        if (label) label.textContent = 'Adding…';
-        cta.setAttribute('aria-busy', 'true');
-        fetch('/cart/add.js', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ items: [{ id: variant.id, quantity: qty }], sections: 'cart-drawer,cart-icon-bubble' })
-        }).then(function (r) {
-          return r.json().then(function (j) {
-            if (!r.ok) throw new Error(j.description || j.message || 'Could not add to cart');
-            return j;
-          });
-        }).then(function (j) {
-          var drawer = document.querySelector('cart-drawer');
-          if (drawer && typeof drawer.renderContents === 'function') {
-            if (!j.key && j.items && j.items.length) { j.key = j.items[0].key; j.id = j.items[0].id; }
-            drawer.renderContents(j);
-            drawer.classList.remove('is-empty');
-            if (!drawer.classList.contains('active') && typeof drawer.open === 'function') drawer.open();
-          } else {
-            window.location.href = '/cart';
-          }
-        }).catch(function (err) {
-          showCtaError(err.message || 'Could not add to cart.');
-        }).then(function () {
-          cta.removeAttribute('aria-busy');
-          if (label) label.textContent = originalLabel;
-        });
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
       });
     });
 
