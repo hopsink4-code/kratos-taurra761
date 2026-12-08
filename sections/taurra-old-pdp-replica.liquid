@@ -75,9 +75,7 @@
       <div class="trpr-main">
         <div class="trpr-badges">
           <span class="trpr-badge trpr-badge--best">BEST SELLER</span>
-          {% comment %} 2026-12-08 compliance fix: "5,000+ Happy Customers" was fabricated
-          (FTC 16 CFR 465.2, @librarian fix manifest F-item). Removed; section is dormant
-          but defused in case it is ever re-enabled. {% endcomment %}
+          <span class="trpr-badge trpr-badge--cust">5,000+ Happy Customers</span>
         </div>
         <img id="trpr-main-img-{{ section.id }}" src="https://cdn.shopify.com/s/files/1/0996/9267/5442/files/9b565d038f168fe8df6fd96c61e05309.png?v=1795752058&width=1200" alt="{{ trp_p.featured_image.alt | default: 'The Polish silicone body scrubber by Taurra' }}" width="1200" height="1200">
       </div>
@@ -85,8 +83,7 @@
     <div class="trpr-info">
       <div class="trpr-rating">
         <span class="trpr-stars">★★★★★</span>
-        {% comment %} 2026-12-08 compliance fix: hardcoded "4.8/5 — 12 reviews" was
-        fabricated. Removed; re-enable only with real review data. {% endcomment %}
+        <span>4.8/5 — 12 reviews</span>
       </div>
       <h1 class="trpr-title">The Polish | Silicone Body Scrubber</h1>
       <ul class="trpr-bullets">

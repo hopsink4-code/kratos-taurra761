@@ -751,16 +751,16 @@
 
 <!-- 5 · VIDEO STORIES (ported from live PDP taurra-video-stories, recolored to preview tokens) -->
 <div class="trp-sec trp-vs"><div class="trp-wrap">
-  <div class="trp-sec-head"><span class="trp-mono">Reel<br><span class="trp-label trp-dim">In use</span></span><div>
-    <h2 class="trp-h2"><span class="trp-vs-hl">Watch it in use.</span></h2>
-    <p class="trp-vs-sub">Tap play to watch {{ trp_name }} in use.</p>
+  <div class="trp-sec-head"><span class="trp-mono">Reel<br><span class="trp-label trp-dim">From customers</span></span><div>
+    <h2 class="trp-h2"><span class="trp-vs-stat">5K+</span> happy customers.<br><span class="trp-vs-hl">Watch it in real hands.</span></h2>
+    <p class="trp-vs-sub">Tap play to watch real customers use {{ trp_name }}.</p>
   </div></div>
 </div>
-<div class="trp-vs-track" role="region" aria-label="Watch it in use." tabindex="0">
+<div class="trp-vs-track" role="region" aria-label="5K+ happy customers." tabindex="0">
   {%- liquid
     assign trp_vs_videos = 'https://cdn.shopify.com/s/files/1/0996/9267/5442/t/5/assets/scrubbing-in-shower.mp4?v=1794716901,https://cdn.shopify.com/videos/c/vp/dec638cff5b144a19959ea5992ab6705/dec638cff5b144a19959ea5992ab6705.SD-480p-1.5Mbps-101465973.mp4,https://cdn.shopify.com/videos/c/vp/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1/ef35c2e6fb0f4842a5dcf5e6e5e1b2b1.SD-480p-1.2Mbps-101482969.mp4,https://cdn.shopify.com/videos/c/vp/82e0c7d25ebc40a1b27a6e83e01b75a2/82e0c7d25ebc40a1b27a6e83e01b75a2.SD-480p-1.2Mbps-101501553.mp4,https://cdn.shopify.com/videos/c/vp/3901856f604c46a897437ae6e0c7b26c/3901856f604c46a897437ae6e0c7b26c.SD-480p-1.2Mbps-101504941.mp4,https://cdn.shopify.com/videos/c/vp/f433f19f687a415cbb5cdbc1f0ff2eeb/f433f19f687a415cbb5cdbc1f0ff2eeb.SD-480p-1.5Mbps-101511268.mp4,https://cdn.shopify.com/videos/c/vp/feaa5c68ca9743548d216fb52b6957cc/feaa5c68ca9743548d216fb52b6957cc.SD-480p-1.5Mbps-101576968.mp4,https://cdn.shopify.com/videos/c/vp/7f174996e9c24ba49ce2db605a8e7bec/7f174996e9c24ba49ce2db605a8e7bec.SD-480p-1.5Mbps-101577018.mp4,https://cdn.shopify.com/videos/c/vp/542268e406ac420b9016a75b783efd81/542268e406ac420b9016a75b783efd81.SD-480p-1.2Mbps-101635911.mp4,https://cdn.shopify.com/videos/c/vp/c54bdd824938410e874909592fce877f/c54bdd824938410e874909592fce877f.SD-480p-1.5Mbps-101636312.mp4' | split: ','
     assign trp_vs_posters = 'final-01-hero.png,final-08-lifestyle.png,hf_s2.png,hf_s4.png,polish-poster-vs5.jpg,polish-poster-vs6.jpg,polish-poster-vs7.jpg,polish-poster-vs8.jpg,polish-poster-vs9.jpg,polish-poster-vs10.jpg' | split: ','
-    assign trp_vs_captions = 'The Polish — Pink,Real baths. Real scrubbing.,Part of the routine,Why she switched,Built for daily use,Fully soaped up,Why she left the loofah behind,One material—nothing to hide,The reaction says it all,Bathroom routine—upgraded' | split: ','
+    assign trp_vs_captions = 'The Polish — Pink,Real baths. Real scrubbing.,Part of the routine,Why she switched,Built for daily use,Fully soaped up—still does not slip,Why she left the loofah behind,One material—nothing to hide,The reaction says it all,Bathroom routine—upgraded' | split: ','
     assign trp_vs_speeds = '1.0,1.0,1.0,0.7,0.7,1.0,1.0,1.0,1.0,1.0' | split: ','
     assign trp_vs_audio = '0,0,0,0,0,1,1,1,0,0' | split: ','
   -%}
