@@ -1,0 +1,76 @@
+#!/bin/sh
+# pre-commit hook (Layer 0 of the $0 monitoring defense): scan STAGED theme
+# files for hardcoded rating/review-count Liquid assignments and flag them as
+# UNSOURCED_NUMERIC_CLAIM. WARNINGS ONLY — this hook NEVER blocks a commit
+# (exit 0 on findings); legitimate design-preview hardcodes exist, and
+# enforcement lives downstream (live-site monitors + approved-claims.md).
+# Suppress one line with the marker `claims-hook:allow`; audit them with
+#   grep -rn 'claims-hook:allow' .
+# Fail-open by design: if this hook itself errors, it exits 0 and commits
+# proceed — Layers 1-4 backstop it. See
+# 1-Projects/Workflows/2026-12-08-pre-commit-claims-hook-spec.md (vault repo).
+# Bypass everything for one commit: git commit --no-verify
+
+P1='[aA][sS][sS][iI][gG][nN][[:space:]]+[[:alnum:]_]*([rR][aA][tT][iI][nN][gG]|[rR][eE][vV][iI][eE][wW]|[sS][tT][aA][rR]|[tT][eE][sS][tT][iI][mM][oO][nN][iI][aA][lL]|[tT][rR][uU][sS][tT][pP][iI][lL][oO][tT])[[:alnum:]_]*[[:space:]]*=[[:space:]]*-{0,1}[0-9]'
+P2='([aA][sS][sS][iI][gG][nN]|[cC][aA][pP][tT][uU][rR][eE])[[:space:]]+[[:alnum:]_]*([cC][uU][sS][tT][oO][mM][eE][rR]|[oO][rR][dD][eE][rR]|[sS][oO][lL][dD])[[:alnum:]_]*[[:space:]]*=[[:space:]]*-{0,1}[0-9]'
+P3='[0-9]+([.,][0-9]+)?[[:space:]]*([·•]|/|o[uU][tT] [oO][fF])[[:space:]]*[0-9][0-9,]*[[:space:]]*[rR][eE][vV][iI][eE][wW][sS]?'
+P4='\"(ratingValue|ratingCount|reviewCount|bestRating|worstRating)\"[[:space:]]*:[[:space:]]*\"?-?[0-9]'
+
+TOPLEVEL=$(git rev-parse --show-toplevel) || exit 0
+cd "$TOPLEVEL" || exit 0
+
+PATHS='*.liquid templates/*.json sections/*.json snippets/*.json blocks/*.json locales/*.json'
+
+if [ "${CLAIMS_HOOK_FULL:-0}" = "1" ]; then
+  FILES=$(git diff --cached --name-only -z -- $PATHS)
+else
+  FILES=$(git diff --cached --name-only -z -- $PATHS)
+fi
+
+HITS=0
+OUT=""
+for f in $(printf '%s' "$FILES" | tr '\0' '\n'); do
+  [ -f "$f" ] || continue
+  if [ "$CLAIMS_HOOK_FULL" = "1" ]; then SRC="cat -- \"$f\""; else
+    SRC="git diff --cached -U0 -- \"$f\" | grep '^[+][^+]' | sed 's/^[+]//'"
+  fi
+  # strip Liquid comment bodies and allow-marked lines before matching
+  MATCHES=$(eval "$SRC" | awk '
+    /^[[:space:]]*[{]%/ {
+      if ($0 ~ /[{]%[[:space:]]*comment/) { incomment=1 }
+      if ($0 ~ /endcomment/) { incomment=0; next }
+      if (incomment) next
+    }
+    incomment { next }
+    /claims-hook:allow/ { next }
+    /^[[:space:]]*([<][!][-][-]|[{]%[[:space:]]*#|#)/ { next }
+    { print }
+  ' | grep -nE -e "$P1" -e "$P2" -e "$P3" -e "$P4" 2>/dev/null)
+  if [ -n "$MATCHES" ]; then
+    HITS=$((HITS + 1))
+    OUT="$OUT
+$f:
+$MATCHES"
+  fi
+done
+
+if [ "$HITS" -gt 0 ]; then
+  echo ""
+  echo "⚠️  UNSOURCED_NUMERIC_CLAIM — pre-commit claims hook (Layer 0, WARNINGS ONLY; commit proceeding)"
+  echo "$OUT" | sed 's/^/    /'
+  echo ""
+  echo "  These staged lines hardcode a rating/review/customer number instead of reading a live feed"
+  echo "  (Judge.me metafields / Shopify ordersCount). This is the exact bug class from the 2026-12-02"
+  echo "  fake-badge incident (commit a217f2a8, '4.8 · 12 reviews' live for 6 days)."
+  echo ""
+  echo "  If this is an intentional design-preview placeholder:"
+  echo "    - add the marker  claims-hook:allow  on the same line, and"
+  echo "    - make sure it is documented in 1-Projects/Taurra/registry/approved-claims.md."
+  echo "  Otherwise: wire the number to the live source (Judge.me / ordersCount) before shipping."
+  echo ""
+  echo "  Full-file rescan instead of diff-only: CLAIMS_HOOK_FULL=1 git commit ..."
+  echo "  This hook does NOT block. Bypass for one commit: git commit --no-verify"
+  echo ""
+fi
+
+exit 0
